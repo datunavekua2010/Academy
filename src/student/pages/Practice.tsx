@@ -106,6 +106,7 @@ export function Practice({onGradeChange}: {onGradeChange?: (grade: GradeId) => v
       {grade === 1 && <p><Link className="btn btn-ghost" to="/student/diagnostic/grade-1">პირველი კლასის საწყისი შეფასება →</Link></p>}
       {grade === 2 && <p><Link className="btn btn-ghost" to="/student/diagnostic/grade-2">მეორე კლასის საწყისი შეფასება →</Link></p>}
       {grade === 3 && <p><Link className="btn btn-ghost" to="/student/diagnostic/grade-3">მესამე კლასის საწყისი შეფასება →</Link></p>}
+      {grade === 4 && <p><Link className="btn btn-ghost" to="/student/diagnostic/grade-4">მეოთხე კლასის საწყისი შეფასება →</Link></p>}
       {preview && <p className="guest-preview-note">სტუმრის რეჟიმი: დაათვალიერე სავარჯიშოები. პასუხებისთვის საჭიროა აკადემიის ანგარიში.</p>}
       {!preview && <section className="assignments-panel" aria-labelledby="assigned-heading">
         <div className="section-label" style={{ marginTop: 0 }}>

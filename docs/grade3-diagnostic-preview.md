@@ -8,13 +8,21 @@ No new backend, account storage or purchase logic.
 - Items: `src/learning-path/grade3-test.ts`.
 - Supplied by the product owner in English; the Georgian wording is a translation
   and needs a teacher's review.
+- **Six answer keys were wrong in the first commit and are now fixed.** The
+  stored key had Q2 = D, Q4 = A, Q7 = D, Q21 = C, Q23 = B, Q25 = B. Re-checking
+  every item against its own option list gives Q2 = C (4 921), Q4 = B (6 308),
+  Q7 = A (2 235), Q21 = B (1 165), Q23 = A (3 pens), Q25 = C (33). The old test
+  asserted the same wrong values, so it passed; the test now asserts the
+  corrected values.
 - **Q22 was corrected.** As supplied it had no valid answer: "hundreds digit is
   twice the tens digit, ones digit is 3 more than tens, digits sum to 12" gives
-  3b + (b + 3) = 12 with no whole-number solution. The question now reads "hundreds
-  is twice the tens digit" without the impossible third constraint, and 426 is the
-  unique valid answer.
-- Option order shuffled so the key spans all four positions:
-  A = 5, B = 8, C = 7, D = 5.
+  3b + (b + 3) = 12 with no whole-number solution. The ones-digit relation is now
+  "4 more than tens", which makes 426 the unique valid answer.
+- **Q14 wording tightened.** "The number was multiplied by 6 and the result was
+  54. Then 17 was added" could be read as adding 17 to the original number, which
+  also matches a distractor. It now says 17 was added to the 54.
+- Option order rotated so the key spans all four positions:
+  A = 7, B = 6, C = 6, D = 6. Correct values were never changed by the rotation.
 - 4 points per item, internal only. No score, percentage or correctness is shown.
 
 ## Sections and topics

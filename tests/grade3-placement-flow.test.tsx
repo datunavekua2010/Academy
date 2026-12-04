@@ -21,16 +21,18 @@ it('has 25 fixed items with four unique choices and verified keys', () => {
   }
   const answerOf = (id: number) => GRADE3_ITEMS[id - 1].options[GRADE3_ITEMS[id - 1].answer];
   expect(answerOf(1)).toBe('700');
-  expect(answerOf(2)).toBe('5 108');
+  expect(answerOf(2)).toBe('4 921');
+  expect(answerOf(4)).toBe('6 308');
   expect(answerOf(6)).toBe('4 744');
-  expect(answerOf(7)).toBe('2 245');
+  expect(answerOf(7)).toBe('2 235');
   expect(answerOf(10)).toBe('3 743');
   expect(answerOf(15)).toBe('12');
   expect(answerOf(16)).toBe('5/8');
   expect(answerOf(19)).toBe('16:20');
-  expect(answerOf(21)).toBe('1 413');
+  expect(answerOf(21)).toBe('1 165');
   expect(answerOf(22)).toBe('426');
-  expect(answerOf(25)).toBe('32');
+  expect(answerOf(23)).toBe('3');
+  expect(answerOf(25)).toBe('33');
 });
 
 it('spreads the correct answers across all four option positions', () => {
@@ -118,7 +120,7 @@ it('offers the Grade 3 preview and parent registration from the landing page', (
   fireEvent.click(within(group).getByRole('radio', { name: 'III კლასი' }));
   expect(screen.getByText(/მესამე კლასის შეფასების სანიმუშო ვერსია მზადაა/)).toBeTruthy();
   expect(screen.getByRole('link', { name: /მშობლის რეგისტრაცია/ }).getAttribute('href')).toBe('#/account/register/parent');
-  fireEvent.click(within(group).getByRole('radio', { name: 'IV კლასი' }));
+  fireEvent.click(within(group).getByRole('radio', { name: 'V კლასი' }));
   expect(screen.getByText('ამ კლასის საწყისი შეფასება ჯერ არ არის ხელმისაწვდომი.')).toBeTruthy();
   expect(screen.queryByRole('link', { name: /მშობლის რეგისტრაცია/ })).toBeNull();
 });
