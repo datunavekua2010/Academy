@@ -1,0 +1,35 @@
+-- REVIEW ONLY: do not apply without approval.
+begin;
+insert into academy_private.lesson_practice_mappings (lesson_id, grade, topic_id, subtopic_id) values
+ ('g5-u20-l37@grade5-foundations-v1:g5U11_3', 5, 'g5-decimals', 'u11-03'),
+ ('g5-u20-l37@grade5-foundations-v1:g5U11_4', 5, 'g5-decimals', 'u11-04'),
+ ('g5-u20-l37@grade5-foundations-v1:g5U11_5', 5, 'g5-decimals', 'u11-05'),
+ ('g5-u20-l38@grade5-foundations-v1:g5U11_6', 5, 'g5-decimals', 'u11-06'),
+ ('g5-u20-l38@grade5-foundations-v1:g5U11_7', 5, 'g5-decimals', 'u11-07'),
+ ('g5-u20-l38@grade5-foundations-v1:g5U11_8', 5, 'g5-decimals', 'u11-08'),
+ ('g5-u20-l39@grade5-foundations-v1:g5U12_1', 5, 'g5-percents', 'u12-01'),
+ ('g5-u20-l39@grade5-foundations-v1:g5U12_2', 5, 'g5-percents', 'u12-02'),
+ ('g5-u20-l39@grade5-foundations-v1:g5U12_3', 5, 'g5-percents', 'u12-03'),
+ ('g5-u20-l40@grade5-foundations-v1:g5U12_4', 5, 'g5-percents', 'u12-04'),
+ ('g5-u20-l40@grade5-foundations-v1:g5U12_5', 5, 'g5-percents', 'u12-05'),
+ ('g5-u20-l40@grade5-foundations-v1:g5U12_6', 5, 'g5-percents', 'u12-06'),
+ ('g5-u20-l41@grade5-foundations-v1:g5U12_7', 5, 'g5-percents', 'u12-07'),
+ ('g5-u20-l41@grade5-foundations-v1:g5U13_1', 5, 'g5-measurement-scale', 'u13-01'),
+ ('g5-u20-l41@grade5-foundations-v1:g5U13_2', 5, 'g5-measurement-scale', 'u13-02'),
+ ('g5-u20-l42@grade5-foundations-v1:g5U11_1', 5, 'g5-decimals', 'u11-01'),
+ ('g5-u20-l42@grade5-foundations-v1:g5U11_2', 5, 'g5-decimals', 'u11-02'),
+ ('g5-u20-l42@grade5-foundations-v1:g5U11_3', 5, 'g5-decimals', 'u11-03'),
+ ('g5-u20-l42@grade5-foundations-v1:g5U11_4', 5, 'g5-decimals', 'u11-04'),
+ ('g5-u20-l42@grade5-foundations-v1:g5U11_5', 5, 'g5-decimals', 'u11-05'),
+ ('g5-u20-l42@grade5-foundations-v1:g5U11_6', 5, 'g5-decimals', 'u11-06'),
+ ('g5-u20-l42@grade5-foundations-v1:g5U11_7', 5, 'g5-decimals', 'u11-07'),
+ ('g5-u20-l42@grade5-foundations-v1:g5U11_8', 5, 'g5-decimals', 'u11-08'),
+ ('g5-u20-l42@grade5-foundations-v1:g5U12_1', 5, 'g5-percents', 'u12-01'),
+ ('g5-u20-l42@grade5-foundations-v1:g5U12_2', 5, 'g5-percents', 'u12-02'),
+ ('g5-u20-l42@grade5-foundations-v1:g5U12_3', 5, 'g5-percents', 'u12-03'),
+ ('g5-u20-l42@grade5-foundations-v1:g5U12_4', 5, 'g5-percents', 'u12-04'),
+ ('g5-u20-l42@grade5-foundations-v1:g5U12_5', 5, 'g5-percents', 'u12-05'),
+ ('g5-u20-l42@grade5-foundations-v1:g5U12_6', 5, 'g5-percents', 'u12-06'),
+ ('g5-u20-l42@grade5-foundations-v1:g5U12_7', 5, 'g5-percents', 'u12-07')
+on conflict (lesson_id) do update set grade = excluded.grade, topic_id = excluded.topic_id, subtopic_id = excluded.subtopic_id;
+commit;

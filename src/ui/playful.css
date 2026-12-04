@@ -1,0 +1,86 @@
+/* Shared existing components, scoped to application surfaces. Informational
+   cards do not gain hover/press treatment. */
+:is(.student-shell, .diagnostic-overlay) .btn {
+  border-radius: var(--axi-radius-control);
+  transition: transform var(--axi-duration) var(--axi-ease), box-shadow var(--axi-duration) var(--axi-ease), background-color var(--axi-duration), border-color var(--axi-duration);
+}
+.student-shell .btn.btn-primary, .diagnostic-overlay .btn.btn-primary {
+  color: #fff; background: var(--axi-action); border-color: var(--axi-action);
+  box-shadow: var(--axi-shadow-action);
+}
+.student-shell .btn.btn-primary:hover:not(:disabled), .diagnostic-overlay .btn.btn-primary:hover:not(:disabled) {
+  color: #fff; background: var(--axi-action-hover); border-color: var(--axi-action-hover);
+  box-shadow: var(--axi-shadow-action); transform: translateY(-1px);
+}
+:is(.student-shell, .diagnostic-overlay) .btn:is(.btn-ghost,.btn-outline) { border-radius: var(--axi-radius-control); }
+:is(.student-shell, .diagnostic-overlay) .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--axi-action-edge); }
+:is(.student-shell, .diagnostic-overlay) .btn:disabled { opacity: .65; cursor: not-allowed; transform: none; box-shadow: none; }
+:is(.student-shell, .teacher-shell, .teacher-gate, .parent-review, .diagnostic-overlay) :is(button,a,input,select,textarea,summary):focus-visible,
+.student-shell .lp-choice:focus-within { outline: 3px solid var(--axi-focus); outline-offset: 3px; }
+
+.student-shell :is(.student-card,.grade-panel,.assignments-panel,.lib-topic,.unit-lesson,.question-card,.lp-stage,.session-complete,.learning-path) {
+  border-radius: var(--axi-radius-card); box-shadow: var(--axi-shadow-card);
+}
+.student-shell :is(.answer-option,.lp-choice,.diagnostic-option) {
+  border-width: 2px; border-radius: var(--axi-radius-control);
+  transition: transform var(--axi-duration) var(--axi-ease), box-shadow var(--axi-duration) var(--axi-ease), border-color var(--axi-duration), background-color var(--axi-duration);
+}
+.student-shell .answer-option:not(:disabled), .student-shell .lp-choice:not(.is-locked) { box-shadow: 0 3px 0 #dfe9e2; }
+.student-shell .answer-option:hover:not(:disabled):not(.is-correct):not(.is-wrong):not(.is-picked), .student-shell .lp-choice:not(.is-locked):not(.is-correct):not(.is-wrong):not(.is-selected):hover { border-color: #8da8e8; background: #f5f8ff; }
+.student-shell .answer-option:active:not(:disabled), .student-shell .lp-choice:not(.is-locked):active { transform: translateY(2px); box-shadow: 0 1px 0 #dfe9e2; }
+.student-shell .answer-option.is-picked, .student-shell .lp-choice.is-selected:not(.is-correct):not(.is-wrong) { border-color: var(--axi-action); background: #edf3ff; }
+.student-shell .answer-option.is-correct, .student-shell .lp-choice.is-correct { border-color: #4b9a6a; background: var(--axi-success-surface); color: #155535; }
+.student-shell .answer-option.is-wrong, .student-shell .lp-choice.is-wrong { border-color: #d98b79; background: var(--axi-attention-surface); color: #813c2d; }
+.student-shell .answer-option.is-dim { opacity: .8; }
+.student-shell :is(.answer-entry-input,.lp-input,.ix-widget input:not([type=radio]):not([type=checkbox])) { border-radius: var(--axi-radius-control); }
+.student-shell :is(.answer-feedback.is-correct,.lp-feedback.is-ok) { animation: axi-feedback-in 180ms var(--axi-ease) both; }
+.student-shell :is(.answer-feedback.is-wrong,.lp-feedback.is-no) { animation: axi-feedback-in 160ms var(--axi-ease) both; }
+.student-shell .session-complete { border: 1px solid #e6e5d1; background: #fffdf4; }
+.student-shell .complete-badge { color: #8d620c; }
+@keyframes axi-feedback-in { from { opacity: .84; } to { opacity: 1; } }
+
+/* Clickable tiles only: the gold edge is a subtle affordance, not a reward. */
+.student-shell :is(.grade-choice,.achievement-card,.lib-ready-link) { transition: transform var(--axi-duration) var(--axi-ease), box-shadow var(--axi-duration), border-color var(--axi-duration); }
+.student-shell :is(.grade-choice,.achievement-card,.lib-ready-link):hover { box-shadow: 0 5px 0 #e4e8dc, var(--axi-shadow-card); }
+.student-shell :is(.grade-choice,.achievement-card,.lib-ready-link):active { transform: translateY(2px); box-shadow: 0 1px 0 #e4e8dc; }
+.student-shell .grade-choice.is-selected { border-color: var(--axi-action); box-shadow: 0 3px 0 #bacbf6; }
+.student-shell .grade-continue { border-radius: var(--axi-radius-control); box-shadow: var(--axi-shadow-action); }
+.student-shell .grade-continue:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--axi-action-edge); }
+.student-shell .grade-continue:disabled { box-shadow: none; }
+.student-shell .achievement-card { border-radius: 16px; }
+.student-shell .score-meter-fill, .student-shell .lp-bar-fill, .student-shell .student-progress-fill { transition: width 300ms var(--axi-ease); }
+.axi-progress-segments { position: absolute; inset: 0; display: grid; pointer-events: none; }
+.axi-progress-segments > span:not(:last-child) { border-right: 2px solid var(--axi-surface); }
+.axi-progress-track { position: relative; overflow: hidden; border-radius: var(--axi-radius-pill); }
+.axi-progress-fill { height: 100%; border-radius: inherit; }
+
+/* Presentation only. Grade does not affect the selected curriculum or scoring. */
+[data-learning-stage="early"] :is(.answer-option,.lp-choice) { min-height: 64px; font-size: 1rem; }
+[data-learning-stage="early"] .answer-list { gap: 12px; }
+[data-learning-stage="early"] .question-prompt { line-height: 1.7; }
+[data-learning-stage="senior"] :is(.answer-option,.lp-choice) { min-height: 48px; }
+[data-learning-stage="senior"] :is(.answer-option,.lp-choice):not(:disabled) { box-shadow: none; }
+
+/* Parent and tutor surfaces stay calm and information-dense. */
+:is(.teacher-shell,.teacher-gate) :is(.teacher-panel,.teacher-welcome), .parent-review section { border-radius: 16px; }
+:is(.teacher-shell,.teacher-gate) .teacher-button, .parent-review button { min-height: 44px; border-radius: 12px; transition: background-color var(--axi-duration), transform var(--axi-duration); }
+:is(.teacher-shell,.teacher-gate) .teacher-button:active:not(:disabled), .parent-review button:active:not(:disabled) { transform: translateY(2px); }
+.diagnostic-overlay .diagnostic-dialog { border-radius: var(--axi-radius-card); box-shadow: 0 18px 55px rgba(25, 49, 38, .2); }
+.diagnostic-overlay .diagnostic-options label { border-radius: var(--axi-radius-control); min-height: 48px; }
+.diagnostic-overlay .diagnostic-options label:has(input:checked) { border-color: var(--axi-action); background: #edf3ff; }
+.diagnostic-overlay .diagnostic-options label:focus-within { outline: 3px solid var(--axi-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.student-shell,.teacher-shell,.teacher-gate,.parent-review,.diagnostic-overlay) :is(.btn,.grade-choice,.grade-continue,.achievement-card,.lib-ready-link,.answer-option,.lp-choice,.teacher-button,button,.score-meter-fill,.lp-bar-fill,.student-progress-fill) { transition: none !important; }
+  :is(.student-shell,.teacher-shell,.teacher-gate,.parent-review,.diagnostic-overlay) :is(.btn,.grade-choice,.grade-continue,.achievement-card,.lib-ready-link,.answer-option,.lp-choice,.teacher-button,button):is(:hover,:active) { transform: none !important; }
+  .student-shell :is(.answer-feedback,.lp-feedback) { animation: none !important; }
+}
+@media (forced-colors: active) {
+  .student-shell :is(.answer-option.is-picked,.answer-option.is-correct,.answer-option.is-wrong,.lp-choice.is-selected) { outline: 2px solid Highlight; outline-offset: -3px; }
+}
+.student-shell .student-progress-track { margin-top: 14px; }
+/* The diagnostic can be mounted without the learning-path stylesheet. */
+.diagnostic-overlay .diagnostic-progress { height: 8px; background: #e1ece0; }
+.diagnostic-overlay .diagnostic-progress .axi-progress-fill { background: #48a36d; transition: width 300ms var(--axi-ease); }
+.diagnostic-overlay .diagnostic-progress .axi-progress-segments { display: grid; background: transparent; }
+.diagnostic-overlay .diagnostic-progress .axi-progress-segments > span { background: transparent; border-radius: 0; }
+@media (prefers-reduced-motion: reduce) { .diagnostic-overlay .axi-progress-fill { transition: none; } }

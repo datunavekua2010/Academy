@@ -64,3 +64,12 @@ describe('recorded progress reports', () => {
     expect(reportMessage(report)).not.toContain('0%');
   });
 });
+
+it('summarises compatible saved subtopic evidence only for the selected student and period',()=>{
+ const make=(id:string,day:number)=>({student_id:'child',attempt_id:id,grade:2,topic_id:'g2-ornishna-gamokleba',subunit_id:'u05-with-regrouping',result:{answers:Array.from({length:5},(_,i)=>({questionId:`g2-u05-${i%2?'14':'13'}~${day*10+i}`,correct:i>=2,choice:'1',at:`2026-01-0${day}T10:00:0${i}Z`}))}});
+ const report=buildProgressReport([make('a',2),make('b',3),{...make('other',3),student_id:'other'}], 'child','ნინო','2026-01-02','2026-01-03');
+ expect(report.skills).toHaveLength(1);expect(report.skills[0]).toMatchObject({total:10,correct:6,status:'developing'});
+ expect(reportMessage(report)).toContain('შემდეგი ნაბიჯი: ათეულები და ერთეულები');
+ const shorter=buildProgressReport([make('a',2),make('b',3)],'child','ნინო','2026-01-02','2026-01-02');
+ expect(shorter.skills[0]).toMatchObject({total:5,status:'insufficient'});
+});

@@ -13,3 +13,7 @@ declare module '*.ttf?url' {
   const src: string;
   export default src;
 }
+
+declare module '*.webp' { const src: string; export default src; }
+
+declare module '*.html?raw' { const content: string; export default content; }

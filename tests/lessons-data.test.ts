@@ -1,62 +1,36 @@
 import { describe, expect, it } from 'vitest';
 import { LESSON_CATALOG } from '../src/lessons/catalogData';
-import { allLessonEntries, allUnits, getLessonEntry, getUnit, nextLessonInUnit } from '../src/lessons/catalog';
+import { allLessonEntries, allUnits, getLessonEntry, getUnit, nextLessonInUnit, RETIRED_LESSON_IDS } from '../src/lessons/catalog';
 import { LESSON_CONTENT } from '../src/lessons/content';
 import { evaluateAnswer } from '../src/lessons/check';
 import { initialAttempt, showNextHint, submitAnswer, clearFeedback } from '../src/lessons/attempt';
 import { parseLessonsRoute } from '../src/lessons/routes';
-import type { AnswerInput, Question, ResponseSpec } from '../src/lessons/types';
+import type { Question, ResponseSpec } from '../src/lessons/types';
 
-describe('lesson catalog (approved hierarchy)', () => {
-  it('has 7 grades, 110 units and 550 lessons, five lessons per unit', () => {
-    expect(LESSON_CATALOG.map((g) => g.grade)).toEqual([1, 2, 3, 4, 5, 6, 7]);
-    expect(allUnits()).toHaveLength(110);
-    expect(allLessonEntries()).toHaveLength(550);
-    for (const unit of allUnits()) expect(unit.lessons).toHaveLength(5);
+describe('lesson catalog (available hierarchy)', () => {
+  it('keeps seven grades and exposes only implemented lessons', () => {
+    expect(LESSON_CATALOG.map(g => g.grade)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(allLessonEntries()).toHaveLength(560);
+    expect(allUnits().every(unit => unit.lessons.length > 0)).toBe(true);
+    for (const entry of allLessonEntries()) expect(LESSON_CONTENT[entry.id]?.status).not.toBe('placeholder');
   });
 
-  it('matches the approved unit counts per grade', () => {
-    const counts = Object.fromEntries(LESSON_CATALOG.map((g) => [g.grade, g.topics.reduce((n, t) => n + t.units.length, 0)]));
-    expect(counts).toEqual({ 1: 10, 2: 12, 3: 14, 4: 17, 5: 19, 6: 20, 7: 18 });
-  });
-
-  it('keeps ids unique across grades even though unit numbers restart', () => {
-    const ids = allLessonEntries().map((l) => l.id);
+  it('preserves unique, stable identifiers and skips gaps when continuing', () => {
+    const ids = allLessonEntries().map(l => l.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(getLessonEntry('g6-u10-l3')?.code).toBe('U10.3');
-    expect(getLessonEntry('g7-u10-l3')?.grade).toBe(7);
-  });
-
-  it('has the approved titles for the demo lesson', () => {
-    const entry = getLessonEntry('g6-u10-l3');
-    expect(entry?.title).toBe('Combining Like Terms Using Addition');
-    expect(entry?.unitTitle).toBe('Combining Like Terms');
-    expect(entry?.topicNumber).toBe(8);
-    expect(entry?.topicTitle).toBe('Algebraic Expressions');
-    expect(getUnit('g6-u10')?.lessons.map((l) => l.number)).toEqual([1, 2, 3, 4, 5]);
-    expect(nextLessonInUnit('g6-u10-l3')?.title).toBe('Combining Like Terms Using Subtraction');
-    expect(nextLessonInUnit('g6-u10-l5')).toBeUndefined();
-  });
-
-  it('numbers units 1..n within each grade, in order', () => {
-    for (const g of LESSON_CATALOG) {
-      const nums = g.topics.flatMap((t) => t.units.map((u) => u.number));
-      expect(nums).toEqual(nums.map((_, i) => i + 1));
-    }
+    expect(getLessonEntry('g6-u10-l3')).toBeUndefined();
+    expect(getUnit('g6-u01')?.lessons.map(l => l.number)).toEqual([1,2,4,5]);
+    expect(nextLessonInUnit('g6-u01-l2')?.id).toBe('g6-u01-l4');
+    expect(nextLessonInUnit('g6-u01-l5')).toBeUndefined();
   });
 });
 
 describe('lesson content registry', () => {
-  it('only attaches content to lessons that exist in the catalog', () => {
+  it('only attaches real content to lessons that exist in the catalog', () => {
     for (const [id, lesson] of Object.entries(LESSON_CONTENT)) {
       expect(lesson.id).toBe(id);
-      expect(getLessonEntry(id)).toBeTruthy();
+      if (lesson.status !== 'placeholder' && !RETIRED_LESSON_IDS.has(id)) expect(getLessonEntry(id)).toBeTruthy();
     }
-  });
-
-  it('registers only the hand-authored lessons, all marked placeholder', () => {
-    expect(Object.keys(LESSON_CONTENT).sort()).toEqual(['g1-u01-l1', 'g1-u01-l2', 'g1-u01-l3', 'g1-u01-l4', 'g1-u01-l5', 'g1-u02-l1', 'g1-u02-l2', 'g1-u02-l3', 'g1-u02-l4', 'g1-u02-l5', 'g1-u03-l1', 'g1-u03-l2', 'g1-u03-l3', 'g1-u03-l4', 'g1-u03-l5', 'g1-u04-l1', 'g1-u04-l2', 'g1-u04-l3', 'g1-u04-l4', 'g1-u04-l5', 'g1-u05-l1', 'g1-u05-l2', 'g1-u05-l3', 'g1-u05-l4', 'g1-u05-l5', 'g1-u06-l1', 'g1-u06-l2', 'g1-u06-l3', 'g1-u06-l4', 'g1-u06-l5', 'g1-u07-l1', 'g1-u07-l2', 'g1-u07-l3', 'g1-u07-l4', 'g1-u07-l5', 'g1-u08-l1', 'g1-u08-l2', 'g1-u08-l3', 'g1-u08-l4', 'g1-u08-l5', 'g1-u09-l1', 'g1-u09-l2', 'g1-u09-l3', 'g1-u09-l4', 'g1-u09-l5', 'g1-u10-l1', 'g1-u10-l2', 'g1-u10-l3', 'g1-u10-l4', 'g1-u10-l5', 'g2-u01-l1', 'g2-u01-l2', 'g2-u01-l3', 'g2-u01-l4', 'g2-u01-l5', 'g2-u02-l1', 'g2-u02-l2', 'g2-u02-l3', 'g2-u02-l4', 'g2-u02-l5', 'g2-u03-l1', 'g2-u03-l2', 'g2-u03-l3', 'g2-u03-l4', 'g2-u03-l5', 'g2-u04-l1', 'g2-u04-l2', 'g2-u04-l3', 'g2-u04-l4', 'g2-u04-l5', 'g2-u05-l1', 'g2-u05-l2', 'g2-u05-l3', 'g2-u05-l4', 'g2-u05-l5', 'g2-u06-l1', 'g2-u06-l2', 'g2-u06-l3', 'g2-u06-l4', 'g2-u06-l5', 'g2-u07-l1', 'g2-u07-l2', 'g2-u07-l3', 'g2-u07-l4', 'g2-u07-l5', 'g2-u08-l1', 'g2-u08-l2', 'g2-u08-l3', 'g2-u08-l4', 'g2-u08-l5', 'g2-u09-l1', 'g2-u09-l2', 'g2-u09-l3', 'g2-u09-l4', 'g2-u09-l5', 'g2-u10-l1', 'g2-u10-l2', 'g2-u10-l3', 'g2-u10-l4', 'g2-u10-l5', 'g3-u01-l1', 'g3-u01-l2', 'g3-u01-l3', 'g3-u01-l4', 'g3-u01-l5', 'g3-u02-l1', 'g3-u02-l2', 'g3-u02-l3', 'g3-u02-l4', 'g3-u02-l5', 'g3-u03-l1', 'g3-u03-l2', 'g3-u03-l3', 'g3-u03-l4', 'g3-u03-l5', 'g6-u10-l3']);
-    for (const lesson of Object.values(LESSON_CONTENT)) expect(lesson.status).toBe('placeholder');
   });
 });
 
@@ -64,24 +38,13 @@ describe('route parsing', () => {
   it('maps sub-paths of "lessons"', () => {
     expect(parseLessonsRoute('')).toEqual({ page: 'library' });
     expect(parseLessonsRoute('g6-u10')).toEqual({ page: 'unit', unitId: 'g6-u10' });
-    expect(parseLessonsRoute('g6-u10-l3/')).toEqual({ page: 'lesson', lessonId: 'g6-u10-l3' });
+    expect(parseLessonsRoute('g6-u10-l3/')).toEqual({ page: 'unknown' });
+    expect(parseLessonsRoute('g6-u01-l4/')).toEqual({ page: 'lesson', lessonId: 'g6-u01-l4' });
     expect(parseLessonsRoute('g9-u10')).toEqual({ page: 'unknown' });
     expect(parseLessonsRoute('g6-u10-l6')).toEqual({ page: 'unknown' });
+    expect(parseLessonsRoute('g1-u02-l6')).toEqual({ page: 'lesson', lessonId: 'g1-u02-l6' });
   });
 });
-
-function correctInput(response: ResponseSpec): AnswerInput {
-  switch (response.type) {
-    case 'choice':
-      return response.answer;
-    case 'numeric':
-      return String(response.answer);
-    case 'expression':
-      return response.answer;
-    case 'blanks':
-      return response.answers.map(String);
-  }
-}
 
 const q = (response: ResponseSpec, extra: Partial<Question> = {}): Question => ({ response, hints: ['h1', 'h2'], explanation: 'e', ...extra });
 
@@ -180,63 +143,5 @@ describe('attempt state machine', () => {
     s = submitAnswer(s, question, 'check', '1');
     s = submitAnswer(clearFeedback(s), question, 'check', '2');
     expect(s.status).toBe('exhausted');
-  });
-});
-
-describe('demo lesson data integrity', () => {
-  const lesson = LESSON_CONTENT['g6-u10-l3'];
-  const questions = lesson.activities.filter((a) => a.kind === 'question' || a.kind === 'tiles');
-
-  it('follows the five-stage flow', () => {
-    expect([...new Set(lesson.activities.map((a) => a.stage))]).toEqual(['challenge', 'explore', 'understand', 'practice', 'check']);
-    expect(lesson.activities[1].kind).toBe('tiles');
-    expect(lesson.activities.filter((a) => a.stage === 'check').length).toBeGreaterThanOrEqual(3);
-  });
-
-  it('has unique activity ids and at least one hint on every guided question', () => {
-    const ids = lesson.activities.map((a) => a.id);
-    expect(new Set(ids).size).toBe(ids.length);
-    for (const a of questions) if (a.stage === 'practice' || a.stage === 'check' || a.stage === 'challenge') expect(a.hints.length).toBeGreaterThan(0);
-  });
-
-  it('accepts the stored answer of every question', () => {
-    for (const a of questions) expect(evaluateAnswer(a, correctInput(a.response)).verdict).toBe('correct');
-  });
-
-  it('routes every stored misconception answer to its own feedback — and never to "correct"', () => {
-    for (const a of questions) {
-      for (const m of a.misconceptions ?? []) {
-        for (const wrong of m.answers) {
-          const input: AnswerInput = a.response.type === 'blanks' ? String(wrong).split(',') : String(wrong);
-          const r = evaluateAnswer(a, input);
-          expect(r.verdict, `${a.id}:${wrong}`).toBe('incorrect');
-          expect(r.misconceptionId, `${a.id}:${wrong}`).toBe(m.id);
-        }
-      }
-    }
-  });
-
-  it('never leaks the answer in hints or intro lines', () => {
-    for (const a of questions) {
-      if (a.response.type !== 'expression') continue;
-      const answer = a.response.answer.replace(/\s/g, '');
-      for (const hint of a.hints) expect(hint.replace(/[\s$]/g, '')).not.toContain(answer);
-      expect((a.mascot?.intro ?? '').replace(/[\s$]/g, '')).not.toContain(answer);
-    }
-  });
-
-  it('has an accurate worked-out maths core', () => {
-    const answers = Object.fromEntries(questions.map((a) => [a.id, a.response.type === 'expression' ? a.response.answer : a.response.type === 'numeric' ? a.response.answer : undefined]));
-    expect(answers['challenge']).toBe('5x');
-    expect(answers['explore-tiles']).toBe(5);
-    expect(answers['practice-1']).toBe('8y');
-    expect(answers['practice-3']).toBe('10m');
-    expect(answers['check-1']).toBe('13k');
-    expect(answers['check-3']).toBe('10n');
-  });
-
-  it('has at least one conceptual check question', () => {
-    const conceptual = lesson.activities.find((a) => a.id === 'check-2');
-    expect(conceptual?.kind === 'question' && conceptual.response.type).toBe('choice');
   });
 });

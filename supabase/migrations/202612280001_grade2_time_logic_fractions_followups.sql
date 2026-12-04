@@ -1,0 +1,32 @@
+-- REVIEW ONLY: student-initiated practice; do not apply without approval.
+begin;
+insert into academy_private.lesson_practice_mappings (lesson_id, grade, topic_id, subtopic_id) values
+ ('g2-u12-l4@grade2-foundations-v1:g2MakeLari', 2, 'g2-fuli', 'u12-making-one-lari'),
+ ('g2-u12-l4@grade2-foundations-v1:g2EstimateMoney', 2, 'g2-fuli', 'u12-estimating-money'),
+ ('g2-u13-l1@grade2-foundations-v1:g2Clocks', 2, 'g2-dro', 'u13-analog-digital-clocks'),
+ ('g2-u13-l1@grade2-foundations-v1:g2ClockCompare', 2, 'g2-dro', 'u13-comparing-clocks'),
+ ('g2-u13-l2@grade2-foundations-v1:g2Weekdays', 2, 'g2-dro', 'u13-days-of-week'),
+ ('g2-u13-l2@grade2-foundations-v1:g2Seasons', 2, 'g2-dro', 'u13-seasons-and-months'),
+ ('g2-u13-l3@grade2-foundations-v1:g2MonthDays', 2, 'g2-dro', 'u13-days-in-each-month'),
+ ('g2-u13-l3@grade2-foundations-v1:g2CalendarDates', 2, 'g2-dro', 'u13-calendar'),
+ ('g2-u13-l3@grade2-foundations-v1:g2DurationCompare', 2, 'g2-dro', 'u13-comparing-times'),
+ ('g2-u13-l4@grade2-foundations-v1:g2Elapsed', 2, 'g2-dro', 'u13-time-spent'),
+ ('g2-u13-l4@grade2-foundations-v1:g2TimeUnits', 2, 'g2-dro', 'u13-time-units-sequence'),
+ ('g2-u14-l1@grade2-foundations-v1:g2RepeatPattern', 2, 'g2-kanonzomiereba-logika', 'u14-repeating-patterns'),
+ ('g2-u14-l1@grade2-foundations-v1:g2GrowPattern', 2, 'g2-kanonzomiereba-logika', 'u14-growing-patterns'),
+ ('g2-u14-l1@grade2-foundations-v1:g2PatternRule', 2, 'g2-kanonzomiereba-logika', 'u14-describing-the-rule'),
+ ('g2-u14-l2@grade2-foundations-v1:g2TriangleNumbers', 2, 'g2-kanonzomiereba-logika', 'u14-number-triangles'),
+ ('g2-u14-l2@grade2-foundations-v1:g2GuessNumber', 2, 'g2-kanonzomiereba-logika', 'u14-number-guessing'),
+ ('g2-u14-l2@grade2-foundations-v1:g2SymbolCode', 2, 'g2-kanonzomiereba-logika', 'u14-word-coding'),
+ ('g2-u14-l3@grade2-foundations-v1:g2Age', 2, 'g2-kanonzomiereba-logika', 'u14-age-problems'),
+ ('g2-u14-l3@grade2-foundations-v1:g2Eliminate', 2, 'g2-kanonzomiereba-logika', 'u14-elimination'),
+ ('g2-u14-l3@grade2-foundations-v1:g2ColorChoice', 2, 'g2-kanonzomiereba-logika', 'u14-color-choice'),
+ ('g2-u14-l4@grade2-foundations-v1:g2Balance', 2, 'g2-kanonzomiereba-logika', 'u14-balance-scales'),
+ ('g2-u14-l4@grade2-foundations-v1:g2HardElimination', 2, 'g2-kanonzomiereba-logika', 'u14-elimination-harder'),
+ ('g2-u14-l4@grade2-foundations-v1:g2ThoughtNumber', 2, 'g2-kanonzomiereba-logika', 'u14-thought-of-number'),
+ ('g2-u14-l5@grade2-foundations-v1:g2Conditions', 2, 'g2-kanonzomiereba-logika', 'u14-matching-conditions'),
+ ('g2-u14-l5@grade2-foundations-v1:g2WholeParts', 2, 'g2-wiladebi', 'u15-parts-of-a-whole'),
+ ('g2-u15-l1@grade2-foundations-v1:g2Halves', 2, 'g2-wiladebi', 'u15-halves'),
+ ('g2-u15-l1@grade2-foundations-v1:g2Thirds', 2, 'g2-wiladebi', 'u15-thirds'),
+ ('g2-u15-l1@grade2-foundations-v1:g2Quarters', 2, 'g2-wiladebi', 'u15-quarters');
+commit;

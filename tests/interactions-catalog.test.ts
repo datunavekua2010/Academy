@@ -209,6 +209,12 @@ function check(spec: InteractionSpec, answer: string): void {
       expect(new Set(answer.split(';')).size).toBe(points.length);
       return;
     }
+    case 'table-cell': {
+      expect(spec.rows.flat().filter(cell=>cell==='❓')).toHaveLength(1);
+      expect(new Set(spec.cards).size).toBe(spec.cards.length);
+      expect(spec.cards).toContain(answer);
+      return;
+    }
     case 'tiles': {
       const slotCount = (spec.frame ?? Array.from({ length: spec.slots ?? spec.cards.length }, () => '?')).filter((t) => t === '?').length;
       const joiner = spec.joiner ?? '';

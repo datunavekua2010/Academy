@@ -1,4 +1,8 @@
+import {equivalentSolutionSet,equivalentRatio} from '../src/practice/solution-sets';
+import { equivalentPolynomials } from '../src/practice/polynomial';
 import { describe, expect, it } from 'vitest';
+import { isEquivalentScientific } from '../src/practice/scientific';
+import { equivalentMonomials } from '../src/practice/symbolic';
 import { CURRICULUM } from '../src/practice/curriculum';
 import { topicSubtopics } from '../src/practice/types';
 import { TEMPLATE_REGISTRY } from '../src/practice/templates/catalog';
@@ -93,13 +97,23 @@ describe('every template in the catalog', () => {
           expect(question.options).toEqual([]);
           expect(question.interaction).toBeTruthy();
           expect(String(question.answer).length).toBeGreaterThan(0);
-        } else if (question.answerMode === 'number' || question.answerMode === 'time') {
+        } else if (question.answerMode === 'number' || question.answerMode === 'time' || question.answerMode === 'symbolic' || question.answerMode === 'scientific' || question.answerMode === 'polynomial' || question.answerMode === 'factored' || question.answerMode === 'inequality' || question.answerMode === 'ratio') {
           // A typed answer is one value and no options: a number for a count, a
           // clock time for a time. `time` joined the list in U13, where the
           // answer is `HH:MM` and is compared by value rather than spelling.
           expect(question.options).toEqual([]);
           if (question.answerMode === 'number') {
             expect(String(question.answer)).toMatch(/^-?\d+(\.\d+)?$/);
+          } else if (question.answerMode === 'inequality') {
+            expect(equivalentSolutionSet(question.answer, question.answer, question.inequalityVariable, question.intervalOnly)).toBe(true);
+          } else if (question.answerMode === 'ratio') {
+            expect(equivalentRatio(question.answer, question.answer, question.ratioSimplified)).toBe(true);
+          } else if (question.answerMode === 'polynomial' || question.answerMode === 'factored') {
+            expect(equivalentPolynomials(question.answer, question.answer, question.answerMode === 'factored')).toBe(true);
+          } else if (question.answerMode === 'scientific') {
+            expect(isEquivalentScientific(question.answer, question.answer)).toBe(true);
+          } else if (question.answerMode === 'symbolic') {
+            expect(equivalentMonomials(question.answer, question.answer, question.symbolicNonzero, question.symbolicPositiveOnly)).toBe(true);
           } else {
             expect(String(question.answer)).toMatch(/^\d{2}:\d{2}$/);
           }
@@ -150,6 +164,7 @@ describe('curriculum coverage', () => {
       for (const topic of grade.topics) {
         for (const subtopic of topicSubtopics(topic)) {
           const ref = { grade: grade.grade, topicId: topic.id, subtopicId: subtopic.id };
+          if (subtopic.placeholderQuestion && !TEMPLATE_REGISTRY.hasTemplates(ref)) continue; // Non-playable placeholders only.
           if (!TEMPLATE_REGISTRY.hasTemplates(ref)) {
             missing.push(`${grade.grade}/${topic.id}/${subtopic.id}`);
           }
@@ -165,6 +180,7 @@ describe('curriculum coverage', () => {
       for (const topic of grade.topics) {
         for (const subtopic of topicSubtopics(topic)) {
           const ref = { grade: grade.grade, topicId: topic.id, subtopicId: subtopic.id };
+          if (subtopic.placeholderQuestion && !TEMPLATE_REGISTRY.hasTemplates(ref)) continue; // Non-playable placeholders only.
           // A subtopic whose templates are the academy's own must fill a real
           // session; only genuine placeholder subtopics get the lower bar.
           const subtopicTemplates = TEMPLATE_REGISTRY.forSubtopic(ref);
@@ -259,7 +275,7 @@ describe('curriculum coverage', () => {
       ({ key, ref }) => !covered.has(key) && !TEMPLATE_REGISTRY.hasTemplates(ref as never),
     );
     expect(missing.map((entry) => entry.key)).toEqual([]);
-    expect(subtopics).toHaveLength(113);
+    expect(subtopics).toHaveLength(116);
 
     // U04–U10's placeholders were deleted when their real libraries
     // landed; the earlier units kept theirs alongside the real templates. So

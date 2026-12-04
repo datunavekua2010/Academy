@@ -38,3 +38,13 @@ it('keeps webhook disabled and delegates trusted event processing to one atomic 
  expect(rpc).toHaveBeenCalledTimes(1);expect(rpc).toHaveBeenCalledWith('review_payment_apply_verified_event',expect.objectContaining({p_event_id:'event-1'}));
  await expect(applyVerifiedPaymentEvent(client,{...event,eventId:''})).rejects.toThrow();
 });
+
+it('does not serve the SPA for disabled child account APIs', async () => {
+  const worker = (await import('../server/auth-captcha-review-worker')).default;
+  const assets = { fetch: vi.fn(async () => new Response('app', { status: 200 })) };
+  for (const path of ['/api/child/list','/api/child/create','/api/child/reset','/api/child/login']) {
+    const result = await worker.fetch(new Request(`https://academy.test${path}`, { method:'POST' }), { ASSETS: assets });
+    expect(result.status).toBe(503);
+  }
+  expect(assets.fetch).not.toHaveBeenCalled();
+});

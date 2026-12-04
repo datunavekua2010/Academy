@@ -1,0 +1,25 @@
+/* Shared Axiom visual vocabulary. Existing Georgian font stacks remain intact. */
+:root {
+  --axi-canvas: #f8f9f4;
+  --axi-surface: #fffefa;
+  --axi-ink: #203b33;
+  --axi-muted: #53675e;
+  --axi-action: #245ad5;
+  --axi-action-hover: #1948b2;
+  --axi-action-edge: #163b9c;
+  --axi-secondary: #5548a9;
+  --axi-success: #12663f;
+  --axi-success-surface: #e9f7ed;
+  --axi-attention: #a3452d;
+  --axi-attention-surface: #fff1eb;
+  --axi-gold: #c18a20;
+  --axi-border: #dce7e0;
+  --axi-focus: #2858c4;
+  --axi-radius-card: 20px;
+  --axi-radius-control: 14px;
+  --axi-radius-pill: 999px;
+  --axi-shadow-card: 0 8px 24px rgba(27, 61, 47, .065);
+  --axi-shadow-action: 0 3px 0 var(--axi-action-edge), 0 7px 14px rgba(30, 70, 152, .13);
+  --axi-ease: cubic-bezier(.2, .7, .25, 1);
+  --axi-duration: 160ms;
+}

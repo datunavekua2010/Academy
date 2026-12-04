@@ -63,16 +63,16 @@ const toolOf = (l: Lesson) => (l.activities.find((a) => a.kind === 'explore') as
 describe('catalog: Grade 2 U06 is the fair-sharing unit', () => {
   it('has the approved titles, ids and codes', () => {
     const unit = getUnit('g2-u06');
-    expect(unit?.title).toBe('Fair Sharing & Introduction to Division');
+    expect(unit?.title).toBe('შედარება და დალაგება');
     expect(unit?.grade).toBe(2);
     expect(unit?.lessons.map((l) => l.id)).toEqual(U06);
     expect(unit?.lessons.map((l) => l.code)).toEqual(['U06.1', 'U06.2', 'U06.3', 'U06.4', 'U06.5']);
     expect(unit?.lessons.map((l) => l.title)).toEqual([
-      'Understanding Fair Sharing',
-      'Sharing Objects into Equal Groups',
-      'Understanding Division as Equal Sharing',
-      'Dividing by Grouping',
-      'Connecting Multiplication and Division',
+      'შედარება, უდიდესი და უმცირესი 100-მდე',
+      'ათეულების, ერთეულებისა და გამოსახულებების შედარება',
+      'შედარება და დალაგება 1000-მდე',
+      'დალაგებისა და შედარების თამაშები',
+      'შემდგომი გაკვეთილი — დასაზუსტებელია',
     ]);
   });
 
