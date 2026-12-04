@@ -32,7 +32,7 @@ export function drawTemplate(templateId: string, seed: number): GeneratedQuestio
   return q;
 }
 export function validateContent(value: TestContent, requireQuestions = false): void {
-  if (!value || typeof value.title !== 'string' || !value.title.trim() || value.title.length > 150 || typeof value.instructions !== 'string' || value.instructions.length > 2000 || !(value.grade === null || (Number.isInteger(value.grade) && value.grade >= 1 && value.grade <= 7)) || !(value.minutes === null || (Number.isInteger(value.minutes) && value.minutes >= 1 && value.minutes <= 600)) || typeof value.nameField !== 'boolean' || typeof value.dateField !== 'boolean' || typeof value.branding !== 'boolean' || !Array.isArray(value.questions) || value.questions.length > 100 || (requireQuestions && !value.questions.length)) throw new Error('Invalid test');
+  if (!value || typeof value.title !== 'string' || !value.title.trim() || value.title.length > 150 || typeof value.instructions !== 'string' || value.instructions.length > 2000 || !(value.grade === null || (Number.isInteger(value.grade) && value.grade >= 1 && value.grade <= 8)) || !(value.minutes === null || (Number.isInteger(value.minutes) && value.minutes >= 1 && value.minutes <= 600)) || typeof value.nameField !== 'boolean' || typeof value.dateField !== 'boolean' || typeof value.branding !== 'boolean' || !Array.isArray(value.questions) || value.questions.length > 100 || (requireQuestions && !value.questions.length)) throw new Error('Invalid test');
   if (value.defaultPoints !== undefined && (!Number.isInteger(value.defaultPoints) || value.defaultPoints < 1 || value.defaultPoints > 100)) throw new Error('Invalid points');
   validateSections(value.sections ?? [], false);
   for (const item of value.questions) {
@@ -47,9 +47,9 @@ export function validateSections(sections: ExerciseSection[], requireSelected: b
   if (!Array.isArray(sections) || sections.length > MAX_SECTIONS || (requireSelected && sections.length === 0)) throw new Error('Invalid sections');
   const seen = new Set<string>(); let total = 0;
   for (const section of sections) {
-    if (!section || typeof section.id !== 'string' || !section.id || section.id.length > 100 || seen.has(section.id) || !Number.isInteger(section.grade) || section.grade < 1 || section.grade > 7 || !Number.isInteger(section.quantity) || section.quantity === null || section.quantity < 1 || section.quantity > MAX_TEST_QUESTIONS || !['topicId','unitId','subtopicId','templateId'].every((key) => typeof section[key as keyof ExerciseSection] === 'string' && (section[key as keyof ExerciseSection] as string).length <= 200)) throw new Error('Invalid sections');
+    if (!section || typeof section.id !== 'string' || !section.id || section.id.length > 100 || seen.has(section.id) || !Number.isInteger(section.grade) || section.grade < 1 || section.grade > 8 || !Number.isInteger(section.quantity) || section.quantity === null || section.quantity < 1 || section.quantity > MAX_TEST_QUESTIONS || !['topicId','unitId','subtopicId','templateId'].every((key) => typeof section[key as keyof ExerciseSection] === 'string' && (section[key as keyof ExerciseSection] as string).length <= 200)) throw new Error('Invalid sections');
     seen.add(section.id); total += section.quantity;
-    const topic = section.topicId ? getTopic(section.grade as 1|2|3|4|5|6|7, section.topicId) : undefined;
+    const topic = section.topicId ? getTopic(section.grade as 1|2|3|4|5|6|7|8, section.topicId) : undefined;
     if (section.topicId && !topic) throw new Error('Invalid sections');
     const unit = section.unitId ? topic?.units.find((item) => item.id === section.unitId) : undefined;
     if (section.unitId && !unit) throw new Error('Invalid sections');

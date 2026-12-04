@@ -66,7 +66,7 @@ export function Classrooms({ client, assigned, test }: { client: SupabaseClient 
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const clean = name.trim(); const g = grade === '' ? null : Number(grade);
-    if (!clean || clean.length > 100 || description.length > 500 || (g !== null && (!Number.isInteger(g) || g < 1 || g > 7))) { setFailure('შეიყვანეთ კლასის სახელი და სწორი მონაცემები.'); return; }
+    if (!clean || clean.length > 100 || description.length > 500 || (g !== null && (!Number.isInteger(g) || g < 1 || g > 8))) { setFailure('შეიყვანეთ კლასის სახელი და სწორი მონაცემები.'); return; }
     void act(async () => { await store!.save({ name: clean, grade: g, description: description.trim() }, editing); await refresh(); clearForm(); }, test ? 'ცვლილება შესრულდა ამ გვერდზე.' : 'კლასი შენახულია.');
   };
   const prepareCards = () => void act(async () => {
@@ -100,7 +100,7 @@ export function Classrooms({ client, assigned, test }: { client: SupabaseClient 
       {loading ? <p role="status">კლასები იტვირთება…</p> : <>
         <form className="classroom-form" onSubmit={submit}><h3>{editing ? 'კლასის შეცვლა' : 'ახალი კლასი'}</h3>
           <label>კლასის სახელი<input maxLength={100} value={name} onChange={(e) => setName(e.target.value)} disabled={busy} /></label>
-          <label>საფეხური (არასავალდებულო)<select value={grade} onChange={(e) => setGrade(e.target.value)} disabled={busy}><option value="">არ არის მითითებული</option>{[1,2,3,4,5,6,7].map((n) => <option key={n} value={n}>{n} კლასი</option>)}</select></label>
+          <label>საფეხური (არასავალდებულო)<select value={grade} onChange={(e) => setGrade(e.target.value)} disabled={busy}><option value="">არ არის მითითებული</option>{[1,2,3,4,5,6,7,8].map((n) => <option key={n} value={n}>{n} კლასი</option>)}</select></label>
           <label>აღწერა (არასავალდებულო)<textarea maxLength={500} rows={2} value={description} onChange={(e) => setDescription(e.target.value)} disabled={busy} /></label>
           <div className="classroom-actions"><button className="teacher-button" disabled={busy} type="submit">{editing ? 'ცვლილების შენახვა' : 'კლასის შექმნა'}</button>{editing && <button className="teacher-cancel" disabled={busy} type="button" onClick={clearForm}>გაუქმება</button>}</div>
         </form>

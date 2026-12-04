@@ -35,12 +35,12 @@ export function Shell({ recovery = null, signup = null }: { recovery?: Promise<R
   if (path === '/account/login' || path === '/account/google') return <LoginPreview />;
   if (path === '/account/status') return <AccountStatus />;
   if (path === '/account/register') return <SignupPage />;
+  if (path === '/account/register/parent') return <SignupPage initialRole="parent" />;
   if (path === '/account/confirmed') return <SignupConfirmation result={signup} />;
   if (path === '/account/recovery') return <PasswordRecovery client={recoveryClient} result={recovery} />;
   if (studentArea) return <StudentApp key={localPreview ? 'student-preview' : 'student-account'} previewOnly={localPreview} />;
   if (teacherArea) return <TeacherApp key={localPreview ? 'teacher-preview' : 'teacher-account'} previewOnly={localPreview} />;
   if (parentArea) return <ParentApp />;
   if (adminArea) return <AdminApp />;
-  if (path === '/') return <PreviewChoice />;
   return <App />;
 }

@@ -1,8 +1,12 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { supabaseConfiguration } from '../lib/supabase';
 import { chooseEmailRole, type SelfServiceRole } from '../lib/chooseEmailRole';
 import { EmailSignIn } from './EmailSignIn';
+import { ChildSignIn } from '../child-accounts/ChildAccountReview';
+import { createChildSignInService } from '../child-accounts/service';
+import { MyConsentRecords } from '../parent-consent/MyConsentRecords';
+import { ChildConsentRecords } from '../child-accounts/ChildConsentRecords';
 import { navigate } from '../router';
 import { LoadingScreen } from '../components/LoadingScreen';
 import journeyIllustration from '../assets/account-journey.jpg';
@@ -51,6 +55,8 @@ export function RoleChoices({ includeTeacher = true, enrollmentClient = null }: 
 /** A shared session proves identity only. Destinations check their own roles. */
 export function LoginForm({ client }: { client: SupabaseClient | null }) {
   const [state, setState] = useState<AuthState>(client ? 'loading' : 'unavailable');
+  const [currentUser,setCurrentUser]=useState<string|null>(null);
+  const childSignInService=useMemo(()=>client && import.meta.env.VITE_CHILD_ACCOUNTS_REVIEW === 'true'?createChildSignInService(client):null,[client]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const pending = useRef(false);
@@ -58,7 +64,7 @@ export function LoginForm({ client }: { client: SupabaseClient | null }) {
     if (!client) { setState('unavailable'); return; }
     let active = true;
     const { data: { subscription } } = client.auth.onAuthStateChange((_event, session) => {
-      if (active) setState(session?.user ? 'signed-in' : 'signed-out');
+      if (active) {setCurrentUser(session?.user?.id ?? null);setState(session?.user ? 'signed-in' : 'signed-out');}
     });
     return () => { active = false; subscription.unsubscribe(); };
   }, [client]);
@@ -74,7 +80,9 @@ export function LoginForm({ client }: { client: SupabaseClient | null }) {
     {state === 'signed-in' ? <p className="role-choice-intro" role="status">ანგარიშში შესული ხართ. აირჩიეთ თქვენი სივრცე.</p> : <p className="role-choice-intro">აირჩიეთ, რომელი სივრცით გსურთ სარგებლობა.</p>}
     {state === 'unavailable' && <p className="login-preview-notice" role="status">ანგარიშით შესვლა ამ გარემოში ჯერ არ არის ხელმისაწვდომი.</p>}
     {state === 'signed-in' && <RoleChoices enrollmentClient={client} />}
-    {state === 'signed-out' && client && <><EmailSignIn client={client} /><p className="role-choice-teacher"><a href="#/teacher">მასწავლებლის შესვლა</a></p></>}
+    {state === 'signed-in' && client && currentUser && import.meta.env.VITE_PARENT_CONSENT_REVIEW === 'true' && <MyConsentRecords client={client} parentId={currentUser} />}
+    {state === 'signed-in' && client && currentUser && import.meta.env.VITE_CHILD_ACCOUNTS_REVIEW === 'true' && <ChildConsentRecords client={client} parentId={currentUser} />}
+    {state === 'signed-out' && client && <><EmailSignIn client={client} /><ChildSignIn service={childSignInService} /><p className="role-choice-teacher"><a href="#/teacher">მასწავლებლის შესვლა</a></p></>}
     {state === 'signed-in' ? <div className="login-session-actions">
       <p>აირჩიეთ მოსწავლის ან მშობლის სივრცე.</p>
       <a href="#/account/status">ანგარიშის ნომერი</a>

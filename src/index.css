@@ -3,3 +3,8 @@
 @import "./student/student.css";
 @import "./lessons/learn.css";
 @import "./student/redesign.css";
+@import "./ui/tokens.css";
+@import "./ui/playful.css";
+
+@import "./ui/blue-theme.css";
+@import "./practice/practice-restored.css";

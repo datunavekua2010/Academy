@@ -1,5 +1,6 @@
 import { Link } from '../router';
 import './preview.css';
+import { PolicyLinks } from '../legal/PolicyLinks';
 
 /** Temporary navigation only: choosing a view never grants a real role. */
 export function PreviewChoice() {
@@ -23,6 +24,6 @@ export function PreviewChoice() {
       <p className="preview-choice-note">მოსწავლის პროგრესი ინახება მხოლოდ ამ მოწყობილობაზე. მასწავლებლის სივრცეში რეალური მოსწავლეების მონაცემები არ ჩანს.</p>
     </div>
     </main>
-    <footer className="preview-choice-footer">Axiom Academy · სასწავლო სივრცის დათვალიერება</footer>
+    <footer className="preview-choice-footer">Axiom Academy · სასწავლო სივრცის დათვალიერება<PolicyLinks className="policy-links preview-policy-links" /></footer>
   </div>;
 }

@@ -19,6 +19,7 @@ import { TeacherSignIn, TeacherSignOut } from './TeacherSignIn';
 import { LoadingScreen } from '../components/LoadingScreen';
 import { signupClient } from '../lib/accountSignup';
 import './teacher.css';
+import '../ui/blue-theme.css';
 
 const PREVIEW_CLASSROOM_STUDENTS = [{ id: 'test-student', name: 'სანიმუშო მოსწავლე', grade: null }];
 
@@ -71,7 +72,7 @@ function useTeacherAccess(client: SupabaseClient | null): [Access, () => void] {
 }
 
 function pathName(grade: number, topicId: string, subId: string): string {
-  if (!Number.isInteger(grade) || grade < 1 || grade > 7) return 'უცნობი სასწავლო მასალა';
+  if (!Number.isInteger(grade) || grade < 1 || grade > 8) return 'უცნობი სასწავლო მასალა';
   const topic = getGrade(grade as GradeId).topics.find((t) => t.id === topicId);
   const sub = topic && topicSubtopics(topic).find((s) => s.id === subId);
   return topic && sub ? `${topic.title} / ${sub.title}` : 'სასწავლო მასალა მიუწვდომელია';
@@ -183,7 +184,7 @@ function TestTeacherArea({ section, studentId, notesView }: { section: string; s
     <form className="teacher-assignment-form" onSubmit={submit}>
       <label>დავალების სათაური<input required maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} /></label>
       <label>მითითება (არასავალდებულო)<textarea maxLength={1000} rows={2} value={instructions} onChange={(e) => setInstructions(e.target.value)} /></label>
-      <label>კლასი<select value={grade} onChange={(e) => { setGrade(Number(e.target.value) as GradeId); setTopicId(''); setUnitId(''); }}>{[1,2,3,4,5,6,7].map((n) => <option key={n} value={n}>{n} კლასი</option>)}</select></label>
+      <label>კლასი<select value={grade} onChange={(e) => { setGrade(Number(e.target.value) as GradeId); setTopicId(''); setUnitId(''); }}>{[1,2,3,4,5,6,7,8].map((n) => <option key={n} value={n}>{n} კლასი</option>)}</select></label>
       <label>თემა<select value={topicId} onChange={(e) => { setTopicId(e.target.value); setUnitId(''); }}><option value="">აირჩიეთ თემა</option>{getGrade(grade).topics.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}</select></label>
       <label>ნაწილი<select value={unitId} disabled={!topic} onChange={(e) => { setUnitId(e.target.value); }}><option value="">აირჩიეთ ნაწილი</option>{topic?.units.map((u) => <option key={u.id} value={u.id}>{u.code} · {u.title}</option>)}</select></label>
       <fieldset className="teacher-subtopics" disabled={!unit}>
@@ -235,7 +236,7 @@ function Content({ client, teacherId, notesView, reportStudentId, data, onRefres
     {unverified}{data.invalidAttempts > 0 && <p className="teacher-notice">{data.invalidAttempts} ჩანაწერს პასუხების მონაცემები აკლია და აქტივობის სიაში არ ჩანს.</p>}<div className="teacher-overview-grid"><section className="teacher-panel"><div className="teacher-section-head"><h2>ჩემი მოსწავლეები</h2><Link to="/teacher/students">ყველას ნახვა →</Link></div><StudentList students={data.students.slice(0, 5)} /></section><section className="teacher-panel"><div className="teacher-section-head"><h2>სასწავლო აქტივობა</h2><Link to="/teacher/analytics">ყველას ნახვა →</Link></div><AttemptList attempts={data.attempts} names={studentMap} limit={5} embedded /></section></div>
     <section className="teacher-panel teacher-info-panel"><h2>რა არის ჯერ მიუწვდომელი?</h2><p>დადასტურებული დასრულება, ათვისება, ჩარევების ისტორია და მშობლისთვის ანგარიშის გაგზავნა ჯერ არ არის მხარდაჭერილი.</p></section>
   </>;
-  if (section === 'students') return <section className="teacher-panel"><div className="teacher-section-head"><div><h2>მოსწავლეები</h2><p>მხოლოდ თქვენთან დაკავშირებული ანგარიშები.</p></div><span className="teacher-count">{students.length}</span></div><div className="teacher-filters"><label>ძიება სახელით<input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="მოსწავლის სახელი" /></label><label>კლასი<select value={grade} onChange={(e) => setGrade(e.target.value)}><option value="all">ყველა კლასი</option>{[1,2,3,4,5,6,7].map((n) => <option key={n} value={n}>{n} კლასი</option>)}</select></label></div><StudentList students={students} /></section>;
+  if (section === 'students') return <section className="teacher-panel"><div className="teacher-section-head"><div><h2>მოსწავლეები</h2><p>მხოლოდ თქვენთან დაკავშირებული ანგარიშები.</p></div><span className="teacher-count">{students.length}</span></div><div className="teacher-filters"><label>ძიება სახელით<input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="მოსწავლის სახელი" /></label><label>კლასი<select value={grade} onChange={(e) => setGrade(e.target.value)}><option value="all">ყველა კლასი</option>{[1,2,3,4,5,6,7,8].map((n) => <option key={n} value={n}>{n} კლასი</option>)}</select></label></div><StudentList students={students} /></section>;
   if (section === 'assignments' && CONNECTED_HOMEWORK_REVIEW) return <ConnectedHomework client={client} teacherId={teacherId} data={data} onRefresh={onRefresh} />;
   if (section === 'assignments') return <section className="teacher-panel"><div className="teacher-section-head"><div><h2>თქვენი დავალებები</h2><p>აქ ჩანს თქვენს მიერ შექმნილი დავალებები დაკავშირებული მოსწავლეებისთვის.</p></div><span className="teacher-count">{data.assignments.length}</span></div><p className="teacher-notice">ახალი დავალების შექმნა და ცვლილება ჯერ მიუწვდომელია; დასრულების სტატუსი ვერ დასტურდება.</p>{data.assignments.length ? <ul className="teacher-list">{data.assignments.map((a) => <li key={a.id}><div><strong>{studentMap.get(a.studentId)?.name ?? 'მოსწავლე'}</strong><p>{pathName(a.grade, a.topicId, a.subunitId)}</p><small>ვადა: {date(a.dueAt)} · სტატუსი უცნობია</small></div><Link to={`/teacher/students/${a.studentId}`}>პროფილი →</Link></li>)}</ul> : <p className="teacher-empty">თქვენი დავალებები ვერ მოიძებნა.</p>}</section>;
   if (section === 'analytics') return <><AnalyticsReportCard students={data.students} client={client} teacherId={teacherId} test={false} />{unverified}<div className="teacher-metrics"><div className="teacher-panel"><span>სწორი პასუხები</span><strong>{stats.total ? `${stats.correct} / ${stats.total}` : '—'}</strong><small>პასუხების რაოდენობა</small></div><div className="teacher-panel"><span>სიზუსტე</span><strong>{stats.percent === null ? '—' : `${stats.percent}%`}</strong><small>სწორი / ყველა პასუხი · მინიმუმ 10</small></div><div className="teacher-panel"><span>შენახული სესიები</span><strong>{data.attempts.length}</strong><small>სრული მონაცემებით</small></div></div>{data.invalidAttempts > 0 && <p className="teacher-notice">{data.invalidAttempts} ჩანაწერს პასუხების მონაცემები აკლია და არ შედის ანალიზში.</p>}<AttemptList attempts={data.attempts} names={studentMap} /></>;

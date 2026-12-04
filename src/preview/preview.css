@@ -26,3 +26,7 @@
 @media (prefers-reduced-motion: reduce) { .preview-choice-card { transition: none; } .preview-choice-card:hover { transform: none; } }
 
 .preview-choice-footer { max-width: 1120px; margin: 64px auto 0; text-align: center; color: #586c80; font-size: .76rem; }
+
+.preview-policy-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem 1.25rem; margin:1rem 0; font-size:.85rem; }
+.preview-policy-links a { color:#334e67; text-decoration:underline; }
+.preview-policy-links a:focus-visible { outline:3px solid #3155d9; outline-offset:3px; }
