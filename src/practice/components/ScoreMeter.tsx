@@ -1,4 +1,5 @@
 import { MAX_SCORE, scoreBand } from '../scoring';
+import { ProgressTrack } from '../../ui/ProgressTrack';
 
 interface ScoreMeterProps {
   score: number;
@@ -28,22 +29,9 @@ export function ScoreMeter({ score, markers = true, label = 'ქულა' }: Sc
           <span className="score-meter-max">{MAX_SCORE}</span>
         </span>
       </div>
-      <div
-        className="score-meter-track"
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={MAX_SCORE}
-        aria-valuenow={Math.round(clamped)}
-        aria-label={`${label}: ${Math.round(clamped)} ${MAX_SCORE}-დან`}
-      >
-        <div className="score-meter-fill" style={{ width: `${clamped}%` }} />
-        {markers && (
-          <>
-            <span className="score-meter-mark mark-80" aria-hidden="true" />
-            <span className="score-meter-mark mark-90" aria-hidden="true" />
-          </>
-        )}
-      </div>
+      <ProgressTrack className="score-meter-track" fillClassName="score-meter-fill" value={Math.round(clamped)} max={MAX_SCORE} percent={clamped} label={`${label}: ${Math.round(clamped)} ${MAX_SCORE}-დან`}>
+        {markers && <><span className="score-meter-mark mark-80" aria-hidden="true" /><span className="score-meter-mark mark-90" aria-hidden="true" /></>}
+      </ProgressTrack>
       <div className="score-meter-foot">
         <span className="score-meter-band">შემდეგი პასუხი: {BAND_LABEL[band]}</span>
         {markers && <span className="score-meter-legend">80 · 90</span>}

@@ -3,11 +3,14 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
   useMemo,
   useState,
   type ReactNode,
 } from 'react';
+import { createPortal } from 'react-dom';
+import { PracticeSessionHost } from './components/PracticeSessionHost';
 import { CURRICULUM, getGrade, getSubtopic, getTopic } from './curriculum';
 import { generateBatch, hasTemplates, regenerateFromId, templateCount } from './generator';
 import { refillAvoid } from './refill';
@@ -34,20 +37,31 @@ import { supabaseConfiguration } from '../lib/supabase';
 import { TEST_ACCOUNT_ID } from '../student/accountMode';
 import { loadStudentPractice, saveStudentAttempt } from './supabaseStore';
 import { ConnectedPracticeMemory } from './connectedMemory';
+import { readFinding, saveFinding, parseFinding, type DiagnosticFinding } from '../adaptive/diagnostic';
+import { readGrade1Finding, saveGrade1Finding, parseGrade1Finding, type Grade1Finding } from '../adaptive/grade1-diagnostic';
+import { loadGrade1Remote, saveGrade1Remote } from '../adaptive/grade1-remote';
 import { CONNECTED_HOMEWORK_REVIEW } from '../teacher/homework';
 import { readTestAssignments, TEST_ASSIGNMENTS_KEY } from '../teacher/testAssignments';
 
 interface PracticeContextValue {
   preview: boolean;
   attempts: Attempt[];
+  diagnosticFinding: DiagnosticFinding | null;
+  diagnosticStorage: 'memory' | 'device' | 'account';
+  grade1Finding: Grade1Finding | null;
+  saveGrade1Finding: (finding: Grade1Finding) => Promise<boolean>;
+  saveDiagnosticFinding: (finding: DiagnosticFinding) => boolean;
+  practiseDiagnosticSkill: (ref: SubtopicRef) => boolean;
   assignments: Assignment[];
   session: SessionState | null;
+  suspendedSession: SessionState | null;
+  sessionHost: HTMLDivElement | null;
   grade: GradeId;
   setGrade: (grade: GradeId) => void;
   activeAssignment: Assignment | null;
   refreshAssignments: (() => Promise<void>) | null;
-  startPractice: (ref: SubtopicRef, assignment?: Assignment | null) => void;
-  answer: (choice: string) => Submission | null;
+  startPractice: (ref: SubtopicRef, assignment?: Assignment | null, options?: {diagnostic?: boolean}) => void;
+  answer: (choice: string, hintUsed?: boolean) => Submission | null;
   next: () => void;
   /** Ends the current session early and records the score reached. */
   stop: () => void;
@@ -84,6 +98,8 @@ function demoAssignments(grade: GradeId): Assignment[] {
       hasTemplates({ grade, topicId: item.topicId, subtopicId: item.subtopicId }),
   );
 
+  // Do not fabricate Grade 8 homework in the demo; assignments are teacher-created.
+  if (grade === 8) return [];
   return buildDemoAssignments(grade, playable.length > 0 ? playable : all);
 }
 
@@ -115,6 +131,13 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
   const draftKey = testAccount ? 'axiom-academy.test.practice.draft.v1' : undefined;
   const client = live ? supabaseConfiguration.client : null;
   const [attempts, setAttempts] = useState<Attempt[]>(() => live || preview ? [] : loadAttempts(undefined, attemptsKey));
+  const [diagnosticFinding, setDiagnosticFinding] = useState<DiagnosticFinding | null>(() => preview || live ? null : readFinding(studentId));
+  const [grade1Finding, setGrade1Finding] = useState<Grade1Finding | null>(() => preview || live ? null : readGrade1Finding(studentId));
+  const suspended = useRef<SessionState | null>(null);
+  // The runner stays mounted across student-page navigation. The page only
+  // attaches this per-provider portal container when it is visible.
+  const sessionHost = useRef<HTMLDivElement | null>(null);
+  if (!sessionHost.current && typeof document !== 'undefined') { sessionHost.current = document.createElement('div'); sessionHost.current.dataset.practiceHost = 'true'; }
   const [remoteAssignments, setRemoteAssignments] = useState<Assignment[]>([]);
   const [loadState, setLoadState] = useState<'loading' | 'ready' | 'error'>(live ? 'loading' : 'ready');
   const [reload, setReload] = useState(0);
@@ -122,9 +145,21 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
   const fallbackMemory = useRef(new ConnectedPracticeMemory());
   const memory = practiceMemory ?? fallbackMemory.current;
   const mounted = useRef(false);
+  useEffect(() => {
+    if (!live || !client) return;
+    let active=true;
+    setDiagnosticFinding(memory.diagnosticFinding);
+    setGrade1Finding(memory.grade1Finding);
+    void loadGrade1Remote(client,studentId).then(result=>{
+      if(!active || !result) return;
+      const current=memory.grade1Finding;
+      if(!current || Date.parse(result.at)>Date.parse(current.at)){memory.grade1Finding=result;setGrade1Finding(result);}
+    }).catch(()=>{/* No durable finding is better than breaking ordinary practice. */});
+    return()=>{active=false;};
+  }, [live, client, memory, studentId]);
   const [session, setSession] = useState<SessionState | null>(() => {
     const draft = live ? memory.draft : preview ? null : loadDraft(undefined, draftKey);
-    if (!draft) return null;
+    if (!draft || draft.diagnostic) return null;
     // A draft holds generated question ids ("templateId~seed"); the generator
     // reproduces each one exactly, so a reload never loses the session.
     return hydrateDraft(draft, (id) => regenerateFromId(id));
@@ -183,7 +218,14 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
   }, [live, memory]);
+  useEffect(() => {
+    if (!suspended.current) return;
+    const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ''; };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [session]);
   const persistDraft = useCallback((draft: SessionState | null) => {
+    if (suspended.current) return;
     if (live) memory.draft = draft;
     else if (!preview) saveDraft(draft, undefined, draftKey);
   }, [live, preview, draftKey, memory]);
@@ -192,7 +234,7 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
   const isPlayable = useCallback((ref: SubtopicRef) => hasTemplates(ref), []);
 
   const persistAttempt = useCallback((state: SessionState, startedAt: string) => {
-    if (preview) return;
+    if (preview || state.diagnostic) return;
     const attempt = { ...newAttempt(state, startedAt), assignmentId: activeAssignmentId };
     setAttempts((current) => {
       const updated = recordAttempt(current, attempt);
@@ -205,8 +247,10 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
     }
   }, [live, preview, attemptsKey, activeAssignmentId, syncPending, memory]);
 
-  const startPractice = useCallback((ref: SubtopicRef, assignment: Assignment | null = null) => {
+  const startPractice = useCallback((ref: SubtopicRef, assignment: Assignment | null = null, options?: {diagnostic?: boolean}) => {
 
+    // The former scored diagnostic mode is retired; checks now live outside practice.
+    if (options?.diagnostic || suspended.current) return;
     // A session starts on level 1 and follows the ladder as the score moves
     // (see levels.ts), so the first questions are the recognising ones.
     //
@@ -226,16 +270,14 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
   }, [persistDraft]);
 
   const answer = useCallback(
-    (choice: string): Submission | null => {
+    (choice: string, hintUsed?: boolean): Submission | null => {
       if (!session || preview) return null;
-      const submission = submitAnswer(session, choice);
+      const submission = submitAnswer(session, choice, new Date(), hintUsed);
       if (!submission) return null;
 
       setSession(submission.state);
       persistDraft(submission.state);
-      if (submission.state.completed) {
-        persistAttempt(submission.state, session.startedAt);
-      }
+      if (submission.state.completed) persistAttempt(submission.state, session.startedAt);
       return submission;
     },
     [session, preview, persistAttempt, persistDraft],
@@ -264,17 +306,55 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
   const stop = useCallback(() => {
     if (!session) return;
     const ended = endSession(session);
-    persistDraft(null);
     persistAttempt(ended, session.startedAt);
-    setSession(null);
-    setActiveAssignmentId(null);
-  }, [session, persistAttempt, persistDraft]);
+    const original = suspended.current;
+    suspended.current = null;
+    persistDraft(original);
+    setSession(original);
+    setGrade(original?.ref.grade ?? grade);
+    setActiveAssignmentId(original?.assignmentId ?? null);
+  }, [session, grade, persistAttempt, persistDraft]);
 
   const clearSession = useCallback(() => {
-    persistDraft(null);
-    setSession(null);
-    setActiveAssignmentId(null);
+    const original = suspended.current;
+    suspended.current = null;
+    persistDraft(original);
+    setSession(original);
+    if (original) setGrade(original.ref.grade);
+    setActiveAssignmentId(original?.assignmentId ?? null);
   }, [persistDraft]);
+  const saveDiagnosticFinding = useCallback((finding: DiagnosticFinding) => {
+    if (preview || !parseFinding(finding)) return false;
+    if (live) memory.diagnosticFinding = finding;
+    else if (!saveFinding(studentId, finding)) return false;
+    setDiagnosticFinding(finding);
+    return true;
+  }, [preview, live, memory, studentId]);
+  const saveGrade1Result = useCallback(async (finding: Grade1Finding) => {
+    const validated=parseGrade1Finding(finding);
+    if (preview || !validated) return false;
+    if (live) {
+      memory.grade1Finding = validated;
+      setGrade1Finding(validated);
+      if (!client) return false;
+      try { await saveGrade1Remote(client,studentId,validated); return true; }
+      catch { return false; }
+    }
+    if (!saveGrade1Finding(studentId, validated)) return false;
+    setGrade1Finding(validated);
+    return true;
+  }, [preview, live, client, memory, studentId]);
+  const practiseDiagnosticSkill = useCallback((ref: SubtopicRef) => {
+    if (!session || session.completed || session.exhausted || suspended.current || !getSubtopic(ref.grade, ref.topicId, ref.subtopicId) || !hasTemplates(ref)) return false;
+    const questions = generateBatch(ref, OPENING_BATCH, { level: usesLevelBands(ref.grade) ? 1 : undefined });
+    if (!questions.length) return false;
+    // Preserve the original draft, including homework, until returning from practice.
+    suspended.current = session;
+    setSession({ ...startSession(ref, questions), assignmentId: null });
+    setGrade(ref.grade);
+    setActiveAssignmentId(null);
+    return true;
+  }, [session]);
 
   const value = useMemo<PracticeContextValue>(() => {
     // A free-practice session is not homework merely because its subtopic matches.
@@ -282,9 +362,17 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
 
     return {
       preview,
+      diagnosticFinding,
+      grade1Finding,
+      saveGrade1Finding: saveGrade1Result,
+      diagnosticStorage: live ? 'account' : 'device',
+      saveDiagnosticFinding,
+      practiseDiagnosticSkill,
       attempts,
       assignments,
       session,
+      suspendedSession: suspended.current,
+      sessionHost: sessionHost.current,
       grade,
       setGrade,
       activeAssignment,
@@ -301,7 +389,7 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
       templateCountFor,
       isPlayable,
     };
-  }, [preview, attempts, assignments, grade, session, activeAssignmentId, live, refreshAssignments, startPractice, answer, next, stop, clearSession, templateCountFor, isPlayable]);
+  }, [preview, diagnosticFinding, grade1Finding, saveGrade1Result, saveDiagnosticFinding, practiseDiagnosticSkill, attempts, assignments, grade, session, activeAssignmentId, live, refreshAssignments, startPractice, answer, next, stop, clearSession, templateCountFor, isPlayable]);
 
   if (loadState === 'loading') return <div className="student-container" role="status">მონაცემები იტვირთება…</div>;
   if (loadState === 'error') return <div className="student-container" role="alert"><p>მონაცემები ვერ ჩაიტვირთა. სცადე ხელახლა ან დაუკავშირდი აკადემიას.</p><button type="button" className="btn btn-primary" onClick={() => setReload((v) => v + 1)}>ხელახლა ცდა</button></div>;
@@ -309,7 +397,33 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
     {testAssignmentError && <div className="student-container" role="alert">დავალებები ვერ ჩაიტვირთა. შეამოწმე ბრაუზერის საცავი.</div>}
     {syncError && <div className="student-container" role="alert"><p>შედეგი ვერ შეინახა. არ დახურო გვერდი და სცადე ხელახლა.</p><button type="button" className="btn btn-primary" onClick={() => void syncPending()}>ხელახლა შენახვა</button></div>}
     {children}
+    {sessionHost.current && createPortal(<PracticeSessionHost />, sessionHost.current)}
   </PracticeContext.Provider>;
+}
+
+/** Attach the persistent runner without remounting it when a student page changes. */
+export function PracticeHostSlot() {
+  const {sessionHost}=usePractice();
+  const slot=useRef<HTMLDivElement>(null);
+  useLayoutEffect(()=>{
+    const element=slot.current;
+    if(!sessionHost || !element)return;
+    element.appendChild(sessionHost);
+    // A catalog can be very tall. When its runner replaces the list, the old
+    // scroll position otherwise leaves the new question above the viewport.
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+    sessionHost.querySelector<HTMLElement>('.session-title')?.focus({preventScroll: true});
+    return ()=>{if(sessionHost.parentElement===element){sessionHost.dispatchEvent(new Event('axi-practice-detached'));element.removeChild(sessionHost);}};
+  },[sessionHost]);
+  return <div ref={slot}/>;
+}
+
+/** Keeps the original runner mounted while a separate targeted session is active. */
+export function PracticeSnapshot({session,children}:{session:SessionState;children:ReactNode}) {
+  const context=usePractice();
+  const activeAssignment=context.assignments.find(item=>item.id===session.assignmentId) ?? null;
+  const value=useMemo(()=>({...context,session,grade:session.ref.grade,activeAssignment}),[context,session,activeAssignment]);
+  return <PracticeContext.Provider value={value}>{children}</PracticeContext.Provider>;
 }
 
 export function usePractice(): PracticeContextValue {

@@ -668,7 +668,7 @@ export const G2_U09_TEMPLATES: QuestionTemplate[] = [
   defineTemplate({
     ...addr({ id: 'g2-u09-19', subtopicId: 'u09-rounding-sums', difficulty: 1 }),
     prompt:
-      'გამოთვალე ჯამი და დაამრგვალე უახლოეს ათეულამდე:\\n\\n' +
+      'გამოთვალე ჯამი და დაამრგვალე უახლოეს ათეულამდე:\n\n' +
       '{a} + {b}',
     variables: {
       a: { kind: 'int', min: 14, max: 32 },
@@ -695,7 +695,7 @@ export const G2_U09_TEMPLATES: QuestionTemplate[] = [
   defineTemplate({
     ...addr({ id: 'g2-u09-20', subtopicId: 'u09-rounding-sums', difficulty: 1 }),
     prompt:
-      'გამოთვალე ჯამი და დაამრგვალე უახლოეს ათეულამდე:\\n\\n' +
+      'გამოთვალე ჯამი და დაამრგვალე უახლოეს ათეულამდე:\n\n' +
       '{a} + {b}',
     variables: {
       a: { kind: 'int', min: 25, max: 45 },
@@ -722,7 +722,7 @@ export const G2_U09_TEMPLATES: QuestionTemplate[] = [
   defineTemplate({
     ...addr({ id: 'g2-u09-21', subtopicId: 'u09-rounding-sums', difficulty: 2 }),
     prompt:
-      'გამოთვალე ჯამი და დაამრგვალე უახლოეს ათეულამდე:\\n\\n' +
+      'გამოთვალე ჯამი და დაამრგვალე უახლოეს ათეულამდე:\n\n' +
       '{a} + {b}',
     variables: {
       a: { kind: 'int', min: 35, max: 55 },
@@ -749,7 +749,7 @@ export const G2_U09_TEMPLATES: QuestionTemplate[] = [
   defineTemplate({
     ...addr({ id: 'g2-u09-22', subtopicId: 'u09-rounding-sums', difficulty: 2 }),
     prompt:
-      'გამოთვალე ჯამი და დაამრგვალე უახლოეს 20-ის ჯერადამდე:\\n\\n' +
+      'გამოთვალე ჯამი და დაამრგვალე უახლოეს 20-ის ჯერადამდე:\n\n' +
       '{a} + {b}',
     variables: {
       a: { kind: 'int', min: 18, max: 40 },
@@ -776,7 +776,7 @@ export const G2_U09_TEMPLATES: QuestionTemplate[] = [
   defineTemplate({
     ...addr({ id: 'g2-u09-23', subtopicId: 'u09-rounding-sums', difficulty: 3 }),
     prompt:
-      'გამოთვალე ჯამი და დაამრგვალე უახლოეს ათეულამდე:\\n\\n' +
+      'გამოთვალე ჯამი და დაამრგვალე უახლოეს ათეულამდე:\n\n' +
       '{a} + {b}',
     variables: {
       a: { kind: 'int', min: 48, max: 68 },
@@ -803,7 +803,7 @@ export const G2_U09_TEMPLATES: QuestionTemplate[] = [
   defineTemplate({
     ...addr({ id: 'g2-u09-24', subtopicId: 'u09-rounding-sums', difficulty: 3 }),
     prompt:
-      'გამოთვალე ჯამი და დაამრგვალე უახლოეს 20-ის ჯერადამდე:\\n\\n' +
+      'გამოთვალე ჯამი და დაამრგვალე უახლოეს 20-ის ჯერადამდე:\n\n' +
       '{a} + {b}',
     variables: {
       a: { kind: 'int', min: 36, max: 62 },
@@ -834,7 +834,7 @@ export const G2_U09_TEMPLATES: QuestionTemplate[] = [
   defineTemplate({
     ...addr({ id: 'g2-u09-25', subtopicId: 'u09-rounding-differences', difficulty: 1 }),
     prompt:
-      'გამოთვალე სხვაობა და დაამრგვალე უახლოეს ათეულამდე:\\n\\n' +
+      'გამოთვალე სხვაობა და დაამრგვალე უახლოეს ათეულამდე:\n\n' +
       '{a} − {b}',
     variables: {
       a: { kind: 'int', min: 38, max: 65 },
@@ -861,7 +861,7 @@ export const G2_U09_TEMPLATES: QuestionTemplate[] = [
   defineTemplate({
     ...addr({ id: 'g2-u09-26', subtopicId: 'u09-rounding-differences', difficulty: 1 }),
     prompt:
-      'გამოთვალე სხვაობა და დაამრგვალე უახლოეს ათეულამდე:\\n\\n' +
+      'გამოთვალე სხვაობა და დაამრგვალე უახლოეს ათეულამდე:\n\n' +
       '{a} − {b}',
     variables: {
       a: { kind: 'int', min: 52, max: 82 },
@@ -888,7 +888,7 @@ export const G2_U09_TEMPLATES: QuestionTemplate[] = [
   defineTemplate({
     ...addr({ id: 'g2-u09-27', subtopicId: 'u09-rounding-differences', difficulty: 2 }),
     prompt:
-      'გამოთვალე სხვაობა და დაამრგვალე უახლოეს ათეულამდე:\\n\\n' +
+      'გამოთვალე სხვაობა და დაამრგვალე უახლოეს ათეულამდე:\n\n' +
       '{a} − {b}',
     variables: {
       a: { kind: 'int', min: 72, max: 98 },
@@ -915,7 +915,7 @@ export const G2_U09_TEMPLATES: QuestionTemplate[] = [
   defineTemplate({
     ...addr({ id: 'g2-u09-28', subtopicId: 'u09-rounding-differences', difficulty: 2 }),
     prompt:
-      'გამოთვალე სხვაობა და დაამრგვალე უახლოეს 20-ის ჯერადამდე:\\n\\n' +
+      'გამოთვალე სხვაობა და დაამრგვალე უახლოეს 20-ის ჯერადამდე:\n\n' +
       '{a} − {b}',
     variables: {
       a: { kind: 'int', min: 65, max: 96 },
@@ -942,7 +942,7 @@ export const G2_U09_TEMPLATES: QuestionTemplate[] = [
   defineTemplate({
     ...addr({ id: 'g2-u09-29', subtopicId: 'u09-rounding-differences', difficulty: 3 }),
     prompt:
-      'გამოთვალე სხვაობა და დაამრგვალე უახლოეს ათეულამდე:\\n\\n' +
+      'გამოთვალე სხვაობა და დაამრგვალე უახლოეს ათეულამდე:\n\n' +
       '{a} − {b}',
     variables: {
       a: { kind: 'int', min: 58, max: 95 },
@@ -969,7 +969,7 @@ export const G2_U09_TEMPLATES: QuestionTemplate[] = [
   defineTemplate({
     ...addr({ id: 'g2-u09-30', subtopicId: 'u09-rounding-differences', difficulty: 3 }),
     prompt:
-      'გამოთვალე სხვაობა და დაამრგვალე უახლოეს 20-ის ჯერადამდე:\\n\\n' +
+      'გამოთვალე სხვაობა და დაამრგვალე უახლოეს 20-ის ჯერადამდე:\n\n' +
       '{a} − {b}',
     variables: {
       a: { kind: 'int', min: 78, max: 99 },

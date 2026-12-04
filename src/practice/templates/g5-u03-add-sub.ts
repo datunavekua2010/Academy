@@ -566,17 +566,17 @@ export const G5_U03_TEMPLATES: QuestionTemplate[] = [
     prompt: 'იპოვე უმცირესი ციფრი, რომელიც □-ის ნაცვლად უნდა ჩაისვას, რომ იყოს სწორი: {sh}□ 200 > {st}',
     variables: {
       h: { kind: 'int', min: 11, max: 88 },
-      t: { kind: 'int', min: 10, max: 98 },
+      t: { kind: 'int', min: 0, max: 8 },
       sh: shownVar('h'),
       st: { kind: 'choice', values: (v) => [`${group(Number(v.h) * 10_000 + Number(v.t) * 1_000 + 200)}`] },
     },
-    answer: (v) => (Number(v.t) % 10 === 9 ? 0 : (Number(v.t) % 10) + 1),
+    answer: (v) => Number(v.t) + 1,
     format: { kind: 'integer', min: 0, max: 9 },
     distractors: () => ['0', '1', '2', '3', '5'],
     explain: ({ vars, answer }) => {
       const h = Number(vars.h);
       const t = Number(vars.t);
-      return `${group(h * 10_000 + t * 1_000 + 200)} უდრის ${group(h * 10_000 + t * 1_000 + 200)}-ს, ამიტომ ციფრი უნდა აღემატებოდეს ${t % 10}-ს. უმცირესია ${answer}.`;
+      return `ორივე რიცხვს ${h} ერთნაირი საწყისი ციფრები აქვს; გამოტოვებული ათასეულის ციფრი ${t}-ზე მეტი უნდა იყოს. უმცირესია ${answer}.`;
     },
   }),
   bank({
@@ -587,11 +587,11 @@ export const G5_U03_TEMPLATES: QuestionTemplate[] = [
     prompt: 'იპოვე უდიდესი ციფრი, რომელიც □-ის ნაცვლად უნდა ჩაისვას, რომ იყოს სწორი: {sh}□ 100 < {st}',
     variables: {
       h: { kind: 'int', min: 11, max: 88 },
-      t: { kind: 'int', min: 10, max: 98 },
+      t: { kind: 'int', min: 1, max: 9 },
       sh: shownVar('h'),
       st: { kind: 'choice', values: (v) => [`${group(Number(v.h) * 10_000 + Number(v.t) * 1_000 + 100)}`] },
     },
-    answer: (v) => (Number(v.t) % 10 === 1 ? 0 : (Number(v.t) % 10) - 1),
+    answer: (v) => Number(v.t) - 1,
     format: { kind: 'integer', min: 0, max: 9 },
     distractors: () => ['5', '6', '7', '8', '9'],
     explain: ({ vars, answer }) => {

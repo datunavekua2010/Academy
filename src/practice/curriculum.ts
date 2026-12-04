@@ -1,11 +1,12 @@
+import { GRADE8_TOPICS } from './grade8-curriculum';
 import type { GradeCurriculum, GradeId, Subtopic, Topic, Unit } from './types';
 import { topicSubtopics } from './types';
 
 /**
- * Placeholder curriculum (Grades I–VII).
+ * Practice curriculum (Grades I–VIII).
  *
  * Structure is final: Grade → Topic → Unit → Subtopic → Questions. The actual
- * topic list will be replaced when the academy sends the real curriculum;
+ * placeholder material is replaced as the academy sends real questions;
  * because every question is stored against the subtopic ids, only this file
  * and the question bank need to change.
  *
@@ -50,6 +51,7 @@ const g1: Topic[] = [
         { id: 'marcxena-marjvena', title: 'მარცხენა, შუა, მარჯვენა', summary: 'სად დგას ობიექტი რიგში' },
         { id: 'zeda-qveda', title: 'ზემოთ, ქვემოთ, გვერდით', summary: 'ზემოთ, ქვემოთ, გვერდით, შუაში' },
         { id: 'grZeli-mokle', title: 'გრძელი და მოკლე', summary: 'სიგრძის შედარება' },
+        { id: 'sigrzis-gazomva', title: 'სიგრძის გაზომვა', summary: 'ერთნაირი ერთეულები და სანტიმეტრები' },
         { id: 'magle-dabali', title: 'მაღალი და დაბალი', summary: 'სიმაღლის შედარება' },
         { id: 'mZime-msubuqi', title: 'მძიმე და მსუბუქი', summary: 'მასის შედარება' },
         { id: 'gansieri-vicki', title: 'განიერი და ვიწრო', summary: 'სიგანის შედარება' },
@@ -295,6 +297,8 @@ const g1: Topic[] = [
         { id: 'gamoricxva', title: 'გამორიცხვა', summary: 'არასწორის გამორიცხვა' },
         { id: 'sascori', title: 'სასწორი', summary: 'წონის შედარება' },
         { id: 'Cafiqrebuli-ricxvi', title: 'ჩაფიქრებული რიცხვი', summary: 'რიცხვის გამოცნობა' },
+        { id: 'dajgufeba-nishnebit', title: 'საგნების დაჯგუფება ნიშნებით', summary: 'ფერისა და ფორმის მიხედვით დაჯგუფება' },
+        { id: 'suratebiani-cxrilebi', title: 'სურათებიანი ცხრილები', summary: 'ცხრილში მონაცემების დათვლა და შედარება' },
       ],
     },
   ]),
@@ -307,6 +311,7 @@ const g2: Topic[] = [
       code: 'U01',
       title: 'რიცხვები 100-მდე',
       subtopics: [
+        { id: 'u01-three-digit-place', title: 'სამნიშნა რიცხვის თანრიგები', summary: 'ასეულები, ათეულები და ერთეულები' },
         { id: 'u01-hundred-chart', title: 'ასეულის ცხრილი', summary: 'რიცხვების განლაგება ასეულის ცხრილში' },
         { id: 'u01-numbers-in-words', title: 'რიცხვები სიტყვებით', summary: 'რიცხვების ჩაწერა და წაკითხვა სიტყვებით' },
         { id: 'u01-ordinal-numbers', title: 'რიგობითი რიცხვები', summary: 'პირველი, მეორე, მესამე და რიგში მდებარეობა' },
@@ -324,6 +329,7 @@ const g2: Topic[] = [
       code: 'U02',
       title: 'დათვლა და მიმდევრობები',
       subtopics: [
+        { id: 'u02-count-by-hundreds', title: 'ასეულებით თვლა', summary: '100-ით წინ და უკან თვლა' },
         { id: 'u02-even-and-odd', title: 'ლუწი და კენტი', summary: 'ლუწი და კენტი რიცხვების ამოცნობა' },
         { id: 'u02-counting-objects', title: 'ობიექტების დათვლა', summary: 'საგნების დათვლა და რაოდენობის განსაზღვრა' },
         { id: 'u02-counting-with-steps', title: 'დათვლა ნაბიჯებით', summary: 'დათვლა 2-ით, 3-ით, 5-ით და 10-ით' },
@@ -369,6 +375,9 @@ const g2: Topic[] = [
         { id: 'u04-comparing-examples', title: 'ჯამების შედარება', summary: 'ჯამების გამოთვლა და შედარება' },
         { id: 'u04-adding-three-numbers', title: 'სამი ან მეტი რიცხვის შეკრება', summary: 'სამი ან მეტი რიცხვის შეკრება და თანმიმდევრობა' },
         { id: 'u04-missing-digits', title: 'გამოტოვებული ციფრები შეკრების ტოლობაში', summary: 'ციფრების აღდგენა შეკრებისას' },
+        { id: 'u04-multi-digit-review', title: 'რამდენიმე შესაკრები და გამოტოვებული ციფრები', summary: 'შერეული გამეორება შეკრების ნაბიჯებით' },
+        { id: 'u04-filling-table', title: 'შეკრების ცხრილის შევსება', summary: 'გამოტოვებული ჯამის პოვნა ცხრილში' },
+        { id: 'u04-three-digit-addition', title: 'სამნიშნა რიცხვების შეკრება', summary: 'ასეულების, ათეულებისა და ერთეულების შეკრება' },
       ],
     },
   ]),
@@ -590,6 +599,8 @@ const g3: Topic[] = [
         { id: 'u01-number-line', title: 'რიცხვითი ღერძი 100-მდე', summary: 'რიცხვები რიცხვით ღერძზე და ნაბიჯებით გადაადგილება' },
         { id: 'u01-largest-and-smallest', title: 'უდიდესი და უმცირესი რიცხვები', summary: 'რიცხვების შედარება და დალაგება' },
         { id: 'u01-roman-numerals', title: 'რომაული ციფრები I, V, X, L', summary: 'რომაული ციფრების ცნობა და ჩაწერა' },
+        { id: 'u01-number-words-1000', title: 'რიცხვები სიტყვებით 1000-მდე', summary: 'სამნიშნა რიცხვების სიტყვიერად კითხვა და ჩაწერა' },
+        { id: 'u01-comparing-ordering-1000', title: 'შედარება და დალაგება 1000-მდე', summary: 'სამნიშნა რიცხვების შედარება და დალაგება' },
       ],
     },
   ]),
@@ -606,6 +617,7 @@ const g3: Topic[] = [
         { id: 'u02-number-patterns', title: 'რიცხვითი მიმდევრობები', summary: 'მიმდევრობის წესის დადგენა და გამოტოვებული რიცხვის პოვნა' },
         { id: 'u02-number-line-movement', title: 'გადაადგილება რიცხვით ღერძზე', summary: 'რიცხვით ღერძზე წინ და უკან გადაადგილება' },
         { id: 'u02-sorting-even-odd', title: 'ლუწი და კენტი რიცხვების დახარისხება', summary: 'რიცხვების დაჯგუფება და დახარისხება ლუწ-კენტობით' },
+        { id: 'u02-arithmetic-mean', title: 'საშუალო არითმეტიკული', summary: 'ჯამის თანაბრად განაწილებით საშუალოს პოვნა' },
       ],
     },
   ]),
@@ -625,6 +637,15 @@ const g3: Topic[] = [
         { id: 'u03-true-or-false', title: 'ჭეშმარიტი თუ მცდარი', summary: 'ტოლობის ჭეშმარიტების დადგენა' },
         { id: 'u03-adding-three-numbers', title: 'სამი ერთნიშნა რიცხვის შეკრება', summary: 'სამი ერთნიშნა რიცხვის შეკრება' },
         { id: 'u03-adding-four-or-more', title: 'ოთხი ან მეტი ერთნიშნა რიცხვის შეკრება', summary: 'ოთხი ან მეტი ერთნიშნა რიცხვის შეკრება' },
+        { id: 'u03-hundreds-thousands', title: 'ასეულებისა და ათასეულების შეკრება და გამოკლება', summary: 'ასეულებისა და ათასეულების შეკრება და გამოკლება' },
+        { id: 'u03-three-digit-addition', title: 'სამნიშნა რიცხვების შეკრება', summary: 'სამნიშნა რიცხვების შეკრება' },
+        { id: 'u03-three-digit-subtraction', title: 'სამნიშნა რიცხვების გამოკლება', summary: 'სამნიშნა რიცხვების გამოკლება' },
+        { id: 'u03-four-digit-addition', title: 'ოთხნიშნა რიცხვების შეკრება', summary: 'ოთხნიშნა რიცხვების შეკრება' },
+        { id: 'u03-four-digit-subtraction', title: 'ოთხნიშნა რიცხვების გამოკლება', summary: 'ოთხნიშნა რიცხვების გამოკლება' },
+        { id: 'u03-arithmetic-tables', title: 'არითმეტიკული ცხრილები', summary: 'არითმეტიკული ცხრილები' },
+        { id: 'u03-multidigit-equalities', title: 'მრავალნიშნა რიცხვების ტოლობები', summary: 'მრავალნიშნა რიცხვების ტოლობები' },
+        { id: 'u03-multidigit-word-problems', title: 'მრავალნიშნა ტექსტური ამოცანები', summary: 'მრავალნიშნა ტექსტური ამოცანები' },
+        { id: 'u03-compare-results', title: 'ჯამებისა და სხვაობების შედარება', summary: 'ჯამებისა და სხვაობების შედარება' },
       ],
     },
   ]),
@@ -1160,6 +1181,10 @@ const g5: Topic[] = [
       code: 'U01',
       title: 'რიცხვითი სისტემა და ადგილობრივი მნიშვნელობა',
       subtopics: [
+        // Newly authored topics; the original bank begins at U01.4.
+        { id: 'u01-01', title: 'დიდი რიცხვების შედარება', summary: 'თანრიგების მიხედვით შედარება' },
+        { id: 'u01-02', title: 'ციფრის თანრიგი', summary: 'ერთეულებიდან მილიონებამდე' },
+        { id: 'u01-03', title: 'ციფრის მნიშვნელობა', summary: 'ციფრის თანრიგობრივი მნიშვნელობა' },
         { id: 'u01-04', title: 'რიცხვის ჩაწერა ადგილების მიხედვით', summary: 'ათასეულები, ასეულები, ათეულები და ერთეულები' },
         { id: 'u01-05', title: 'გამოტოვებული ადგილი', summary: 'რომელ ადგილზე დგას ციფრი' },
         { id: 'u01-06', title: 'რომაული ციფრები', summary: 'რომაული რიცხვების წაკითხვა და ჩაწერა' },
@@ -2167,6 +2192,7 @@ export const CURRICULUM: GradeCurriculum[] = [
   { grade: 5, roman: 'V', label: 'V კლასი', ageHint: '10–11 წელი', topics: g5 },
   { grade: 6, roman: 'VI', label: 'VI კლასი', ageHint: '11–12 წელი', topics: g6 },
   { grade: 7, roman: 'VII', label: 'VII კლასი', ageHint: '12–13 წელი', topics: g7 },
+  { grade: 8, roman: 'VIII', label: 'VIII კლასი', ageHint: '13–14 წელი', topics: GRADE8_TOPICS },
 ];
 
 export function getGrade(grade: GradeId): GradeCurriculum {

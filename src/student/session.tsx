@@ -132,7 +132,7 @@ export function AcademyStudentSessionProvider({ children }: { children: ReactNod
         const firstName = profile.data.first_name as string;
         const gradeNumber = grade.data?.grade;
         setStudent({ id: user!.id, name, firstName, initials: name.split(/\s+/).filter(Boolean).slice(0, 2).map((part: string) => part[0]).join(''),
-          grade: Number.isInteger(gradeNumber) && gradeNumber >= 1 && gradeNumber <= 7 ? `${gradeNumber} კლასი` : '',
+          grade: Number.isInteger(gradeNumber) && gradeNumber >= 1 && gradeNumber <= 8 ? `${gradeNumber} კლასი` : '',
           guardian: '—', email: user!.email ?? '—' });
         setStatus('ready');
       } catch {

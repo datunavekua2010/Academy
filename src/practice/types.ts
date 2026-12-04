@@ -7,7 +7,7 @@ import type { Picture } from './pictures/types';
  * Content is always addressed Grade → Topic → Unit → Subtopic → Questions.
  */
 
-export type GradeId = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+export type GradeId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 export type Answer = string;
 
@@ -16,6 +16,13 @@ export interface Question {
   grade: GradeId;
   topicId: string;
   subtopicId: string;
+  unit?: string;
+  subtopic?: string;
+  questionType?: number;
+  interactionType?: string;
+  parameters?: Record<string, unknown>;
+  correctAnswer?: string;
+  validationRule?: string;
   /** Georgian prompt. May contain simple `x`, `÷` and fraction text. */
   prompt: string;
   /** Optional support line drawn above the prompt (object row, groups, …). */
@@ -48,7 +55,7 @@ export interface Question {
    * specification names (single choice, typed number, ordering, multi-select);
    * `time` joined in U13.
    */
-  answerMode?: 'choice' | 'number' | 'order' | 'time' | 'multi' | 'interactive';
+  answerMode?: 'choice' | 'number' | 'symbolic' | 'scientific' | 'polynomial' | 'factored' | 'inequality' | 'ratio' | 'order' | 'time' | 'multi' | 'interactive';
   /**
    * For `answerMode: 'interactive'` — what the student does to the picture.
    * The answer is one canonical string (see `InteractionSpec`), compared exactly.
@@ -58,6 +65,19 @@ export interface Question {
   pictures?: Picture[];
   /** For `answerMode: 'order'` — the items to arrange, in display order. */
   orderItems?: string[];
+  /** Numeric value per displayed item, for ordering questions with equal values. */
+  orderValues?: number[];
+  /** Alternative valid numeric responses, when the question has many answers. */
+  acceptedAnswers?: string[];
+  /** Human-readable answer for questions with several valid responses. */
+  answerDisplay?: string;
+  /** Variables the prompt explicitly states are nonzero for symbolic checking. */
+  symbolicNonzero?: string[];
+  symbolicPositiveOnly?: boolean;
+  inequalityVariable?: string;
+  intervalOnly?: boolean;
+  ratioSimplified?: boolean;
+  numericFraction?: boolean;
   options: Answer[];
   answer: Answer;
   explanation: string;
@@ -69,6 +89,8 @@ export interface Subtopic {
   title: string;
   /** One short line that tells the student what they will practise. */
   summary: string;
+  /** Non-playable placeholder, shown until real question templates are authored. */
+  placeholderQuestion?: string;
 }
 
 /**
@@ -95,7 +117,7 @@ export interface Topic {
 
 export interface GradeCurriculum {
   grade: GradeId;
-  /** Roman numeral used in the UI (I–VII). */
+  /** Roman numeral used in the UI (I–VIII). */
   roman: string;
   label: string;
   ageHint: string;

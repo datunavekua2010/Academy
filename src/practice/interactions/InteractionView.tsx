@@ -1,3 +1,9 @@
+import {StatisticsData,FrequencyBuilder,StatisticsPlot,SampleBuilder,ProbabilityBag,DiceExperiment,ProbabilityTree} from './StatisticsTools';
+import {RightTriangleTool,PythagoreanChecker,RouteDistance,RectanglePerimeter,PrismBuilder,UnitConverter} from './MeasurementTools';
+import {AngleCross,RegularPolygon,RectangleBuilder,GeometryMeasure,CircleMeasure,TriangleExterior,AreaBuilder,TriangleBuilder,TriangleAngleLabels,TriangleExteriorSelect,IsoscelesAngleBuilder,SSSCongruence,SASCongruence,CorrespondingSide,ShapeScale,SymmetryLines,HexagonSymmetry} from './GeometryAngle';
+import {GeometryAngle} from './GeometryAngle';
+import {FunctionMachine,FunctionTable,LinearSlider,SetFields,JudgmentNumber,MathFields,SlopeTriangle,GraphMatch,OrderCards,LabelPlane,PlotJudgment,GraphSystem,BalanceSystem,EquationSystem,SystemSolver,PlotDistance,PlotThenPoint} from './GraphTools';
+import { TableCellPicker } from '../../components/TableCellPicker';
 import { useMemo, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import { CHAR_ICONS } from '../pictures/iconMap';
@@ -808,11 +814,65 @@ function SlotsWidget({ spec, answer, done, onSubmit }: InteractionProps & { spec
  * Entry point
  * ---------------------------------------------------------------- */
 
+function TableCellWidget({spec,answer,done,chosen,onSubmit}:InteractionProps & {spec:Extract<InteractionSpec,{kind:'table-cell'}>}) {
+ const [value,setValue]=useState(chosen ?? '');
+ return <div className="ix-widget"><TableCellPicker rows={spec.rows} cards={spec.cards.map(text=>({id:text,text}))} value={done && chosen !== null ? chosen : value} onChange={setValue} disabled={done}/>{done&&<p>სწორი პასუხი: {answer}</p>}<CheckButton ready={Boolean(value)} done={done} onClick={()=>onSubmit(value)}/></div>;
+}
+
 export function InteractionView(props: InteractionProps): ReactElement {
   const { spec } = props;
   // Work state belongs to one question; the parent remounts by `key` per question.
   const body = useMemo(() => spec, [spec]);
   switch (body.kind) {
+    case 'statistics-data': return <StatisticsData {...props} spec={body} />;
+    case 'frequency-builder': return <FrequencyBuilder {...props} spec={body} />;
+    case 'statistics-plot': return <StatisticsPlot {...props} spec={body} />;
+    case 'sample-builder': return <SampleBuilder {...props} spec={body} />;
+    case 'probability-bag': return <ProbabilityBag {...props} spec={body} />;
+    case 'dice-experiment': return <DiceExperiment {...props} spec={body} />;
+    case 'probability-tree': return <ProbabilityTree {...props} spec={body} />;
+    case 'route-distance': return <RouteDistance {...props} spec={body} />;
+    case 'rectangle-perimeter': return <RectanglePerimeter {...props} spec={body} />;
+    case 'prism-builder': return <PrismBuilder {...props} spec={body} />;
+    case 'unit-converter': return <UnitConverter {...props} spec={body} />;
+    case 'right-triangle-tool': return <RightTriangleTool {...props} spec={body} />;
+    case 'pythagorean-checker': return <PythagoreanChecker {...props} spec={body} />;
+    case 'symmetry-lines': return <SymmetryLines {...props} spec={body} />;
+    case 'hexagon-symmetry': return <HexagonSymmetry {...props} spec={body} />;
+    case 'shape-scale': return <ShapeScale {...props} spec={body} />;
+    case 'sas-congruence': return <SASCongruence {...props} spec={body} />;
+    case 'corresponding-side': return <CorrespondingSide {...props} spec={body} />;
+    case 'sss-congruence': return <SSSCongruence {...props} spec={body} />;
+    case 'isosceles-angle-builder': return <IsoscelesAngleBuilder {...props} spec={body} />;
+    case 'triangle-exterior-select': return <TriangleExteriorSelect {...props} spec={body} />;
+    case 'triangle-angle-labels': return <TriangleAngleLabels {...props} spec={body} />;
+    case 'triangle-angle-builder': return <TriangleBuilder {...props} spec={body} />;
+    case 'triangle-builder': return <TriangleBuilder {...props} spec={body} />;
+    case 'circle-measure': return <CircleMeasure {...props} spec={body} />;
+    case 'triangle-exterior': return <TriangleExterior {...props} spec={body} />;
+    case 'area-builder': return <AreaBuilder {...props} spec={body} />;
+    case 'geometry-measure': return <GeometryMeasure {...props} spec={body} />;
+    case 'rectangle-builder': return <RectangleBuilder {...props} spec={body} />;
+    case 'regular-polygon': return <RegularPolygon {...props} spec={body} />;
+    case 'angle-cross': return <AngleCross {...props} spec={body} />;
+    case 'geometry-angle': return <GeometryAngle {...props} spec={body} />;
+    case 'plot-distance': return <PlotDistance {...props} spec={body} />;
+    case 'plot-then-point': return <PlotThenPoint {...props} spec={body} />;
+    case 'system-solver': return <SystemSolver {...props} spec={body} />;
+    case 'graph-system': return <GraphSystem {...props} spec={body} />;
+    case 'balance-system': return <BalanceSystem {...props} spec={body} />;
+    case 'equation-system': return <EquationSystem {...props} spec={body} />;
+    case 'plot-judgment': return <PlotJudgment {...props} spec={body} />;
+    case 'label-plane': return <LabelPlane {...props} spec={body} />;
+    case 'order-cards': return <OrderCards {...props} spec={body} />;
+    case 'slope-triangle': return <SlopeTriangle {...props} spec={body} />;
+    case 'graph-match': return <GraphMatch {...props} spec={body} />;
+    case 'math-fields': return <MathFields {...props} spec={body} />;
+    case 'set-fields': return <SetFields {...props} spec={body} />;
+    case 'judgment-number': return <JudgmentNumber {...props} spec={body} />;
+    case 'function-machine': return <FunctionMachine {...props} spec={body} />;
+    case 'function-table': return <FunctionTable {...props} spec={body} />;
+    case 'linear-slider': return <LinearSlider {...props} spec={body} />;
     case 'line':
       return <LineWidget {...props} spec={body} />;
     case 'chart':
@@ -843,6 +903,8 @@ export function InteractionView(props: InteractionProps): ReactElement {
       return <AngleWidget {...props} spec={body} />;
     case 'place':
       return <PlaceWidget {...props} spec={body} />;
+    case 'table-cell':
+      return <TableCellWidget {...props} spec={body} />;
     case 'tiles':
       return <TilesWidget {...props} spec={body} />;
     case 'plane':

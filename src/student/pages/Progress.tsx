@@ -5,9 +5,10 @@ import { needsWork, overallStats, progressFor } from '../../practice/store';
 import { topicSubtopics } from '../../practice/types';
 import { PageIntro } from './PageIntro';
 import { Link } from '../../router';
+import { ProgressTrack } from '../../ui/ProgressTrack';
 import { useStudentSession } from '../session';
 
-export function Progress() {
+export function Progress({ embedded = false }: { embedded?: boolean } = {}) {
   const { mode } = useStudentSession();
   const { attempts, assignments, grade } = usePractice();
   const curriculum = getGrade(grade);
@@ -35,6 +36,7 @@ export function Progress() {
   return (
     <div className="student-page progress-page">
       <PageIntro
+        embedded={embedded}
         eyebrow="ჩემი პროგრესი"
         title="შედეგები და შემდეგი ნაბიჯი"
         description="ყველა ციფრი აქ წარმოიქმნება შენი რეალური სესიებიდან — იმავე 100-ქულიანი სისტემიდან, რომლითაც საშინაო დავალება და ვარჯიში მუშაობს."
@@ -78,9 +80,7 @@ export function Progress() {
               </div>
               <span className="topic-average">{average}</span>
             </div>
-            <div className="student-progress-track" style={{ marginTop: 14 }}>
-              <div className="student-progress-fill" style={{ width: `${average}%` }} />
-            </div>
+            <ProgressTrack className="student-progress-track" fillClassName="student-progress-fill" value={average} max={100} label={`${topic.title}: საუკეთესო ქულების საშუალო`} />
             <ul className="topic-subtopic-list">
               {subtopics.map(({ subtopic, progress }) => (
                 <li key={subtopic.id}>

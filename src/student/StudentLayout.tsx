@@ -1,6 +1,6 @@
+import { PolicyLinks } from '../legal/PolicyLinks';
 import { useEffect, type ReactNode } from 'react';
 import { Link } from '../router';
-import { AxiNav } from './AxiNav';
 import { useStudentSession } from './session';
 
 const BrandMark = () => (
@@ -96,19 +96,17 @@ export function StudentLayout({ children, activeSection }: { children: ReactNode
         </div>
       </header>
 
-      <div className="student-workspace">
-        <aside className="student-sidebar" aria-label="ნავიგაცია">
-          <AxiNav activeSection={activeSection} />
-        </aside>
-        <div className="student-workspace-content">
-          {mode === 'test' && <div className="test-account-banner" role="status">ადგილობრივი სივრცე · დავალებები სანიმუშოა. შედეგები ინახება მხოლოდ ამ მოწყობილობაზე და არ იგზავნება აკადემიაში.</div>}
-          {student && error && <div className="student-container" role="alert">{error}</div>}
-          <main id="student-main" className="student-main" tabIndex={-1}>
-            {children}
-          </main>
-          <footer className="student-footer"><div className="student-container student-footer-inner"><span>© {new Date().getFullYear()} Axiom Academy</span><span>პატარა ნაბიჯებით, ყოველდღე ✦</span></div></footer>
+      {mode === 'test' && <div className="test-account-banner" role="status">ადგილობრივი სივრცე · დავალებები სანიმუშოა. შედეგები ინახება მხოლოდ ამ მოწყობილობაზე და არ იგზავნება აკადემიაში.</div>}
+      {student && error && <div className="student-container" role="alert">{error}</div>}
+      <main id="student-main" className="student-main" tabIndex={-1}>
+        {children}
+      </main>
+      <footer className="student-footer">
+        <div className="student-container student-footer-inner">
+          <span>© {new Date().getFullYear()} Axiom Academy</span><PolicyLinks className="student-footer-nav" />
+          {activeSection && <Link to="/student" className="student-footer-back">← მოსწავლის დაფაზე დაბრუნება</Link>}
         </div>
-      </div>
+      </footer>
     </div>
   );
 }

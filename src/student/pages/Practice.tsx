@@ -1,14 +1,15 @@
 import { useMemo, useState } from 'react';
-import { CURRICULUM, getGrade, usePractice } from '../../practice/PracticeProvider';
-import { PracticeSession } from '../../practice/components/PracticeSession';
+import { CURRICULUM, getGrade, usePractice, PracticeHostSlot } from '../../practice/PracticeProvider';
 import { ScoringRules } from '../../practice/components/ScoringRules';
 import { SubtopicRow } from '../../practice/components/SubtopicRow';
 import { CurriculumAccordion } from '../../practice/components/CurriculumAccordion';
 import { dueLabel, romanGrade } from '../../practice/format';
 import { assignmentStatus } from '../../practice/store';
-import { topicSubtopics } from '../../practice/types';
+import { topicSubtopics, type GradeId } from '../../practice/types';
 import { PageIntro } from './PageIntro';
+import { Link } from '../../router';
 import { useStudentSession } from '../session';
+import { filterCatalog, type CatalogFilter } from '../../practice/catalogView';
 
 /**
  * The unified practice system.
@@ -18,7 +19,7 @@ import { useStudentSession } from '../session';
  * grade → topic → subtopic. Both entry points start the same engine from the
  * same question bank.
  */
-export function Practice() {
+export function Practice({onGradeChange}: {onGradeChange?: (grade: GradeId) => void} = {}) {
   const { mode } = useStudentSession();
   const {
     preview,
@@ -34,12 +35,12 @@ export function Practice() {
     isPlayable,
     stats,
     overall,
-    stop,
-    clearSession,
   } = usePractice();
 
   // Accordion: which primary topic is expanded (one at a time).
   const [openTopicId, setOpenTopicId] = useState<string | null>(null);
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState<CatalogFilter>('all');
 
   // Derive everything from attempts so nothing can drift out of sync.
   const assignmentsForGrade = useMemo(
@@ -53,6 +54,14 @@ export function Practice() {
     .sort((a, b) => new Date(a.assignment.dueAt).getTime() - new Date(b.assignment.dueAt).getTime());
 
   const curriculum = getGrade(grade);
+  const visibleTopics = session ? [] : filterCatalog(curriculum.topics, grade, query, filter, progressFor, isPlayable, assignmentsForGrade);
+  const topicNumbers = Object.fromEntries(curriculum.topics.map((topic, index) => [topic.id, index + 1]));
+  const matchingSubtopics = visibleTopics.reduce((sum, topic) => sum + topicSubtopics(topic).length, 0);
+  const filters: Array<{ value: CatalogFilter; label: string }> = [
+    { value: 'all', label: 'ყველა' }, { value: 'not-started', label: 'დასაწყები' },
+    { value: 'in-progress', label: 'მიმდინარე' }, { value: 'completed', label: 'დასრულებული' },
+    { value: 'homework', label: 'დავალებები' },
+  ];
   const gradeRows = CURRICULUM.map((item) => ({
     grade: item.grade,
     roman: item.roman,
@@ -62,15 +71,13 @@ export function Practice() {
   if (session) {
     return (
       <div className="student-page">
-        <PracticeSession
-          onExit={() => (preview || session.completed ? clearSession() : stop())}
-        />
+        <PracticeHostSlot />
       </div>
     );
   }
 
   return (
-    <div className="student-page practice-page">
+    <div className="student-page practice-page" data-grade-band={grade <= 3 ? 'young' : 'older'}>
       <PageIntro
         eyebrow="ვარჯიში"
         title="ისწავლე და ივარჯიშე"
@@ -96,6 +103,8 @@ export function Practice() {
         </div>}
       </PageIntro>
 
+      {grade === 1 && <p><Link className="btn btn-ghost" to="/student/diagnostic/grade-1">პირველი კლასის საწყისი შეფასება →</Link></p>}
+      {grade === 2 && <p><Link className="btn btn-ghost" to="/student/diagnostic/grade-2">მეორე კლასის საწყისი შეფასება →</Link></p>}
       {preview && <p className="guest-preview-note">სტუმრის რეჟიმი: დაათვალიერე სავარჯიშოები. პასუხებისთვის საჭიროა აკადემიის ანგარიში.</p>}
       {!preview && <section className="assignments-panel" aria-labelledby="assigned-heading">
         <div className="section-label" style={{ marginTop: 0 }}>
@@ -106,7 +115,7 @@ export function Practice() {
         {open.length === 0 ? (
           <div className="empty-state">
             <span aria-hidden="true">✅</span>
-            <p>ამ კლასის ყველა დავალება დასრულებულია. შეგიძლია თავისუფლად ივარჯიშო.</p>
+            <p>{assignmentsForGrade.length === 0 ? 'ამ კლასისთვის დავალება არ არის.' : 'ამ კლასის ყველა დავალება დასრულებულია. შეგიძლია თავისუფლად ივარჯიშო.'}</p>
           </div>
         ) : (
           <ul className="assignment-list">
@@ -156,8 +165,21 @@ export function Practice() {
               type="button"
               role="tab"
               aria-selected={grade === item.grade}
+              tabIndex={grade === item.grade ? 0 : -1}
+              data-grade={item.grade}
               className={`grade-tab ${grade === item.grade ? 'is-active' : ''}`}
-              onClick={() => setGrade(item.grade)}
+              onClick={() => { setGrade(item.grade); onGradeChange?.(item.grade); }}
+              onKeyDown={(event) => {
+                const index = gradeRows.findIndex(row => row.grade === item.grade);
+                const nextIndex = event.key === 'ArrowRight' ? (index + 1) % gradeRows.length
+                  : event.key === 'ArrowLeft' ? (index - 1 + gradeRows.length) % gradeRows.length
+                  : event.key === 'Home' ? 0 : event.key === 'End' ? gradeRows.length - 1 : -1;
+                if (nextIndex < 0) return;
+                event.preventDefault();
+                const nextGrade = gradeRows[nextIndex].grade;
+                event.currentTarget.parentElement?.querySelector<HTMLButtonElement>(`[data-grade="${nextGrade}"]`)?.focus();
+                setGrade(nextGrade); onGradeChange?.(nextGrade);
+              }}
             >
               <span className="grade-tab-roman">{item.roman}</span>
               <span className="grade-tab-label">კლასი</span>
@@ -165,13 +187,24 @@ export function Practice() {
           ))}
         </div>
 
-        <CurriculumAccordion
-          topics={curriculum.topics}
+        <div className="catalog-tools">
+          <label className="catalog-search" htmlFor="catalog-search-input">
+            <span>თემის ან ქვეთემის ძიება</span>
+            <input id="catalog-search-input" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="მოძებნე თემა" />
+          </label>
+          <div className="catalog-filters" role="group" aria-label="ქვეთემების გაფილტვრა">
+            {filters.map(item => <button type="button" key={item.value} className="catalog-filter" aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}>{item.label}</button>)}
+          </div>
+          <p className="catalog-results" role="status">{visibleTopics.length} თემა · {matchingSubtopics} ქვეთემა</p>
+        </div>
+        {visibleTopics.length === 0 ? <div className="catalog-empty"><p>ამ ძიებით თემა ვერ მოიძებნა. სცადე სხვა სიტყვა ან ფილტრი.</p><button type="button" className="btn btn-ghost" onClick={() => { setQuery(''); setFilter('all'); }}>ფილტრების გასუფთავება</button></div> : <CurriculumAccordion
+          topics={visibleTopics}
+          topicNumbers={topicNumbers}
           openTopicId={openTopicId}
           onToggleTopic={(topicId) =>
             setOpenTopicId((current) => (current === topicId ? null : topicId))
           }
-          renderSubtopic={({ topic, subtopicId, title, summary }) => {
+          renderSubtopic={({ topic, subtopicId, title, summary, placeholderQuestion }) => {
             const ref = { grade, topicId: topic.id, subtopicId };
             const assignment = assignmentsForGrade.find(
               (item) =>
@@ -183,13 +216,14 @@ export function Practice() {
                 subtopic={{ id: subtopicId, title, summary }}
                 progress={progressFor(ref)}
                 assignment={assignment}
+                questionPlaceholder={placeholderQuestion}
                 questionCount={templateCountFor(ref)}
                 playable={isPlayable(ref)}
                 onStart={() => startPractice(ref, assignment ?? null)}
               />
             );
           }}
-        />
+        />}
       </section>
 
       {!preview && <ScoringRules />}

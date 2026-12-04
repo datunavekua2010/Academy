@@ -80,9 +80,9 @@ export const G5_U11_TEMPLATES: QuestionTemplate[] = [
       a: { kind: 'int', min: 1, max: 99 },
       sa: { kind: 'choice', values: (v) => [String(v.a)] },
     },
-    answer: (v) => `0,${v.sa}`,
+    answer: (v) => dec(Number(v.a) * 100),
     format: { kind: 'text' },
-    options: (v) => fourOptions(`0,${v.sa}`, [`${v.sa},0`, `0,0${v.sa}`, `${v.sa}0`, `0,${Number(v.sa) + 1}`]),
+    options: (v) => fourOptions(dec(Number(v.a) * 100), [dec(Number(v.a) * 10), dec(Number(v.a) * 1000), dec(Number(v.a) * 100 + 100), dec(Number(v.a) * 100 + 200)]),
     explain: ({ vars, answer }) => `მეათედი — ეს ერთი ციფრია მძიმის შემდეგ: ${vars.a}/10 = ${answer}.`,
   }),
   bank({
@@ -99,7 +99,7 @@ export const G5_U11_TEMPLATES: QuestionTemplate[] = [
     format: { kind: 'text' },
     options: (v) => {
       const right = dec(Number(v.a) * 10);
-      return fourOptions(right, [`0,${v.sa}`, `${v.sa},0`, `0,O${v.sa}`, dec(Number(v.a) * 100)]);
+      return fourOptions(right, [`0,${v.sa}`, `${v.sa},0`, dec(Number(v.a)), dec(Number(v.a) * 100)]);
     },
     explain: ({ vars, answer }) => `მეასედი — ორი ციფრი მძიმის შემდეგ: ${vars.a}/100 = ${answer}.`,
   }),
@@ -428,7 +428,7 @@ export const G5_U11_TEMPLATES: QuestionTemplate[] = [
       ]);
     },
     explain: ({ vars, answer }) =>
-      `${vars.a} × ${vars.b}: ორივეს მძიმის შემდეგ თითო ციფრია, ამიტომ შედეგში ორი ციფრია: ${answer}.`,
+      `${vars.a} × ${vars.b} = ${answer}. თანრიგები გაითვალისწინე და პასუხი შეფასებით შეამოწმე.`,
   }),
 
   // ───────────── U11.7 — გაყოფა ─────────────
@@ -479,7 +479,7 @@ export const G5_U11_TEMPLATES: QuestionTemplate[] = [
       ]);
     },
     explain: ({ vars, answer }) =>
-      `გამყოფში მძიმეს ვასწორებთ: ${vars.a} ÷ ${vars.b} = ${answer}.`,
+      `გამყოფისა და გასაყოფის ერთსა და იმავე ათის ხარისხზე გამრავლებით განაყოფი არ იცვლება: ${vars.a} ÷ ${vars.b} = ${answer}.`,
   }),
 
   // ───────────── U11.8 — ამოცანები ─────────────

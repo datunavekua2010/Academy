@@ -3,7 +3,7 @@ import { defineTemplate, QuestionTemplate } from './types';
 /**
  * Grade 2 — Unit 04: ორნიშნა რიცხვების შეკრება (Two-Digit Addition)
  *
- * Covers 10 subtopics:
+ * Covers 13 subtopics (U04.11–.13 added by owner approval):
  *   U04.1 — ათეულების შეკრება (Q01–Q06)
  *   U04.2 — ორნიშნა რიცხვების შეკრება გადაჯგუფების გარეშე (Q07–Q12)
  *   U04.3 — ორნიშნა რიცხვების შეკრება გადაჯგუფებით (Q13–Q18)
@@ -27,6 +27,9 @@ export const G2_U04_SUBTOPICS = [
   'u04-comparing-examples',
   'u04-adding-three-numbers',
   'u04-missing-digits',
+  'u04-multi-digit-review',
+  'u04-filling-table',
+  'u04-three-digit-addition',
 ] as const;
 
 export type G2U04SubtopicId = (typeof G2_U04_SUBTOPICS)[number];
@@ -1582,3 +1585,50 @@ export const G2_U04_TEMPLATES: QuestionTemplate[] = [
     },
   }),
 ];
+
+// Owner-approved additions: reuse the established U04 patterns for mixed review.
+G2_U04_TEMPLATES.push(...['49','50','51','53','55','56'].map(n => {
+  const original=G2_U04_TEMPLATES.find(t => t.id === `g2-u04-${n}`)!;
+  return {...original,id:`g2-u04-review-${n}`,subtopicId:'u04-multi-digit-review'};
+}));
+
+// Each bank question contains the full table, including the blank cell.
+for (const [id,level] of [['a',1],['b',2],['c',3]] as const) G2_U04_TEMPLATES.push(defineTemplate({
+  ...addr({id:`g2-u04-table-${id}`,subtopicId:'u04-filling-table',difficulty:level}),
+  prompt:'შეავსე ცხრილის ცარიელი უჯრა:\n\n| შესაკრები | შესაკრები | ჯამი |\n| :---: | :---: | :---: |\n| {a} | {b} | ❓ |\n| {c} | {d} | {other} |',
+  variables:{a:{kind:'int',min:10,max:40},b:{kind:'int',min:1,max:40},c:{kind:'int',min:10,max:40},d:{kind:'int',min:1,max:40},other:{kind:'choice',values:v=>[Number(v.c)+Number(v.d)]}},
+  answer:v=>Number(v.a)+Number(v.b),format:{kind:'integer',min:0},
+  distractors:({answer})=>nearMisses(Number(answer)),explanation:({vars,answer})=>`${vars.a} + ${vars.b} = ${answer}.`,
+}));
+
+// Three-digit examples stay below 1000 and build on place-value grouping.
+G2_U04_TEMPLATES.push(defineTemplate({
+ ...addr({id:'g2-u04-three-no-carry',subtopicId:'u04-three-digit-addition',difficulty:1}),
+ prompt:'შეკრიბე სამნიშნა რიცხვები: {a} + {b} = ?',
+ variables:{a:{kind:'int',min:111,max:444},b:{kind:'int',min:111,max:444}},
+ constraints:[{test:v=>{const a=Number(v.a),b=Number(v.b);return a%10+b%10<10 && Math.floor(a/10)%10+Math.floor(b/10)%10<10 && a+b<1000;},note:'გადაჯგუფების გარეშე'}],
+ answer:v=>Number(v.a)+Number(v.b),format:{kind:'integer',min:0,entry:true},explanation:({vars,answer})=>`${vars.a} + ${vars.b} = ${answer}. შეკრიბე ერთეულები, ათეულები და ასეულები.`,
+}));
+G2_U04_TEMPLATES.push(defineTemplate({
+ ...addr({id:'g2-u04-three-carry',subtopicId:'u04-three-digit-addition',difficulty:2}),
+ prompt:'გამოთვალე გადაჯგუფებით: {a} + {b} = ?',
+ variables:{a:{kind:'int',min:115,max:448},b:{kind:'int',min:115,max:448}},
+ constraints:[{test:v=>{const a=Number(v.a),b=Number(v.b);return a%10+b%10>=10 && a+b<1000;},note:'ერთეულების გადაჯგუფება'}],
+ answer:v=>Number(v.a)+Number(v.b),format:{kind:'integer',min:0,entry:true},explanation:({vars,answer})=>`${vars.a} + ${vars.b} = ${answer}. ათი ერთეული ერთ ათეულად გადააჯგუფე.`,
+}));
+G2_U04_TEMPLATES.push(defineTemplate({
+ ...addr({id:'g2-u04-three-hundreds',subtopicId:'u04-three-digit-addition',difficulty:3}),
+ prompt:'გამოთვალე: {a} + {b} = ?',
+ variables:{ha:{kind:'int',min:1,max:7},hb:{kind:'int',min:1,max:v=>9-Number(v.ha)},a:{kind:'choice',values:v=>[Number(v.ha)*100]},b:{kind:'choice',values:v=>[Number(v.hb)*100]}},
+ answer:v=>Number(v.a)+Number(v.b),format:{kind:'integer',min:0},distractors:({answer})=>nearMisses(Number(answer),3,0,100),explanation:({vars,answer})=>`${vars.a} + ${vars.b} = ${answer}. შეკრიბე ასეულების რაოდენობა.`,
+}));
+
+// A tap-or-drag table interaction for practice as well as the lesson player.
+G2_U04_TEMPLATES.push(defineTemplate({
+ ...addr({id:'g2-u04-table-interactive',subtopicId:'u04-filling-table',difficulty:2}),
+ prompt:'შეავსე ცხრილის ცარიელი უჯრა. შეკრიბე {a} და {b}.',
+ variables:{a:{kind:'int',min:10,max:45},b:{kind:'int',min:1,max:40},order:{kind:'int',min:0,max:3}},
+ answer:v=>Number(v.a)+Number(v.b),
+ interaction:v=>{const a=Number(v.a),b=Number(v.b),sum=a+b;const cards=[sum,sum+1,sum-1,sum+10].map(String),i=Number(v.order);return {kind:'table-cell',rows:[['შესაკრები','შესაკრები','ჯამი'],[String(a),String(b),'❓']],cards:[...cards.slice(i),...cards.slice(0,i)]};},
+ explanation:({vars,answer})=>`${vars.a} + ${vars.b} = ${answer}.`,
+}));

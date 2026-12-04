@@ -7,8 +7,9 @@ export function refillAvoid(state: SessionState): Set<string> {
   for (const question of Object.values(state.questions)) avoid.add(shownKey(question));
   for (const answer of state.answers) {
     if (!answer.prompt) { avoid.add(answer.questionId); continue; }
+    avoid.add(shownKey({ prompt: answer.prompt, visual: answer.visual, orderItems: answer.orderItems }));
     const question = state.questions[answer.questionId];
-    avoid.add(shownKey({ prompt: answer.prompt, visual: answer.visual, orderItems: answer.orderItems ?? question?.orderItems }));
+    avoid.add(answer.shown ?? (question ? shownKey(question) : shownKey({ prompt: answer.prompt, visual: answer.visual, orderItems: answer.orderItems })));
   }
   return avoid;
 }

@@ -124,6 +124,15 @@ export interface AnswerFormat {
    * choice — see the note on `time`.
    */
   entry?: boolean;
+  /** Exact monomial-expression entry instead of a numeric field. */
+  symbolic?: boolean;
+  /** Require normalized scientific notation in a typed answer. */
+  scientific?: boolean;
+  /** Exact polynomial entry; factored additionally requires a product form. */
+  polynomial?: boolean;
+  factored?: boolean;
+  inequality?: boolean;
+  ratio?: boolean;
   /**
    * The answer is a clock time, written `HH:MM`, and the student types it.
    *
@@ -171,6 +180,14 @@ export interface QuestionTemplate {
   /** Optional: units are shown in the accordion, templates may ignore them. */
   unitId?: string;
   subtopicId: string;
+  /** Optional structured metadata for authored interactive banks. */
+  unit?: string;
+  subtopic?: string;
+  questionType?: number;
+  interactionType?: string;
+  validationRule?: string;
+  parameters?: Record<string, VariableSpec>;
+  correctAnswer?: (vars: Vars) => number | string;
 
   /** Georgian question wording with {placeholders}, e.g. "{a} + {b} = ?" */
   prompt: string;
@@ -219,7 +236,19 @@ export interface QuestionTemplate {
     source: string;
     /** 'asc' = smallest first, 'desc' = largest first. */
     direction: 'asc' | 'desc';
+    /** Numeric values for exact ordering of fractions, radicals and ties. */
+    value?: (item: string) => number;
   };
+
+  /** Additional valid typed numeric responses. */
+  acceptedAnswers?: (vars: Vars) => string[];
+  answerDisplay?: (vars: Vars) => string;
+  symbolicNonzero?: string[];
+  symbolicPositiveOnly?: boolean;
+  inequalityVariable?: string;
+  intervalOnly?: boolean;
+  ratioSimplified?: boolean;
+  numericFraction?: boolean;
 
   /**
    * Asks the student to mark **every** option that fits, not one of them.

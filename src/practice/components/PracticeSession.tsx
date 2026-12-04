@@ -7,12 +7,14 @@ import { MAX_SCORE } from '../scoring';
 import type { Submission } from '../session';
 import { bandForLevel, levelForScore, usesLevelBands } from '../levels';
 import { ScoreMeter } from './ScoreMeter';
+import { learningStage } from '../../ui/learningStage';
 import { Encouragement } from './Encouragement';
 import { PictureView, pictureTargets } from '../pictures/PictureView';
 import type { PickProps } from '../pictures/PictureView';
 import { describedPictures, pictorialize } from '../pictures/parse';
 import type { Picture, Segment } from '../pictures/types';
 import { InteractionView } from '../interactions/InteractionView';
+import { AxiHelp } from '../../adaptive/AxiHelp';
 
 const LETTERS = ['ა', 'ბ', 'გ', 'დ', 'ე', 'ვ'];
 
@@ -96,13 +98,14 @@ const visualClass = (visual: string): string => {
  * practice both land here — there is no second activity component.
  */
 export function PracticeSession({ onExit }: { onExit: () => void }) {
-  const { session, answer, next, stop, activeAssignment, preview } = usePractice();
+  const { session, answer, next, stop, activeAssignment, preview, saveDiagnosticFinding, practiseDiagnosticSkill, diagnosticStorage, saveGrade1Finding } = usePractice();
   const [choice, setChoice] = useState<string | null>(null);
   const [typed, setTyped] = useState('');
   /** Positions (1-based) the student has tapped so far, in order. */
   const [sequence, setSequence] = useState<number[]>([]);
   const [feedback, setFeedback] = useState<Submission | null>(null);
   const [confirmStop, setConfirmStop] = useState(false);
+  const [hintUsed, setHintUsed] = useState(false);
   const [previewIndex, setPreviewIndex] = useState(1);
   const feedbackRef = useRef<HTMLDivElement>(null);
 
@@ -115,6 +118,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
     setSequence([]);
     setFeedback(null);
     setConfirmStop(false);
+    setHintUsed(false);
   }, [session?.id, currentId]);
 
   if (!session) return null;
@@ -132,7 +136,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
   // renders it. Only a genuinely missing topic/subtopic/question is an error.
   if (!topic || !subtopic || (!question && !finished && !session.exhausted)) {
     return (
-      <div className="practice-stage">
+      <div className="practice-stage" data-learning-stage={learningStage(session.ref.grade)} data-grade-band={session.ref.grade <= 3 ? 'young' : 'older'}>
         <p className="demo-note">სესია ვერ ჩაიტვირთა. სცადე თავიდან.</p>
         <button type="button" className="btn btn-primary" onClick={onExit}>
           დაბრუნება
@@ -146,15 +150,16 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
   const complete = finished;
   // The subtopic ran out of questions before the score was complete.
   const exhausted = !complete && Boolean(session.exhausted);
+  const diagnosticDone = Boolean(session.diagnosticDone);
   // The level the *current* score has earned. It moves down as well as up, so a
   // student who slips back gets the easier questions again rather than being
   // stuck with material they have just failed.
   const level = usesLevelBands(session.ref.grade) ? levelForScore(session.score) : 1;
-  const attemptMode = activeAssignment ? 'საშინაო დავალება' : 'ვარჯიში';
+  const attemptMode = activeAssignment ? 'საშინაო დავალება' : session.diagnostic ? 'მოკლე შემოწმება' : 'ვარჯიში';
 
   const submit = (value: string) => {
     if (preview || answered || value.trim() === '') return;
-    const submission = answer(value);
+    const submission = answer(value, hintUsed);
     if (!submission) return;
     setChoice(value);
     setFeedback(submission);
@@ -164,7 +169,12 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
   };
 
   const choose = (option: string) => submit(option);
-  const entryMode = question?.answerMode === 'number';
+  const symbolicMode = question?.answerMode === 'symbolic';
+  const inequalityMode = question?.answerMode === 'inequality';
+  const ratioMode = question?.answerMode === 'ratio';
+  const polynomialMode = question?.answerMode === 'polynomial' || question?.answerMode === 'factored';
+  const scientificMode = question?.answerMode === 'scientific';
+  const entryMode = question?.answerMode === 'number' || symbolicMode || scientificMode || polynomialMode || inequalityMode || ratioMode;
   const timeMode = question?.answerMode === 'time';
   const orderMode = question?.answerMode === 'order';
   const multiMode = question?.answerMode === 'multi';
@@ -267,7 +277,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
     );
 
   return (
-    <div className="practice-stage">
+    <div className="practice-stage" data-learning-stage={learningStage(session.ref.grade)} data-grade-band={session.ref.grade <= 3 ? 'young' : 'older'}>
       <div className="session-top">
         <button type="button" className="back-link as-button" onClick={onExit}>
           <span aria-hidden="true">←</span> სესიიდან გასვლა
@@ -282,7 +292,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
           <span className="session-path">
             {topic.emoji} {topic.title} <span aria-hidden="true">/</span> {subtopic.title}
           </span>
-          <h1 className="session-title">
+          <h1 className="session-title" tabIndex={-1}>
             {activeAssignment ? 'საშინაო დავალება' : subtopic.title}
           </h1>
           {!preview && <p className="session-meta">
@@ -300,7 +310,9 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
         {!preview && <ScoreMeter score={session.score} label="სესიის ქულა" />}
       </div>
 
-      {exhausted ? (
+      {diagnosticDone ? (
+        <div className="session-complete" role="status"><h2>მოკლე შემოწმება დასრულდა</h2><p>{session.correct} სწორი და {session.incorrect} არასწორი პასუხი. ეს პასუხები შემდგომი რჩევისთვის გამოიყენება; ერთი შემოწმება ცოდნის საბოლოო შეფასება არ არის.</p><button type="button" className="btn btn-primary" onClick={onExit}>გაგრძელება</button></div>
+      ) : exhausted ? (
         <div className="session-complete" role="status">
           <div className="complete-badge" aria-hidden="true">
             ✅
@@ -325,8 +337,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
           <h2>{MAX_SCORE} ქულა! სესია დასრულებულია.</h2>
           {feedback && <Encouragement correct={feedback.result.correct} />}
           <p>
-            {session.correct} სწორი და {session.incorrect} არასწორი პასუხი. შედეგი შენს
-            პროგრესში შენახულია.
+            {session.correct} სწორი და {session.incorrect} არასწორი პასუხი. შედეგი შენს პროგრესში შენახულია.
           </p>
           <div className="page-actions">
             <button type="button" className="btn btn-primary" onClick={onExit}>
@@ -341,6 +352,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
             <span className="question-bank-hint">ავტომატურად გენერირებული</span>
           </div>
           {preview && <p className="guest-preview-note">შეგიძლია დაათვალიერო კითხვა. პასუხისთვის საჭიროა აკადემიის ანგარიში.</p>}
+          {!preview && <AxiHelp key={`help:${question.id}`} question={question} sessionId={session.id} originalChoice={session.answers.find(item=>item.questionId===question.id)?.choice} subtopic={subtopic} answered={answered} correct={feedback?.result.correct ?? session.answers.find(item=>item.questionId===question.id)?.correct} repeatedMistakes={session.answers.slice(-3).filter(item=>!item.correct).length >= 2} onHint={()=>setHintUsed(true)} diagnosticStorage={diagnosticStorage} onSaveGrade1={saveGrade1Finding} onSaveDiagnostic={saveDiagnosticFinding} onPractiseDiagnostic={practiseDiagnosticSkill} />}
           <PreviewAnswerGuard preview={preview} key={question.id}>
           {(question.pictures ?? []).map((picture, index) => (
             <PictureView key={`t${index}`} picture={picture} />
@@ -417,7 +429,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
               </button>
               {answered && (
                 <p className={`answer-entry-result ${feedback?.result.correct ? 'is-correct' : 'is-wrong'}`}>
-                  სწორი თანმიმდევრობაა: <strong>{question.answer.split(',').join(' → ')}</strong>
+                  სწორი თანმიმდევრობაა: <strong>{question.answer.split(',').map(part => question.orderItems?.[Number(part.trim()) - 1] ?? part).join(' → ')}</strong>
                 </p>
               )}
             </div>
@@ -443,8 +455,8 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
                   // `numeric` hides it on most phones and the child could not
                   // type the answer at all. Times get the full keyboard and a
                   // hint that says which shape to write.
-                  inputMode={timeMode ? 'text' : 'numeric'}
-                  pattern={timeMode ? '[0-9]{1,2}:[0-9]{2}' : '[0-9]*'}
+                  inputMode={timeMode || session.ref.grade === 8 ? 'text' : 'numeric'}
+                  pattern={timeMode ? '[0-9]{1,2}:[0-9]{2}' : undefined}
                   placeholder={timeMode ? 'სთ:წთ' : undefined}
                   autoComplete="off"
                   value={typed}
@@ -458,11 +470,11 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
                 </button>
               </div>
               <p id="answer-entry-hint" className="answer-entry-hint">
-                {preview ? '' : answered ? '' : timeMode ? 'ჩაწერე დრო ასე: 07:30.' : 'შეიყვანე რიცხვი კლავიატურით.'}
+                {preview ? '' : answered ? '' : timeMode ? 'ჩაწერე დრო ასე: 07:30.' : inequalityMode ? (question?.intervalOnly ? 'ჩაწერე ინტერვალის სახით, მაგალითად [4,inf). უსასრულობისთვის გამოიყენე inf ან ∞.' : `ჩაწერე, მაგალითად ${question?.inequalityVariable ?? 'x'}>=4 ან 2<${question?.inequalityVariable ?? 'x'}<=7; გამოიყენე <, >, <= ან >=.`) : ratioMode ? (question?.ratioSimplified ? 'ჩაწერე გამარტივებული შეფარდება, მაგალითად 2:3.' : 'ჩაწერე შეფარდება, მაგალითად 2:3.') : polynomialMode ? (question?.answerMode === 'factored' ? 'ჩაწერე ნამრავლის სახით, მაგალითად (x+2)(x+3); გამოიყენე ^ ხარისხისთვის.' : 'გამოიყენე ფრჩხილები, +, −, * და ^; მაგალითად 2x^2+3x+1.') : scientificMode ? 'ჩაწერე, მაგალითად, 4.5*10^5 ან 4.5e5; პირველი მამრავლის მოდული უნდა იყოს არანაკლებ 1-ისა და 10-ზე ნაკლები.' : symbolicMode ? (question?.unit === 'U16' ? 'შეიყვანე წილადი ან ტოლფასი ათწილადი, მაგალითად 1/2 ან 0.5.' : question?.unit === 'U15' ? 'გამოიყენე π ან pi, მაგალითად 14π ან 14*pi.' : 'გამოიყენე ^ ხარისხისთვის, * გამრავლებისთვის და / გაყოფისთვის; მაგალითად x^3 ან 1/x^2.') : question?.numericFraction ? 'შეიყვანე რიცხვი ან წილადი, მაგალითად 3/2.' : 'შეიყვანე რიცხვი კლავიატურით.'}
               </p>
               {answered && (
                 <p className={`answer-entry-result ${feedback?.result.correct ? 'is-correct' : 'is-wrong'}`}>
-                  სწორი პასუხია: <strong>{question.answer}</strong>
+                  სწორი პასუხია: <strong>{question.answerDisplay ?? question.answer}</strong>
                 </p>
               )}
             </form>
@@ -570,7 +582,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
               <div className={`answer-feedback ${feedback.result.correct ? 'is-correct' : 'is-wrong'}`}>
                 <div className="feedback-top">
                   <strong>
-                    {feedback.result.correct ? 'სწორია!' : 'არასწორია.'}{' '}
+                    {feedback.result.correct ? 'სწორია!' : 'ჯერ არ გამოვიდა.'}{' '}
                     <span className="delta">{signed(feedback.result.delta)} ქულა</span>
                   </strong>
                   <span className="feedback-score">

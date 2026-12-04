@@ -1,79 +1,103 @@
+import { useRef, useState, type CSSProperties, type ReactNode, type TouchEvent } from 'react';
 import { usePractice } from '../practice/PracticeProvider';
-import { getSubtopic, getTopic } from '../practice/curriculum';
-import { dueLabel, formatDateTime } from '../practice/format';
-import { assignmentStatus, needsWork } from '../practice/store';
-import { StreakCard } from '../streaks/StreakCard';
 import { useStudentSession } from './session';
-import { Link } from '../router';
-import axiArt from '../assets/raccoon-mascot.png';
+import { LearningPath } from '../learning-path/LearningPath';
+import { AdaptivePath } from '../adaptive/AdaptivePath';
+import { AxiNav } from './AxiNav';
+import { Profile } from './pages/Profile';
+import { Progress } from './pages/Progress';
+import { findNavItem } from './navItems';
+
+type DashboardView = 'navigation' | 'path' | 'progress' | 'profile';
+const VIEWS: { key: DashboardView; label: string; destination: string }[] = [
+  { key: 'navigation', label: 'ნავიგაცია', destination: 'ნავიგაციაზე გადასვლა' },
+  { key: 'path', label: 'სასწავლო გზა', destination: 'სასწავლო გზაზე გადასვლა' },
+  { key: 'progress', label: 'ჩემი პროგრესი', destination: 'პროგრესზე გადასვლა' },
+  { key: 'profile', label: 'ჩემი პროფილი', destination: 'პროფილზე გადასვლა' },
+];
+
+function ViewIcon({ view }: { view: DashboardView }) {
+  if (view === 'navigation') return <span aria-hidden="true">✦</span>;
+  if (view === 'path') return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 6h7a4 4 0 0 1 0 8h-2a4 4 0 0 0 0 8h7"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="22" r="2"/></svg>;
+  return <>{findNavItem(view)?.icon}</>;
+}
 
 export function Dashboard() {
   const { student, mode } = useStudentSession();
-  const { assignments, attempts, session, progressForAssignment, overall, grade } = usePractice();
-  const nextUp = assignments
-    .map((assignment) => ({ assignment, status: assignmentStatus(progressForAssignment(assignment)) }))
-    .filter((item) => item.status !== 'completed')
-    .sort((a, b) => new Date(a.assignment.dueAt).getTime() - new Date(b.assignment.dueAt).getTime())[0];
-  const active = session && !session.completed && !session.exhausted ? session : null;
-  const nextRef = active?.ref ?? nextUp?.assignment.ref;
-  const nextTopic = nextRef ? getTopic(nextRef.grade, nextRef.topicId) : null;
-  const nextSubtopic = nextRef ? getSubtopic(nextRef.grade, nextRef.topicId, nextRef.subtopicId) : null;
-  const recent = [...attempts].reverse().slice(0, 3);
-  const review = needsWork(attempts)[0];
-  const reviewTitle = review ? getSubtopic(review.ref.grade, review.ref.topicId, review.ref.subtopicId)?.title : null;
+  const { grade } = usePractice();
+  const [view, setView] = useState<DashboardView>('navigation');
+  const [visited, setVisited] = useState<DashboardView[]>(['navigation', 'path']);
+  const [direction, setDirection] = useState(1);
+  const panels = useRef<Partial<Record<DashboardView, HTMLDivElement | null>>>({});
+  const switcherRef = useRef<HTMLElement>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const index = VIEWS.findIndex((item) => item.key === view);
+  const previous = VIEWS[Math.max(0, index - 1)];
+  const next = VIEWS[Math.min(VIEWS.length - 1, index + 1)];
 
-  return (
-    <div className="student-container student-dashboard">
-      <header className="dash-welcome">
-        <div><p className="dash-overline"><span /> შენი სასწავლო სივრცე</p><h1>გამარჯობა, {student?.firstName ?? 'მოსწავლე'}! <span aria-hidden="true">✦</span></h1><p>მოდი, დღესაც ერთად აღმოვაჩინოთ რაღაც ახალი.</p></div>
-        <div className="dash-welcome-grade"><span>შენი კლასი</span><strong>{student?.grade || 'არ არის მითითებული'}</strong></div>
-      </header>
+  const show = (target: DashboardView) => {
+    if (target === view) return;
+    const leaving = panels.current[view];
+    // A swipe can hide the currently focused control; keep focus out of the inactive view.
+    if (leaving?.contains(document.activeElement)) switcherRef.current?.focus({ preventScroll: true });
+    setDirection(VIEWS.findIndex((item) => item.key === target) > index ? 1 : -1);
+    setVisited((current) => current.includes(target) ? current : [...current, target]);
+    setView(target);
+    // Switching from the bottom of a long page should reveal the new page's start.
+    const top = switcherRef.current?.getBoundingClientRect().top;
+    if (top !== undefined && top < 0) window.scrollTo({ top: Math.max(0, window.scrollY + top - 12), behavior: 'auto' });
+  };
+  const onTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    const target = event.target as Element;
+    if (event.touches.length !== 1 || target.closest('button, a, input, select, textarea, [role="slider"]')) {
+      touchStart.current = null;
+      return;
+    }
+    touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+  };
+  const onTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || event.changedTouches.length !== 1) return;
+    const dx = event.changedTouches[0].clientX - start.x;
+    const dy = event.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) < 65 || Math.abs(dx) <= Math.abs(dy) * 1.5) return;
+    show(dx < 0 ? next.key : previous.key);
+  };
+  const panel = (key: DashboardView, children: ReactNode) => <div
+    id={`dashboard-view-${key}`}
+    ref={(node) => { panels.current[key] = node; }}
+    className={`dash-view ${view === key ? 'is-current' : ''}`}
+    style={{ '--dash-slide-from': `${direction * 36}px` } as CSSProperties}
+    aria-hidden={view !== key}
+    inert={view !== key}
+  >{children}</div>;
 
-      <div className="dash-columns">
-        <div className="dash-main-column">
-          <section className="dash-hero" aria-labelledby="dash-next-title">
-            <div className="dash-hero-copy">
-              <p className="dash-hero-kicker"><span aria-hidden="true">✦</span> შენი შემდეგი ნაბიჯი</p>
-              <h2 id="dash-next-title">{active ? 'გააგრძელე ვარჯიში' : nextUp ? 'დავალება გელოდება' : 'მზად ხარ სწავლისთვის?'}</h2>
-              <p>{nextSubtopic ? <><strong>{nextSubtopic.title}</strong>{nextTopic ? ` · ${nextTopic.title}` : ''}{!active && nextUp ? ` · ვადა: ${dueLabel(nextUp.assignment)}` : ''}</> : 'აირჩიე გაკვეთილი ან თემა და დაიწყე შენი სასწავლო თავგადასავალი.'}</p>
-              <Link to={active ? '/student/practice' : nextUp ? `/student/homework/grade/${nextUp.assignment.ref.grade}` : '/student/lessons'} className="dash-primary-link">{active ? 'გაგრძელება' : nextUp ? 'დავალებაზე გადასვლა' : 'გაკვეთილების ნახვა'} <span aria-hidden="true">↗</span></Link>
-            </div>
-            <div className="dash-hero-art" aria-hidden="true"><span className="dash-art-star star-one">✦</span><span className="dash-art-star star-two">✳</span><img src={axiArt} alt="" /></div>
-          </section>
+  return <div className="student-container student-dashboard" onTouchStart={onTouchStart} onTouchMove={(event) => { if (event.touches.length !== 1) touchStart.current = null; }} onTouchEnd={onTouchEnd} onTouchCancel={() => { touchStart.current = null; }}>
+    <header className="dash-welcome">
+      <div><p className="dash-overline"><span /> შენი სასწავლო სივრცე</p><h1>გამარჯობა, {student?.firstName ?? 'მოსწავლე'}! <span aria-hidden="true">✦</span></h1><p>მოდი, დღესაც ერთად აღმოვაჩინოთ რაღაც ახალი.</p></div>
+      <div className="dash-welcome-grade"><span>შენი კლასი</span><strong>{student?.grade || 'არ არის მითითებული'}</strong></div>
+    </header>
 
-          <div className="dash-section-head"><div><p className="dash-overline">ნაბიჯ-ნაბიჯ</p><h2>შენი სწავლის გზა</h2></div><Link to="/student/progress">ყველა შედეგი <span aria-hidden="true">→</span></Link></div>
-          <div className="dash-learning-grid">
-            <section className="dash-card dash-progress-card" aria-labelledby="dash-progress-title">
-              <div className="dash-card-top"><span className="dash-card-icon green" aria-hidden="true">↗</span><span className="dash-card-label">პროგრესი</span></div>
-              <h3 id="dash-progress-title">საშინაო დავალებები</h3>
-              <p>სასწავლო კლასი: {grade}</p>
-              {overall.assigned > 0 ? <><p>{overall.completed} / {overall.assigned} დასრულებული</p><div className="dash-progress-row"><span>შესრულებულია</span><strong>{overall.percent}%</strong></div><div className="dash-progress-track" role="progressbar" aria-label="დავალებების შესრულება" aria-valuemin={0} aria-valuemax={100} aria-valuenow={overall.percent}><span style={{ width: `${overall.percent}%` }} /></div></> : <p>მინიჭებული დავალებები ჯერ არ არის.</p>}
-              <Link to="/student/homework" className="dash-card-link">დავალებების ნახვა <span aria-hidden="true">→</span></Link>
-            </section>
-            <section className="dash-card dash-review-card" aria-labelledby="dash-review-title">
-              <div className="dash-card-top"><span className="dash-card-icon blue" aria-hidden="true">✎</span><span className="dash-card-label">ივარჯიშე</span></div>
-              <h3 id="dash-review-title">{reviewTitle ?? 'შეარჩიე თემა'}</h3>
-              <p>{review ? `ბოლო სესიების მიხედვით, შეგიძლია გაიმეორო ეს თემა (${review.ref.grade} კლასი).` : 'აირჩიე სასურველი თემა და ივარჯიშე შენი ტემპით.'}</p>
-              <Link to="/student/practice" className="dash-card-link">სავარჯიშოებზე გადასვლა <span aria-hidden="true">→</span></Link>
-            </section>
-          </div>
-
-          <section className="dash-card dash-activity" aria-labelledby="dash-activity-title">
-            <div className="dash-card-header"><div><p className="dash-overline">შენი ნაბიჯები</p><h2 id="dash-activity-title">ბოლო აქტივობა</h2></div><Link to="/student/progress">ყველას ნახვა →</Link></div>
-            {recent.length ? <ul className="dash-activity-list">{recent.map((attempt) => {
-              const topic = getTopic(attempt.ref.grade, attempt.ref.topicId);
-              const subtopic = getSubtopic(attempt.ref.grade, attempt.ref.topicId, attempt.ref.subtopicId);
-              return <li key={attempt.id}><span className="dash-activity-icon" aria-hidden="true">✎</span><span className="dash-activity-info"><strong>{subtopic?.title ?? 'ვარჯიში'}</strong><small>{topic?.title ?? ''} · {formatDateTime(attempt.finishedAt)}</small></span><span className="dash-activity-score">{attempt.score}/100</span></li>;
-            })}</ul> : <p className="dash-empty">შენი დასრულებული სესიები აქ გამოჩნდება.</p>}
-          </section>
-        </div>
-        <aside className="dash-side-column" aria-label="სასწავლო მიმოხილვა">
-          <section className="dash-card dash-profile-card"><p className="dash-overline">შენი პროფილი</p><div className="dash-profile-avatar" aria-hidden="true">{student?.initials || '✦'}</div><h2>{student?.name || 'მოსწავლე'}</h2><p>{student?.grade || 'კლასი არ არის მითითებული'}</p><Link to="/student/profile">პროფილის ნახვა →</Link></section>
-          <section className="dash-card dash-milestone"><div className="dash-card-top"><span className="dash-card-icon yellow" aria-hidden="true">✧</span><span className="dash-card-label">შენი მიღწევები</span></div><h2>ყოველი ნაბიჯი მნიშვნელოვანია</h2><p>მიღწევების დადასტურება ჯერ მიუწვდომელია. დაათვალიერე სამახსოვრო ნიშნები.</p><Link to="/student/achievements" className="dash-card-link">მიღწევების ნახვა →</Link></section>
-          <StreakCard />
-        </aside>
+    <section className="dash-switcher" aria-label="მოსწავლის დაფის გვერდები" ref={switcherRef} tabIndex={-1}>
+      <div className="dash-switcher-bar">
+        <button type="button" className="dash-switch-arrow" aria-label={previous.destination} aria-disabled={index === 0} onClick={() => show(previous.key)}><span aria-hidden="true">←</span></button>
+        <div className="dash-switcher-label" role="status" aria-live="polite"><strong>{VIEWS[index].label}</strong><span>{index + 1} / {VIEWS.length}</span></div>
+        <button type="button" className="dash-switch-arrow" aria-label={next.destination} aria-disabled={index === VIEWS.length - 1} onClick={() => show(next.key)}><span aria-hidden="true">→</span></button>
       </div>
-      <p className="demo-note dashboard-note">{mode === 'test' ? 'შედეგები ინახება მხოლოდ ამ მოწყობილობაზე.' : 'ვარჯიშის შედეგები ანგარიშთან სინქრონდება; გაკვეთილების პროგრესი ამ მოწყობილობაზე რჩება.'}</p>
-    </div>
-  );
+      <p className="dash-switcher-hint">გადაუსვი მარცხნივ ან მარჯვნივ, ან აირჩიე გვერდი ქვემოთ</p>
+      <div className="dash-views">
+        {panel('navigation', <AxiNav active={view === 'navigation'} />)}
+        {panel('path', student && <LearningPath key={`${mode}:${student.id}`} grade={grade} studentId={student.id} preview={mode === 'test'} adaptive={<AdaptivePath />} />)}
+        {panel('progress', visited.includes('progress') && <Progress embedded />)}
+        {panel('profile', visited.includes('profile') && <Profile embedded />)}
+      </div>
+      <nav className="dash-page-nav" aria-label="დაფის გვერდები">
+        {VIEWS.map((item) => <button key={item.key} type="button" className={`dash-page-button ${view === item.key ? 'is-current' : ''}`} aria-label={item.label} aria-controls={`dashboard-view-${item.key}`} aria-current={view === item.key ? 'page' : undefined} onClick={() => show(item.key)}>
+          <span className="dash-page-icon" aria-hidden="true"><ViewIcon view={item.key} /></span><span>{item.key === 'navigation' ? 'ნავიგაცია' : item.label.replace('ჩემი ', '')}</span>
+        </button>)}
+      </nav>
+    </section>
+    <p className="demo-note dashboard-note">{mode === 'test' ? 'შედეგები ინახება მხოლოდ ამ მოწყობილობაზე.' : 'ვარჯიშის შედეგები ანგარიშთან სინქრონდება; გაკვეთილების პროგრესი ამ მოწყობილობაზე რჩება.'}</p>
+  </div>;
 }

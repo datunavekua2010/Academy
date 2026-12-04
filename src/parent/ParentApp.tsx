@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { supabaseConfiguration } from '../lib/supabase';
 import { LoadingScreen } from '../components/LoadingScreen';
@@ -8,6 +8,11 @@ import { topicSubtopics,type GradeId } from '../practice/types';
 import { TEST_ACCOUNT_MODE } from '../student/accountMode';
 import { loadParentChild, loadParentChildren, PARENT_REVIEW_ENABLED, type ParentChild, type ParentAttempt, type ParentNote } from './data';
 import './parent.css';
+import { ChildAccountManager } from '../child-accounts/ChildAccountReview';
+import { createChildAccountService } from '../child-accounts/service';
+import { ConsentReview } from '../parent-consent/ConsentReview';
+import { createConsentReviewService } from '../parent-consent/service';
+import { ParentUnlink } from './ParentUnlink';
 
 function topicLabel(grade:number,topicId:string,subtopicId:string):string{
  const topic=getGrade(grade as GradeId).topics.find(t=>t.id===topicId);const sub=topic&&topicSubtopics(topic).find(s=>s.id===subtopicId);
@@ -18,6 +23,8 @@ type Access = {kind:'loading'|'signed-out'|'error'} | {kind:'ready';parentId:str
 export function ParentReviewApp({client}: {client:SupabaseClient}) {
   const [access,setAccess]=useState<Access>({kind:'loading'});
   const [busy,setBusy]=useState(false);
+  const childService=useMemo(()=>access.kind==='ready' && import.meta.env.VITE_CHILD_ACCOUNTS_REVIEW==='true' ? createChildAccountService(client,access.parentId):null,[client,access]);
+  const consentService=useMemo(()=>access.kind==='ready' && import.meta.env.VITE_PARENT_CONSENT_REVIEW==='true' ? createConsentReviewService(client,access.parentId):null,[client,access]);
   const [selected,setSelected]=useState<string|null>(null);
   const [detail,setDetail]=useState<{attempts:ParentAttempt[];notes:ParentNote[]}|null>(null);
   const [detailError,setDetailError]=useState(false);const revision=useRef(0);const detailRevision=useRef(0);
@@ -54,8 +61,8 @@ export function ParentReviewApp({client}: {client:SupabaseClient}) {
       {access.kind==='error'&&<><p><Link to="/account/status">ჩემი ანგარიშის ნომერი</Link></p><button disabled={busy} onClick={()=>void signOut()}>ანგარიშიდან გასვლა</button></>}
 
     </>}
-    {access.kind==='ready'&&<><button disabled={busy} onClick={()=>void signOut()}>ანგარიშიდან გასვლა</button><h2>დაკავშირებული მოსწავლეები</h2><button type="button" onClick={()=>void refreshChildren()}>მონაცემების განახლება</button>{access.children.length===0?<p>დაკავშირებული მოსწავლე არ მოიძებნა.</p>:<ul>{access.children.map(child=><li key={child.studentId}><button onClick={()=>void open(child.studentId)}>{child.name}{child.grade ? ` · ${child.grade} კლასი`:''}</button></li>)}</ul>}
-      {selected&&<section><h2>{access.children.find(child=>child.studentId===selected)?.name}</h2>{detailError?<p role="alert">მონაცემები მიუწვდომელია.</p>:!detail?<p role="status">იტვირთება…</p>:<><p>შედეგები მოსწავლის მოწყობილობაზეა შეფასებული და სერვერის მიერ დადასტურებული არ არის.</p><h3>ბოლო სესიები</h3>{detail.attempts.length?<ul>{detail.attempts.map(a=><li key={a.id}>{date(a.createdAt)} · {a.grade} კლასი · {topicLabel(a.grade,a.topicId,a.subtopicId)} · {a.score===null?'შედეგი მიუწვდომელია':`${a.score} ქულა`}</li>)}</ul>:<p>სესიები არ მოიძებნა.</p>}<h3>ბოლო გამოქვეყნებული ჩანაწერები</h3>{detail.notes.length?<ul>{detail.notes.map((note,i)=><li key={`${note.createdAt}:${i}`}><strong>{note.author}</strong> · {date(note.createdAt)}<p>{note.text}</p></li>)}</ul>:<p>ჩანაწერები არ მოიძებნა.</p>}</>}</section>}</>}
+    {access.kind==='ready'&&<><ChildAccountManager service={childService} /><button disabled={busy} onClick={()=>void signOut()}>ანგარიშიდან გასვლა</button><h2>დაკავშირებული მოსწავლეები</h2><button type="button" onClick={()=>void refreshChildren()}>მონაცემების განახლება</button>{access.children.length===0?<p>დაკავშირებული მოსწავლე არ მოიძებნა.</p>:<ul>{access.children.map(child=><li key={child.studentId}><button onClick={()=>void open(child.studentId)}>{child.name}{child.grade ? ` · ${child.grade} კლასი`:''}</button><ParentUnlink client={client} parentId={access.parentId} child={child} onUnlinked={()=>void refreshChildren()} /></li>)}</ul>}
+      {selected&&<><ConsentReview childId={selected} service={consentService} /><section><h2>{access.children.find(child=>child.studentId===selected)?.name}</h2>{detailError?<p role="alert">მონაცემები მიუწვდომელია.</p>:!detail?<p role="status">იტვირთება…</p>:<><p>შედეგები მოსწავლის მოწყობილობაზეა შეფასებული და სერვერის მიერ დადასტურებული არ არის.</p><p>ამ ხედში მხოლოდ ბოლო სესიების ქულები ჩანს; პასუხების სიზუსტე, გაკვეთილები და ცოდნის დონე ამ მონაცემებით ვერ განისაზღვრება.</p><h3>ბოლო სესიები</h3>{detail.attempts.length?<ul>{detail.attempts.map(a=><li key={a.id}>{date(a.createdAt)} · {a.grade} კლასი · {topicLabel(a.grade,a.topicId,a.subtopicId)} · {a.score===null?'შედეგი მიუწვდომელია':`${a.score} ქულა`}</li>)}</ul>:<p>სესიები არ მოიძებნა.</p>}<h3>ბოლო გამოქვეყნებული ჩანაწერები</h3>{detail.notes.length?<ul>{detail.notes.map((note,i)=><li key={`${note.createdAt}:${i}`}><strong>{note.author}</strong> · {date(note.createdAt)}<p>{note.text}</p></li>)}</ul>:<p>ჩანაწერები არ მოიძებნა.</p>}</>}</section></>}</>}
   </main>;
 }
 export function ParentApp(){

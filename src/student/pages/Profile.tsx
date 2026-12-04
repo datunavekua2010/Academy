@@ -11,7 +11,7 @@ const PREFERENCES = [
   { id: 'weekly', title: 'ყოველკვირეული რეზიუმე', description: 'შეჯამება მიიღება ელფოსტაზე' },
 ];
 
-export function Profile() {
+export function Profile({ embedded = false }: { embedded?: boolean } = {}) {
   const { student, mode, signedIn } = useStudentSession();
   const [prefs, setPrefs] = useState<Record<string, boolean>>({
     reminders: true,
@@ -24,6 +24,7 @@ export function Profile() {
   return (
     <div className="student-page">
       <PageIntro
+        embedded={embedded}
         eyebrow="ჩემი პროფილი"
         title="პირადი ინფორმაცია"
         description="აქ ნახავ შენს მონაცემებს. შეტყობინებების პარამეტრები არ ინახება."

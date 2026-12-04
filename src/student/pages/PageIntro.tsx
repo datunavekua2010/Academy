@@ -6,18 +6,19 @@ interface PageIntroProps {
   title: string;
   description: string;
   children?: ReactNode;
+  embedded?: boolean;
 }
 
-export function PageIntro({ eyebrow, title, description, children }: PageIntroProps) {
+export function PageIntro({ eyebrow, title, description, children, embedded = false }: PageIntroProps) {
   return (
     <div className="page-intro">
-      <Link to="/student" className="back-link">
+      {!embedded && <Link to="/student" className="back-link">
         <span aria-hidden="true">←</span> დაფაზე დაბრუნება
-      </Link>
+      </Link>}
       <span className="eyebrow">
         <span className="eyebrow-dot" /> {eyebrow}
       </span>
-      <h1>{title}</h1>
+      {embedded ? <h2>{title}</h2> : <h1>{title}</h1>}
       <p className="lead">{description}</p>
       {children}
     </div>

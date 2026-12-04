@@ -1084,7 +1084,7 @@ export const G5_U08_TEMPLATES: QuestionTemplate[] = [
     difficulty: 1,
     prompt: 'ნინომ ტორტის {a}/{d} შეჭამა, ხოლო ლუკამ — {b}/{d}. ტორტის რა ნაწილი შეჭამეს მათ ერთად?',
     variables: {
-      spec: { kind: 'choice', values: sameDenomAdd },
+      spec: { kind: 'choice', values: sameDenomAdd.filter(row => at(row, 0) + at(row, 1) <= at(row, 2)) },
       a: { kind: 'choice', values: (v) => [at(v.spec, 0)] },
       b: { kind: 'choice', values: (v) => [at(v.spec, 1)] },
       d: { kind: 'choice', values: (v) => [at(v.spec, 2)] },
@@ -1105,7 +1105,7 @@ export const G5_U08_TEMPLATES: QuestionTemplate[] = [
     difficulty: 2,
     prompt: 'წყლის ავზში {a}/{d} იყო წყალი. გამოიყენეს {b}/{d} ნაწილი. ავზის რა ნაწილი დარჩა წყლით სავსე?',
     variables: {
-      spec: { kind: 'choice', values: sameDenomBigger },
+      spec: { kind: 'choice', values: sameDenomDiff },
       a: { kind: 'choice', values: (v) => [at(v.spec, 0)] },
       b: { kind: 'choice', values: (v) => [at(v.spec, 1)] },
       d: { kind: 'choice', values: (v) => [at(v.spec, 2)] },

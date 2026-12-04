@@ -17,6 +17,7 @@ export interface Attempt {
   id: string;
   /** A session may be associated with one specific homework assignment. */
   assignmentId?: string | null;
+  purpose?: 'diagnostic';
   ref: SubtopicRef;
   key: string;
   score: number;
@@ -87,6 +88,7 @@ export function newAttempt(state: SessionState, startedAt: string): Attempt {
   );
   return {
     id: state.id,
+    ...(state.diagnostic ? { purpose: 'diagnostic' as const } : {}),
     ref: state.ref,
     key: subtopicKey(state.ref),
     score: state.score,

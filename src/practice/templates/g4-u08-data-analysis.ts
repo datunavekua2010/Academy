@@ -740,7 +740,7 @@ export const G4_U08_TEMPLATES: QuestionTemplate[] = [
       },
       listStr: { kind: 'choice', values: (v) => [String(v.spec).split('|')[0]] },
       color: { kind: 'choice', values: (v) => [String(v.spec).split('|')[1]] },
-      ans: { kind: 'choice', values: (v) => [Number(String(v.spec).split('|')[2])] },
+      ans: { kind: 'choice', values: (v) => { const [list, color] = String(v.spec).split('|'); return [list.split(', ').filter(item => item === color).length]; } },
     },
     answer: (v) => Number(v.ans),
     distractors: (ctx) => nearMisses(Number(ctx.answer), 3, 0, 1),
