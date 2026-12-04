@@ -1,3 +1,36 @@
+import {Grade7GeometryLab} from './Grade7GeometryLab';
+import {Grade7AppliedLab} from './Grade7AppliedLab';
+import {Grade7AlgebraLab} from './Grade7AlgebraLab';
+import {Grade7Lab} from './Grade7Lab';
+import {Grade6DataLogicLab} from './Grade6DataLogicLab';
+import {Grade6Reflection} from './Grade6Reflection';
+import {Grade6AreaLab} from './Grade6AreaLab';
+import {Grade6GeometryLab} from './Grade6GeometryLab';
+import {Grade6TemperatureLab} from './Grade6TemperatureLab';
+import {Grade5DataLab} from './Grade5DataLab';
+import {Grade5Reflection} from './Grade5Reflection';
+import {Grade5CoordinateLab} from './Grade5CoordinateLab';
+import {Grade5FractionLine} from './Grade5FractionLine';
+import {Grade5WrittenLab} from './Grade5WrittenLab';
+import {Grade5RomanLab} from './Grade5RomanLab';
+import {Grade5PlaceTable} from './Grade5PlaceTable';
+import {Grade4LinesLab} from './Grade4LinesLab';
+import {Grade4DecimalModels} from './Grade4DecimalModels';
+import {Grade4FractionModels} from './Grade4FractionModels';
+import {Grade4MotionProbability} from './Grade4MotionProbability';
+import {Grade4WorldTools} from './Grade4WorldTools';
+import {Grade4NextTools} from './Grade4NextTools';
+import { Grade4Tools } from './Grade4Tools';
+import { Grade3LogicLab } from './Grade3LogicLab';
+import { Grade3WorldLab } from './Grade3WorldLab';
+import { Grade3ScheduleLab } from './Grade3ScheduleTools';
+import { Grade2LogicLab } from './Grade2LogicLab';
+import { Grade2DataGeometry } from './Grade2DataGeometry';
+import { Grade2Chart, NumberWordMatch, OrdinalRow, ModelChoice, LineWalk, RomanLab, ChooseDouble, MultiAdd, OperationStrategy, HelpfulPair } from './Grade2FoundationTools';
+import { FewestCoinRows, EnoughMoney, PayWithCoins, FairGroups, FairShare, EqualPartPictures, CoinCollection } from './FoundationMoneySharing';
+import { ShapeDetective, OpenClosedLab, WeekOrder, ColorClues, ShapeTurns, SeasonMatch, RoutineOrder, NumberClues, DifferentClock, SymmetrySort, BalanceNumberClues, ColorPatternBank } from './FoundationNextTools';
+import { FoundationSolidShapes, FoundationShapeSort } from './FoundationSolidShapes';
+import { RemoveObjects, EqualHalves, SubtractionWays, SubtractionTable, TensWork, SubtractStrategy } from './FoundationSubtractionTools';
 import { useMemo, useState } from 'react';
 import { numberName } from '../numberNames';
 import type { ExploreTool } from '../types';
@@ -32,6 +65,7 @@ import { RoundingLab } from './RoundingTools';
 import { ThreeDigitLab } from './ThreeDigitTools';
 import { MissionLab } from './MissionTools';
 import { BarModelLab } from './BarModelTools';
+import { AdditionTable, AdditionWays, JoiningGroups, BuildDouble, GuidedOrder, ClassRules, CountPath, HundredChart, PairGroups, ParityLab, PositionLab, SortSymbols, TenGroups } from './FoundationTools';
 
 /**
  * Free-exploration tools. Nothing here is graded and nothing is "submitted":
@@ -417,6 +451,102 @@ function FractionLab({ spec }: { spec: ToolOf<'fraction-lab'> }) {
 
 export function ExploreToolView({ tool }: { tool: ExploreTool }) {
   switch (tool.tool) {
+    case 'g5-data-lab': return <Grade5DataLab mode={tool.mode} />;
+    case 'g5-reflection': return <Grade5Reflection scope={tool.scope} />;
+    case 'g7-term2':
+    case 'g7-term2-game': return null; // rendered by the player with evidence
+    case 'g6-year-summary':
+    case 'g6-revision-starter': return null; // rendered by the player with evidence
+    case 'g5-year-summary': return null; // rendered by the player with progress
+    case 'g6-data-logic-lab': return <Grade6DataLogicLab key={tool.mode} mode={tool.mode} />;
+    case 'g7-geometry-lab': return <Grade7GeometryLab key={tool.mode} mode={tool.mode}/>;
+    case 'g7-applied-lab': return <Grade7AppliedLab key={tool.mode} mode={tool.mode} />;
+    case 'g7-algebra-lab': return <Grade7AlgebraLab key={tool.mode} mode={tool.mode} />;
+    case 'g7-lab': return <Grade7Lab key={tool.mode} mode={tool.mode} />;
+    case 'g6-year-reflection': return <Grade6Reflection />;
+    case 'g6-area-lab': return <Grade6AreaLab key={tool.mode} mode={tool.mode} />;
+    case 'g6-geometry': return <Grade6GeometryLab key={tool.mode} mode={tool.mode} />;
+    case 'g5-coordinate-lab': return <Grade5CoordinateLab mode={tool.mode} />;
+    case 'g2-logic-lab': return <Grade2LogicLab key={tool.mode} mode={tool.mode} />;
+    case 'g5-written-lab': return <Grade5WrittenLab key={tool.mode} mode={tool.mode} />;
+    case 'g5-roman-lab': return <Grade5RomanLab />;
+    case 'g5-place-table': return <Grade5PlaceTable />;
+    case 'g4-lines-lab': return <Grade4LinesLab />;
+    case 'g4-decimal-model': return <Grade4DecimalModels />;
+    case 'g4-fraction-models': return <Grade4FractionModels key={tool.mode} mode={tool.mode} />;
+    case 'g4-motion-probability': return <Grade4MotionProbability key={tool.mode} mode={tool.mode} />;
+    case 'g4-world-tools': return <Grade4WorldTools key={tool.mode} mode={tool.mode} />;
+    case 'g4-next-tools': return <Grade4NextTools key={tool.mode} mode={tool.mode} />;
+    case 'g4-tools': return <Grade4Tools key={tool.mode} mode={tool.mode} />;
+    case 'g3-logic-lab': return <Grade3LogicLab key={JSON.stringify(tool)} mode={tool.mode} />;
+    case 'g3-world-lab': return <Grade3WorldLab key={JSON.stringify(tool)} mode={tool.mode} />;
+    case 'g3-schedule-lab': return <Grade3ScheduleLab key={JSON.stringify(tool)} tool={tool} />;
+    case 'g2-data-geometry': return <Grade2DataGeometry key={tool.mode} mode={tool.mode} />;
+    case 'remove-objects': return <RemoveObjects total={tool.total} goal={tool.goal} />;
+    case 'equal-halves': return <EqualHalves total={tool.total} />;
+    case 'subtraction-ways': return <SubtractionWays target={tool.target} />;
+    case 'subtraction-table': return <SubtractionTable />;
+    case 'foundation-shape-sort': return <FoundationShapeSort />;
+    case 'shape-detective': return <ShapeDetective mode={tool.mode} />;
+    case 'open-closed-lab': return <OpenClosedLab />;
+    case 'week-order': return <WeekOrder />;
+    case 'color-clues': return <ColorClues />;
+    case 'shape-turns': return <ShapeTurns />;
+    case 'season-match': return <SeasonMatch />;
+    case 'routine-order': return <RoutineOrder />;
+    case 'number-clues': return <NumberClues />;
+    case 'fewest-coin-rows': return <FewestCoinRows />;
+    case 'enough-money': return <EnoughMoney />;
+    case 'pay-with-coins': return <PayWithCoins />;
+    case 'coin-collection': return <CoinCollection target={tool.target} />;
+    case 'fair-share': return <FairShare total={tool.total} groups={tool.groups} />;
+    case 'equal-part-pictures': return <EqualPartPictures />;
+    case 'fair-groups': return <FairGroups />;
+    case 'g2-operation-strategy': return <OperationStrategy a={tool.a} b={tool.b} op={tool.op} />;
+    case 'g2-helpful-pair': return <HelpfulPair />;
+    case 'g2-chart': return <Grade2Chart target={tool.target} />;
+    case 'g2-word-match': return <NumberWordMatch />;
+    case 'g2-ordinal-row': return <OrdinalRow />;
+    case 'g2-model-choice': return <ModelChoice />;
+    case 'g2-line-walk': return <LineWalk start={tool.start} target={tool.target} />;
+    case 'g2-roman-lab': return <RomanLab />;
+    case 'g2-double': return <ChooseDouble />;
+    case 'g2-multi-add': return <MultiAdd />;
+    case 'color-pattern-bank': return <ColorPatternBank />;
+    case 'balance-number-clues': return <BalanceNumberClues />;
+    case 'different-clock': return <DifferentClock />;
+    case 'symmetry-sort': return <SymmetrySort />;
+    case 'solid-shapes': return <FoundationSolidShapes />;
+    case 'tens-work': return <TensWork start={tool.start} />;
+    case 'subtraction-strategy': return <SubtractStrategy a={tool.a} b={tool.b} />;
+    case 'guided-order':
+      return <GuidedOrder items={tool.items} direction={tool.direction} />;
+    case 'addition-strategy':
+      return <AdditionStrategy a={tool.a} b={tool.b} />;
+    case 'build-double':
+      return <BuildDouble amount={tool.amount} />;
+    case 'joining':
+      return <JoiningGroups groups={tool.groups} />;
+    case 'addition-table':
+      return <AdditionTable />;
+    case 'addition-ways':
+      return <AdditionWays target={tool.target} />;
+    case 'pair-groups':
+      return <PairGroups a={tool.a} b={tool.b} />;
+    case 'hundred-chart':
+      return <HundredChart start={tool.start} />;
+    case 'ten-groups':
+      return <TenGroups groups={tool.groups} />;
+    case 'count-path':
+      return <CountPath start={tool.start} direction={tool.direction} steps={tool.steps} />;
+    case 'sort-symbols':
+      return <SortSymbols mode={tool.mode} />;
+    case 'class-rules':
+      return <ClassRules />;
+    case 'position-lab':
+      return <PositionLab />;
+    case 'parity-lab':
+      return <ParityLab start={tool.start} />;
     case 'tile-walk':
       return <TileWalk spec={tool} />;
     case 'representations':
@@ -549,6 +679,11 @@ export function ExploreToolView({ tool }: { tool: ExploreTool }) {
       return <ThirdsLab tool={tool} />;
     case 'fraction-lab2':
       return <NumeratorLab tool={tool} />;
+    case 'g5-fraction-line': return <Grade5FractionLine />;
+    case 'g6-temperature': return <Grade6TemperatureLab />;
+    case 'g6-catchup': return null;
+    case 'g6-review': return null;
+    case 'g5-catchup': return null; // rendered with student progress by LessonPlayer
     case 'calendar-lab':
       return <CalendarLab tool={tool} />;
     case 'elapsed-lab':
@@ -577,4 +712,9 @@ export function ExploreToolView({ tool }: { tool: ExploreTool }) {
     case 'mission-lab': return <MissionLab tool={tool} />;
     case 'bar-model-lab': return <BarModelLab tool={tool} />;
   }
+}
+
+function AdditionStrategy({a,b}:{a:number;b:number}) {
+  const [strategy,setStrategy]=useState<'objects'|'line'>('objects');
+  return <div><div className="foundation-actions" role="group" aria-label="სტრატეგიის არჩევა"><button type="button" className="btn btn-ghost" aria-pressed={strategy==='objects'} onClick={()=>setStrategy('objects')}>საგნებით დათვლა</button><button type="button" className="btn btn-ghost" aria-pressed={strategy==='line'} onClick={()=>setStrategy('line')}>რიცხვითი ღერძი</button></div>{strategy==='objects'?<JoiningGroups groups={[a,b]}/>:<JumpExplore spec={{tool:'jump-line',direction:'forward',min:0,max:20,glyph:'star',examples:[{a,b}]}}/>}</div>;
 }

@@ -36,22 +36,24 @@ export function PlaceLab({ tool }: { tool: Extract<ExploreTool, { tool: 'place-l
   const max = tool.max ?? 12;
   const value = valueOfBlocks(counts);
   const standard = isStandard(counts);
-  const canExchange = exchangeable(counts);
+  const canExchange = exchangeable(counts).filter((item) => !tool.tensAndOnesOnly || item.place === 'ones');
   return (
     <div className="lab lab-place">
-      <BuildMat counts={counts} onChange={setCounts} label="ადგილობრივი ღირებულების დაფა" max={max} allowRegroup={tool.allowRegroup !== false} />
+      <BuildMat counts={counts} onChange={setCounts} label="ადგილობრივი ღირებულების დაფა" max={max} allowRegroup={tool.allowRegroup !== false} places={tool.tensAndOnesOnly ? ['tens', 'ones'] : undefined} maxValue={tool.maxValue} />
       <div className="lab-place-read">
         <PlaceBlocks counts={counts} size={40} label="დაფაზე დადებული ბლოკები" showValue={false} />
       </div>
       <p className="lab-note lab-status" role="status" aria-live="polite">
         {value === 0
           ? 'დააწყვე ბლოკები და ნახე, რა რიცხვი გამოდის.'
+          : tool.tensAndOnesOnly && counts.tens === 10 && counts.ones === 0
+            ? '10 ათეული = 100.'
           : standard
             ? `✓ სტანდარტული სახე: ${blocksText(counts)} = ${value}. თითოეულ ადგილზე 9-ზე მეტი არ არის.`
             : `ჯერ დაუჯგუფებელია: ${blocksText(counts)} = ${value}. ${canExchange.map((x) => `10 ${PLACE_PLURAL[x.place]} = 1 ${PLACE_NAME[placeUp(x.place) ?? x.place]}`).join(', ')}.`}
       </p>
       <p className="lab-facts">
-        <span>ასეულები: {counts.hundreds}</span>
+        {!tool.tensAndOnesOnly && <span>ასეულები: {counts.hundreds}</span>}
         <span>ათეულები: {counts.tens}</span>
         <span>ერთეულები: {counts.ones}</span>
         <span>სულ: {value}</span>

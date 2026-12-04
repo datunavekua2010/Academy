@@ -1,0 +1,95 @@
+import { explore, lesson } from './g1-foundation-helpers';
+import { screen } from './g1-counting-helpers';
+import { g2Bank as b } from './g2-helpers';
+import type { Activity, Lesson } from '../types';
+const make=(id:string,objective:string,activities:Activity[],concepts:string[],next?:Lesson['nextPreview']):Lesson=>({...lesson(id,objective,activities,4,concepts),minutes:19,screenCount:7,...(next?{nextPreview:next}:{})});
+export const g2FoundationLessons:Lesson[]=[
+ make('g2-u01-l1','ვიკვლევ ასეულის ცხრილს და ვკითხულობ რიცხვების სახელებს.',[
+  ...screen(1,explore('welcome','მოგესალმები მეორე კლასში!','ცხრილზე იპოვე ნაცნობი რიცხვი.',{tool:'g2-chart',target:10})),
+  ...screen(2,explore('chart','ასეულის ცხრილი','აირჩიე რიცხვი და დააკვირდი მწკრივსა და სვეტს.',{tool:'g2-chart',target:32})),
+  ...screen(3,explore('find','იპოვე რიცხვი','იპოვე 46. საჭიროებისას გამოიყენე მინიშნება.',{tool:'g2-chart',target:46})),
+  ...screen(4,b('words','g2Words','g2-u01-07',410,'practice'),b('read','g2Words','g2-u01-08',411,'practice')),
+  ...screen(5,explore('match','შეუსაბამე რიცხვი და სიტყვა','შეარჩიე თითოეული წყვილი.',{tool:'g2-word-match'})),
+  ...screen(6,b('c1','g2Chart','g2-u01-01',510),b('c2','g2Chart','g2-u01-02',511),b('c3','g2Chart','g2-u01-03',512),b('c4','g2Words','g2-u01-07',510),b('c5','g2Words','g2-u01-08',511)),
+ ],['ასეულის ცხრილი','რიცხვების სახელები'],{label:'რიგობითი რიცხვები და ათეულები',lessonId:'g2-u01-l2'}),
+ make('g2-u01-l2','ვადგენ რიგში ადგილს და ვაგებ რიცხვს ათეულებითა და ერთეულებით.',[
+  ...screen(1,explore('warm','რომელი დგას რიგში?','სათამაშოები დაალაგე ადგილების მიხედვით.',{tool:'g2-ordinal-row'})),
+  ...screen(2,explore('ordinal','იპოვე ადგილი','დაიწყე მარცხნიდან და შეცვალე საძებნი ადგილი.',{tool:'g2-ordinal-row'}),b('ord-q','g2Ordinal','g2-u01-14',410,'practice')),
+  ...screen(3,explore('build','ააგე ორნიშნა რიცხვი','დაამატე ათეულები და ერთეულები, შემდეგ წაიკითხე ჯამი.',{tool:'place-lab',start:{hundreds:0,tens:3,ones:4},tensAndOnesOnly:true,maxValue:100})),
+  ...screen(4,explore('digits','რას ნიშნავს ციფრები?','34 არის 3 ათეული და 4 ერთეული. შეეხე ციფრებს.',{tool:'digit-lab',numbers:[34,57]})),
+  ...screen(5,explore('models','აირჩიე მოდელი','შეადარე ათეულები და ერთეულები.',{tool:'g2-model-choice'})),
+  ...screen(6,b('c1','g2Ordinal','g2-u01-13',510),b('c2','g2Ordinal','g2-u01-14',511),b('c3','g2Place','g2-u01-19',510),b('c4','g2Place','g2-u01-20',511),b('c5','g2Place','g2-ix-u01-build',510)),
+ ],['რიგობითი ადგილი','ათეულები და ერთეულები'],{label:'წინ, შემდეგ და რიცხვითი ღერძი',lessonId:'g2-u01-l3'}),
+ make('g2-u01-l3','ვპოულობ მეზობელ რიცხვებს და ვმოძრაობ ღერძზე.',[
+  ...screen(1,explore('warm','ერთი ნაბიჯით წინ','გადაადგილდი 38-დან 39-მდე.',{tool:'g2-line-walk',start:38,target:39})),
+  ...screen(2,explore('step','ერთი ნაბიჯი','გადაადგილდი მარცხნივ და მარჯვნივ.',{tool:'g2-line-walk',start:49,target:50})),
+  ...screen(3,b('neighbor','g2Neighbor','g2-u01-25',410,'practice'),b('next','g2Neighbor','g2-u01-26',411,'practice')),
+  ...screen(4,explore('walk','იპოვე მიზანი','გადაადგილდი მოკლე ან დიდი ნაბიჯებით.',{tool:'g2-line-walk',start:35,target:50})),
+  ...screen(5,b('before','g2Neighbor','g2-u01-30',410,'practice'),b('line','g2Line','g2-u01-33',411,'practice')),
+  ...screen(6,b('c1','g2Neighbor','g2-u01-25',510),b('c2','g2Neighbor','g2-u01-26',511),b('c3','g2Line','g2-u01-31',510),b('c4','g2Line','g2-u01-33',511),b('c5','g2Line','g2-u01-34',512)),
+ ],['მეზობელი რიცხვები','ღერძზე მოძრაობა'],{label:'უდიდესი, უმცირესი და რომაული ციფრები',lessonId:'g2-u01-l4'}),
+ make('g2-u01-l4','ვადარებ რიცხვებს და ვცნობ რომაულ სიმბოლოებს.',[
+  ...screen(1,b('warm','g2Extremes','g2-u01-37',410,'practice')),
+  ...screen(2,explore('place','შეადარე ათეულები','შეეხე ციფრებს და შეადარე მათი მნიშვნელობა.',{tool:'digit-lab',numbers:[34,43]})),
+  ...screen(3,explore('asc','ზრდადობით','აირჩიე რიცხვები უმცირესიდან.',{tool:'guided-order',items:[16,42,29],direction:'asc'}),explore('desc','კლებადობით','აირჩიე უდიდესიდან.',{tool:'guided-order',items:[16,42,29],direction:'desc'})),
+  ...screen(4,explore('roman','რომაული სიმბოლოები','შეეხე სიმბოლოს და ნახე მისი მნიშვნელობა.',{tool:'g2-roman-lab'})),
+  ...screen(5,b('roman-q','g2Roman','g2-u01-43',410,'practice'),b('roman2','g2Roman','g2-u01-44',411,'practice')),
+  ...screen(6,b('c1','g2Extremes','g2-u01-37',510),b('c2','g2Extremes','g2-u01-38',511),b('c3','g2Roman','g2-u01-43',510),b('c4','g2Roman','g2-u01-44',511),b('c5','g2Roman','g2-u01-45',512)),
+ ],['შედარება','რომაული სიმბოლოები'],{label:'სამნიშნა რიცხვის შედგენა და დაშლა',lessonId:'g2-u01-l5'}),
+ make('g2-u02-l1','ვწყვილებ საგნებს და ვითვლი სხვადასხვა ნაბიჯით.',[
+  ...screen(1,b('warm','g2Objects','g2-u02-07',410,'practice')),
+  ...screen(2,explore('pairs','დააწყვილე','შექმენი წყვილები და შეხედე დარჩენილ საგანს.',{tool:'parity-lab',start:7})),
+  ...screen(3,explore('sort','ლუწი თუ კენტი?','დაახარისხე რიცხვები; საჭიროებისას გააკეთე წყვილები.',{tool:'sort-symbols',mode:'parity'})),
+  ...screen(4,explore('steps','თვლა ნაბიჯებით','აირჩიე ნაბიჯი და დააკვირდი ნახტომებს.',{tool:'skip-lab',start:2,steps:[2,5,10],landings:4}),b('step-q','g2Steps','g2-u02-14',410,'practice')),
+  ...screen(5,b('count1','g2Objects','g2-u02-07',410,'practice'),b('count2','g2Objects','g2-u02-08',411,'practice')),
+  ...screen(6,b('c1','g2Parity','g2-u02-01',510),b('c2','g2Parity','g2-u02-02',511),b('c3','g2Objects','g2-u02-07',512),b('c4','g2Objects','g2-u02-08',513),b('c5','g2Steps','g2-u02-14',510)),
+ ],['წყვილები','დათვლა ნაბიჯებით'],{label:'ცხრილები და მიმდევრობები',lessonId:'g2-u02-l2'}),
+ make('g2-u02-l2','ვკითხულობ ცხრილებს და ვაგრძელებ რიცხვით წესებს.',[
+  ...screen(1,b('warm','g2Sequence','g2-u02-25',410,'practice')),
+  ...screen(2,explore('table-nav','იმოძრავე ცხრილში','მონიშნე უჯრა და შეადარე მწკრივი და სვეტი.',{tool:'g2-chart',target:22}),b('table','g2Tables','g2-u02-19',410,'practice'),b('table2','g2Tables','g2-u02-22',411,'practice')),
+  ...screen(3,explore('pattern','აღმოაჩინე წესი','შეეხე მინიშნებას და გააგრძელე მიმდევრობა.',{tool:'pattern-lab',patterns:[{start:4,step:2,count:5,holes:[3,4]}]})),
+  ...screen(4,b('sequence','g2Sequence','g2-u02-26',410,'practice'),b('sequence2','g2Sequence','g2-u02-27',411,'practice')),
+  ...screen(5,b('table-pattern','g2Tables','g2-u02-23',410,'practice')),
+  ...screen(6,b('c1','g2Tables','g2-u02-19',510),b('c2','g2Tables','g2-u02-22',511),b('c3','g2Tables','g2-u02-23',512),b('c4','g2Sequence','g2-u02-25',510),b('c5','g2Sequence','g2-u02-26',511)),
+ ],['ცხრილი','მიმდევრობის წესი'],{label:'ნახტომები და ლუწი-კენტის დახარისხება',lessonId:'g2-u02-l3'}),
+ make('g2-u02-l3','ვმოძრაობ რიცხვით ღერძზე და ვახარისხებ ლუწ და კენტ რიცხვებს.',[
+  ...screen(1,explore('warm','ნაბიჯი ღერძზე','ერთი ნაბიჯით წინ გადადი.',{tool:'g2-line-walk',start:8,target:9})),
+  ...screen(2,explore('jump','ნახტომები','აირჩიე დადებითი ან უარყოფითი ნაბიჯი.',{tool:'skip-lab',start:10,steps:[1,-1,2,-2],landings:4})),
+  ...screen(3,b('predict','g2Movement','g2-u02-33',410,'practice'),explore('demonstrate','შეამოწმე ნახტომი','დააკვირდი ნახტომის თითოეულ გაჩერებას.',{tool:'skip-lab',start:4,steps:[1],landings:4})),
+  ...screen(4,explore('sort','დაახარისხე','საჭიროებისას რიცხვები წყვილებით შეამოწმე.',{tool:'sort-symbols',mode:'parity'})),
+  ...screen(5,explore('connect','ნახტომები ორზე','შეხედე, როგორ იცვლება რიცხვები.',{tool:'skip-lab',start:2,steps:[2],landings:4}),b('classify','g2ParitySort','g2-u02-38',410,'practice')),
+  ...screen(6,b('c1','g2Movement','g2-u02-31',510),b('c2','g2Movement','g2-u02-32',511),b('c3','g2Movement','g2-u02-34',512),b('c4','g2ParitySort','g2-u02-38',510),b('c5','g2ParitySort','g2-u02-40',511)),
+ ],['ნახტომი','ლუწი და კენტი'],{label:'ასეულებით თვლა',lessonId:'g2-u02-l4'}),
+ make('g2-u03-l1','ვიმეორებ ერთნიშნა რიცხვებს, ვაორმაგებ და ვანახევრებ.',[
+  ...screen(1,b('warm','g2Single','g2-u03-03',410,'practice')),
+  ...screen(2,b('review','g2Single','g2-u03-01',410,'practice'),b('review2','g2Single','g2-u03-02',411,'practice')),
+  ...screen(3,explore('double','ორი ტოლი ჯგუფი','შექმენი მეორე ტოლი ჯგუფი და გააერთიანე.',{tool:'build-double',amount:3})),
+  ...screen(4,explore('double-build','აირჩიე და გააორმაგე','შეცვალე რიცხვი და შექმენი ორმაგი.',{tool:'g2-double'})),
+  ...screen(5,explore('half','გაყავი ორ ტოლ ჯგუფად','იპოვე 8-ის ნახევარი.',{tool:'equal-halves',total:8})),
+  ...screen(6,b('c1','g2Single','g2-u03-01',510),b('c2','g2Single','g2-u03-02',511),b('c3','g2Double','g2-u03-07',510),b('c4','g2Double','g2-u03-08',511),b('c5','g2Double','g2-u03-09',512)),
+ ],['ერთნიშნა მოქმედებები','ორმაგი და ნახევარი'],{label:'შეკრება და გამოკლება 20-მდე',lessonId:'g2-u03-l2'}),
+ make('g2-u03-l2','საგნებითა და ღერძით ვკრებ და ვაკლებ 20-მდე.',[
+  ...screen(1,b('warm','g2Addition','g2-u03-13',410,'practice')),
+  ...screen(2,explore('join','შეკრება საგნებით','გააერთიანე ორი ჯგუფი.',{tool:'joining',groups:[4,3]})),
+  ...screen(3,explore('remove','გამოკლება საგნებით','გამოიტანე საგნები და დათვალე დარჩენილი.',{tool:'remove-objects',total:9,goal:3})),
+  ...screen(4,explore('forward','შეკრება ღერძზე','მოძრაობა წინ.',{tool:'jump-line',direction:'forward',min:0,max:20,glyph:'apple',examples:[{a:6,b:3}]}),explore('back','გამოკლება ღერძზე','მოძრაობა უკან.',{tool:'jump-line',direction:'back',min:0,max:20,glyph:'apple',examples:[{a:9,b:3}]})),
+  ...screen(5,explore('strategy','აირჩიე ხერხი','გადაჭერი საგნებით ან ღერძით.',{tool:'addition-strategy',a:7,b:4})),
+  ...screen(6,b('c1','g2Addition','g2-u03-13',510),b('c2','g2Addition','g2-u03-15',511),b('c3','g2Addition','g2-u03-14',512),b('c4','g2Subtract','g2-u03-19',510),b('c5','g2Subtract','g2-u03-21',511)),
+ ],['შეკრება','გამოკლება'],{label:'ნული და გამოტოვებული რიცხვები',lessonId:'g2-u03-l3'}),
+ make('g2-u03-l3','ვამოწმებ ნულს, გამოტოვებულ რიცხვებსა და ტოლობებს.',[
+  ...screen(1,b('warm','g2Zero','g2-u03-25',410,'practice')),
+  ...screen(2,b('zero1','g2Zero','g2-u03-25',411,'practice'),b('zero2','g2Zero','g2-u03-26',412,'practice')),
+  ...screen(3,b('missing1','g2Missing','g2-u03-31',410,'practice')),
+  ...screen(4,b('missing2','g2Missing','g2-u03-32',411,'practice'),b('missing3','g2Missing','g2-u03-33',412,'practice')),
+  ...screen(5,b('truth','g2Truth','g2-u03-37',410,'practice'),b('truth2','g2Truth','g2-u03-38',411,'practice')),
+  ...screen(6,b('c1','g2Zero','g2-u03-25',510),b('c2','g2Zero','g2-u03-26',511),b('c3','g2Missing','g2-u03-31',510),b('c4','g2Missing','g2-u03-34',511),b('c5','g2Truth','g2-u03-37',510),b('c6','g2Truth','g2-u03-38',511)),
+ ],['ნული','უცნობი რიცხვი','ჭეშმარიტი ტოლობა'],{label:'სამი ან მეტი შესაკრების ჯამი',lessonId:'g2-u03-l4'}),
+ make('g2-u03-l4','ვკრებ სამ და მეტ ერთნიშნა რიცხვს ნაბიჯ-ნაბიჯ.',[
+  ...screen(1,explore('warm','რამდენია სულ?','დააკვირდი სამ ჯგუფს.',{tool:'joining',groups:[2,3,4]})),
+  ...screen(2,explore('join','სამი ჯგუფი','აირჩიე ჯგუფები და გააერთიანე.',{tool:'g2-multi-add'})),
+  ...screen(3,explore('steps','შეკრება ნაბიჯებით','აირჩიე ორი ჯგუფი, შემდეგ მესამე.',{tool:'g2-multi-add'})),
+  ...screen(4,explore('choose','რომელი შევკრიბოთ ჯერ?','ნებისმიერი ორი ჯგუფით დაიწყე.',{tool:'g2-multi-add'})),
+  ...screen(5,b('picture','g2Three','g2-u03-44',410,'practice'),b('four','g2Four','g2-u03-51',411,'practice')),
+  ...screen(6,b('c1','g2Three','g2-u03-43',510),b('c2','g2Three','g2-u03-44',511),b('c3','g2Three','g2-u03-45',512),b('c4','g2Four','g2-u03-49',510),b('c5','g2Four','g2-u03-51',511)),
+ ],['შესაკრებები','ნაბიჯ-ნაბიჯ შეკრება'],{label:'შეკრებისა და გამოკლების ტექსტური ამოცანები',lessonId:'g2-u03-l5'}),
+];

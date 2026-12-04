@@ -128,7 +128,7 @@ export function ElapsedLab({ tool }: { tool: ToolOf<'elapsed-lab'> }) {
               −30 წთ
             </button>
             <button type="button" className="btn btn-ghost" onClick={() => nudge('to', 30)} aria-label="დასასრული 30 წუთით წინ">
-              +30 წმ
+              +30 წთ
             </button>
           </div>
         </div>

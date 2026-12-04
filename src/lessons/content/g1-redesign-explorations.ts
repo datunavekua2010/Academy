@@ -1,0 +1,25 @@
+/** Original hands-on tools placed beside the explanation that teaches the same idea.
+ * The tool remains optional and never contributes another scored question. */
+export const grade1Explorations: Record<string, Record<number, string>> = {
+ 'g1-u02-l1':{0:'count',1:'small',3:'large'}, 'g1-u02-l2':{0:'count',1:'teens1',3:'teens2'},
+ 'g1-u02-l3':{1:'lineup',4:'neighbours'}, 'g1-u02-l4':{2:'line'}, 'g1-u02-l5':{0:'pairs'},
+ 'g1-u01-l1':{0:'discover'}, 'g1-u01-l2':{0:'positions',3:'count'}, 'g1-u01-l3':{0:'align'},
+ 'g1-u11-l1':{0:'count',2:'forward',3:'backward'}, 'g1-u11-l2':{0:'groups',1:'tens',5:'path'}, 'g1-u11-l3':{0:'count'},
+ 'g1-u12-l1':{0:'groups',2:'chart',3:'pattern'}, 'g1-u12-l2':{2:'line'}, 'g1-u12-l3':{1:'walk'}, 'g1-u12-l4':{2:'pair',5:'sort-symbol'},
+ 'g1-u13-l1':{1:'pair',3:'build'}, 'g1-u13-l2':{0:'tens',2:'round'}, 'g1-u13-l3':{0:'guided-asc',2:'guided-desc',3:'line'}, 'g1-u13-l4':{0:'pair',2:'equal'},
+ 'g1-u14-l1':{0:'join'}, 'g1-u14-l2':{0:'story',3:'strategy'}, 'g1-u14-l3':{2:'five-pairs',3:'missing',5:'story'}, 'g1-u14-l4':{0:'ten-pairs',2:'missing',3:'make-ten'},
+ 'g1-u14-l5':{0:'zero-join',1:'build-double',4:'twenty'}, 'g1-u15-l1':{1:'build'}, 'g1-u15-l2':{0:'target',2:'three'}, 'g1-u15-l3':{0:'table',3:'pairs'},
+ 'g1-u16-l1':{1:'remove'}, 'g1-u16-l2':{2:'act',3:'line'}, 'g1-u16-l3':{0:'zero-model',2:'halve',4:'difference'}, 'g1-u16-l4':{0:'model',5:'verify'}, 'g1-u16-l5':{1:'ways',3:'pair'}, 'g1-u16-l6':{2:'table'}, 'g1-u17-l1':{0:'groups',1:'add',3:'subtract'},
+ 'g1-u17-l2':{1:'add-ones',2:'regroup',4:'line'}, 'g1-u17-l3':{0:'remove',1:'line',3:'regroup'}, 'g1-u17-l4':{0:'build'}, 'g1-u17-l5':{0:'build'},
+ 'g1-u18-l1':{0:'join',1:'take',4:'strategy'}, 'g1-u18-l2':{2:'support'},
+ 'g1-u19-l1':{0:'explore'}, 'g1-u19-l2':{0:'break',1:'exchange'},
+ 'g1-u20-l1':{0:'repeat',3:'grow'}, 'g1-u20-l2':{1:'sequence'},
+ 'g1-u21-l1':{0:'flat',3:'solids',5:'sort-models'}, 'g1-u21-l2':{0:'sides',1:'corners',3:'open'}, 'g1-u21-l3':{0:'turn'},
+ 'g1-u22-l1':{0:'clock',2:'set',5:'match'}, 'g1-u22-l2':{0:'week',2:'months',3:'seasons'}, 'g1-u22-l3':{0:'routine-order',2:'elapsed',5:'different-clocks'},
+ 'g1-u23-l1':{0:'coins',3:'build'}, 'g1-u23-l2':{0:'enough',3:'fewest',4:'pay'}, 'g1-u25-l1':{0:'share',2:'fair',3:'parts-pictures'},
+ 'g1-u03-l1':{0:'parts',3:'missing'}, 'g1-u04-l1':{1:'forward',3:'back',4:'ten'},
+ 'g1-u05-l1':{1:'equal',2:'half',3:'quarter'}, 'g1-u06-l1':{0:'compare',2:'ruler',3:'metre'},
+ 'g1-u07-l1':{0:'face',2:'set',5:'match'}, 'g1-u08-l1':{0:'flat',3:'side',4:'corner'}, 'g1-u09-l1':{0:'balance',3:'sentence'},
+ 'g1-u10-l1':{1:'one',3:'venn'}, 'g1-u10-l2':{0:'chart',4:'build'}, 'g1-u21-l4':{0:'mirror',1:'half',2:'symmetry-sort'},
+ 'g1-u24-l1':{0:'pattern-preview',3:'clues'}, 'g1-u24-l2':{0:'balance',3:'number-clues'},
+};

@@ -198,7 +198,8 @@ const sameGridItem = (a: GridItem | undefined, b: GridItem): boolean => Boolean(
 
 export function evaluateResponse(question: Question, response: ResponseSpec, input: AnswerInput): Evaluation {
   switch (response.type) {
-    case 'choice': {
+    case 'choice':
+    case 'table-pick': {
       const value = typeof input === 'string' ? input : '';
       if (!value) return { verdict: 'incomplete', feedback: MSG.needChoice };
       if (value === response.answer) return { verdict: 'correct' };
@@ -233,11 +234,24 @@ export function evaluateResponse(question: Question, response: ResponseSpec, inp
       if (n === response.answer) return { verdict: 'correct' };
       return wrong(question, findMisconception(question.misconceptions, (a) => typeof a === 'number' && a === n));
     }
+    case 'coordinate-point': {
+      const text = typeof input === 'string' ? input : '';
+      if (!/^-?\d+,-?\d+$/.test(text)) return { verdict: 'incomplete', feedback: 'მონიშნე წერტილი ბადეზე.' };
+      const [x,y] = text.split(',').map(Number);
+      if (x === response.x && y === response.y) return { verdict: 'correct' };
+      if (x === response.y && y === response.x) return { verdict: 'incorrect', feedback: 'კოორდინატები ხომ არ შეგეცვალა? ჯერ x, შემდეგ y.' };
+      return wrong(question, undefined);
+    }
     case 'collect': {
       const picked = typeof input === 'string' && input ? new Set(input.split(',').filter(Boolean)) : new Set<string>();
       if (picked.size === 0) return { verdict: 'incomplete', feedback: MSG.needObjects };
       if (picked.size === response.answer) return { verdict: 'correct' };
       return wrong(question, findMisconception(question.misconceptions, (a) => typeof a === 'number' && a === picked.size));
+    }
+    case 'number-bins': {
+      const values = typeof input === 'string' && input ? input.split(',').map(x => x.trim() === '' ? -1 : Number(x)) : [];
+      if (values.length !== response.items.length || values.some(n => !Number.isInteger(n) || n < 0 || n >= response.bins.length)) return { verdict: 'incomplete', feedback: MSG.needMove };
+      return values.every((n, i) => n === response.answers[i]) ? { verdict: 'correct' } : wrong(question, undefined);
     }
     case 'order': {
       const order = typeof input === 'string' && input ? input.split(',').map(Number) : [];
@@ -1447,6 +1461,7 @@ export function correctOrder(response: Extract<ResponseSpec, { type: 'order' }>)
 export function describeAnswer(response: ResponseSpec): string {
   switch (response.type) {
     case 'choice':
+    case 'table-pick':
       return response.options.find((o) => o.id === response.answer)?.text ?? response.answer;
     case 'numeric':
       return response.unit ? `${response.answer} ${response.unit}` : String(response.answer);
@@ -1457,6 +1472,10 @@ export function describeAnswer(response: ResponseSpec): string {
     case 'line':
     case 'collect':
       return String(response.answer);
+    case 'coordinate-point':
+      return `(${response.x}; ${response.y})`;
+    case 'number-bins':
+      return response.items.map((item,i)=>`${item}: ${response.bins[response.answers[i]]}`).join('; ');
     case 'order':
       return correctOrder(response).join(', ');
     case 'split':

@@ -34,9 +34,9 @@ export function PlaceBuildAnswer({ response, value, onChange, disabled, label }:
   return (
     <div className="pba">
       <p className="pba-task">
-        ააწყვე რიცხვი <strong>{response.target}</strong> ბლოკებით: ასეულები, ათეულები და ერთეულები.
+        ააწყვე რიცხვი <strong>{response.target}</strong> ბლოკებით: {response.tensAndOnesOnly ? 'ათეულები და ერთეულები' : 'ასეულები, ათეულები და ერთეულები'}.
       </p>
-      <BuildMat counts={counts} onChange={(next) => onChange(countsText(next))} disabled={disabled} label={label} max={max} allowRegroup={response.allowRegroup !== false} />
+      <BuildMat counts={counts} onChange={(next) => onChange(countsText(next))} disabled={disabled} label={label} max={max} allowRegroup={response.allowRegroup !== false} places={response.tensAndOnesOnly ? ['tens', 'ones'] : undefined} />
       <p className="pba-target">
         სამიზნე: <strong>{response.target}</strong> · შენი ბლოკები: <strong>{valueOfBlocks(counts)}</strong>
       </p>

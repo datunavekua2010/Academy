@@ -57,7 +57,7 @@ export function BalanceScale({
   return (
     <figure className={`bal is-${tilt}`} style={{ width: `${size}px` }}>
       <svg className="bal-svg" viewBox="-150 -90 300 190" role="img" aria-label={`${label}: ${tone.word}. მარცხენა თარო ${lt}, მარჯვენა თარო ${rt}.`}>
-        <g transform={`rotate(${angle})`}>
+        <g className="bal-moving" transform={`rotate(${angle})`} style={{ transform: `rotate(${angle}deg)` }}>
           <line className="bal-beam" x1={-120} y1={0} x2={120} y2={0} />
           <line className="bal-hang" x1={-120} y1={0} x2={-120} y2={40} />
           <line className="bal-hang" x1={120} y1={0} x2={120} y2={40} />

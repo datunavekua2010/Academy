@@ -34,6 +34,7 @@ export function SortChip({
   disabled = false,
   ariaLabel,
   onClick,
+  onDragStart,
 }: {
   obj: SortObj;
   size?: number;
@@ -41,6 +42,7 @@ export function SortChip({
   disabled?: boolean;
   ariaLabel?: string;
   onClick?: () => void;
+  onDragStart?: (event: React.DragEvent<HTMLButtonElement>) => void;
 }) {
   const ink = COLOUR_INK[obj.colour];
   const w = size;
@@ -65,7 +67,7 @@ export function SortChip({
   );
   if (!onClick) return <span className="sc-obj-wrap">{content}</span>;
   return (
-    <button type="button" className={`sc-obj-btn ${picked ? 'is-picked' : ''}`} disabled={disabled} aria-pressed={picked} aria-label={ariaLabel ?? `${name}, ${picked ? 'არჩეულია, შეეხე რომ მოხსნა' : 'შეეხე ასარჩევად'}`} onClick={onClick}>
+    <button type="button" className={`sc-obj-btn ${picked ? 'is-picked' : ''}`} disabled={disabled} aria-pressed={picked} aria-label={ariaLabel ?? `${name}, ${picked ? 'არჩეულია, შეეხე რომ მოხსნა' : 'შეეხე ასარჩევად'}`} onClick={onClick} draggable={!!onDragStart && !disabled} onDragStart={onDragStart}>
       {content}
     </button>
   );
@@ -288,6 +290,7 @@ export function VennBoard({
   onChange,
   disabled = false,
   label,
+  checkPlacement,
 }: {
   objects: SortObj[];
   leftLabel: string;
@@ -296,15 +299,18 @@ export function VennBoard({
   onChange: (placement: string[]) => void;
   disabled?: boolean;
   label: string;
+  checkPlacement?: (index: number, region: VennRegion) => boolean;
 }) {
+  const [message, setMessage] = useState('');
   const [active, setActive] = useState<number | null>(null);
   const placedOf = (i: number) => placement[i] ?? '';
-  const place = (region: VennRegion) => {
+  const place = (region: VennRegion, dragged?: number) => {
     if (disabled) return;
-    const index = active ?? objects.findIndex((_, i) => !placedOf(i));
-    if (index < 0) return;
+    const index = dragged ?? active;
+    if (index === null || index < 0 || index >= objects.length || placedOf(index)) return;
     const next = objects.map((_, i) => (i === index ? region : placedOf(i)));
     onChange(next);
+    setMessage(checkPlacement ? (checkPlacement(index, region) ? 'საგანი სწორ ადგილასაა.' : 'შეამოწმე ორივე პირობა; თავიდან დაწყებაც შეგიძლია.') : 'საგანი მოთავსდა.');
     const after = next.findIndex((v) => !v);
     setActive(after >= 0 ? after : null);
   };
@@ -321,9 +327,11 @@ export function VennBoard({
     <button
       type="button"
       className={`vn-zone is-${key} ${active !== null ? 'is-open' : ''}`}
-      disabled={disabled || active === null}
+      disabled={disabled}
       aria-label={`${VENN_REGION_NAME[key]}: ${region(key).length} საგანი`}
       onClick={() => place(key)}
+      onDragOver={(event) => { if (!disabled) event.preventDefault(); }}
+      onDrop={(event) => { event.preventDefault(); const raw = event.dataTransfer.getData('text/plain'); if (/^\d+$/.test(raw)) place(key, Number(raw)); }}
     >
       <span className="vn-zone-word">{VENN_REGION_NAME[key]}</span>
       {items(key)}
@@ -332,11 +340,11 @@ export function VennBoard({
   return (
     <div className="vn" role="group" aria-label={label}>
       <p className="vn-hint" role="status" aria-live="polite">
-        {active === null ? 'შეეხე საგანს, მერე იმ ადგილს, სადაც ის ეკუთვნის.' : `საგანი ${active + 1} არჩეულია. იფიქრე: ეკუთვნის პირველ წრეს? მეორეს? ორივეს?`}
+        {message || (active === null ? 'შეეხე საგანს, მერე იმ ადგილს, სადაც ის ეკუთვნის.' : `საგანი ${active + 1} არჩეულია. იფიქრე: ეკუთვნის პირველ წრეს? მეორეს? ორივეს?`)}
       </p>
       <div className="vn-tray" aria-label="დასალაგებელი საგნები">
         {tray.length === 0 ? <span className="vn-empty">ყველა საგანი დალაგებულია</span> : tray.map((i) => (
-          <SortChip key={objects[i].id} obj={objects[i]} picked={active === i} disabled={disabled} onClick={() => setActive(active === i ? null : i)} />
+          <SortChip key={objects[i].id} obj={objects[i]} picked={active === i} disabled={disabled} onClick={() => setActive(active === i ? null : i)} onDragStart={event => event.dataTransfer.setData('text/plain', String(i))} />
         ))}
       </div>
       <div className="vn-stage">
@@ -359,7 +367,7 @@ export function VennBoard({
         </div>
       </div>
       <div className="xt-row">
-        <button type="button" className="btn btn-ghost btn-small" disabled={disabled || placement.every((p) => !p)} onClick={() => (onChange(objects.map(() => '')), setActive(0))}>
+        <button type="button" className="btn btn-ghost btn-small" disabled={disabled || placement.every((p) => !p)} onClick={() => (onChange(objects.map(() => '')), setActive(0), setMessage(''))}>
           ↻ თავიდან
         </button>
       </div>

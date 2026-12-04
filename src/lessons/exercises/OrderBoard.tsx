@@ -20,6 +20,7 @@ interface Props {
   order: number[];
   onChange: (next: number[]) => void;
   disabled?: boolean;
+  highlightIndexes?: number[];
   /** Number line drawn under the tiles (shown when the lesson allows help). */
   line?: { min: number; max: number } | null;
   ariaLabel: string;
@@ -38,7 +39,7 @@ export function slotAtX(clientX: number, rect: { left: number; width: number }, 
   return Math.max(0, Math.min(slots - 1, Math.floor(fraction * slots)));
 }
 
-export function OrderBoard({ base, order, onChange, disabled = false, line = null, ariaLabel }: Props) {
+export function OrderBoard({ base, order, onChange, disabled = false, highlightIndexes = [], line = null, ariaLabel }: Props) {
   const rowRef = useRef<HTMLDivElement>(null);
   const [held, setHeld] = useState<number | null>(null); // tapped-to-select (value)
   const [dragging, setDragging] = useState<number | null>(null); // dragged tile (value)
@@ -112,9 +113,9 @@ export function OrderBoard({ base, order, onChange, disabled = false, line = nul
               key={value}
               type="button"
               className={`ord-tile ${held === value ? 'is-held' : ''} ${dragging === value ? 'is-dragging' : ''}`}
-              style={{ gridColumn: i + 1, gridRow: 1 }}
+              style={{ gridColumn: i + 1, gridRow: 1, ...(highlightIndexes.includes(i) ? {outline:'3px solid #bb5c25',outlineOffset:2} : {}) }}
               aria-pressed={held === value}
-              aria-label={`რიცხვი ${value}, ადგილი ${i + 1} ${order.length}-დან`}
+              aria-label={`რიცხვი ${value}, ადგილი ${i + 1} ${order.length}-დან${highlightIndexes.includes(i)?', შესამოწმებელი შედარება':''}`}
               disabled={disabled}
               onClick={() => onTile(value)}
               onKeyDown={(e) => onKey(e, value)}

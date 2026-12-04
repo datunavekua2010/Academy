@@ -24,7 +24,7 @@ import {
 
 /** One coin or banknote, drawn with its written value inside and its name for a screen reader. */
 export function MoneyPiece({ value, size = 'md', tone }: { value: number; size?: 'sm' | 'md' | 'lg'; tone?: 'ok' | 'no' }) {
-  const isNote = value % TETRI_PER_LARI === 0;
+  const isNote = value >= 5 * TETRI_PER_LARI && value % TETRI_PER_LARI === 0;
   return (
     <span className={`mny-piece ${isNote ? 'is-note' : 'is-coin'} is-${size} ${tone ? `is-${tone}` : ''}`} role="img" aria-label={pieceText(value)}>
       <span className="mny-value" aria-hidden="true">

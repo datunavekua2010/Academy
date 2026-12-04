@@ -28,10 +28,10 @@ export function ThreeDigitLab({ tool }: { tool: Extract<ExploreTool, { tool: 'th
     <p aria-live="polite">დაფაზე სულ: {total(blocks)}. {acted ? 'მოქმედება შესრულდა.' : tool.op === 'add' ? `შეაერთე ${ex.b}-ის ბლოკები.` : `მოამზადე ${ex.b}-ის წასაღებად.`}</p>
     <div className="xt-row">
       <button type="button" disabled={acted || (tool.op === 'subtract' && !canRemove)} onClick={apply}>{tool.op === 'add' ? 'მეორე რიცხვის დამატება' : 'ბლოკების წაღება'}</button>
-      <button type="button" disabled={blocks.hundreds < 1 || acted} onClick={() => exchange('hundreds', 'tens', 10)}>1 ასეული → 10 ათეული</button>
+      {tool.allowExchange !== false && <><button type="button" disabled={blocks.hundreds < 1 || acted} onClick={() => exchange('hundreds', 'tens', 10)}>1 ასეული → 10 ათეული</button>
       <button type="button" disabled={blocks.tens < 1 || acted} onClick={() => exchange('tens', 'ones', 10)}>1 ათეული → 10 ერთეული</button>
       <button type="button" disabled={blocks.ones < 10} onClick={() => bundle('ones', 'tens')}>10 ერთეული → 1 ათეული</button>
-      <button type="button" disabled={blocks.tens < 10} onClick={() => bundle('tens', 'hundreds')}>10 ათეული → 1 ასეული</button>
+      <button type="button" disabled={blocks.tens < 10} onClick={() => bundle('tens', 'hundreds')}>10 ათეული → 1 ასეული</button></>}
       <button type="button" onClick={() => reset(index)}>თავიდან</button>
     </div>
     {acted && <><p>{blocks.ones >= 10 || blocks.tens >= 10 ? 'შეკარი ათი ბლოკი შემდეგ თანრიგში.' : 'შეამოწმე თითოეული თანრიგი.'}</p><label>პასუხი <input inputMode="numeric" value={answer} onChange={e => setAnswer(e.target.value)} /></label><button type="button" onClick={() => setFeedback(!answer.trim() ? 'ჩაწერე შედეგი.' : Number(answer) === total(blocks) && blocks.ones < 10 && blocks.tens < 10 ? `სწორია: ${ex.a} ${tool.op === 'add' ? '+' : '−'} ${ex.b} = ${total(blocks)}.` : 'შეამოწმე ბლოკები და საჭირო გადაჯგუფება.')}>შედეგის შემოწმება</button><p role="status">{feedback}</p></>}

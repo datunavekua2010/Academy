@@ -1,4 +1,7 @@
+import {Grade5CoordinateAnswer} from './Grade5CoordinateAnswer';
+import { NumberBins } from './NumberBins';
 import { useId, type KeyboardEvent } from 'react';
+import { TableCellPicker } from '../../components/TableCellPicker';
 import { parseNumber } from '../algebra';
 import { RichText } from '../RichText';
 import { NumberLine } from './NumberLine';
@@ -114,6 +117,8 @@ export function ResponseInput({ response, value, onChange, onSubmit, disabled, v
   };
 
   switch (response.type) {
+    case 'table-pick':
+      return <TableCellPicker key={JSON.stringify(response)} rows={response.rows} cards={response.options} value={typeof value === 'string' ? value : ''} onChange={onChange} disabled={disabled} />;
     case 'choice':
       return <Choices options={response.options} value={typeof value === 'string' ? value : ''} onChange={onChange} disabled={disabled} verdict={verdict} />;
     case 'numeric':
@@ -158,6 +163,8 @@ export function ResponseInput({ response, value, onChange, onSubmit, disabled, v
         </div>
       );
     }
+    case 'coordinate-point':
+      return <Grade5CoordinateAnswer value={typeof value === 'string' ? value : ''} onChange={onChange} disabled={disabled || !!readOnly} />;
     case 'collect': {
       const picked = new Set(typeof value === 'string' && value ? value.split(',').filter(Boolean).map(Number) : []);
       const toggle = (i: number) => {
@@ -175,12 +182,16 @@ export function ResponseInput({ response, value, onChange, onSubmit, disabled, v
         </div>
       );
     }
+    case 'number-bins':
+      return <NumberBins items={response.items} bins={response.bins} answers={response.answers} value={typeof value === 'string' ? value : ''} onChange={onChange} disabled={disabled} />;
     case 'order': {
       const parsed = typeof value === 'string' && value ? value.split(',').map(Number) : response.items;
       const order = parsed.length === response.items.length ? parsed : response.items;
+      const inversion = response.highlightFirstInversion && verdict === 'incorrect' ? order.findIndex((n,i)=>i < order.length-1 && (response.direction === 'asc' ? n > order[i+1] : n < order[i+1])) : -1;
       return (
         <OrderBoard
           base={response.items}
+          highlightIndexes={inversion >= 0 ? [inversion,inversion+1] : []}
           order={order}
           onChange={(next) => onChange(next.join(','))}
           disabled={disabled}
