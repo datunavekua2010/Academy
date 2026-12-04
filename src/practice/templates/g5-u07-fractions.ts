@@ -1,5 +1,5 @@
 import type { QuestionTemplate } from './types';
-import { bank, gcd, group, shownVar } from './g5-helpers';
+import { bank, distinctOption, gcd, group, shownVar } from './g5-helpers';
 
 /**
  * Grade V — Unit 07: წილადები და შერეული რიცხვები
@@ -60,12 +60,12 @@ const fourOptions = (right: string, candidates: string[]): string[] => {
   const out = [right];
   for (const candidate of candidates) {
     if (out.length === 4) break;
-    if (!out.includes(candidate)) out.push(candidate);
+    if (distinctOption(out, candidate)) out.push(candidate);
   }
   let step = 2;
   while (out.length < 4) {
     const filler = right.includes('/') ? right.replace(/\/(\d+)$/, (_, d) => `/${Number(d) + step}`) : `${right} ${step}`;
-    if (!out.includes(filler)) out.push(filler);
+    if (distinctOption(out, filler)) out.push(filler);
     step += 1;
   }
   return out;
@@ -832,7 +832,7 @@ export const G5_U07_TEMPLATES: QuestionTemplate[] = [
     difficulty: 2,
     prompt: 'ჩამოთვლილთაგან რომელია არასწორი წილადი: {a}/{b}, {c}/{d}, {e}/{f}?',
     variables: {
-      row: { kind: 'choice', values: ['2|9|7|7|5|8', '7|3|4|9|8|8', '2|5|3|8|9|4', '5|6|11|6|4|7', '3|8|6|9|10|3', '1|4|8|5|2|9', '6|7|13|4|5|9', '4|5|9|2|6|8', '1|3|7|5|4|11', '5|12|17|5|2|7', '3|7|8|8|9|11', '2|6|13|3|4|5'] },
+      row: { kind: 'choice', values: ['2|9|7|7|5|8', '7|3|4|9|7|8', '2|5|3|8|9|4', '5|6|11|6|4|7', '3|8|6|9|10|3', '1|4|8|5|2|9', '6|7|13|4|5|9', '4|5|9|2|6|8', '1|3|7|5|4|11', '5|12|17|5|2|7', '3|7|8|8|9|11', '2|6|13|3|4|5'] },
       a: { kind: 'choice', values: (v) => [split(v.row)[0]!] },
       b: { kind: 'choice', values: (v) => [split(v.row)[1]!] },
       c: { kind: 'choice', values: (v) => [split(v.row)[2]!] },
@@ -846,13 +846,12 @@ export const G5_U07_TEMPLATES: QuestionTemplate[] = [
       return bad ? fraction(bad[0]!, bad[1]!) : fraction(Number(v.a), Number(v.b));
     },
     format: { kind: 'text' },
-    options: (v) =>
-      fourOptions(fraction(Number(v.a), Number(v.b)), [
-        fraction(Number(v.c), Number(v.d)),
-        fraction(Number(v.e), Number(v.f)),
-        fraction(Number(v.a) + Number(v.c), Number(v.b) + Number(v.d)),
-        fraction(Number(v.b), Number(v.a)),
-      ]),
+    optionCount: 3,
+    options: (v) => [
+      fraction(Number(v.a), Number(v.b)),
+      fraction(Number(v.c), Number(v.d)),
+      fraction(Number(v.e), Number(v.f)),
+    ],
     explain: ({ answer }) => `არასწორი წილადის მრიცხველი მნიშვნელზე ნაკლები არ არის. ასეთია ${answer}.`,
   }),
   bank({
@@ -1207,13 +1206,8 @@ export const G5_U07_TEMPLATES: QuestionTemplate[] = [
       return fraction(best[0], best[1]);
     },
     format: { kind: 'text' },
-    options: (v) =>
-      fourOptions(fraction(Number(v.a), Number(v.b)), [
-        fraction(Number(v.c), Number(v.d)),
-        fraction(Number(v.e), Number(v.f)),
-        fraction(Number(v.a) + Number(v.c), Number(v.b) + Number(v.d)),
-        fraction(Number(v.b), Number(v.a)),
-      ]),
+    optionCount: 3,
+    options: (v) => [fraction(Number(v.a), Number(v.b)), fraction(Number(v.c), Number(v.d)), fraction(Number(v.e), Number(v.f))],
     explain: ({ answer }) =>
       `ყველა წილადს საერთო მნიშვნელზე ვიყვანთ და ვადარებთ მრიცხველებს. უდიდესია ${answer}.`,
   }),
@@ -1248,13 +1242,8 @@ export const G5_U07_TEMPLATES: QuestionTemplate[] = [
       return fraction(best[0], best[1]);
     },
     format: { kind: 'text' },
-    options: (v) =>
-      fourOptions(fraction(Number(v.a), Number(v.b)), [
-        fraction(Number(v.c), Number(v.d)),
-        fraction(Number(v.e), Number(v.f)),
-        fraction(Number(v.a) + Number(v.c), Number(v.b) + Number(v.d)),
-        fraction(Number(v.b), Number(v.a)),
-      ]),
+    optionCount: 3,
+    options: (v) => [fraction(Number(v.a), Number(v.b)), fraction(Number(v.c), Number(v.d)), fraction(Number(v.e), Number(v.f))],
     explain: ({ answer }) => `ყველაზე პატარაა ${answer}: სწორედ ის დგას ყველაზე ახლოს ნულთან.`,
   }),
 

@@ -91,7 +91,7 @@ const ROUND_NAME: Record<number, string> = {
  * Empty today: grade V runs entirely on placeholders.
  */
 export const G5_CONVERTED_SUBTOPICS: string[] = [
-  'u01-04', 'u01-05', 'u01-06', 'u01-07', 'u01-08', 'u01-09',
+  'u01-01', 'u01-02', 'u01-03', 'u01-04', 'u01-05', 'u01-06', 'u01-07', 'u01-08', 'u01-09',
   'u02-01', 'u02-02', 'u02-03', 'u02-04', 'u02-05',
   'u02-06', 'u02-07', 'u02-08', 'u02-09',
   'u03-01', 'u03-02', 'u03-03', 'u03-04', 'u03-05', 'u03-06',

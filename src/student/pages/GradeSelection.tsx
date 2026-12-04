@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { FoxArt } from '../../components/FoxArt';
 import { navigate } from '../../router';
 import type { GradeId } from '../../practice/types';
 import { useStudentSession } from '../session';
+import { parseStudentGrade } from '../parseStudentGrade';
+export { parseStudentGrade } from '../parseStudentGrade';
+import { SavedLessonFollowups } from '../../lessons/LessonFollowup';
 import './grade-selection.css';
 
 const GRADES: { id: GradeId; color: string; pale: string; symbol: string }[] = [
@@ -13,25 +15,18 @@ const GRADES: { id: GradeId; color: string; pale: string; symbol: string }[] = [
   { id: 5, color: '#e47c9a', pale: '#fff0f5', symbol: '45°' },
   { id: 6, color: '#449ac8', pale: '#e6f5fc', symbol: '2 : 3' },
   { id: 7, color: '#9580d5', pale: '#f2eeff', symbol: 'x + 7' },
+  { id: 8, color: '#488e9c', pale: '#e5f6f5', symbol: 'x² + 8' },
 ];
 const CARD_WIDTH = 208;
 const GAP = 16;
 const DESKTOP = 900;
 
-export function parseStudentGrade(value: string | undefined): GradeId | null {
-  if (!value) return null;
-  const match = value.trim().match(/^(VII|VI|IV|V|III|II|I|[1-7])(?:\s*(?:კლასი|class|grade))?$/i);
-  if (!match) return null;
-  const romans = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
-  const number = /^[1-7]$/.test(match[1]) ? Number(match[1]) : romans.indexOf(match[1].toUpperCase()) + 1;
-  return number >= 1 && number <= 7 ? number as GradeId : null;
-}
 
 function storedGrade(studentId: string | undefined): GradeId | null {
   if (!studentId) return null;
   try {
     const value = localStorage.getItem(`axiom:homework-grade:${studentId}`);
-    return value && /^[1-7]$/.test(value) ? Number(value) as GradeId : null;
+    return value && /^[1-8]$/.test(value) ? Number(value) as GradeId : null;
   } catch { return null; }
 }
 
@@ -48,6 +43,7 @@ function Illustration({ grade }: { grade: typeof GRADES[number] }) {
       {id === 4 && <><circle cx="55" cy="91" r="23" fill="#f5c358" /><path d="M55 68v23h23A23 23 0 0 0 55 68" fill="#ec8669" /><path d="M91 85h49v21H91z" fill="#76c7b4" /><path d="M100 85v8m9-8v5m9-5v8m9-8v5" stroke="#fff" strokeWidth="2" /></>}
       {id === 5 && <><path d="M38 111h100M42 111l66-51" stroke="#e47c9a" strokeWidth="5" strokeLinecap="round" /><path d="M66 111a24 24 0 0 0-5-15" fill="none" stroke="#e9b23e" strokeWidth="4" /><circle cx="125" cy="86" r="15" fill="#77c8b8" /></>}
       {id === 6 && <><path d="M43 110V63m0 47h95M43 91h88M43 73h88M65 63v47m23-47v47m23-47v47" stroke="#9ecfe0" strokeWidth="2" /><path d="M49 102 73 88l22 5 29-26" fill="none" stroke="#449ac8" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><circle cx="124" cy="67" r="6" fill="#f4b34d" /></>}
+      {id === 8 && <><path d="M38 108h104M48 108V62m18 46V74m18 34V55m18 53V84m18 24V67" stroke={color} strokeWidth="4" strokeLinecap="round" /><circle cx="120" cy="67" r="6" fill="#f4b34d" /></>}
       {id === 7 && <><path d="m46 108 30-51 30 51Z" fill="#9a84d8" /><circle cx="119" cy="91" r="22" fill="#64bdae" /><path d="M111 91h16m-8-8v16" stroke="#fff" strokeWidth="3" strokeLinecap="round" /></>}
       <rect x="48" y="15" width="84" height="35" rx="12" fill="#fff" stroke={color} strokeWidth="2" />
       <text x="90" y="39" textAnchor="middle" fill={color} fontSize="17" fontWeight="800" fontFamily="sans-serif">{symbol}</text>
@@ -73,11 +69,11 @@ export function GradeSelection() {
     const recalculate = () => {
       const isDesktop = window.innerWidth >= DESKTOP;
       // The two arrow buttons and their gaps take 128px of the available area.
-      const count = Math.max(1, Math.min(7, Math.floor((area.clientWidth - 128 + GAP) / (CARD_WIDTH + GAP))));
+      const count = Math.max(1, Math.min(GRADES.length, Math.floor((area.clientWidth - 128 + GAP) / (CARD_WIDTH + GAP))));
       setDesktop(isDesktop);
       setVisible(count);
       setPosition((current) => {
-        const max = Math.max(0, 7 - count);
+        const max = Math.max(0, GRADES.length - count);
         const selectedIndex = selectionRef.current == null ? -1 : selectionRef.current - 1;
         let next = Math.min(current, max);
         if (isDesktop && selectedIndex >= 0) {
@@ -107,13 +103,13 @@ export function GradeSelection() {
   return (
     <div className="grade-selection" lang="en">
       <div className="grade-selection-inner">
-        <div className="grade-selection-brand"><span className="grade-selection-axi"><FoxArt pupilStyle={{}} /></span><span>AXIOM ACADEMY <b> / </b> LEARNING PATHS</span></div>
+        <div className="grade-selection-brand"><span className="grade-selection-brand-mark" aria-hidden="true">✦</span><span>AXIOM ACADEMY <b> / </b> LEARNING PATHS</span></div>
         <header className="grade-selection-heading">
           <span className="grade-selection-kicker">YOUR LEARNING JOURNEY</span>
           <h1>Choose your grade<span aria-hidden="true">.</span></h1>
           <p>Pick a grade to explore its learning path</p>
         </header>
-        <div className="grade-selection-caption"><span>EXPLORE BY GRADE</span><span>01 — 07</span></div>
+        <div className="grade-selection-caption"><span>EXPLORE BY GRADE</span><span>01 — 08</span></div>
         <div className="grade-carousel" ref={areaRef}>
           <button type="button" className="grade-arrow" aria-label="Previous grades" disabled={position === 0} onClick={() => setPosition((p) => Math.max(0, p - 1))}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
@@ -143,6 +139,7 @@ export function GradeSelection() {
           <button type="button" className="grade-continue" disabled={!selectedGrade} onClick={continueToHomework}>Continue <span aria-hidden="true">→</span></button>
           <p>Choose any grade. Your school grade stays the same.</p>
         </div>
+        {student && <div className="grade-followups" lang="ka"><SavedLessonFollowups /></div>}
       </div>
     </div>
   );

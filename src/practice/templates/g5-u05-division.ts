@@ -47,8 +47,8 @@ const split = (row: unknown): number[] =>
     .map((part) => Number(part.replace(/[\s\u00a0\u2009]/g, '')));
 
 const dividePairs = [
-  '864|4', '2 856|7', '5 184|8', '12 636|6', '24 864|9', '45 675|5',
-  '1 236|6', '3 045|9', '7 448|8', '9 632|7', '2 184|4', '5 715|5',
+  '864|4', '2 856|7', '5 184|8', '12 636|6', '24 867|9', '45 675|5',
+  '1 236|6', '3 042|9', '7 448|8', '9 632|7', '2 184|4', '5 715|5',
   '6 348|6', '4 284|4', '8 435|5', '3 627|9',
 ];
 
@@ -97,7 +97,7 @@ export const G5_U05_TEMPLATES: QuestionTemplate[] = [
     answer: () => 0,
     format: grouped,
     distractors: () => ['1', '2', '5', '10'],
-    explain: ({ vars, answer }) => `ნულის გაყოფისას ნებისმიერ რიცხვზე განაყოფი ნულია: 0 ÷ ${vars.sd} = ${answer}.`,
+    explain: ({ vars, answer }) => `ნულის ნებისმიერ არანულოვან რიცხვზე გაყოფისას განაყოფი ნულია: 0 ÷ ${vars.sd} = ${answer}.`,
   }),
   bank({
     id: 'g5-u05-q02',
@@ -316,22 +316,19 @@ export const G5_U05_TEMPLATES: QuestionTemplate[] = [
     difficulty: 2,
     prompt: 'გამოთვალე სვეტად: {sa} ÷ {sb}',
     variables: {
-      a: { kind: 'int', min: 1_200, max: 9_800 },
       b: { kind: 'int', min: 2, max: 9 },
+      q: { kind: 'int', min: 200, max: 1000 },
+      a: { kind: 'choice', values: v => [Number(v.b) * Number(v.q)] },
       sa: shownVar('a'),
       sb: shownVar('b'),
     },
-    answer: (v) => {
-      const a = Number(v.a);
-      const b = Number(v.b);
-      return a % b === 0 ? a / b : Math.floor(a / b);
-    },
+    answer: (v) => Number(v.q),
     format: grouped,
     distractors: (ctx) => {
       const answer = Number(ctx.answer);
       return shownList([answer + 10, answer - 10, answer + 100, answer - 1]);
     },
-    explain: ({ vars, answer }) => `${vars.sb} × ${answer} ≈ ${vars.sa}; განაყოფია ${answer}.`,
+    explain: ({ vars, answer }) => `${vars.sb} × ${answer} = ${vars.sa}; განაყოფია ${answer}.`,
   }),
   bank({
     id: 'g5-u05-q12',
@@ -340,16 +337,13 @@ export const G5_U05_TEMPLATES: QuestionTemplate[] = [
     difficulty: 2,
     prompt: 'გამოთვალე სვეტად: {sa} ÷ {sb}',
     variables: {
-      a: { kind: 'int', min: 12_000, max: 89_000 },
       b: { kind: 'int', min: 3, max: 9 },
+      q: { kind: 'int', min: 4000, max: 9000 },
+      a: { kind: 'choice', values: v => [Number(v.b) * Number(v.q)] },
       sa: shownVar('a'),
       sb: shownVar('b'),
     },
-    answer: (v) => {
-      const a = Number(v.a);
-      const b = Number(v.b);
-      return a % b === 0 ? a / b : Math.floor(a / b);
-    },
+    answer: (v) => Number(v.q),
     format: grouped,
     distractors: (ctx) => {
       const answer = Number(ctx.answer);
@@ -420,7 +414,7 @@ export const G5_U05_TEMPLATES: QuestionTemplate[] = [
     subtopicId: 'u05-04',
     topicId: TOPIC,
     difficulty: 2,
-    prompt: 'რა ნაშთი მიიღება {sa}-ის {sb}-ზე გაყოფისას? (ნაშთი ყველაზე დიდი შესაძლო რომ იყოს)',
+    prompt: 'რა ნაშთი მიიღება {sa}-ის {sb}-ზე გაყოფისას?',
     variables: {
       a: { kind: 'int', min: 100, max: 900 },
       b: { kind: 'int', min: 6, max: 40 },

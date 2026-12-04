@@ -1,3 +1,5 @@
+import {clipLine} from '../graph-lines';
+import {validatePlaneAnswer} from '../graph-validation';
 import { useState } from 'react';
 import type { InteractionProps } from './InteractionView';
 import type { InteractionSpec } from './types';
@@ -189,8 +191,17 @@ export function PlaneWidget({ spec, answer, done, chosen, onSubmit }: Interactio
   const box = { xmin: spec.xmin, xmax: spec.xmax, ymin: spec.ymin, ymax: spec.ymax, cell: spec.cell ?? 30 };
   const { w, h } = planeSize(box);
   const [picked, setPicked] = useState<Array<[number, number]>>([]);
+  const [entryX,setEntryX]=useState(''),[entryY,setEntryY]=useState('');
+  const validEntry=/^[+-]?\d+$/.test(entryX.trim())&&/^[+-]?\d+$/.test(entryY.trim())&&Number(entryX)>=box.xmin&&Number(entryX)<=box.xmax&&Number(entryY)>=box.ymin&&Number(entryY)<=box.ymax;
   const key = (p: Array<[number, number]>): string => [...p].sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(([x, y]) => `${x},${y}`).join(';');
-  const base = planeItems({ ...box, points: spec.points, segments: spec.segments, polygon: spec.polygon });
+  // Draw the student's line, not the answer line. Two distinct selected points
+  // determine it; clip it to the visible rectangle.
+  const drawn = done ? (chosen ?? '').split(';').map(p=>p.split(',').map(Number) as [number,number]) : picked;
+  const segments = [...(spec.segments ?? [])];
+  if (spec.lineAnswer && drawn.length === 2 && drawn.every(p=>p.length===2 && p.every(Number.isFinite))) {
+    const segment=clipLine(drawn[0]!,drawn[1]!,box);if(segment)segments.push(segment);
+  }
+  const base = planeItems({ ...box, points: spec.points, segments, dashed: spec.dashed, polygon: spec.polygon });
   const toggle = (x: number, y: number) => {
     if (done) return;
     const has = picked.some((p) => p[0] === x && p[1] === y);
@@ -199,8 +210,10 @@ export function PlaneWidget({ spec, answer, done, chosen, onSubmit }: Interactio
   };
   const keyed = new Set(answer.split(';'));
   const chosenSet = new Set((chosen ?? '').split(';'));
+  const lineCorrect = !!spec.lineAnswer && !!chosen && validatePlaneAnswer(chosen, answer, spec);
   const state = (x: number, y: number): string => {
     const id = `${x},${y}`;
+    if (done && spec.lineAnswer && lineCorrect) return chosenSet.has(id) ? 'is-correct' : '';
     if (done) return keyed.has(id) ? 'is-correct' : chosenSet.has(id) ? 'is-wrong' : '';
     return picked.some((p) => p[0] === x && p[1] === y) ? 'is-picked' : '';
   };
@@ -237,9 +250,10 @@ export function PlaneWidget({ spec, answer, done, chosen, onSubmit }: Interactio
           />
         ))}
       </svg>
+      {!done&&<div className="ix-coordinate-entry"><span>ან შეიყვანე კოორდინატები:</span><label>x <input type="text" inputMode="numeric" aria-label="x კოორდინატი" value={entryX} onChange={e=>setEntryX(e.target.value)}/></label><label>y <input type="text" inputMode="numeric" aria-label="y კოორდინატი" value={entryY} onChange={e=>setEntryY(e.target.value)}/></label><button type="button" disabled={!validEntry} onClick={()=>{toggle(Number(entryX),Number(entryY));setEntryX('');setEntryY('');}}>წერტილის დამატება</button></div>}
       <p className="ix-readout" aria-live="polite">
         {done
-          ? `სწორი პასუხი: ${answer.split(';').map((p) => `(${p.replace(',', '; ')})`).join(' ')}`
+          ? lineCorrect ? 'სწორია — ორივე წერტილი წრფეზეა.' : `${spec.lineAnswer ? 'სწორი წერტილების ერთი მაგალითი' : 'სწორი პასუხი'}: ${answer.split(';').map((p) => `(${p.replace(',', '; ')})`).join(' ')}`
           : picked.length === 0
             ? many ? `შეეხე ${spec.count} წერტილს.` : 'შეეხე შესაბამის წერტილს.'
             : `არჩეულია: ${picked.map(([x, y]) => `(${x}; ${y})`).join(' ')}`}

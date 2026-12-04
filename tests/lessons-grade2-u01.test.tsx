@@ -58,15 +58,15 @@ const stageOf = (l: Lesson, stage: string) => questions(l).filter((q) => q.stage
 describe('catalog: Grade 2 U01 is the place-value unit', () => {
   it('has the approved titles, ids and codes', () => {
     const unit = getUnit('g2-u01');
-    expect(unit?.title).toBe('Place Value: Ones, Tens, and Hundreds');
+    expect(unit?.title).toBe('რიცხვები 100-მდე');
     expect(unit?.grade).toBe(2);
     expect(unit?.lessons.map((l) => l.id)).toEqual(U01);
     expect(unit?.lessons.map((l) => l.code)).toEqual(['U01.1', 'U01.2', 'U01.3', 'U01.4', 'U01.5']);
     expect(unit?.lessons.map((l) => l.title)).toEqual([
-      'Understanding Hundreds, Tens, and Ones',
-      'Representing Numbers with Place-Value Blocks',
-      'Writing Numbers in Expanded Form',
-      'Identifying the Value of Each Digit',
+      'ასეულის ცხრილი და რიცხვები სიტყვებით',
+      'რიგობითი რიცხვები, ათეულები და ერთეულები',
+      'წინ, შემდეგ და რიცხვითი ღერძი 100-მდე',
+      'უდიდესი, უმცირესი და რომაული ციფრები',
       'Building and Decomposing Three-Digit Numbers',
     ]);
   });

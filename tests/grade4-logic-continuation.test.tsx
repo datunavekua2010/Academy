@@ -1,0 +1,25 @@
+// @vitest-environment jsdom
+import {afterEach,describe,it,expect} from 'vitest';
+import {cleanup,render,screen,fireEvent,within} from '@testing-library/react';
+import {useState} from 'react';
+import {readFileSync} from 'node:fs';
+import {g4LogicContinuation} from '../src/lessons/content/g4-logic-continuation';
+import {g4LogicPatternLessons} from '../src/lessons/content/g4-logic-pattern-lessons';
+import {LESSON_CONTENT} from '../src/lessons/content';
+import {allLessonEntries} from '../src/lessons/catalog';
+import {GRADE4_PRACTICE,grade4FollowupId,type Grade4Skill} from '../src/lessons/grade4Foundations';
+import {lessonHomework} from '../src/lessons/foundationSkills';
+import {lessonProgressKey} from '../src/lessons/progress';
+import {hasTemplates,generateQuestion} from '../src/practice/generator';
+import {evaluateAnswer} from '../src/lessons/check';
+import {NumberBins} from '../src/lessons/exercises/NumberBins';
+afterEach(cleanup);
+const ids=[1,2,3,4].map(i=>`g4-u28-l${i}`);
+const skills=[[1,2,3,4].map(i=>`g4U17_${i}`),[5,6,7,8,9].map(i=>`g4U17_${i}`),[10,11,12,13,14,15].map(i=>`g4U17_${i}`),[1,2,3].map(i=>`g4U18_${i}`)];
+describe('Grade 4 instructional Lessons 56–59',()=>{
+ it('appends new lessons after the existing sequence, with distinct progress and exact homework',()=>{expect(allLessonEntries().filter(e=>e.grade===4).slice(57,61).map(e=>e.id)).toEqual(ids);expect(g4LogicPatternLessons.at(-1)?.nextPreview?.lessonId).toBe(ids[0]);const sql=readFileSync('supabase/migrations/202701190001_grade4_logic_continuation_followups.sql','utf8');expect(sql).toContain('REVIEW ONLY');for(const [i,l] of g4LogicContinuation.entries()){expect(l.id).toBe(ids[i]);expect(LESSON_CONTENT[l.id].id).toBe(l.id);expect(LESSON_CONTENT[l.id].screenCount).toBe(10);expect(l.screenCount).toBe(7);expect([...new Set(l.activities.map(a=>a.screen))]).toEqual([1,2,3,4,5,6,7]);expect(new Set(l.activities.map(a=>a.id)).size).toBe(l.activities.length);expect(l.nextPreview?.lessonId).toBe(ids[i+1]??'g4-u29-l1');expect(lessonProgressKey(l.id)).toBe(`${l.id}@grade4-foundations-v1`);expect(lessonHomework(l.id)).toEqual(skills[i]);for(const k of lessonHomework(l.id)){const r=GRADE4_PRACTICE[k];expect(hasTemplates(r)).toBe(true);expect(sql).toContain(`('${grade4FollowupId(l.id,k)}', 4, '${r.topicId}', '${r.subtopicId}')`);expect(l.activities.some(a=>a.kind==='question'&&a.stage==='check'&&a.skill===k)).toBe(true);}}});
+ it('provides progressive hints, evaluates responses and preserves bank wording',()=>{for(const l of g4LogicContinuation)for(const a of l.activities){if(a.kind!=='question')continue;expect(a.hints.length).toBeGreaterThanOrEqual(2);const r=a.response;const ans=r.type==='choice'?r.answer:r.type==='numeric'?String(r.answer):r.type==='number-bins'?r.answers.join(','):undefined;expect(ans,`${l.id}/${a.id}`).toBeDefined();expect(evaluateAnswer(a,ans!).verdict,`${l.id}/${a.id}`).toBe('correct');if(r.type==='numeric')expect(evaluateAnswer(a,String(r.answer+1)).verdict).toBe('incorrect');if(a.sourceTemplateId){const source=generateQuestion(GRADE4_PRACTICE[a.skill as Grade4Skill],a.sourceSeed!,{templateId:a.sourceTemplateId})!;expect(a.prompt).toBe(source.prompt);expect(a.explanation).toBe(source.explanation);}}});
+ it('covers all four operations in the first independent challenge and uses real U17 topics',()=>{const first=g4LogicContinuation[0].activities.filter(a=>a.kind==='question'&&a.stage==='check');expect(first.some(a=>a.kind==='question'&&a.sourceTemplateId==='g4-u17-05')).toBe(true);expect(first.some(a=>a.kind==='question'&&a.id==='check-subtract-divide')).toBe(true);expect(GRADE4_PRACTICE.g4U17_5.subtopicId).toBe('u17-shape-puzzles');expect(GRADE4_PRACTICE.g4U17_10.subtopicId).toBe('u17-scale');});
+ it('derives both number-triangle displays from actual bank questions',()=>{const items=g4LogicContinuation[3].activities.filter(a=>a.kind==='question'&&a.sourceTemplateId?.startsWith('g4-u18-1'));expect(items.length).toBeGreaterThanOrEqual(4);for(const a of items)if(a.kind==='question')expect(a.visual?.type).toBe('bank-text');});
+ it('preserves correct placements when another card is corrected',()=>{function Harness(){const [value,setValue]=useState('');return <NumberBins items={['35','12','41','27']} bins={['პირველი ადგილი','მეორე ადგილი','მესამე ადგილი','მეოთხე ადგილი']} answers={[2,0,3,1]} value={value} onChange={setValue} disabled={false}/>};render(<Harness/>);const tray=screen.getByRole('group',{name:'დასალაგებელი ბარათები'});fireEvent.click(within(tray).getByRole('button',{name:'12'}));fireEvent.click(screen.getByRole('button',{name:'პირველი ადგილი'}));fireEvent.click(within(tray).getByRole('button',{name:'27'}));fireEvent.click(screen.getByRole('button',{name:'მესამე ადგილი'}));expect(screen.getByRole('status').textContent).toContain('არ შეესაბამება');expect(screen.getByRole('button',{name:'ამოღება: 12'})).toBeTruthy();fireEvent.click(screen.getByRole('button',{name:'ამოღება: 27'}));fireEvent.click(within(tray).getByRole('button',{name:'27'}));fireEvent.click(screen.getByRole('button',{name:'მეორე ადგილი'}));expect(screen.getByRole('button',{name:'ამოღება: 12'})).toBeTruthy();});
+});

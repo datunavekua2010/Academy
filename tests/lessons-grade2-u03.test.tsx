@@ -52,15 +52,15 @@ const text = (sel: string) => document.querySelector(sel)?.textContent ?? '';
 describe('catalog: Grade 2 U03 is the two-digit operation unit', () => {
   it('has the approved titles, ids and codes', () => {
     const unit = getUnit('g2-u03');
-    expect(unit?.title).toBe('Two-Digit Addition & Subtraction (With & Without Regrouping)');
+    expect(unit?.title).toBe('მოქმედებები ერთნიშნა რიცხვებზე');
     expect(unit?.grade).toBe(2);
     expect(unit?.lessons.map((l) => l.id)).toEqual(U03);
     expect(unit?.lessons.map((l) => l.code)).toEqual(['U03.1', 'U03.2', 'U03.3', 'U03.4', 'U03.5']);
     expect(unit?.lessons.map((l) => l.title)).toEqual([
-      'Adding Two-Digit Numbers Without Regrouping',
-      'Subtracting Two-Digit Numbers Without Regrouping',
-      'Adding Two-Digit Numbers with Regrouping',
-      'Subtracting Two-Digit Numbers with Regrouping',
+      'ერთნიშნა რიცხვები, გაორმაგება და განახევრება',
+      'შეკრება და გამოკლება 20-მდე',
+      'ნული, გამოტოვებული რიცხვები და ტოლობები',
+      'სამი ან მეტი ერთნიშნა რიცხვის შეკრება',
       'Solving Addition and Subtraction Word Problems',
     ]);
   });

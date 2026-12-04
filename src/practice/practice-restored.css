@@ -1,0 +1,43 @@
+/* Restore the earlier calm green practice appearance without altering the engine. */
+.student-shell:has(.practice-page), .student-shell:has(.practice-stage) {
+  --navy:#173e30; --ink:#173e30; --muted:#566c5d; --line:#e2ebe1; --page:#f8faf5;
+  --blue:#187a57; --blue-dark:#106244; --teal:#187a57;
+  background:#f8faf5; color:#173e30;
+}
+.student-shell:has(.practice-page) .student-brand .brand-mark,
+.student-shell:has(.practice-stage) .student-brand .brand-mark { background:#176e50; }
+.student-shell:has(.practice-page) .student-brand .brand-name,
+.student-shell:has(.practice-stage) .student-brand .brand-name { color:#173e30; }
+.student-shell:has(.practice-page) .student-avatar,
+.student-shell:has(.practice-stage) .student-avatar { background:#e2f1e5; color:#186446; }
+.student-shell:has(.practice-page) .test-account-banner,
+.student-shell:has(.practice-stage) .test-account-banner { background:#eef6ed; border-color:#dbeadb; color:#416a4c; }
+.student-shell .practice-page .page-intro .eyebrow { background:#edf7ed; color:#317954; }
+.student-shell :is(.practice-page,.practice-stage) .btn.btn-primary { background:#187a57; border-color:#187a57; color:white; box-shadow:none; }
+.student-shell :is(.practice-page,.practice-stage) .btn.btn-primary:hover:not(:disabled) { background:#106244; border-color:#106244; color:white; }
+.student-shell :is(.practice-page,.practice-stage) :focus-visible { outline:3px solid #187a57; outline-offset:3px; }
+.student-shell .practice-page .grade-tab.is-active { border-color:#31855e; background:#edf7ed; }
+.student-shell .practice-page .grade-tab.is-active .grade-tab-roman { color:#176e50; }
+.student-shell .practice-page .accordion-topic.is-open { background:#f8fbf7; }
+.student-shell .practice-page .catalog-topic-number { display:grid; place-items:center; flex:none; width:36px; height:36px; border-radius:10px; background:#edf7ed; color:#176e50; font-weight:800; }
+.student-shell .practice-page .catalog-tools { display:grid; gap:14px; padding:18px 0 22px; }
+.student-shell .practice-page .catalog-search { display:grid; gap:8px; font-weight:700; }
+.student-shell .practice-page .catalog-search input { width:100%; min-height:48px; padding:10px 14px; border:1px solid #b8cbbd; border-radius:12px; font:inherit; background:#fff; }
+.student-shell .practice-page .catalog-filters { display:flex; flex-wrap:wrap; gap:8px; }
+.student-shell .practice-page .catalog-filter { min-height:44px; padding:8px 14px; border:1px solid #c9d9ca; border-radius:999px; background:#fff; color:#254837; font:inherit; cursor:pointer; }
+.student-shell .practice-page .catalog-filter[aria-pressed="true"] { background:#edf7ed; border-color:#31855e; color:#176e50; }
+.student-shell .practice-page .catalog-results { margin:0; color:#566c5d; }
+.student-shell .practice-page .catalog-empty { padding:20px; border:1px solid #dbeadb; border-radius:14px; background:#f8fbf7; }
+.student-shell .practice-stage :is(.answer-option,.answer-order-item):hover:not(:disabled):not(.is-correct):not(.is-wrong):not(.is-picked) { border-color:#81b99a; background:#f5fbf4; }
+.student-shell .practice-stage :is(.answer-option,.answer-order-item).is-picked { border-color:#31855e; background:#edf7ed; }
+.student-shell .practice-stage .session-mode { background:#edf7ed; border-color:#d8ecd9; color:#317954; }
+@media (max-width:600px) {
+ .student-shell .practice-page .accordion-topic-trigger { flex-wrap:wrap; }
+ .student-shell .practice-page .accordion-topic-text { min-width:0; overflow-wrap:anywhere; }
+ .student-shell .practice-page .grade-tabs { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion:reduce) { .student-shell :is(.practice-page,.practice-stage) * { animation:none!important; transition:none!important; } }
+.student-shell .practice-stage .question-bank-hint, .student-shell .practice-stage .score-meter-legend { color:#607568; }
+.student-shell .practice-stage .score-meter-band { color:#405d50; }
+.student-shell .practice-stage .answer-letter { background:#edf5ed; color:#315c44; }
+.student-shell .practice-stage .answer-option.is-picked .answer-letter { background:#dcefe1; color:#176e50; }

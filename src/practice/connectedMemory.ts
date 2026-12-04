@@ -1,10 +1,14 @@
 import type { PendingAttempt } from './supabaseStore';
 import type { SessionState } from './session';
 import type { Attempt } from './store';
+import type { DiagnosticFinding } from '../adaptive/diagnostic';
+import type { Grade1Finding } from '../adaptive/grade1-diagnostic';
 
 /** Per-authenticated-user, in-memory state. Never browser storage or a durable outbox. */
 export class ConnectedPracticeMemory {
   draft: SessionState | null = null;
+  diagnosticFinding: DiagnosticFinding | null = null;
+  grade1Finding: Grade1Finding | null = null;
   private pending: PendingAttempt[] = [];
   private recent = new Map<string, Attempt>();
   private running: Promise<boolean> | null = null;

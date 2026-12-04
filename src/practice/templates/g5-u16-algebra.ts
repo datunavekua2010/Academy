@@ -853,7 +853,7 @@ export const G5_U16_TEMPLATES: QuestionTemplate[] = [
  * up as a wrong answer instead of a stale constant.
  */
 function evaluate(expression: string): number {
-  const tokens = expression.match(/\d+|[+\-×÷()]/g) ?? [];
+  const tokens = expression.match(/\d+|[+\-−×÷()]/g) ?? [];
   let index = 0;
 
   const peek = (): string | undefined => tokens[index];

@@ -6,7 +6,8 @@ import { Shell } from '../src/Shell';
 beforeEach(() => { window.location.hash = ''; localStorage.clear(); window.scrollTo = vi.fn(); });
 afterEach(() => { cleanup(); window.location.hash = ''; localStorage.clear(); });
 function go(path: string) { window.location.hash = path; fireEvent(window, new HashChangeEvent('hashchange')); }
-it('offers student, teacher and the original landing page at the root in test mode', () => {
+it('offers student and teacher previews at the spaces route', () => {
+  go('#/spaces');
   render(<Shell />);
   expect(screen.getByRole('heading', { name: 'რომელი სივრცის ნახვა გსურთ?' })).toBeTruthy();
   expect(screen.queryByText('სატესტო რეჟიმი')).toBeNull();
@@ -26,10 +27,12 @@ it('lets users preview the isolated teacher navigation and return to the student
   go('#/teacher/assignments');
   expect(await screen.findByText(/ადგილობრივი დავალების შექმნა/)).toBeTruthy();
   go('#/student');
-  expect(await screen.findByRole('button', { name: 'Axi-ს ნავიგაციის დახურვა' })).toBeTruthy();
+  expect(await screen.findByRole('button', { name: 'Axi-ს ნავიგაციაზე გადასვლა' })).toBeTruthy();
   expect(screen.queryByRole('navigation', { name: 'მასწავლებლის ნავიგაცია' })).toBeNull();
-  go('#/');
+  go('#/spaces');
   expect(await screen.findByRole('heading', { name: 'რომელი სივრცის ნახვა გსურთ?' })).toBeTruthy();
+  go('#/');
+  expect(await screen.findByRole('heading', { level:1, name:/მათემატიკა, რომელიც აზროვნებას ავითარებს/ })).toBeTruthy();
 });
 it('preserves the public landing page and student deep links', async () => {
   render(<Shell />);

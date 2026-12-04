@@ -20,22 +20,26 @@ function Icon({ kind }: { kind: 'ok' | 'no' | 'info' }) {
   );
 }
 
-export function Feedback({ question, state }: { question: Question; state: AttemptState }) {
+export function Feedback({ question, state, quizFeedback = false, deferVerdict = false }: { question: Question; state: AttemptState; quizFeedback?: boolean; deferVerdict?: boolean }) {
   const { status, last } = state;
   let kind: 'ok' | 'no' | 'info' | null = null;
   let heading = '';
   let body: string | undefined;
   let revealed: string | undefined;
 
-  if (status === 'correct') {
+  if (deferVerdict && (status === 'correct' || status === 'exhausted')) {
+    kind = 'info';
+    heading = 'პასუხი ჩაიწერა';
+    body = 'შედეგებს შემოწმების შემდეგ განვიხილავთ.';
+  } else if (status === 'correct') {
     kind = 'ok';
     heading = 'სწორია';
-    body = question.explanation;
+    body = quizFeedback ? undefined : question.explanation;
   } else if (status === 'exhausted') {
     kind = 'info';
     heading = 'ვნახოთ ერთად';
-    body = question.explanation;
-    if (question.revealOnExhaust !== false) {
+    body = quizFeedback ? 'ამ კითხვას შემოწმების შემდეგ ერთად გადავხედავთ.' : question.explanation;
+    if (!quizFeedback && question.revealOnExhaust !== false) {
       const raw = describeAnswer(question.response);
       revealed = ['numeric', 'expression', 'blanks', 'line'].includes(question.response.type) ? `$${raw}$` : raw;
     }

@@ -35,6 +35,15 @@ describe('Supabase practice adapter', () => {
     expect(data.attempts[0].key).toBe(`${ref.grade}/${ref.topicId}/${ref.subtopicId}`);
     expect(seen.filter((entry) => Array.isArray(entry) && entry[1] === 'student_id' && entry[2] === 'student-id')).toHaveLength(2);
   });
+  it('loads Grade 8 assignments and attempts without losing the curriculum reference', async () => {
+    const g8ref = {grade: 8, topicId: 'g8-real-numbers', subtopicId: 'u01-01'};
+    const g8result = {...result, id:'g8-result', ref:g8ref};
+    const row = {grade:8, topic_id:g8ref.topicId, subunit_id:g8ref.subtopicId};
+    const client = { from(table:string) { const q = {select:()=>q, eq:()=>q, order:()=>q, range:async()=>({error:null, data: table === 'homework_assignments' ? [{...row,id:'hw8',assigned_at:result.startedAt,due_at:result.finishedAt}] : [{...row,attempt_id:g8result.id,result:g8result}]})};return q; } } as unknown as SupabaseClient;
+    const loaded = await loadStudentPractice(client,'student-id');
+    expect(loaded.assignments[0].ref).toEqual(g8ref);
+    expect(loaded.attempts[0].ref).toEqual(g8ref);
+  });
   it('surfaces load and save errors and handles confirmed duplicate inserts', async () => {
     await expect(loadStudentPractice(fakeClient({ failLoad: true }).client, 'student-id')).rejects.toThrow();
     await expect(saveStudentAttempt(fakeClient({ insertError: { code: '42501' } }).client, 'student-id', { attempt: result, assignmentId: null })).rejects.toThrow();

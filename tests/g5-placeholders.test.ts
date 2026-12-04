@@ -18,7 +18,7 @@ import { topicSubtopics } from '../src/practice/types';
 
 /** The plan, unit by unit, as the academy wrote it. */
 const PLAN: Array<{ code: string; topicId: string; subtopics: number }> = [
-  { code: 'U01', topicId: 'g5-numbers-place-value', subtopics: 6 },
+  { code: 'U01', topicId: 'g5-numbers-place-value', subtopics: 9 },
   { code: 'U02', topicId: 'g5-divisibility', subtopics: 9 },
   { code: 'U03', topicId: 'g5-add-sub-whole', subtopics: 6 },
   { code: 'U04', topicId: 'g5-multiplication', subtopics: 9 },
@@ -54,7 +54,7 @@ describe('Grade 5 — the academy plan in the curriculum', () => {
     }
   });
 
-  it('has 157 subtopics split exactly as the plan says', () => {
+  it('has the original subtopics and the three newly authored place-value topics', () => {
     const counted = PLAN.map((unit) => ({
       code: unit.code,
       subtopics: getTopic(5, unit.topicId)!.units.flatMap((item) => item.subtopics).length,
@@ -62,7 +62,7 @@ describe('Grade 5 — the academy plan in the curriculum', () => {
     expect(counted).toEqual(
       PLAN.map((unit) => ({ code: unit.code, subtopics: unit.subtopics })),
     );
-    expect(grade5.topics.flatMap((topic) => topicSubtopics(topic))).toHaveLength(157);
+    expect(grade5.topics.flatMap((topic) => topicSubtopics(topic))).toHaveLength(160);
   });
 
   it('keeps the older grade-5 topics out of the curriculum', () => {

@@ -9,15 +9,17 @@ function go(hash: string) { window.location.hash = hash; fireEvent(window, new H
 
 it('exposes semantic preview landmarks and loads the landing and app routes on demand', async () => {
   render(<Entry />);
+  expect(await screen.findByRole('navigation', {name:'მთავარი ნავიგაცია'}, {timeout:15000})).toBeTruthy();
   expect(screen.getByRole('banner')).toBeTruthy();
-  expect(screen.getByRole('navigation', {name:'საიტის ნავიგაცია'})).toBeTruthy();
   expect(screen.getByRole('main')).toBeTruthy();
   expect(screen.getByRole('contentinfo')).toBeTruthy();
+  go('#/spaces');
+  expect(await screen.findByRole('navigation', {name:'საიტის ნავიგაცია'})).toBeTruthy();
   expect(screen.getByRole('link', {name:/Axiom Academy/}).classList.contains('preview-choice-brand')).toBe(true);
   go('#home');
   expect(await screen.findByRole('navigation', {name:'მთავარი ნავიგაცია'}, {timeout:15000})).toBeTruthy();
   go('#/student');
-  expect(await screen.findByRole('button', {name:'Axi-ს ნავიგაციის დახურვა'}, {timeout:15000})).toBeTruthy();
+  expect(await screen.findByRole('button', {name:'Axi-ს ნავიგაციაზე გადასვლა'}, {timeout:15000})).toBeTruthy();
   go('#/');
-  expect(await screen.findByRole('heading', {name:'რომელი სივრცის ნახვა გსურთ?'})).toBeTruthy();
+  expect(await screen.findByRole('heading', {level:1,name:/პატარა ნაბიჯებით.*დიდი წინსვლა/})).toBeTruthy();
 }, 30000);

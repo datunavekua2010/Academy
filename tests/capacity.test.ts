@@ -41,6 +41,7 @@ describe('subtopic capacity', () => {
       for (const topic of grade.topics) {
         for (const subtopic of topicSubtopics(topic)) {
           const ref = { grade: grade.grade, topicId: topic.id, subtopicId: subtopic.id };
+          if (subtopic.placeholderQuestion && !TEMPLATE_REGISTRY.hasTemplates(ref)) continue; // Non-playable placeholders only.
 
           // One generous batch is enough to see the whole pool: generateBatch
           // recycles only after it has run out of new wordings.
@@ -92,6 +93,7 @@ describe('subtopic capacity', () => {
       for (const topic of grade.topics) {
         for (const subtopic of topicSubtopics(topic)) {
           const ref = { grade: grade.grade, topicId: topic.id, subtopicId: subtopic.id };
+          if (subtopic.placeholderQuestion && !TEMPLATE_REGISTRY.hasTemplates(ref)) continue; // Non-playable placeholders only.
 
           // Discover the full pool for this subtopic.
           const pool = new Set(

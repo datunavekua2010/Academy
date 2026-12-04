@@ -25,7 +25,7 @@ export function signed(value: number): string {
 }
 
 export function romanGrade(grade: GradeId): string {
-  return ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][grade - 1] ?? '';
+  return ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][grade - 1] ?? '';
 }
 
 export function formatDate(iso: string): string {

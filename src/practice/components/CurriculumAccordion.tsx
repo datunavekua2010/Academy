@@ -7,6 +7,8 @@ interface CurriculumAccordionProps {
   /** Currently expanded topic id, or null when every topic is collapsed. */
   openTopicId: string | null;
   onToggleTopic: (topicId: string) => void;
+  /** Numbers are based on the unfiltered academy order, not search results. */
+  topicNumbers?: Record<string, number>;
   /**
    * Renders the clickable subtopic row. The accordion owns the expand/collapse
    * behaviour; starting an exercise stays with the page that owns the engine.
@@ -17,6 +19,7 @@ interface CurriculumAccordionProps {
     subtopicId: string;
     title: string;
     summary: string;
+    placeholderQuestion?: string;
   }) => React.ReactNode;
 }
 
@@ -35,6 +38,7 @@ export function CurriculumAccordion({
   topics,
   openTopicId,
   onToggleTopic,
+  topicNumbers,
   renderSubtopic,
 }: CurriculumAccordionProps) {
   // Units remember their own open state, keyed by `topicId/unitId` so the state
@@ -70,6 +74,7 @@ export function CurriculumAccordion({
                     <path d="m9 6 6 6-6 6" />
                   </svg>
                 </span>
+                {topicNumbers?.[topic.id] !== undefined && <span className="catalog-topic-number" aria-label={`თემა ${topicNumbers[topic.id]}`}>{String(topicNumbers[topic.id]).padStart(2, '0')}</span>}
                 <span className="accordion-topic-emoji" aria-hidden="true">
                   {topic.emoji}
                 </span>
@@ -92,7 +97,7 @@ export function CurriculumAccordion({
             >
               <div className="accordion-panel-inner">
                 <ul className="accordion-units">
-                  {topic.units.map((unit) => {
+                  {topicOpen && topic.units.map((unit) => {
                     const unitKey = `${topic.id}/${unit.id}`;
                     const unitOpen = Boolean(openUnits[unitKey]);
 
@@ -123,7 +128,7 @@ export function CurriculumAccordion({
                           inert={!unitOpen ? true : undefined}
                         >
                           <ul className="accordion-subtopics">
-                            {unit.subtopics.map((subtopic) => (
+                            {unitOpen && unit.subtopics.map((subtopic) => (
                               <li key={subtopic.id}>
                                 {renderSubtopic({
                                   topic,
@@ -131,6 +136,7 @@ export function CurriculumAccordion({
                                   subtopicId: subtopic.id,
                                   title: subtopic.title,
                                   summary: subtopic.summary,
+                                  placeholderQuestion: subtopic.placeholderQuestion,
                                 })}
                               </li>
                             ))}

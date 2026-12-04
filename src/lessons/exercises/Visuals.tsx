@@ -1,4 +1,12 @@
+import {Grade7SetDiagram} from './Grade7SetDiagram';
+import {Grade6AreaDiagram} from './Grade6AreaLab';
+import {Grade6Diagram} from './Grade6Diagram';
+import {Grade4MeasureVisual} from './Grade4MeasureVisual';
+import { Grade2GraphVisual } from './Grade2GraphVisual';
+import { pictorialize } from '../../practice/pictures/parse';
+import { PictureView } from '../../practice/pictures/PictureView';
 import { useEffect, useState } from 'react';
+import { FoundationComparison } from './FoundationComparison';
 import { numberName } from '../numberNames';
 import type { ExplainBlock, VisualSpec } from '../types';
 import { BondPicture, PartsPicture } from './BondVisuals';
@@ -127,6 +135,48 @@ export const quantityText = (n: number): string => {
 /** The picture alone, without the framed box (used inside answer options too). */
 export function VisualBare({ spec, compact = false }: { spec: VisualSpec; compact?: boolean }) {
   switch (spec.type) {
+    case 'g7-set-diagram': return <Grade7SetDiagram />;
+    case 'g6-area-diagram': return <Grade6AreaDiagram mode={spec.mode} />;
+    case 'g6-diagram': return <Grade6Diagram mode={spec.mode} />;
+    case 'g4-measure-ruler':
+    case 'g4-measure-angle': return <Grade4MeasureVisual spec={spec} />;
+    case 'g3-whole-shape': return <ShapeBoard spec={spec.shape} marks={Object.fromEntries((spec.take ?? []).map(n=>[n,'sel' as const]))} label="ფიგურა" />;
+    case 'g3-balance-puzzle':
+      return <svg viewBox="0 0 300 160" width="300" style={{maxWidth:'100%'}} role="img" aria-label={`გაწონასწორებული სასწორი: მარცხნივ ${spec.left}, მარჯვნივ ${spec.right}`}><path d="M40 48 H260 M150 48 V135 M110 135 H190 M40 48 L25 110 H100 L85 48 M215 48 L200 110 H275 L260 48" fill="none" stroke="#294981" strokeWidth="3"/><text x="61" y="96" textAnchor="middle" fontSize="15">{spec.left}</text><text x="237" y="96" textAnchor="middle" fontSize="15">{spec.right}</text><text x="150" y="32" textAnchor="middle" fontSize="24">=</text></svg>;
+    case 'g3-volume':
+      return <svg viewBox="0 0 180 180" width="180" role="img" aria-label={`საზომი ჭურჭელი: ${spec.litres} ლიტრი`}><path d="M45 20 L55 155 H125 L135 20" fill="#e7f5ff" stroke="#365477" strokeWidth="3"/><path d="M53 75 H127 L125 153 H55 Z" fill="#65b5e0"/><line x1="126" y1="75" x2="142" y2="75" stroke="#365477" strokeWidth="2"/><text x="102" y="68" fontSize="15">{spec.litres} ლ</text></svg>;
+    case 'g3-angle': {
+      const rad = spec.degrees * Math.PI / 180;
+      return <svg viewBox="0 0 220 150" width="220" role="img" aria-label="კუთხე; შეადარე მისი გახსნა მართ კუთხეს"><line x1="90" y1="120" x2="195" y2="120" stroke="#294981" strokeWidth="5"/><line x1="90" y1="120" x2={90+100*Math.cos(rad)} y2={120-100*Math.sin(rad)} stroke="#294981" strokeWidth="5"/><path d="M110 120 L110 100 L90 100" fill="none" stroke="#aaa" strokeDasharray="3 3"/></svg>;
+    }
+    case 'g7-interval-diagram':
+      return <svg width="300" viewBox="0 0 300 75" role="img" aria-label="რიცხვითი ღერძი: ღია წერტილი 1-ზე, დახურული 4-ზე, ხაზით მათ შორის"><line x1="20" y1="30" x2="280" y2="30" stroke="#555"/><line x1="80" y1="30" x2="220" y2="30" stroke="#165bc4" strokeWidth="5"/><circle cx="80" cy="30" r="6" fill="white" stroke="#165bc4" strokeWidth="2"/><circle cx="220" cy="30" r="6" fill="#165bc4"/><text x="80" y="58" textAnchor="middle">1</text><text x="220" y="58" textAnchor="middle">4</text></svg>;
+    case 'g3-line':
+      return <svg viewBox="0 0 240 100" width="240" role="img" aria-label="გეომეტრიული ნახაზი ბოლოებით ან ისრებით"><line x1="35" y1="50" x2="205" y2="50" stroke="#294981" strokeWidth="4"/>{spec.form==='line'?<path d="M45 40 L35 50 L45 60" fill="none" stroke="#294981" strokeWidth="4"/>:<circle cx="35" cy="50" r="6" fill="#294981"/>}{spec.form==='segment'?<circle cx="205" cy="50" r="6" fill="#294981"/>:<path d="M195 40 L205 50 L195 60" fill="none" stroke="#294981" strokeWidth="4"/>}</svg>;
+    case 'g2-data-chart':
+    case 'g2-thermometer':
+    case 'g2-tally-table':
+      return <Grade2GraphVisual spec={spec} />;
+    case 'bank-text':
+      return spec.clocks?.length ? <div className="foundation-bank-visual">{pictorialize(spec.text, { isVisual: true, clocks: spec.clocks }).map((segment, i) => {
+        if (segment.type === 'text') return <pre key={i}>{segment.text}</pre>;
+        if (segment.picture.kind !== 'clock') return <PictureView key={i} picture={segment.picture} />;
+        const minutes = segment.picture.minutes;
+        const hour = Math.floor(minutes / 60) % 12 || 12;
+        const minute = minutes % 60;
+        const hourPosition = minute === 0 ? `${hour}-ზეა` : `${hour}-სა და ${hour % 12 + 1}-ს შორისაა`;
+        const minutePosition = minute % 5 === 0 ? `${minute / 5 || 12}-ზეა` : `${minute} წუთის ნიშნულზეა`;
+        return <div key={i} role="img" aria-label={`საათი: მოკლე ისარი ${hourPosition}, გრძელი ისარი ${minutePosition}.`}><div aria-hidden="true"><PictureView picture={segment.picture} /></div></div>;
+      })}</div> : <pre className="foundation-bank-visual" aria-label="სავარჯიშოს ნახატი">{spec.text}</pre>;
+    case 'foundation-compare':
+      return <FoundationComparison spec={spec} />;
+    case 'foundation-position':
+      return <figure className="foundation-compare"><svg viewBox="0 0 300 180" role="img" aria-label={`ბურთი ყუთის ${spec.position === 'above' ? 'ზემოთ' : spec.position === 'below' ? 'ქვემოთ' : 'გვერდით'} არის`}>
+        <rect x="110" y="65" width="80" height="55" rx="5" fill="#e7bd85" stroke="#705537" strokeWidth="3" />
+        <text x="150" y="98" textAnchor="middle" fontSize="16">ყუთი</text>
+        <circle cx={spec.position === 'beside' ? 225 : 150} cy={spec.position === 'above' ? 32 : spec.position === 'below' ? 150 : 93} r="16" fill="#76c9a2" stroke="#365e4b" strokeWidth="3" />
+        <text x={spec.position === 'beside' ? 225 : 150} y={spec.position === 'above' ? 37 : spec.position === 'below' ? 155 : 98} textAnchor="middle" fontSize="13">⚽</text>
+      </svg><figcaption>ბურთი და ყუთი</figcaption></figure>;
     case 'sequence':
       return <SequenceRow items={spec.items} arrows={spec.arrows} />;
     case 'quantity':

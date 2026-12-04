@@ -29,7 +29,7 @@ export async function loadStudentPractice(client: SupabaseClient, studentId: str
     readPages<AttemptRow>('exercise_attempts', 'attempt_id,assignment_id,grade,topic_id,subunit_id,result', 'created_at', 'attempt_id'),
   ]);
   const refFor = (row: CurriculumRow) => {
-    if (!Number.isInteger(row.grade) || row.grade < 1 || row.grade > 7) throw new Error('Invalid curriculum grade');
+    if (!Number.isInteger(row.grade) || row.grade < 1 || row.grade > 8) throw new Error('Invalid curriculum grade');
     const ref = { grade: row.grade as GradeId, topicId: row.topic_id, subtopicId: row.subunit_id };
     const topic = getGrade(ref.grade).topics.find((item) => item.id === ref.topicId);
     if (!topic || !topicSubtopics(topic).some((item) => item.id === ref.subtopicId)) throw new Error('Incompatible curriculum');

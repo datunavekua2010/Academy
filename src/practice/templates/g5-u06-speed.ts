@@ -183,7 +183,7 @@ export const G5_U06_TEMPLATES: QuestionTemplate[] = [
     variables: {
       a: { kind: 'int', min: 15, max: 40 },
       b: { kind: 'int', min: 28, max: 48 },
-      c: { kind: 'int', min: 200, max: 500 },
+      c: { kind: 'int', min: 200, max: 400 },
       sa: shownVar('a'),
       sb: shownVar('b'),
       sc: shownVar('c'),

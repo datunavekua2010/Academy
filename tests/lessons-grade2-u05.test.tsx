@@ -64,16 +64,16 @@ const toolOf = (l: Lesson) => (l.activities.find((a) => a.kind === 'explore') as
 describe('catalog: Grade 2 U05 is the core-times-tables unit', () => {
   it('has the approved titles, ids and codes', () => {
     const unit = getUnit('g2-u05');
-    expect(unit?.title).toBe('Core Times Tables (2s, 3s, 4s, 5s, 10s)');
+    expect(unit?.title).toBe('ორნიშნა რიცხვების გამოკლება');
     expect(unit?.grade).toBe(2);
     expect(unit?.lessons.map((l) => l.id)).toEqual(U05);
     expect(unit?.lessons.map((l) => l.code)).toEqual(['U05.1', 'U05.2', 'U05.3', 'U05.4', 'U05.5']);
     expect(unit?.lessons.map((l) => l.title)).toEqual([
-      'Multiplying by 2',
-      'Multiplying by 3',
-      'Multiplying by 4',
-      'Multiplying by 5',
-      'Multiplying by 10 and Connecting the Times Tables',
+      'ათეულების და ორნიშნა რიცხვების გამოკლება',
+      'გამოკლება სურათებით და ცხრილი',
+      'სიტყვიერი ამოცანები, გზები და სხვაობების შედარება',
+      'გამოკლების ცხრილის შევსება და სამნიშნა რიცხვები',
+      'გაკვეთილი 21 — დასაზუსტებელია',
     ]);
   });
 

@@ -10,7 +10,8 @@ function navigate(hash:string) { window.location.hash=hash; fireEvent(window,new
 it('presents the digital platform, genuine product illustrations and curriculum, not a booking service', () => {
   const { container }=render(<Shell />);
   expect(screen.getByRole('heading',{level:1,name:/მათემატიკა, რომელიც აზროვნებას ავითარებს/})).toBeTruthy();
-  expect(screen.getByRole('heading',{name:/ყველაფერი, რაც მათემატიკის პრაქტიკისთვის გჭირდება/})).toBeTruthy();
+  expect(screen.getByRole('heading',{name:/მათემატიკა იწყება ცნობისმოყვარეობით/})).toBeTruthy();
+  expect(screen.getByText(/ყველაფერი, რაც მათემატიკის პრაქტიკისთვის გჭირდება/)).toBeTruthy();
   expect(screen.getByRole('heading',{name:/ნაკლები დრო სავარჯიშოების მომზადებაზე/})).toBeTruthy();
   expect(screen.getByRole('heading',{name:/მეტი, ვიდრე უბრალოდ სავარჯიშოები/})).toBeTruthy();
   expect(screen.getByText(/საილუსტრაციო მაგალითი/)).toBeTruthy();
@@ -38,7 +39,7 @@ it('links every navigation item and plan action to a real destination without im
   expect(screen.queryByText(/13\.99 ₾|19\.99 ₾|39\.99 ₾|79\.99 ₾/)).toBeNull();
   expect(within(container.querySelector('#student-plan') as HTMLElement).getByRole('link').getAttribute('href')).toBe('#/preview/student');
   expect(within(container.querySelector('#tutor-plan') as HTMLElement).getByRole('link').getAttribute('href')).toBe('#/preview/teacher/interventions');
-  navigate('#/preview/student'); expect(await screen.findByRole('button',{name:'Axi-ს ნავიგაციის დახურვა'})).toBeTruthy();
+  navigate('#/preview/student'); expect(await screen.findByRole('button',{name:'Axi-ს ნავიგაციაზე გადასვლა'})).toBeTruthy();
   navigate('#/preview/teacher/interventions'); expect(await screen.findByRole('heading',{name:'ტესტის შემქმნელი'})).toBeTruthy();
 });
 it('opens the responsive menu and preserves meaningful FAQ answers', () => {
@@ -80,4 +81,23 @@ it('describes package benefits and separates unavailable capabilities from curre
   expect(teacher.getByText(/გაზიარებას მასწავლებელი თავად იწყებს/)).toBeTruthy();
   expect(student.getByText(/500-ზე მეტი ინტერაქტიული გაკვეთილი/).classList.contains('al-benefit-unavailable')).toBe(true);
   expect(teacher.getByText(/ტესტის ავტომატური შეფასება/).classList.contains('al-benefit-unavailable')).toBe(true);
+});
+
+it('switches the displayed curriculum grade without leaving the landing page', () => {
+  const {container}=render(<Shell />);
+  const tabs=screen.getByRole('group',{name:'კლასის არჩევა'});
+  expect(within(tabs).getByRole('button',{name:'III კლასი'}).getAttribute('aria-pressed')).toBe('true');
+  fireEvent.click(within(tabs).getByRole('button',{name:'VII კლასი'}));
+  expect(within(tabs).getByRole('button',{name:'VII კლასი'}).getAttribute('aria-pressed')).toBe('true');
+  expect(within(container.querySelector('.al-topic-grid') as HTMLElement).getByText(CURRICULUM.find(g=>g.grade===7)!.topics[0].title)).toBeTruthy();
+});
+
+it('lets visitors try the sample question and get feedback', () => {
+  render(<Shell />);
+  const answers=screen.getByRole('group',{name:'მაგალითის პასუხები'});
+  fireEvent.click(within(answers).getByRole('button',{name:'1/2'}));
+  expect(screen.getByText(/კიდევ სცადე/)).toBeTruthy();
+  fireEvent.click(within(answers).getByRole('button',{name:'1'}));
+  expect(screen.getByText(/სწორია! 3\/4/)).toBeTruthy();
+  expect(within(answers).getByRole('button',{name:'1'}).getAttribute('aria-pressed')).toBe('true');
 });

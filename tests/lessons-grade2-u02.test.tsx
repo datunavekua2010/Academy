@@ -52,14 +52,14 @@ const text = (sel: string) => document.querySelector(sel)?.textContent ?? '';
 describe('catalog: Grade 2 U02 is the patterns unit', () => {
   it('has the approved titles, ids and codes', () => {
     const unit = getUnit('g2-u02');
-    expect(unit?.title).toBe('Skip-Counting & Number Patterns (by 2s, 5s, 10s, 100s)');
+    expect(unit?.title).toBe('დათვლა და მიმდევრობები');
     expect(unit?.grade).toBe(2);
     expect(unit?.lessons.map((l) => l.id)).toEqual(U02);
     expect(unit?.lessons.map((l) => l.code)).toEqual(['U02.1', 'U02.2', 'U02.3', 'U02.4', 'U02.5']);
     expect(unit?.lessons.map((l) => l.title)).toEqual([
-      'Skip-Counting Forwards and Backwards by 2s',
-      'Skip-Counting Forwards and Backwards by 5s',
-      'Skip-Counting Forwards and Backwards by 10s',
+      'ლუწი და კენტი, საგნების და ნაბიჯებით თვლა',
+      'დათვლა ცხრილებით და რიცხვითი მიმდევრობები',
+      'გადაადგილება რიცხვით ღერძზე და ლუწი-კენტის დახარისხება',
       'Counting by 100s',
       'Finding Rules and Missing Numbers in Number Patterns',
     ]);

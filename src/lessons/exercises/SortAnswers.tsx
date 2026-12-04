@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ChartSpecData, ResponseSpec, SortAttr, SortObjSpec } from '../types';
-import { chartMost, chartLeast, chartCount, type ChartSpec, type SortObj } from './SortGeometry';
+import { chartMost, chartLeast, chartCount, vennRegion, type ChartSpec, type SortObj } from './SortGeometry';
 import { GridBoard, PictureChart, SortIntoGroups, VennBoard, valueLabel } from './SortBoard';
 
 /**
@@ -92,6 +92,7 @@ export function VennSortAnswer({ response, value, onChange, disabled, label }: {
         onChange={(next) => onChange(next.join(','))}
         disabled={disabled}
         label={label}
+        checkPlacement={(index, region) => vennRegion(objects[index], response.leftAttr, response.leftValue, response.rightAttr, response.rightValue) === region}
       />
     </div>
   );

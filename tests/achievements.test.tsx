@@ -63,16 +63,18 @@ describe('achievement catalog', () => {
 describe('Axi achievement navigation', () => {
   it('opens from the mascot menu and links back to the dashboard', async () => {
     render(<StudentApp />);
+    fireEvent.click(screen.getByRole('button', { name: 'Axi-ს ნავიგაციაზე გადასვლა' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Axi-ს ნავიგაციის გახსნა' }));
     const nav = screen.getByRole('navigation', { name: 'მოსწავლის სექციები' });
     const link = within(nav).getByRole('link', { name: /მიღწევები/ });
     expect(link.getAttribute('href')).toBe('#/student/achievements');
     fireEvent.click(link);
     window.location.hash = '#/student/achievements';
     expect(await screen.findByRole('heading', { level: 1, name: 'მიღწევები' })).toBeTruthy();
-    const back = screen.getByRole('link', { name: /დაფაზე დაბრუნება/ });
+    const back = screen.getByRole('link', { name: /^დაფაზე დაბრუნება$/ });
     expect(back.getAttribute('href')).toBe('#/student');
     fireEvent.click(back);
     window.location.hash = '#/student';
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Axi-ს ნავიგაციის დახურვა' })).toBeTruthy());
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Axi-ს ნავიგაციაზე გადასვლა' })).toBeTruthy());
   });
 });

@@ -1,0 +1,9 @@
+.g3-exchange { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.75rem 0; }
+.g3-exchange-symbol { display:inline-block; color:#7562a9; animation:g3-exchange .6s ease-out; }
+@keyframes g3-exchange { from { opacity:0; transform:translateY(.6rem) scale(.85); } to { opacity:1; transform:translateY(0) scale(1); } }
+@media (prefers-reduced-motion:reduce) { .g3-exchange-symbol { animation:none; } }
+
+.g3-bracket-expression { display:flex; flex-wrap:wrap; gap:.25rem; align-items:center; font-size:1.4rem; }
+.g3-expression-part { min-height:44px; padding:.45rem .75rem; border:2px solid #53637c; border-radius:.5rem; background:#fff; color:#1d2a4a; }
+.g3-expression-part[aria-pressed="true"] { background:#ffdf80; border-color:#704e00; }
+.g3-expression-part:focus-visible { outline:3px solid #315fb8; outline-offset:2px; }

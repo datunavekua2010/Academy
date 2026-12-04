@@ -238,16 +238,32 @@ export const toImproper = (whole: number, n: number, d: number): number => whole
  * another or with the answer. The option count is fixed by the template, so pad
  * with a numeric near-miss of the answer rather than shrinking to three.
  */
+/** Numeric values written as whole, decimal, fraction or mixed number. */
+export function rationalValue(text: string): number | null {
+  const value = text.trim().replace(/−/g, '-').replace(/,/g, '.');
+  const mixed = value.match(/^(-?\d+)\s+(\d+)\/(\d+)$/);
+  if (mixed) return Number(mixed[3]) ? Number(mixed[1]) + Number(mixed[2]) / Number(mixed[3]) : null;
+  const frac = value.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if (frac) return Number(frac[2]) ? Number(frac[1]) / Number(frac[2]) : null;
+  if (/^-?\d+(?:\.\d+)?$/.test(value)) return Number(value);
+  return null;
+}
+export function distinctOption(options: string[], candidate: string): boolean {
+  if (options.includes(candidate)) return false;
+  const value = rationalValue(candidate);
+  return value === null || options.every(option => {const other = rationalValue(option); return other === null || Math.abs(other - value) > 1e-10;});
+}
+
 export const fourOptions = (right: string, candidates: string[]): string[] => {
   const out: string[] = [right];
   for (const candidate of candidates) {
     if (out.length === 4) break;
-    if (!out.includes(candidate)) out.push(candidate);
+    if (distinctOption(out, candidate)) out.push(candidate);
   }
   let bump = 1;
   while (out.length < 4 && bump <= 60) {
     const shifted = right.replace(/\d+/, (digits) => String(Number(digits) + bump));
-    if (!out.includes(shifted)) out.push(shifted);
+    if (distinctOption(out, shifted)) out.push(shifted);
     bump += 1;
   }
   return out;

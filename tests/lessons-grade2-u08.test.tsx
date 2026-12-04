@@ -56,16 +56,16 @@ const text = (sel: string) => document.querySelector(sel)?.textContent ?? '';
 describe('catalog: Grade 2 U08 is the calendar unit', () => {
   it('has the approved titles, ids and codes', () => {
     const unit = getUnit('g2-u08');
-    expect(unit?.title).toBe('Calendars, Days, Weeks, & Elapsed Time');
+    expect(unit?.title).toBe('მრავალსაფეხურიანი ამოცანები');
     expect(unit?.grade).toBe(2);
     expect(unit?.lessons.map((l) => l.id)).toEqual(U08);
     expect(unit?.lessons.map((l) => l.code)).toEqual(['U08.1', 'U08.2', 'U08.3', 'U08.4', 'U08.5']);
     expect(unit?.lessons.map((l) => l.title)).toEqual([
-      'Naming and Ordering the Days of the Week',
-      'Understanding Months and Reading a Calendar',
-      'Counting Days and Weeks on a Calendar',
-      'Reading and Comparing Clock Times',
-      'Calculating Simple Elapsed Time',
+      'გათანაბრება, ხერხები და ტოლობები',
+      'მოქმედებები, ცხრილის წესები და ნიშნები',
+      'გამოსახულებები და ამოცანები',
+      'მანძილი, ფრჩხილები და დახარისხება',
+      'მრავალსაფეხურიანი ამოცანების გამეორება',
     ]);
   });
 

@@ -20,7 +20,7 @@ export async function loadParentChildren(client: SupabaseClient, parentId: strin
   const { data, error } = await client.rpc('parent_review_children');
   if (error || !Array.isArray(data)) throw new Error('Unavailable');
   const result = data.map((row: Record<string, unknown>) => {
-    if (!text(row.student_id) || !idValid(row.student_id) || !text(row.display_name) || (row.grade !== null && (!Number.isInteger(row.grade) || Number(row.grade)<1 || Number(row.grade)>7))) throw new Error('Unavailable');
+    if (!text(row.student_id) || !idValid(row.student_id) || !text(row.display_name) || (row.grade !== null && (!Number.isInteger(row.grade) || Number(row.grade)<1 || Number(row.grade)>8))) throw new Error('Unavailable');
     return {studentId: row.student_id, name: row.display_name, grade: row.grade as number | null};
   });
   if(new Set(result.map(child=>child.studentId)).size!==result.length) throw new Error('Unavailable');
@@ -36,7 +36,7 @@ export async function loadParentChild(client: SupabaseClient, parentId: string, 
   if(attempts.error || notes.error || !Array.isArray(attempts.data) || attempts.data.length>30 || !Array.isArray(notes.data) || notes.data.length>100)throw new Error('Unavailable');
   const mappedAttempts = attempts.data.map((row: Record<string,unknown>)=>{
     const rawScore=row.score;const score=rawScore===null ? null : typeof rawScore==='number' ? rawScore : typeof rawScore==='string' && /^(?:[0-9]+)(?:\.[0-9]+)?$/.test(rawScore) ? Number(rawScore) : NaN;
-    if(!text(row.attempt_id)||!text(row.created_at)||!Number.isInteger(row.grade)||Number(row.grade)<1||Number(row.grade)>7||!text(row.topic_id)||!text(row.subunit_id)||(score!==null&&(!Number.isFinite(score)||score<0||score>100))) throw new Error('Unavailable');
+    if(!text(row.attempt_id)||!text(row.created_at)||!Number.isInteger(row.grade)||Number(row.grade)<1||Number(row.grade)>8||!text(row.topic_id)||!text(row.subunit_id)||(score!==null&&(!Number.isFinite(score)||score<0||score>100))) throw new Error('Unavailable');
     return {id:row.attempt_id,createdAt:row.created_at,grade:Number(row.grade),topicId:row.topic_id,subtopicId:row.subunit_id,score};
   });
   const mappedNotes = notes.data.map((row: Record<string,unknown>)=>{

@@ -417,7 +417,7 @@ export const G2_U06_TEMPLATES: QuestionTemplate[] = [
       pack: {
         kind: 'choice',
         values: (v) => {
-          const b = Number(v.base);
+          const b = Number(v.base) - Number(v.base) % 2;
           const n1 = b + 3; // odd
           const n2 = b + 16; // even
           const n3 = b + 27; // odd
@@ -1572,7 +1572,7 @@ export const G2_U06_TEMPLATES: QuestionTemplate[] = [
       'გადაანაწილე რიცხვები ორ ჯგუფში: „50-ზე ნაკლები“ და „50 ან მეტი“:\n\n' +
       '{n1}, {n2}, {n3}, {n4}, {n5}',
     variables: {
-      a: { kind: 'int', min: 12, max: 38 },
+      a: { kind: 'int', min: 15, max: 38 },
       pack: {
         kind: 'choice',
         values: (v) => {

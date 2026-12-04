@@ -59,16 +59,16 @@ const toolOf = (l: Lesson) => (l.activities.find((a) => a.kind === 'explore') as
 describe('catalog: Grade 2 U04 is the equal-groups unit', () => {
   it('has the approved titles, ids and codes', () => {
     const unit = getUnit('g2-u04');
-    expect(unit?.title).toBe('Equal Groups, Repeated Addition, & Arrays');
+    expect(unit?.title).toBe('ორნიშნა რიცხვების შეკრება');
     expect(unit?.grade).toBe(2);
     expect(unit?.lessons.map((l) => l.id)).toEqual(U04);
     expect(unit?.lessons.map((l) => l.code)).toEqual(['U04.1', 'U04.2', 'U04.3', 'U04.4', 'U04.5']);
     expect(unit?.lessons.map((l) => l.title)).toEqual([
-      'Understanding Equal Groups',
-      'Representing Equal Groups with Repeated Addition',
-      'Introducing Multiplication as Equal Groups',
-      'Representing Multiplication with Arrays',
-      'Solving Problems Using Groups and Arrays',
+      'ათეულების და ორნიშნა რიცხვების შეკრება',
+      'შეკრების ცხრილი, დაშლა და ამოცანები',
+      'გამოტოვებული შესაკრები და ჯამების შედარება',
+      'რამდენიმე შესაკრები და გამოტოვებული ციფრები',
+      'შეკრების ცხრილის შევსება და სამნიშნა ჯამები',
     ]);
   });
 

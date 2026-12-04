@@ -2422,3 +2422,12 @@ export const G2_U05_TEMPLATES: QuestionTemplate[] = [
       `${answer} აკმაყოფილებს ყველა პირობას: ${vars.minBound} < ${answer} < ${vars.maxBound}, ერთეულების ციფრია ${vars.onesDigit}, ხოლო ${answer} − ${vars.sub} = ${vars.diff}.`,
   }),
 ];
+
+// Preserve Q49's table and key while offering real tap/drag cell placement in practice.
+const table49 = G2_U05_TEMPLATES.find(t=>t.id==='g2-u05-49')!;
+G2_U05_TEMPLATES.push(defineTemplate({
+ ...table49,
+ id:'g2-u05-table-interactive',
+ variables:{...table49.variables,cardOrder:{kind:'int',min:0,max:3}},
+ interaction:v=>{const d=Number(v.d),cards=[d,d+1,d-1,d+10].map(String),i=Number(v.cardOrder);return {kind:'table-cell',rows:[['გამოსახულება','სხვაობა'],[String(v.e1),'❓'],[String(v.e2),String(d)],[String(v.e3),String(d)]],cards:[...cards.slice(i),...cards.slice(0,i)]};},
+}));

@@ -1,3 +1,8 @@
+import {validatePlaneAnswer,validateNumericFields,validateSlider,validateSetFields,validateJudgmentNumber,validateMathFields,validateTriangle,validateGraphMatch,validateLabelPlane,validatePlotJudgment,validateGraphSystem,validateBalance,validateEquationSystem,validateOrderCards,validateSystemSolver,validatePlotDistance,validatePlotThenPoint,validateGeometryAngle,validateAngleCross,validateCircle,validateTriangleBuilder,validateTriangleAngleBuilder,validateSymmetryLines,validateStatisticsData,validateFrequencyBuilder,validateStatisticsPlot,validateSampleBuilder,validateProbabilityBag,validateDiceExperiment,validateProbabilityTree} from './graph-validation';
+import {equivalentSolutionSet,equivalentRatio} from './solution-sets';
+import { equivalentPolynomials } from './polynomial';
+import { isEquivalentScientific } from './scientific';
+import { equivalentMonomials } from './symbolic';
 import { shownKey } from './identity';
 import { clockMinutes } from './templates/generate';
 import { applyAnswer, MAX_SCORE, type AnswerResult } from './scoring';
@@ -39,6 +44,12 @@ function answersMatch(question: Question, choice: string): boolean {
       .split(',')
       .map((part) => Number(part.trim()))
       .filter((value) => Number.isFinite(value));
+    if (question.orderValues && question.orderItems && typed.length === question.orderValues.length && new Set(typed).size === typed.length && typed.every(i => Number.isInteger(i) && i >= 1 && i <= question.orderValues!.length)) {
+      const values = typed.map(i => question.orderValues![i - 1]);
+      const expectedIndices = question.answer.split(',').map(Number);
+      const expectedValues = expectedIndices.map(i => question.orderValues![i - 1]);
+      return values.every((value, i) => Math.abs(value - expectedValues[i]) < 1e-10);
+    }
     const expected = question.answer
       .split(',')
       .map((part) => Number(part.trim()))
@@ -55,6 +66,53 @@ function answersMatch(question: Question, choice: string): boolean {
     const expected = clockMinutes(question.answer);
     return typed !== null && expected !== null && typed === expected;
   }
+
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'statistics-data') return validateStatisticsData(choice,question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'frequency-builder') return validateFrequencyBuilder(choice,question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'statistics-plot') return validateStatisticsPlot(choice,question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'sample-builder') return validateSampleBuilder(choice,question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'probability-bag') return validateProbabilityBag(choice,question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'dice-experiment') return validateDiceExperiment(choice,question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'probability-tree') return validateProbabilityTree(choice);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'route-distance') {const v=choice.split('|'),a=question.answer.split('|');return v.length===3&&v[0]===a[0]&&v[1]===a[1]&&validateNumericFields(v[2]!,a[2]!);}
+  if (question.answerMode === 'interactive' && (question.interaction?.kind === 'rectangle-perimeter' || question.interaction?.kind === 'prism-builder')) return validateNumericFields(choice,question.answer);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'unit-converter') {const v=choice.split('|'),a=question.answer.split('|');return v.length===2&&v[0]==='cm'&&validateNumericFields(v[1]!,a[1]!);}
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'right-triangle-tool') { const p=choice.split('|'),a=question.answer.split('|');return p.length===3&&a.length===3&&validateNumericFields(p[2]!,a[2]!)&&(validateNumericFields(p.slice(0,2).join('|'),a.slice(0,2).join('|'))||(question.interaction.mode==='legs'&&validateNumericFields(p.slice(0,2).join('|'),[a[1],a[0]].join('|')))); }
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'pythagorean-checker') {const values=choice.split('|'),spec=question.interaction;if(values.length!==4)return false;const remaining=spec.sides.map(String);for(const side of values.slice(0,3)){const i=remaining.findIndex(expected=>validateNumericFields(side,expected));if(i<0)return false;remaining.splice(i,1);}const [a,b,c]=spec.sides.slice().sort((x,y)=>x-y);return a!+b!>c!&&values[3]===(a!**2+b!**2===c!**2?'right':'not-right');}
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'symmetry-lines') return validateSymmetryLines(choice, question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'hexagon-symmetry') return validateNumericFields(choice,question.answer);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'shape-scale') return validateNumericFields(choice,question.answer);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'sas-congruence') return choice === question.answer;
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'corresponding-side') return validateNumericFields(choice,question.answer);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'sss-congruence') return choice === question.answer;
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'triangle-exterior-select') { const parts=choice.split('|'), expected=question.answer.split('|'); return parts.length===2 && parts[0]===expected[0] && validateNumericFields(parts[1]!,expected[1]!); }
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'triangle-angle-builder') return validateTriangleAngleBuilder(choice, question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'triangle-builder') return validateTriangleBuilder(choice, question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'circle-measure') return validateCircle(choice, question.interaction);
+  if (question.answerMode === 'interactive' && (question.interaction?.kind === 'isosceles-angle-builder' || question.interaction?.kind === 'area-builder' || question.interaction?.kind === 'triangle-exterior' || question.interaction?.kind === 'triangle-angle-labels')) return validateNumericFields(choice, question.answer);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'geometry-measure') return validateNumericFields(choice, question.answer);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'rectangle-builder') return validateNumericFields(choice, question.answer);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'regular-polygon') return validateNumericFields(choice, question.answer);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'angle-cross') return validateAngleCross(choice, question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'geometry-angle') return validateGeometryAngle(choice, question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'plane' && question.interaction.lineAnswer) return validatePlaneAnswer(choice, question.answer, question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'plot-distance') return validatePlotDistance(choice, question.answer, question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'plot-then-point') return validatePlotThenPoint(choice, question.answer, question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'system-solver') return validateSystemSolver(choice, question.answer, question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'graph-system') return validateGraphSystem(choice, question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'balance-system') return validateBalance(choice, question.answer, question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'equation-system') return validateEquationSystem(choice, question.answer);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'order-cards') return validateOrderCards(choice, question.answer, question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'plot-judgment') return validatePlotJudgment(choice, question.answer, question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'label-plane') return validateLabelPlane(choice, question.answer, question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'slope-triangle') return validateTriangle(choice, question.answer, question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'graph-match') return validateGraphMatch(choice, question.answer, question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'math-fields') return validateMathFields(choice, question.answer, question.interaction);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'set-fields') return validateSetFields(choice, question.answer);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'judgment-number') return validateJudgmentNumber(choice, question.answer);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'function-machine') return validateNumericFields(choice, question.answer);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'function-table') return validateNumericFields(choice, question.answer);
+  if (question.answerMode === 'interactive' && question.interaction?.kind === 'linear-slider') return validateSlider(choice, question.interaction);
 
   // A clock the student set is the same moment on a 12-hour dial, however the
   // hour is written: 3:30 and 15:30 are one position of the hands.
@@ -81,11 +139,22 @@ function answersMatch(question: Question, choice: string): boolean {
     return typed.length === expected.length && typed.every((option) => expected.includes(option));
   }
 
+  if (question.answerMode === 'inequality') return equivalentSolutionSet(choice, question.answer, question.inequalityVariable, question.intervalOnly);
+  if (question.answerMode === 'ratio') return equivalentRatio(choice, question.answer, question.ratioSimplified);
+  if (question.answerMode === 'polynomial' || question.answerMode === 'factored') return equivalentPolynomials(choice, question.answer, question.answerMode === 'factored');
+  if (question.answerMode === 'scientific') return isEquivalentScientific(choice, question.answer);
+  if (question.answerMode === 'symbolic' && question.unit === 'U15' && question.subtopic === 'U15.8' && question.questionType === 1) return /(?:π|pi)/i.test(choice) && equivalentMonomials(choice.toLowerCase().replace(/π|pi/g,'p'),question.answer.toLowerCase().replace(/π|pi/g,'p'));
+  if (question.answerMode === 'symbolic') return equivalentMonomials(choice, question.answer, question.symbolicNonzero, question.symbolicPositiveOnly);
   if (question.answerMode !== 'number') return choice === question.answer;
+  if (question.unit === 'U16' && question.subtopic === 'U16.10' && question.questionType === 5 && choice.trim().endsWith('%')) return validateNumericFields(choice.trim().slice(0,-1),question.answer);
 
+  const compact = choice.replace(/\s+/g, '');
+  if (question.numericFraction && /^[+-]?\d+\/[1-9]\d*$/.test(compact)) {
+    return [question.answer, ...(question.acceptedAnswers ?? [])].some(value => equivalentMonomials(compact, value));
+  }
   const typed = Number(choice.trim().replace(',', '.'));
   const expected = Number(question.answer);
-  return Number.isFinite(typed) && Number.isFinite(expected) && typed === expected;
+  return Number.isFinite(typed) && ((Number.isFinite(expected) && typed === expected) || (question.acceptedAnswers ?? []).some(value => Number(value) === typed));
 }
 
 export interface SessionAnswer {
@@ -100,9 +169,13 @@ export interface SessionAnswer {
    */
   prompt?: string;
   visual?: string;
+  /** Exact displayed identity, including generated graphics and interactions. */
+  shown?: string;
   /** For ordering questions, the items the student was asked to arrange. */
   orderItems?: string[];
   choice: string;
+  /** Whether a practice hint was opened before this answer; absent on older records. */
+  hintUsed?: boolean;
   correct: boolean;
   previousScore: number;
   scoreAfter: number;
@@ -114,6 +187,9 @@ export interface SessionState {
   id: string;
   /** The exact assignment survives local draft reloads. */
   assignmentId?: string | null;
+  /** A short voluntary check uses the same questions and scoring, never homework. */
+  diagnostic?: boolean;
+  diagnosticDone?: boolean;
   ref: SubtopicRef;
   /** Question ids still to be answered, current question first. */
   queue: string[];
@@ -238,9 +314,10 @@ export function submitAnswer(
   state: SessionState,
   choice: string,
   now = new Date(),
+  hintUsed?: boolean,
 ): Submission | null {
   const question = currentQuestion(state);
-  if (!question || state.awaitingNext) return null;
+  if (!question || state.awaitingNext || state.diagnosticDone) return null;
 
   const correct = answersMatch(question, choice);
   const result = applyAnswer(state.score, correct);
@@ -262,8 +339,10 @@ export function submitAnswer(
           questionId: question.id,
           prompt: question.prompt,
           visual: question.visual,
+          shown: shownKey(question),
           orderItems: question.orderItems,
           choice,
+          ...(hintUsed === undefined ? {} : { hintUsed }),
           correct,
           previousScore: result.previousScore,
           scoreAfter: result.score,
@@ -286,7 +365,7 @@ export function advance(
   state: SessionState,
   refill: Question[] = [],
 ): SessionState {
-  if (state.completed || state.exhausted) return state;
+  if (state.completed || state.exhausted || state.diagnosticDone) return state;
 
   const [, ...rest] = state.queue;
   let queue = rest;
@@ -307,7 +386,7 @@ export function advance(
   for (const answer of state.answers) {
     if (answer.prompt) {
       shownAlready.add(
-        shownKey({ prompt: answer.prompt, visual: answer.visual, orderItems: answer.orderItems }),
+        answer.shown ?? shownKey({ prompt: answer.prompt, visual: answer.visual, orderItems: answer.orderItems }),
       );
     }
   }
@@ -339,7 +418,7 @@ export function advance(
     const shown = new Set(Object.values(state.questions).map(shownKey));
     for (const answer of state.answers) {
       if (answer.prompt) {
-        shown.add(shownKey({ prompt: answer.prompt, visual: answer.visual, orderItems: answer.orderItems }));
+        shown.add(answer.shown ?? shownKey({ prompt: answer.prompt, visual: answer.visual, orderItems: answer.orderItems }));
       }
     }
     // A prompt already waiting in the queue counts as shown, even when it

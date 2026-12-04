@@ -1,30 +1,32 @@
-import { useState } from 'react';
-import { Link } from '../router';
+import { useEffect, useState } from 'react';
+import { Link, navigate } from '../router';
 import { useStudentSession } from '../student/session';
-import { topicsForGrade, getUnit, getLessonEntry } from './catalog';
+import { topicsForGrade, getUnit } from './catalog';
 import { LESSON_CONTENT, showDevLabels } from './content';
-import { useLessonProgress, type ProgressMap } from './progress';
-import { gradeFromLabel, lessonHref, ROMAN, unitHref } from './routes';
+import { getLessonProgress, useLessonProgress, type ProgressMap } from './progress';
+import { gradeFromLabel, gradeLibraryHref, lessonHref, ROMAN, unitHref } from './routes';
 import type { GradeNumber, UnitEntry } from './types';
 
-const GRADES: GradeNumber[] = [1, 2, 3, 4, 5, 6, 7];
+const GRADES: GradeNumber[] = [1, 2, 3, 4, 5, 6, 7, 8];
 
 function unitCounts(unit: UnitEntry, progress: ProgressMap): { done: number; ready: number } {
   return {
-    done: unit.lessons.filter((l) => progress[l.id]?.status === 'completed').length,
-    ready: unit.lessons.filter((l) => LESSON_CONTENT[l.id]).length,
+    done: unit.lessons.filter((l) => !l.planned && getLessonProgress(progress, l.id)?.status === 'completed').length,
+    ready: unit.lessons.filter((l) => !l.planned && LESSON_CONTENT[l.id] && LESSON_CONTENT[l.id].status !== 'placeholder').length,
   };
 }
 
 /** Library: pick a grade, browse Topic → Unit; lessons open from the unit page. */
-export function LessonLibrary() {
+export function LessonLibrary({ selectedGrade }: { selectedGrade?: GradeNumber }) {
   const { student } = useStudentSession();
-  const [grade, setGrade] = useState<GradeNumber>(() => gradeFromLabel(student?.grade) as GradeNumber);
+  const [grade, setGrade] = useState<GradeNumber>(() => selectedGrade ?? gradeFromLabel(student?.grade));
+  useEffect(() => { setGrade(selectedGrade ?? gradeFromLabel(student?.grade)); }, [selectedGrade, student?.grade]);
   const progress = useLessonProgress(!student);
   const topics = topicsForGrade(grade);
-  const ready = Object.keys(LESSON_CONTENT)
-    .map((id) => ({ entry: getLessonEntry(id), lesson: LESSON_CONTENT[id] }))
-    .filter((x): x is { entry: NonNullable<typeof x.entry>; lesson: typeof x.lesson } => Boolean(x.entry));
+  // Only unfinished lessons from this grade belong in its shortcuts. The full
+  // catalog stays grouped under the authored topic and unit below.
+  const started = topics.flatMap(topic => topic.units.flatMap(unit => unit.lessons))
+    .filter(entry => !entry.planned && getLessonProgress(progress, entry.id)?.status === 'started');
 
   return (
     <section className="lib" aria-labelledby="lib-title">
@@ -33,41 +35,41 @@ export function LessonLibrary() {
         <span>კლასი → თემა → ბლოკი → გაკვეთილი</span>
       </div>
 
-      {ready.length > 0 && (
-        <div className="lib-ready">
-          <p className="lib-ready-title">გახსენი ახლავე</p>
-          {ready.map(({ entry, lesson }) => {
-            const done = progress[entry.id]?.status;
-            return (
-              <Link key={entry.id} to={lessonHref(entry.id)} className="lib-ready-link">
-                <span className="lib-ready-main">
-                  <strong>{entry.title}</strong>
-                  <small>
-                    {ROMAN[entry.grade]} კლასი · თემა {entry.topicNumber} · {entry.code}
-                  </small>
-                </span>
-                {showDevLabels() && lesson.status !== 'published' && <span className="lp-dev-chip" data-testid="dev-label">DEV · დროებითი შინაარსი</span>}
-                <span className="lib-ready-cta">{done === 'completed' ? 'გამეორება' : done === 'started' ? 'გაგრძელება' : 'დაწყება'} →</span>
-              </Link>
-            );
-          })}
-        </div>
-      )}
-
       <div className="grade-tabs" role="group" aria-label="კლასის არჩევა">
         {GRADES.map((g) => (
-          <button key={g} type="button" className={`grade-tab ${g === grade ? 'is-active' : ''}`} aria-pressed={g === grade} aria-label={`${ROMAN[g]} კლასი`} onClick={() => setGrade(g)}>
+          <button key={g} type="button" className={`grade-tab ${g === grade ? 'is-active' : ''}`} aria-pressed={g === grade} aria-label={`${ROMAN[g]} კლასი`} onClick={() => { setGrade(g); navigate(gradeLibraryHref(g)); }}>
             <span className="grade-tab-roman">{ROMAN[g]}</span>
             <span className="grade-tab-label">კლასი</span>
           </button>
         ))}
       </div>
 
-      <div className="lib-topics">
+      {grade === 8 && <div className="lib-plan-notice" role="note"><strong>VIII კლასის გაკვეთილები.</strong> ხელმისაწვდომია 80 გაკვეთილი. საშინაო ქვეთემების განაწილება საჭიროებს ეროვნული სასწავლო გეგმისა და ქვეთემებთან შესაბამისობის შემოწმებას; U14–U16 კითხვები და პასუხები შეფასებისთვის გამოყენებამდე შესამოწმებელია. დავალებები ავტომატურად არ ინიშნება.</div>}
+
+      {started.length > 0 && (
+        <section className="lib-ready" aria-label={`${ROMAN[grade]} კლასის დაწყებული გაკვეთილები`}>
+          <p className="lib-ready-title">გააგრძელე {ROMAN[grade]} კლასის გაკვეთილები</p>
+          {started.map((entry) => {
+            const lesson = LESSON_CONTENT[entry.id];
+            return (
+              <Link key={entry.id} to={lessonHref(entry.id)} className="lib-ready-link">
+                <span className="lib-ready-main">
+                  <strong>{entry.title}</strong>
+                  <small>{ROMAN[entry.grade]} კლასი · თემა {entry.topicNumber} · {entry.code}</small>
+                </span>
+                {showDevLabels() && lesson.status !== 'published' && <span className="lp-dev-chip" data-testid="dev-label">DEV · დროებითი შინაარსი</span>}
+                <span className="lib-ready-cta">გაგრძელება →</span>
+              </Link>
+            );
+          })}
+        </section>
+      )}
+
+      <div className="lib-topics" aria-label={`${ROMAN[grade]} კლასის თემები`}>
         {topics.map((topic) => {
           const readyInTopic = topic.units.reduce((n, u) => n + unitCounts(u, progress).ready, 0);
           return (
-            <details className="lib-topic" key={topic.id} open={readyInTopic > 0}>
+            <details className="lib-topic" key={topic.id} open={grade === 8 || readyInTopic > 0}>
               <summary>
                 <span className="lib-topic-num">თემა {topic.number}</span>
                 <span className="lib-topic-title">{topic.title}</span>
@@ -82,7 +84,7 @@ export function LessonLibrary() {
                         <span className="lib-unit-code">{unit.code}</span>
                         <span className="lib-unit-title">{unit.title}</span>
                         <span className="lib-unit-meta">
-                          {r > 0 ? `${done} / ${unit.lessons.length} დასრულებული` : `${unit.lessons.length} გაკვეთილი`}
+                          {unit.lessons.every(lesson => lesson.planned) ? `${unit.lessons.length} დაგეგმილი გაკვეთილი` : r > 0 ? `${done} / ${unit.lessons.length} დასრულებული` : `${unit.lessons.length} გაკვეთილი`}
                         </span>
                         <span className="lib-unit-go" aria-hidden="true">→</span>
                       </Link>

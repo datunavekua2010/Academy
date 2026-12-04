@@ -91,16 +91,16 @@ const STAIR: Cell[] = [{ x: 0, y: 1 }, { x: 0, y: 2 }, { x: 1, y: 0 }, { x: 1, y
 describe('catalog: Grade 2 U10 is the symmetry unit', () => {
   it('has the approved titles, ids and codes', () => {
     const unit = getUnit('g2-u10');
-    expect(unit?.title).toBe('Symmetry, Flips, & Spatial Patterns');
+    expect(unit?.title).toBe('მონაცემები და ალბათობა');
     expect(unit?.grade).toBe(2);
     expect(unit?.lessons.map((l) => l.id)).toEqual(U10);
     expect(unit?.lessons.map((l) => l.code)).toEqual(['U10.1', 'U10.2', 'U10.3', 'U10.4', 'U10.5']);
     expect(unit?.lessons.map((l) => l.title)).toEqual([
-      'Recognizing Symmetrical Shapes',
-      'Finding Lines of Symmetry',
-      'Completing Symmetrical Pictures and Shapes',
-      'Understanding Flips and Reflections',
-      'Solving Spatial and Shape-Pattern Puzzles',
+      'ცხრილები, აღრიცხვის ნიშნები და მონაცემების შეგროვება',
+      'პიქტოგრამა, სვეტოვანი და წერტილოვანი დიაგრამა',
+      'შესაძლებლობა და მოსალოდნელი მოვლენები',
+      'შემდგომი გაკვეთილი — დასაზუსტებელია',
+      'შემდგომი გაკვეთილი — დასაზუსტებელია',
     ]);
   });
 

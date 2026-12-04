@@ -11,6 +11,8 @@ interface SubtopicRowProps {
   onStart: () => void;
   /** Number of templates covering this subtopic (variations are unlimited). */
   questionCount: number;
+  /** Unscored placeholder, not an actual practice question. */
+  questionPlaceholder?: string;
   /** False when no template exists yet — the row explains instead of starting. */
   playable?: boolean;
 }
@@ -23,9 +25,12 @@ export function SubtopicRow({
   assignment,
   onStart,
   questionCount,
+  questionPlaceholder,
   playable = true,
 }: SubtopicRowProps) {
-  const status = progress.completed
+  const status = !playable
+    ? { label: 'მალე დაემატება', cls: 'is-unavailable' }
+    : progress.completed
     ? { label: 'დასრულებული', cls: 'is-complete' }
     : progress.attempts > 0
       ? { label: 'მიმდინარე', cls: 'is-progress' }
@@ -44,6 +49,7 @@ export function SubtopicRow({
           )}
         </div>
         <p>{subtopic.summary}</p>
+        {questionPlaceholder && !playable && <p>{questionPlaceholder}</p>}
         <div className="subtopic-meta">
           <span className="meta-chip">
             {playable

@@ -9,13 +9,13 @@ const BUBBLES = [
   'ჩემი გაკვეთილები',
   'საშინაო დავალება',
   'ვარჯიში',
-  'ჩემი პროგრესი',
   'მიღწევები',
   'სწავლის სერია',
-  'ჩემი პროფილი',
 ];
 
 function openAxi() {
+  if (!screen.queryByRole('button', { name: 'ნავიგაციის გახსნა' })) fireEvent.click(screen.getByRole('button', { name: 'ნავიგაციაზე გადასვლა' }));
+  fireEvent.click(screen.getByRole('button', { name: 'ნავიგაციის გახსნა' }));
   return screen.getByRole('navigation', { name: 'მოსწავლის სექციები' });
 }
 
@@ -32,15 +32,25 @@ afterEach(() => {
 });
 
 describe('Axi student navigation', () => {
-  it('opens all seven destinations and closes when Axi is clicked again', () => {
+  it('opens all five destinations and closes when Axi is clicked again', () => {
     render(<StudentApp />);
 
+    fireEvent.click(screen.getByRole('button', { name: 'ნავიგაციაზე გადასვლა' }));
+    const trigger = screen.getByRole('button', { name: 'ნავიგაციის გახსნა' });
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(trigger.querySelectorAll('.spiral-layer')).toHaveLength(2);
+    expect(trigger.querySelector('img')).toBeNull();
+    expect(screen.queryByRole('navigation', { name: 'მოსწავლის სექციები' })).toBeNull();
     const panel = openAxi();
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(trigger.getAttribute('aria-controls')).toBe(panel.id);
+    expect(within(panel).queryByRole('link', { name: /ჩემი პროგრესი/ })).toBeNull();
+    expect(within(panel).queryByRole('link', { name: /ჩემი პროფილი/ })).toBeNull();
     for (const label of BUBBLES) {
       expect(within(panel).getByRole('link', { name: new RegExp(label) })).toBeTruthy();
     }
 
-    fireEvent.click(screen.getByRole('button', { name: 'Axi-ს ნავიგაციის დახურვა' }));
+    fireEvent.click(screen.getByRole('button', { name: 'ნავიგაციის დახურვა' }));
     expect(screen.queryByRole('navigation', { name: 'მოსწავლის სექციები' })).toBeNull();
   });
 
@@ -51,6 +61,18 @@ describe('Axi student navigation', () => {
     link.focus();
     fireEvent.keyDown(link, { key: 'Escape' });
     expect(screen.queryByRole('navigation', { name: 'მოსწავლის სექციები' })).toBeNull();
+  });
+
+  it('supports keyboard navigation and closes on an outside tap', async () => {
+    render(<StudentApp />);
+    const panel = openAxi();
+    const links = within(panel).getAllByRole('link');
+    await waitFor(() => expect(document.activeElement).toBe(links[0]));
+    fireEvent.keyDown(panel, { key: 'ArrowRight' });
+    expect(document.activeElement).toBe(links[1]);
+    fireEvent.pointerDown(document.body);
+    expect(screen.queryByRole('navigation', { name: 'მოსწავლის სექციები' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'ნავიგაციის გახსნა' }).getAttribute('aria-expanded')).toBe('false');
   });
 
   it('navigates to a real student page and closes the menu', async () => {
@@ -68,7 +90,8 @@ describe('Axi student navigation', () => {
     await waitFor(() => {
       expect(screen.getByRole('heading', { level: 1, name: 'ისწავლე და ივარჯიშე' })).toBeTruthy();
     });
-    expect(screen.getByRole('link', { name: 'ვარჯიში', current: 'page' })).toBeTruthy();
+    expect(screen.queryByRole('navigation', { name: 'მოსწავლის სექციები' })).toBeNull();
+    expect(screen.getByRole('link', { name: /მოსწავლის დაფაზე დაბრუნება/ }).getAttribute('href')).toBe('#/student');
   });
 
   it('keeps the student area behind the session gate', () => {
@@ -102,8 +125,8 @@ describe('unified homework + practice', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'ისწავლე და ივარჯიშე' })).toBeTruthy();
     expect(screen.getByRole('tablist', { name: 'კლასების არჩევა' })).toBeTruthy();
-    // All seven grades are offered.
-    expect(screen.getAllByRole('tab')).toHaveLength(7);
+    // All eight grades are offered in practice.
+    expect(screen.getAllByRole('tab')).toHaveLength(8);
     // The 100-point rules are rendered from the engine constants.
     expect(screen.getByText('100-ქულიანი სისტემა')).toBeTruthy();
     expect(screen.getAllByText('+4').length).toBeGreaterThan(0);

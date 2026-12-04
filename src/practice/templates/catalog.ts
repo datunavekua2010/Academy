@@ -1,3 +1,24 @@
+import {G8_U16_TEMPLATES} from './g8-u16-statistics';
+import {G8_U15_TEMPLATES} from './g8-u15-measurement';
+import {G8_U14_TEMPLATES} from './g8-u14-transformations';
+import {G8_U13_TEMPLATES} from './g8-u13-triangles';
+import {G8_U12_TEMPLATES} from './g8-u12-angles';
+import { G8_U11_TEMPLATES } from './g8-u11-systems';
+import { G8_U10_TEMPLATES } from './g8-u10-coordinate';
+import { G8_U09_FUNCTIONS } from './g8-u09-functions';
+import { G8_U06_TEMPLATES } from './g8-u06-linear-equations';
+import { G8_U07_TEMPLATES } from './g8-u07-inequalities';
+import { G8_U08_TEMPLATES } from './g8-u08-ratios';
+import { G8_U04_TEMPLATES } from './g8-u04-polynomials';
+import { G8_U05_TEMPLATES } from './g8-u05-identities';
+import { G8_U03_TEMPLATES } from './g8-u03-roots-scientific';
+import { G8_U02_TEMPLATES } from './g8-u02-exponents';
+import { G8_U01_TEMPLATES } from './g8-u01-real-numbers';
+import {G5_AUTHORED_U01} from './g5-u01-authored';
+import { G2_HUNDREDS_EXTRA } from './g2-hundreds-extra';
+import { G1_LENGTH_EXTRA } from './g1-length-extra';
+import { G1_SORT_CHART_TEMPLATES } from './g1-sorting-charts';
+import { G3_FOUNDATION_SCHEDULE_TEMPLATES } from './g3-foundation-schedule';
 import { getTopic } from '../curriculum';
 import { SAMPLE_TEMPLATES } from './samples';
 import { GRADE1_PLACEHOLDERS } from './grade1-placeholders';
@@ -260,6 +281,7 @@ export const TEMPLATE_REGISTRY = createTemplateRegistry(
     ...G1_INTERACTIVE_TEMPLATES,
     ...G2_INTERACTIVE_TEMPLATES,
     ...G3_INTERACTIVE_TEMPLATES,
+    ...G3_FOUNDATION_SCHEDULE_TEMPLATES,
     ...G3_PICTURED_TEMPLATES,
     ...G4_INTERACTIVE_TEMPLATES,
     ...G4_PICTURED_TEMPLATES,
@@ -270,6 +292,7 @@ export const TEMPLATE_REGISTRY = createTemplateRegistry(
     ...G6_PICTURED_TEMPLATES,
     ...G2_PICTURED_TEMPLATES,
     ...G1_PICTURED_TEMPLATES,
+    ...G5_AUTHORED_U01,
     ...G5_U01_TEMPLATES,
     ...G5_U02_TEMPLATES,
     ...G5_U03_TEMPLATES,
@@ -307,6 +330,22 @@ export const TEMPLATE_REGISTRY = createTemplateRegistry(
     ...G6_U16_TEMPLATES,
     ...G6_U17_TEMPLATES,
     ...G6_U18_TEMPLATES,
+    ...G8_U01_TEMPLATES,
+    ...G8_U02_TEMPLATES,
+    ...G8_U03_TEMPLATES,
+    ...G8_U04_TEMPLATES,
+    ...G8_U05_TEMPLATES,
+    ...G8_U06_TEMPLATES,
+    ...G8_U07_TEMPLATES,
+    ...G8_U08_TEMPLATES,
+    ...G8_U09_FUNCTIONS,
+    ...G8_U10_TEMPLATES,
+    ...G8_U11_TEMPLATES,
+    ...G8_U12_TEMPLATES,
+    ...G8_U13_TEMPLATES,
+    ...G8_U14_TEMPLATES,
+    ...G8_U15_TEMPLATES,
+    ...G8_U16_TEMPLATES,
     ...G7_U01_TEMPLATES,
     ...G7_U02_TEMPLATES,
     ...G7_U03_TEMPLATES,
@@ -362,6 +401,7 @@ export const TEMPLATE_REGISTRY = createTemplateRegistry(
     ...G3_U13_TEMPLATES,
     ...G3_U14_TEMPLATES,
     ...G3_U15_TEMPLATES,
+    ...G2_HUNDREDS_EXTRA,
     ...G2_U01_TEMPLATES,
     ...G2_U02_TEMPLATES,
     ...G2_U03_TEMPLATES,
@@ -393,8 +433,10 @@ export const TEMPLATE_REGISTRY = createTemplateRegistry(
     ...U14_TEMPLATES,
     ...U15_TEMPLATES,
     ...U16_TEMPLATES,
+    ...G1_SORT_CHART_TEMPLATES,
+    ...G1_LENGTH_EXTRA,
   ],
-  { resolveTopic: getTopic },
+  { resolveTopic: getTopic, warnStaticPrompts: false },
 );
 
 export {

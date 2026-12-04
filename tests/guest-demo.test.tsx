@@ -17,19 +17,18 @@ it('opens the clearly labelled test account without sign-in or sign-out', () => 
   expect(screen.queryByRole('button', { name: 'მოსწავლის ანგარიშიდან გასვლა' })).toBeNull();
 });
 it('keeps test lesson progress away from legacy and real account data', () => {
-  const legacy = JSON.stringify({ 'g6-u10-l3': { status: 'completed', checkCorrect: 2, checkTotal: 2 } });
-  const real = JSON.stringify({ 'g6-u10-l3': { status: 'completed' } });
+  const legacy = JSON.stringify({ 'g1-u18-l2': { status: 'completed', checkCorrect: 2, checkTotal: 2 } });
+  const real = JSON.stringify({ 'g1-u18-l2': { status: 'completed' } });
   localStorage.setItem(LEARN_STORAGE_KEY, legacy);
   localStorage.setItem(`${LEARN_STORAGE_KEY}:real-student`, real);
-  window.location.hash = '#/student/lessons/g6-u10-l3';
+  window.location.hash = '#/student/lessons/g1-u18-l2';
   render(<StudentApp />);
-  const input = screen.getByRole('textbox') as HTMLInputElement;
-  expect(input.readOnly).toBe(false);
-  fireEvent.change(input, { target: { value: '5x' } });
-  expect(input.value).toBe('5x');
+  const radio = screen.getAllByRole('radio')[0] as HTMLInputElement;
+  fireEvent.click(radio);
+  expect(radio.checked).toBe(true);
   expect(localStorage.getItem(LEARN_STORAGE_KEY)).toBe(legacy);
   expect(localStorage.getItem(`${LEARN_STORAGE_KEY}:real-student`)).toBe(real);
-  expect(JSON.parse(localStorage.getItem(`${LEARN_STORAGE_KEY}:${TEST_ACCOUNT_ID}`) ?? '{}')['g6-u10-l3'].status).toBe('started');
+  expect(JSON.parse(localStorage.getItem(`${LEARN_STORAGE_KEY}:${TEST_ACCOUNT_ID}`) ?? '{}')['g1-u18-l2'].status).toBe('started');
 });
 it('opens the achievement catalog directly', () => {
   window.location.hash = '#/student/achievements';

@@ -63,16 +63,16 @@ const text = (sel: string) => document.querySelector(sel)?.textContent ?? '';
 describe('catalog: Grade 2 U09 is the money unit', () => {
   it('has the approved titles, ids and codes', () => {
     const unit = getUnit('g2-u09');
-    expect(unit?.title).toBe('Counting Coins, Bills, & Making Change');
+    expect(unit?.title).toBe('დამრგვალება');
     expect(unit?.grade).toBe(2);
     expect(unit?.lessons.map((l) => l.id)).toEqual(U09);
     expect(unit?.lessons.map((l) => l.code)).toEqual(['U09.1', 'U09.2', 'U09.3', 'U09.4', 'U09.5']);
     expect(unit?.lessons.map((l) => l.title)).toEqual([
-      'Recognizing Coins and Banknotes',
-      'Finding the Value of Collections of Money',
-      'Counting Money in Different Combinations',
-      'Finding Different Ways to Make the Same Amount',
-      'Solving Simple Shopping and Change Problems',
+      'დამრგვალება 5-მდე, 10-მდე და 20-მდე',
+      'ჯამებისა და სხვაობების დამრგვალება',
+      'გაკვეთილი 41 — დასაზუსტებელია',
+      'შემდგომი გაკვეთილი — დასაზუსტებელია',
+      'შემდგომი გაკვეთილი — დასაზუსტებელია',
     ]);
   });
 

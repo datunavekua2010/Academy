@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { PendingAttempt } from '../src/practice/supabaseStore';
 import type { SessionState } from '../src/practice/session';
@@ -11,6 +11,7 @@ const mock = vi.hoisted(() => ({
   resolveSend: null as null | (() => void),
   block: false,
 }));
+vi.mock('../src/student/accountMode', async (importOriginal) => ({...await importOriginal<typeof import('../src/student/accountMode')>(), TEST_ACCOUNT_MODE:false, ACCOUNT_MODE:'connected'}));
 vi.mock('../src/lib/supabase', () => ({ supabaseConfiguration: { mode: 'connected', client: {
   auth: { onAuthStateChange: (cb: typeof mock.auth) => { mock.auth = cb; return {data:{subscription:{unsubscribe(){}}}}; }, signOut: async()=>({error:null}) },
   from: (table: string) => { const q = {select:()=>q,eq:()=>q,maybeSingle: async()=>({error:null,data:table==='profiles'?{display_name:'Student',first_name:'Student'}:table==='user_roles'?{role:'student'}:{grade:2}})}; return q; },
@@ -26,6 +27,7 @@ vi.mock('../src/practice/supabaseStore', () => ({
 import { AcademyStudentSessionProvider, useStudentSession } from '../src/student/session';
 import { PracticeProvider, usePractice } from '../src/practice/PracticeProvider';
 import { ConnectedPracticeMemory } from '../src/practice/connectedMemory';
+import { StudentApp } from '../src/student/StudentApp';
 
 function Controls() {
   const {session,startPractice,stop}=usePractice();
@@ -128,4 +130,40 @@ it('pauses the queue immediately at an auth boundary, including an in-flight req
   expect(send).toHaveBeenCalledTimes(1);expect(memory.size).toBe(1);
   await memory.drain(send,()=>true);expect(send).toHaveBeenCalledTimes(1);
   memory.resume();await memory.drain(async()=>{},()=>true);expect(memory.size).toBe(0);
+});
+
+it.each([
+ ['g8-real-numbers','u01-01'],
+ ['g8-functions','u09-09'],
+ ['g8-linear-coordinate-geometry','u10-07'],
+ ['g8-linear-systems','u11-07'],
+])('saves connected Grade 8 %s practice and retains its draft during re-verification',async(topicId,subtopicId)=>{
+ const memory=new ConnectedPracticeMemory();
+ function Controls(){const {startPractice,stop,answer,session}=usePractice();return <><button onClick={()=>startPractice({grade:8,topicId,subtopicId})}>start grade 8</button><button onClick={()=>{const q=session?.questions[session.queue[0]];if(q)answer(q.answer);}}>answer grade 8</button><button onClick={stop}>stop grade 8</button><span data-testid="session">{session?.id ?? 'none'}</span></>;}
+ render(<PracticeProvider mode="connected" studentId="student-a" initialGrade={8} practiceMemory={memory}><Controls/></PracticeProvider>);
+ await screen.findByText('start grade 8');fireEvent.click(screen.getByText('start grade 8'));
+ expect(memory.draft?.ref).toMatchObject({grade:8,topicId,subtopicId});
+ fireEvent.click(screen.getByText('answer grade 8'));fireEvent.click(screen.getByText('stop grade 8'));
+ await waitFor(()=>expect(mock.send).toHaveBeenCalledTimes(1));
+ expect(mock.send.mock.calls[0][1].attempt.ref).toEqual({grade:8,topicId,subtopicId});
+});
+
+it('opens and saves Grade 8 practice from its connected URL',async()=>{
+ window.location.hash='#/student/homework/grade/8';window.scrollTo=vi.fn();
+ render(<StudentApp/>);act(()=>mock.auth?.('INITIAL_SESSION',session('student-a')));
+ const topic=(await screen.findAllByRole('button',{name:/წრფივი განტოლებები.*10 ქვეთემა/})).find(el=>el.textContent?.includes('⚖'))!;
+ fireEvent.click(topic);fireEvent.click(screen.getByRole('button',{name:/U06.*წრფივი განტოლებები/}));
+ const row=screen.getByRole('heading',{name:'განტოლების არსი'}).closest('article')!;
+ fireEvent.click(within(row).getByRole('button',{name:/ვარჯიშის დაწყება/}));
+ fireEvent.click(screen.getByRole('button',{name:'სესიის დასრულება'}));fireEvent.click(screen.getByRole('button',{name:'კი, დასრულდეს'}));
+ await waitFor(()=>expect(mock.send).toHaveBeenCalledTimes(1));expect(mock.send.mock.calls[0][1].attempt.ref.grade).toBe(8);window.location.hash='';
+});
+
+it('retains a Grade 8 attempt for retry if the backend save fails',async()=>{
+ mock.fail=true;const memory=new ConnectedPracticeMemory();
+ function Controls(){const {startPractice,stop}=usePractice();return <><button onClick={()=>startPractice({grade:8,topicId:'g8-real-numbers',subtopicId:'u01-01'})}>start eight</button><button onClick={stop}>stop eight</button></>;}
+ render(<PracticeProvider mode="connected" studentId="student-a" initialGrade={8} practiceMemory={memory}><Controls/></PracticeProvider>);
+ await screen.findByText('start eight');fireEvent.click(screen.getByText('start eight'));fireEvent.click(screen.getByText('stop eight'));
+ await screen.findByText('ხელახლა შენახვა');expect(memory.size).toBe(1);
+ mock.fail=false;fireEvent.click(screen.getByText('ხელახლა შენახვა'));await waitFor(()=>expect(memory.size).toBe(0));
 });

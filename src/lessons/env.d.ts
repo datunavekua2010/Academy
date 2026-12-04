@@ -4,6 +4,8 @@ interface ImportMetaEnv {
   readonly PROD: boolean;
   readonly VITE_ACCOUNT_MODE?: string;
   readonly VITE_PARENT_ENABLED?: string;
+  readonly VITE_PARENT_CONSENT_REVIEW?: string;
+  readonly VITE_CHILD_ACCOUNTS_REVIEW?: string;
   readonly VITE_ADMIN_ENABLED?: string;
   readonly VITE_PASSWORD_RECOVERY_ENABLED?: string;
   readonly VITE_ACCOUNT_SIGNUP_REVIEW?: string;

@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { getGrade, usePractice } from '../../practice/PracticeProvider';
+import { getGrade, usePractice, PracticeHostSlot } from '../../practice/PracticeProvider';
 import type { GradeId } from '../../practice/types';
 import { topicSubtopics } from '../../practice/types';
-import { PracticeSession } from '../../practice/components/PracticeSession';
 import { dueLabel } from '../../practice/format';
 import { assignmentStatus } from '../../practice/store';
 import { PageIntro } from './PageIntro';
@@ -19,7 +18,7 @@ import { useStudentSession } from '../session';
  */
 export function Homework() {
   const { mode } = useStudentSession();
-  const { grade: selectedGrade, assignments, attempts, startPractice, progressForAssignment, session, stop, clearSession, refreshAssignments } =
+  const { grade: selectedGrade, assignments, attempts, startPractice, progressForAssignment, session, refreshAssignments } =
     usePractice();
 
   const [refreshing, setRefreshing] = useState(false);
@@ -58,7 +57,7 @@ export function Homework() {
   if (session) {
     return (
       <div className="student-page">
-        <PracticeSession onExit={() => (session.completed ? clearSession() : stop())} />
+        <PracticeHostSlot />
       </div>
     );
   }
@@ -72,7 +71,7 @@ export function Homework() {
       />
 
       <p><Link to="/student/homework" className="text-link">← Choose another grade</Link> · {getGrade(selectedGrade).label}</p>
-      {all.length === 0 && <p>No homework is currently available for this grade. You can explore the curriculum in practice.</p>}
+      {all.length === 0 && <p>No homework is currently available for this grade. <Link to="/student/practice">Explore the curriculum in practice.</Link></p>}
       {refreshAssignments && <><button type="button" className="btn btn-ghost" disabled={refreshing} onClick={() => void refresh()}>დავალებების განახლება</button><p>სია ავტომატურად არ ახლდება; განაახლე გაუქმებული დავალებების სანახავად. დაწყებული სესიის შედეგი შესაძლოა შენარჩუნდეს.</p>{refreshError && <p role="alert">სია ვერ განახლდა. სცადე ხელახლა.</p>}</>}
       <p className="demo-note">დავალებების შედეგები ბრაუზერში მოწმდება და სერვერის მიერ ჯერ არ არის დადასტურებული.</p>
       <div className="task-summary" role="status">

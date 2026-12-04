@@ -1,0 +1,37 @@
+-- REVIEW ONLY: do not apply without approval.
+begin;
+insert into academy_private.lesson_practice_mappings (lesson_id, grade, topic_id, subtopic_id) values
+ ('g4-u14-l1@grade4-foundations-v1:g4U10_5',4,'g4-gazomva','u10-unit-suitability'),
+ ('g4-u14-l2@grade4-foundations-v1:g4U10_2',4,'g4-gazomva','u10-length-conversion'),
+ ('g4-u14-l3@grade4-foundations-v1:g4U10_1',4,'g4-gazomva','u10-mass-conversion'),
+ ('g4-u14-l4@grade4-foundations-v1:g4U10_3',4,'g4-gazomva','u10-volume-conversion'),
+ ('g4-u14-l5@grade4-foundations-v1:g4U10_4',4,'g4-gazomva','u10-measurement-operations'),
+ ('g4-u16-l1@grade4-foundations-v1:g4U14_1',4,'g4-albatoba','u14-event-likelihood'),
+ ('g4-u16-l2@grade4-foundations-v1:g4U14_3',4,'g4-albatoba','u14-most-likely'),
+ ('g4-u16-l3@grade4-foundations-v1:g4U14_2',4,'g4-albatoba','u14-outcomes'),
+ ('g5-u04-l1@grade5-foundations-v1:g5U07_7',5,'g5-fractions-mixed','u07-07'),
+ ('g5-u04-l2@grade5-foundations-v1:g5U07_8',5,'g5-fractions-mixed','u07-08'),
+ ('g5-u04-l3@grade5-foundations-v1:g5U07_9',5,'g5-fractions-mixed','u07-09'),
+ ('g5-u05-l1@grade5-foundations-v1:g5U07_5',5,'g5-fractions-mixed','u07-05'),
+ ('g5-u05-l2@grade5-foundations-v1:g5U08_4',5,'g5-add-sub-fractions','u08-04'),
+ ('g5-u05-l3@grade5-foundations-v1:g5U08_4',5,'g5-add-sub-fractions','u08-04'),
+ ('g5-u05-l4@grade5-foundations-v1:g5U08_4',5,'g5-add-sub-fractions','u08-04'),
+ ('g5-u05-l5@grade5-foundations-v1:g5U08_9',5,'g5-add-sub-fractions','u08-09'),
+ ('g6-u01-l1@grade6-foundations-v1:g6U04_10',6,'g6-fractions','u04-10'),
+ ('g6-u01-l2@grade6-foundations-v1:g6U04_10',6,'g6-fractions','u04-10'),
+ ('g6-u01-l4@grade6-foundations-v1:g6U04_11',6,'g6-fractions','u04-11'),
+ ('g6-u01-l5@grade6-foundations-v1:g6U04_11',6,'g6-fractions','u04-11'),
+ ('g6-u02-l1@grade6-foundations-v1:g6U04_16',6,'g6-fractions','u04-16'),
+ ('g6-u02-l2@grade6-foundations-v1:g6U04_16',6,'g6-fractions','u04-16'),
+ ('g6-u02-l3@grade6-foundations-v1:g6U04_15',6,'g6-fractions','u04-15'),
+ ('g6-u02-l5@grade6-foundations-v1:g6U04_16',6,'g6-fractions','u04-16'),
+ ('g7-u05-l2@grade7-foundations-v1:g7U10_4',7,'g7-number-line','u10-04'),
+ ('g7-u07-l1@grade7-foundations-v1:g7U09_2',7,'g7-multistep','u09-02'),
+ ('g7-u10-l5@grade7-foundations-v1:g7U12_2',7,'g7-probability','u12-02'),
+ ('g7-u11-l3@grade7-foundations-v1:g7U12_3',7,'g7-probability','u12-03'),
+ ('g7-u12-l4@grade7-foundations-v1:g7U12_6',7,'g7-probability','u12-06'),
+ ('g7-u13-l1@grade7-foundations-v1:g7U12_7',7,'g7-probability','u12-07'),
+ ('g7-u13-l4@grade7-foundations-v1:g7U12_7',7,'g7-probability','u12-07'),
+ ('g7-u18-l2@grade7-foundations-v1:g7U11_3',7,'g7-data','u11-03')
+on conflict (lesson_id) do update set grade=excluded.grade, topic_id=excluded.topic_id, subtopic_id=excluded.subtopic_id;
+commit;

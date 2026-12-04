@@ -970,7 +970,7 @@ export const G5_U19_TEMPLATES: QuestionTemplate[] = [
     subtopicId: 'u19-07',
     topicId: TOPIC,
     difficulty: 3,
-    prompt: 'მართკუთხედი დაყოფილია ორ ნაწილად: {a} სმ × {b} სმ და {c} სმ × {d} სმ. რამდენია მთელი ფიგურის ფართობი?',
+    prompt: 'ფიგურა შედგება ორი გადაუფარავი მართკუთხედისგან: {a} სმ × {b} სმ და {c} სმ × {d} სმ. რამდენია მთელი ფიგურის ფართობი?',
     variables: {
       spec: { kind: 'choice', values: ['5|3|4|3', '6|2|5|4', '8|3|2|7', '4|5|6|2', '9|2|3|4', '7|4|2|5'] },
       a: { kind: 'choice', values: (v) => [at(v.spec, 0)] },

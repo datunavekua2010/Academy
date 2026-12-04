@@ -118,6 +118,11 @@ export function generateBatch(
 
   const output: GeneratedQuestion[] = [];
   const localSignatures = new Set<string>();
+  // U04–U11 prompts and interaction data contain the varying problem, so the displayed
+  // question is a reliable deduplication key even across template IDs.
+  // Older banks sometimes vary only their choices and need their legacy key.
+  const localShown = new Set<string>();
+  const useShownKey = ref.grade === 8 && (ref.topicId === 'g8-expressions-polynomials' || ref.topicId === 'g8-identities-factorization' || ref.topicId === 'g8-linear-equations' || ref.topicId === 'g8-inequalities' || ref.topicId === 'g8-ratios-proportions-percentages' || ref.topicId === 'g8-functions' || ref.topicId === 'g8-linear-coordinate-geometry' || ref.topicId === 'g8-linear-systems' || ref.topicId === 'g8-angles-lines-polygons' || ref.topicId === 'g8-triangles-congruence' || ref.topicId === 'g8-similarity-transformations' || ref.topicId === 'g8-pythagorean-measurement' || ref.topicId === 'g8-statistics-probability-review');
   // Recycled questions, used only when the subtopic genuinely runs out of new
   // wordings — see the comment after the loop.
   const recycled: GeneratedQuestion[] = [];
@@ -150,7 +155,7 @@ export function generateBatch(
     // not identify what the student saw; a caller that only passes bare prompts
     // still works.
     const key = shownKey(question);
-    if (avoid.has(question.id) || avoid.has(key)) continue;
+    if (avoid.has(question.id) || avoid.has(key) || (useShownKey && localShown.has(key))) continue;
 
     if (
       avoid.has(question.signature) ||
@@ -173,6 +178,7 @@ export function generateBatch(
     }
 
     localSignatures.add(question.signature);
+    localShown.add(key);
     output.push(question);
   }
 

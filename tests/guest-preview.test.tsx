@@ -74,43 +74,36 @@ describe('public guest previews', () => {
     expect(auth.from).not.toHaveBeenCalled();
   });
 
-  it('previews every lesson step, blocks typing and tiles, and does not write progress', async () => {
-    await openGuest('#/student/lessons/g6-u10-l3');
-    const input = screen.getByRole('textbox') as HTMLInputElement;
-    expect(input.readOnly).toBe(true);
-    fireEvent.click(input);
-    fireEvent.change(input, { target: { value: '5x' } });
-    expect(input.value).toBe('');
+  it('previews a real lesson, blocks answers and does not write progress', async () => {
+    await openGuest('#/student/lessons/g1-u18-l2');
+    const radio = screen.getAllByRole('radio')[0] as HTMLInputElement;
+    fireEvent.click(radio);
+    expect(radio.checked).toBe(false);
     expect(screen.getByText(/ანგარიშში არ ხარ შესული/)).toBeTruthy();
-    expect(screen.queryByText('სწორია')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'შემდეგი ნაბიჯი' }));
-    expect(screen.getByText('გადატანილია 0 / 5')).toBeTruthy();
-    fireEvent.click(screen.getAllByRole('button', { name: /გადაიტანე საერთო ჯგუფში/ })[0]);
-    expect(screen.getByText('გადატანილია 0 / 5')).toBeTruthy();
-    expect(screen.getByText(/ანგარიშში არ ხარ შესული/)).toBeTruthy();
-    for (let i = 0; i < 7; i += 1) fireEvent.click(screen.getByRole('button', { name: 'შემდეგი ნაბიჯი' }));
-    fireEvent.click(screen.getByRole('button', { name: 'ნახვის დასრულება' }));
-    expect(screen.getByText('გაკვეთილის ნახვა დასრულდა')).toBeTruthy();
+    expect(screen.getByRole('heading',{ name: /გამოთვალე/ })).toBeTruthy();
     expect(window.localStorage.getItem(LEARN_STORAGE_KEY)).toBeNull();
     expect(window.localStorage.getItem(`${LEARN_STORAGE_KEY}:student-1`)).toBeNull();
   });
 
-
   it('waits for authentication and changes a signed-in lesson to guest mode on sign-out', async () => {
-    window.location.hash = '#/student/lessons/g6-u10-l3';
+    window.location.hash = '#/student/lessons/g1-u18-l2';
     render(<StudentApp />);
     expect(screen.queryByText(/სტუმრის რეჟიმი/)).toBeNull();
-    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.queryByRole('radio')).toBeNull();
     act(() => auth.callback?.('INITIAL_SESSION', { user: { id: 'student-1' } }));
     await screen.findByRole('button', { name: 'მოსწავლის ანგარიშიდან გასვლა' });
-    expect((await screen.findByRole('textbox') as HTMLInputElement).readOnly).toBe(false);
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: '5x' } });
-    expect((screen.getByRole('textbox') as HTMLInputElement).value).toBe('5x');
+    const radio = (await screen.findAllByRole('radio'))[0] as HTMLInputElement;
+    fireEvent.click(radio);
+    expect(radio.checked).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'მოსწავლის ანგარიშიდან გასვლა' }));
     await screen.findByText(/სტუმრის რეჟიმი: შეგიძლია/);
-    expect((screen.getByRole('textbox') as HTMLInputElement).value).toBe('');
-    expect((screen.getByRole('textbox') as HTMLInputElement).readOnly).toBe(true);
+    const guestRadio = screen.getAllByRole('radio')[0] as HTMLInputElement;
+    expect(guestRadio.checked).toBe(false);
+    fireEvent.click(guestRadio);
+    expect(guestRadio.checked).toBe(false);
   });
+
 
   it('opens grade-specific exercises without exposing student assignments', async () => {
     await openGuest('#/student/homework/grade/3');

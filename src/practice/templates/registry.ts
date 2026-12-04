@@ -36,6 +36,8 @@ export type TopicResolver = (grade: GradeId, topicId: string) => Topic | undefin
 export interface RegistryOptions {
   /** Enables validation of grade/topic/unit/subtopic metadata. */
   resolveTopic?: TopicResolver;
+  /** The shipped catalog is already validated; avoid hundreds of noisy warnings on every page load. */
+  warnStaticPrompts?: boolean;
 }
 
 /**
@@ -43,12 +45,12 @@ export interface RegistryOptions {
  * wording and the answer rule. A template that fails these would misbehave at
  * runtime, so it is rejected when the registry is built instead.
  */
-function validateShape(template: QuestionTemplate): void {
+function validateShape(template: QuestionTemplate, warnStaticPrompts = true): void {
   const where = `template "${template.id}"`;
 
   if (!template.id.trim()) throw new Error('A template needs a non-empty id');
   if (!template.prompt.trim()) throw new Error(`${where}: prompt is empty`);
-  if (!template.prompt.includes('{') && !template.visual) {
+  if (warnStaticPrompts && !template.prompt.includes('{') && !template.visual) {
     // Not fatal — a constant prompt is legal — but it means nothing varies in
     // the wording, which is almost always a mistake. A template that declares
     // `visual` is exempt: "how many objects are there?" is deliberately fixed
@@ -153,7 +155,7 @@ export function createTemplateRegistry(
   const byIdMap = new Map<string, QuestionTemplate>();
 
   for (const template of templates) {
-    validateShape(template);
+    validateShape(template, options.warnStaticPrompts);
     if (options.resolveTopic) validatePlacement(template, options.resolveTopic);
 
     const key = subtopicKey({

@@ -247,9 +247,9 @@ export const G5_U17_TEMPLATES: QuestionTemplate[] = [
         values: ['2|4|3', '2|5|2', '3|3|2', '3|4|4', '4|2|3', '2|6|3', '5|2|2', '3|5|3', '4|3|2', '2|7|1'],
       },
       unit: { kind: 'choice', values: (v) => [at(v.spec, 0)] },
-      label1: { kind: 'choice', values: (v) => [stars(at(v.spec, 1))] },
+      label1: { kind: 'choice', values: () => ['პირველი ჯგუფი'] },
       row1: { kind: 'choice', values: (v) => [stars(at(v.spec, 1))] },
-      label2: { kind: 'choice', values: (v) => [stars(at(v.spec, 2))] },
+      label2: { kind: 'choice', values: () => ['მეორე ჯგუფი'] },
       row2: { kind: 'choice', values: (v) => [stars(at(v.spec, 2))] },
       count1: { kind: 'choice', values: (v) => [at(v.spec, 1)] },
       count2: { kind: 'choice', values: (v) => [at(v.spec, 2)] },
@@ -268,7 +268,7 @@ export const G5_U17_TEMPLATES: QuestionTemplate[] = [
     subtopicId: 'u17-02',
     topicId: TOPIC,
     difficulty: 2,
-    prompt: 'ერთი ★ = {unit} ერთეული. {label1}: {row1}; {label2}: {row2}. რამდენი ერთეულით მეტია {label1}, ვიდრე {label2}?',
+    prompt: 'ერთი ★ ან ○ = {unit} ერთეული. {label1}: {row1}; {label2}: {row2}. რამდენი ერთეულით მეტია {label1}, ვიდრე {label2}?',
     variables: {
       spec: {
         kind: 'choice',

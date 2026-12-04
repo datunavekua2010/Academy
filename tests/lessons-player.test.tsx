@@ -3,11 +3,16 @@ import './helpers/signed-in-student';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { StudentApp } from '../src/student/StudentApp';
+import { LessonPlayer } from '../src/lessons/LessonPlayer';
+import { getLessonEntry } from '../src/lessons/catalog';
+import { g6u10l3 } from './fixtures/retired-g6-demo';
 import { LEARN_STORAGE_KEY, resetProgressCache } from '../src/lessons/progress';
+vi.mock('../src/lessons/LessonFollowup', () => ({ LessonFollowup: () => null }));
 import { showDevLabels } from '../src/lessons/content';
 
 function go(hash: string) {
   window.location.hash = hash;
+  if (hash === '#/student/lessons/g6-u10-l3') return render(<LessonPlayer entry={getLessonEntry('g6-u10-l3')!} lesson={g6u10l3} backTo="/student/lessons/g6-u10" />);
   return render(<StudentApp />);
 }
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
@@ -46,13 +51,14 @@ describe('My lessons library', () => {
     expect(document.querySelector('a[href="#/student/lessons/g6-u10"]')?.textContent).toContain('Combining Like Terms');
   });
 
-  it('opens the unit page with five lessons; only the demo lesson is playable', () => {
+  it('opens the unit page with five unavailable lessons', () => {
     go('#/student/lessons/g6-u10');
     const list = screen.getByRole('list');
     const items = within(list).getAllByRole('listitem');
     expect(items).toHaveLength(5);
     expect(within(items[2]).getByText('Combining Like Terms Using Addition')).toBeTruthy();
-    expect(within(items[2]).getByRole('link', { name: 'დაწყება' }).getAttribute('href')).toBe('#/student/lessons/g6-u10-l3');
+    expect(within(items[2]).queryByRole('link')).toBeNull();
+    expect(within(items[2]).getByText('მალე')).toBeTruthy();
     expect(within(items[0]).queryByRole('link')).toBeNull();
     expect(within(items[0]).getByText('მალე')).toBeTruthy();
   });
@@ -154,15 +160,15 @@ describe('mascot, hints and completion rules', () => {
   it('tapping Axi gives the next predefined hint, which can be dismissed without losing the answer', () => {
     go('#/student/lessons/g6-u10-l3');
     type(/გაამარტივე|ჩაწერე/, '4x');
-    fireEvent.click(screen.getByRole('button', { name: 'Axi — მინიშნების თხოვნა' }));
+    fireEvent.click(screen.getByRole('button', { name: 'მინიშნების თხოვნა' }));
     const bubble = document.querySelector('.lp-bubble') as HTMLElement;
     expect(bubble.textContent).toContain('მინიშნება 1 / 2');
     expect(bubble.textContent).toContain('რა აქვთ საერთო?');
-    fireEvent.click(screen.getByRole('button', { name: 'Axi-ს შეტყობინების დახურვა' }));
+    fireEvent.click(screen.getByRole('button', { name: 'შეტყობინების დახურვა' }));
     expect(document.querySelector('.lp-bubble')).toBeNull();
     expect((screen.getByRole('textbox') as HTMLInputElement).value).toBe('4x');
     // second tap → second hint; hints never run past the last one
-    fireEvent.click(screen.getByRole('button', { name: 'Axi — მინიშნების თხოვნა' }));
+    fireEvent.click(screen.getByRole('button', { name: 'მინიშნების თხოვნა' }));
     expect(document.querySelector('.lp-bubble')?.textContent).toContain('მინიშნება 2 / 2');
     expect(screen.queryByRole('button', { name: 'მინიშნება' })).toBeNull();
   });

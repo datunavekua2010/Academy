@@ -218,6 +218,8 @@ export function BuildMat({
   label,
   max = 9,
   allowRegroup = true,
+  places = PLACES,
+  maxValue = Infinity,
 }: {
   counts: DigitCounts;
   onChange: (next: DigitCounts) => void;
@@ -225,6 +227,8 @@ export function BuildMat({
   label: string;
   max?: number;
   allowRegroup?: boolean;
+  places?: readonly Place[];
+  maxValue?: number;
 }) {
   const [note, setNote] = useState('');
   const value = valueOfBlocks(counts);
@@ -232,7 +236,7 @@ export function BuildMat({
     if (disabled) return;
     const next = { ...counts, [place]: counts[place] + 1 };
     // a built number normally stops at nine in a place; a mat that is about loose blocks may go higher
-    if (next[place] > max) return;
+    if (next[place] > max || valueOfBlocks(next) > maxValue) return;
     onChange(next);
     setNote(`დაამატე 1 ${PLACE_BLOCK[place]}: ახლა ${blocksText(next)} = ${valueOfBlocks(next)}`);
   };
@@ -256,12 +260,12 @@ export function BuildMat({
     onChange(next);
     setNote(`1 ${PLACE_NAME[place]} დაიშალა 10 ${PLACE_PLURAL[place === 'tens' ? 'ones' : 'tens']}-ად: მნიშვნელობა იგივეა — ${valueOfBlocks(next)}`);
   };
-  const canExchange = exchangeable(counts);
+  const canExchange = exchangeable(counts).filter((item) => places.includes(placeUp(item.place) ?? item.place));
   return (
     <div className="bm" role="group" aria-label={label}>
       <div className="bm-tray" role="toolbar" aria-label="ბლოკების დამატება">
-        {PLACES.map((place) => (
-          <button key={place} type="button" className={`bm-tile is-${place}`} disabled={disabled || counts[place] >= max} aria-label={`დაამატე 1 ${PLACE_BLOCK[place]} (${PLACE_WORTH[place]})`} onClick={() => add(place)}>
+        {places.map((place) => (
+          <button key={place} type="button" className={`bm-tile is-${place}`} disabled={disabled || counts[place] >= max || value + PLACE_WORTH[place] > maxValue} aria-label={`დაამატე 1 ${PLACE_BLOCK[place]} (${PLACE_WORTH[place]})`} onClick={() => add(place)}>
             <span className="bm-tile-art" aria-hidden="true">
               {place === 'hundreds' ? <HundredsFlat size={30} /> : place === 'tens' ? <TensRod cells={8} /> : <OnesCube />}
             </span>
@@ -272,7 +276,7 @@ export function BuildMat({
         ))}
       </div>
       <div className="bm-mat">
-        {PLACES.map((place) => (
+        {places.map((place) => (
           <section key={place} className={`bm-col is-${place}`} aria-label={`${PLACE_PLURAL[place]}: ${counts[place]}`}>
             <h4>
               {PLACE_PLURAL[place]} <small>({counts[place]})</small>
@@ -286,12 +290,12 @@ export function BuildMat({
               {counts[place] === 0 ? <span className="bm-empty">ცარიელია</span> : null}
             </div>
             <div className="bm-acts">
-              {allowRegroup && place !== 'hundreds' && (
+              {allowRegroup && place !== 'hundreds' && places.includes(placeUp(place) ?? place) && (
                 <button type="button" className="btn btn-ghost btn-small" disabled={disabled || counts[place] < 10} aria-label={`10 ${PLACE_PLURAL[place]} გახადე 1 ${PLACE_NAME[placeUp(place) ?? place]}`} onClick={() => doExchange(place)}>
                   ⇄ 10 → 1
                 </button>
               )}
-              {allowRegroup && place !== 'ones' && (
+              {allowRegroup && place !== 'ones' && places.includes(place === 'tens' ? 'ones' : 'tens') && (
                 <button type="button" className="btn btn-ghost btn-small" disabled={disabled || counts[place] < 1} aria-label={`1 ${PLACE_NAME[place]} დაშალე 10 ${PLACE_NAME[place === 'tens' ? 'ones' : 'tens'].replace(/ი$/, '')}ად`} onClick={() => doBreak(place)}>
                   ⇄ 1 → 10
                 </button>

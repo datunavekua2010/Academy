@@ -10,3 +10,6 @@
 .parent-review select { font:inherit; padding:10px 14px; border:1px solid #c8dcd2; border-radius:9px; background:#fff; }
 .parent-review input[type=checkbox] { width:20px; height:20px; }
 .parent-review button:disabled { opacity:.55; cursor:not-allowed; }
+.parent-unlink { margin: 8px 0 16px; }
+.parent-unlink p { margin: 8px 0; }
+.parent-unlink button + button { margin-inline-start: 8px; }

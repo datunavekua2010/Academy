@@ -20,7 +20,7 @@ const templateFor = (id: string) => {
 };
 
 describe('Grade 2 — U04: ორნიშნა რიცხვების შეკრება', () => {
-  it('covers all 10 subtopics of U04', () => {
+  it('covers all 13 subtopics of U04', () => {
     expect(G2_U04_SUBTOPICS).toEqual([
       'u04-adding-tens',
       'u04-without-regrouping',
@@ -32,6 +32,9 @@ describe('Grade 2 — U04: ორნიშნა რიცხვების შ
       'u04-comparing-examples',
       'u04-adding-three-numbers',
       'u04-missing-digits',
+      'u04-multi-digit-review',
+      'u04-filling-table',
+      'u04-three-digit-addition',
     ]);
   });
 

@@ -21,7 +21,7 @@ function SectionEditor({ section, index, onChange, onRemove }: { section: Exerci
   const selected = options.find((option) => option.id === section.templateId);
   return <fieldset className="test-maker-section"><legend>სავარჯიშოს ტიპი {index+1}</legend>
     <div className="test-maker-grid">
-      <label>კლასი<select value={section.grade} onChange={(e) => onChange({...section,grade:Number(e.target.value),topicId:'',unitId:'',subtopicId:'',templateId:''})}>{CURRICULUM.map((item)=><option key={item.grade} value={item.grade}>{item.label}</option>)}</select></label>
+      <label>კლასი<select value={section.grade} onChange={(e) => onChange({...section,grade:Number(e.target.value),topicId:'',unitId:'',subtopicId:'',templateId:''})}>{CURRICULUM.filter((item)=>item.grade<=8).map((item)=><option key={item.grade} value={item.grade}>{item.label}</option>)}</select></label>
       <label>თემა<select value={section.topicId} onChange={(e) => onChange({...section,topicId:e.target.value,unitId:'',subtopicId:'',templateId:''})}><option value="">აირჩიეთ თემა</option>{grade?.topics.map((item)=><option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
       <label>თავი<select value={section.unitId} onChange={(e) => onChange({...section,unitId:e.target.value,subtopicId:'',templateId:''})}><option value="">აირჩიეთ თავი</option>{topic?.units.map((item)=><option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
       <label>ქვეთემა<select value={section.subtopicId} onChange={(e) => onChange({...section,subtopicId:e.target.value,templateId:''})}><option value="">აირჩიეთ ქვეთემა</option>{unit?.subtopics.map((item)=><option key={item.id} value={item.id}>{item.title}</option>)}</select></label>

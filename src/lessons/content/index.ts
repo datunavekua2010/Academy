@@ -1,251 +1,95 @@
-import { g3u03l1 } from './g3-u03-l1';
-import { g3u03l2 } from './g3-u03-l2';
-import { g3u03l3 } from './g3-u03-l3';
-import { g3u03l4 } from './g3-u03-l4';
-import { g3u03l5 } from './g3-u03-l5';
-import { g3u02l1 } from './g3-u02-l1';
-import { g3u02l2 } from './g3-u02-l2';
-import { g3u02l3 } from './g3-u02-l3';
-import { g3u02l4 } from './g3-u02-l4';
-import { g3u02l5 } from './g3-u02-l5';
-import { g3u01l1 } from './g3-u01-l1';
-import { g3u01l2 } from './g3-u01-l2';
-import { g3u01l3 } from './g3-u01-l3';
-import { g3u01l4 } from './g3-u01-l4';
-import { g3u01l5 } from './g3-u01-l5';
+import {GRADE8_YEAR_END_LESSONS} from '../grade8-year-end-design';
+import {GRADE8_GEOMETRY_LESSONS} from '../grade8-geometry-design';
+import {GRADE8_FUNCTIONS_LESSONS} from '../grade8-functions-design';
+import {GRADE8_ALGEBRA_LESSONS} from '../grade8-algebra-design';
+import {withGrade8Design} from '../grade8-design-lessons';
+import {G8_FIRST_LESSONS} from './g8-first-lessons';
+import { redesignGrade7First } from './g7-first-redesign';
+import { redesignGrade6Supplement } from './g6-supp-redesign';
+import { redesignGrade6More } from './g6-redesign-next';
+import { redesignGrade6Lesson } from './g6-redesign';
+import { redesignGrade5Lesson } from './g5-redesign';
+import { redesignGrade4Lesson } from './g4-redesign';
+import { redesignGrade3Lesson } from './g3-redesign';
+import { redesignGrade2Lesson } from './g2-redesign';
+import { redesignGrade1NumberLesson } from './g1-number-redesign';
+import {additionalLessons} from './additional-lessons';
+import {g7Term2Lessons} from '../grade7Term2';
+import {g7Lessons43to57} from './g7-lessons-43-57';
+import {g7Lessons27to42} from './g7-lessons-27-42';
+import {g7CatchupLessons} from '../grade7Catchup';
+import {g7Lessons16to24} from './g7-lessons-16-24';
+import {g7Lessons1to15} from './g7-lessons-1-15';
+import {g6Lessons67to68} from './g6-lessons-67-68';
+import {g6Lessons63to72} from './g6-lessons-63-72';
+import {g6Lessons47to62} from './g6-lessons-47-62';
+import {g6Lessons33to46} from './g6-lessons-33-46';
+import {g6NextInstructionalLessons} from './g6-lessons-16-32';
+import {g6CatchupLessons} from '../grade6Catchup';
+import {g6FirstLessons} from './g6-first-lessons';
+import {g5YearEndLessons} from './g5-year-end-lessons';
+import {g5FinalLessons} from './g5-final-lessons';
+import {g5MeasurementMore} from './g5-measurement-more';
+import {g5DecimalsPercents} from './g5-decimals-percents';
+import {g5TermReview} from './g5-term-review';
+import {g5FractionOperations} from './g5-fraction-operations';
+import {g5FractionFoundations} from './g5-fraction-foundations';
+import {g5SpeedLessons} from './g5-speed-lessons';
+import {g5Reviews} from './g5-reviews';
+import {g5OperationsLessons} from './g5-operations-lessons';
+import {g5DivisibilityLessons} from './g5-divisibility-lessons';
+import {g5FirstLessons} from './g5-first-lessons';
+import {g4Instructional60to72} from './g4-instructional-60-72';
+import {g4LogicContinuation} from './g4-logic-continuation';
+import {g4LogicPatternLessons} from './g4-logic-pattern-lessons';
+import {g4DecimalLesson,g4FractionDecimalReview} from './g4-decimal-lesson';
+import {g4FractionLessons} from './g4-fraction-lessons';
+import {g4TimeMotionReview} from './g4-time-motion-review';
+import {g4MotionProbability} from './g4-motion-probability';
+import {g4GeometryContinuation} from './g4-geometry-continuation';
+import {g4Lessons28to41} from './g4-lessons-28-41';
+import { g4Lessons13to27 } from './g4-lessons-13-27';
+import { g4FirstLessons } from './g4-first-lessons';
+import { g3ExtraLogicLessons, g3ExtraStrategyLessons } from './g3-extra-strategies';
+import { g3LogicFractionLessons } from './g3-logic-fractions';
+import { g3WorldLessons } from './g3-world-lessons';
+import { g3OperationsDataLessons } from './g3-operations-data';
+import { g2ConsolidatedLessons } from './g2-consolidated';
+import { g1ConsolidatedLessons } from './g1-consolidated';
+import { g3DivisionQuantityLessons } from './g3-division-quantity';
+import { g3MultiplicationLessons } from './g3-multiplication';
+import { g1NumberBonds } from './g1-number-bonds';
+import { g1SortingCharts } from './g1-sorting-charts';
+import { g3WordEquationLessons } from './g3-word-equation-lessons';
+import { g3FoundationScheduleLessons } from './g3-foundation-schedule';
+import { g2TimeLogicFractionLessons } from './g2-time-logic-fractions';
+import { g2DataMeasureMoneyLessons } from './g2-data-measure-money';
+import { g2ComparisonModelLessons } from './g2-comparison-models';
+import { g1MoneySharing } from './g1-money-sharing';
+import { g2AddSubLessons } from './g2-addition-subtraction';
+import { g2FoundationLessons } from './g2-foundation-lessons';
 import type { Lesson } from '../types';
-import { g2u02l1 } from './g2-u02-l1';
-import { g2u02l2 } from './g2-u02-l2';
-import { g2u02l3 } from './g2-u02-l3';
-import { g2u02l4 } from './g2-u02-l4';
-import { g2u02l5 } from './g2-u02-l5';
-import { g2u03l1 } from './g2-u03-l1';
-import { g2u03l2 } from './g2-u03-l2';
-import { g2u03l3 } from './g2-u03-l3';
-import { g2u03l4 } from './g2-u03-l4';
-import { g2u03l5 } from './g2-u03-l5';
-import { g2u04l1 } from './g2-u04-l1';
-import { g2u04l2 } from './g2-u04-l2';
-import { g2u04l3 } from './g2-u04-l3';
-import { g2u04l4 } from './g2-u04-l4';
-import { g2u04l5 } from './g2-u04-l5';
-import { g2u05l1 } from './g2-u05-l1';
-import { g2u05l2 } from './g2-u05-l2';
-import { g2u05l3 } from './g2-u05-l3';
-import { g2u05l4 } from './g2-u05-l4';
-import { g2u05l5 } from './g2-u05-l5';
-import { g2u06l1 } from './g2-u06-l1';
-import { g2u06l2 } from './g2-u06-l2';
-import { g2u06l3 } from './g2-u06-l3';
-import { g2u06l4 } from './g2-u06-l4';
-import { g2u06l5 } from './g2-u06-l5';
-import { g2u07l1 } from './g2-u07-l1';
-import { g2u07l2 } from './g2-u07-l2';
-import { g2u07l3 } from './g2-u07-l3';
-import { g2u07l4 } from './g2-u07-l4';
-import { g2u07l5 } from './g2-u07-l5';
-import { g2u08l1 } from './g2-u08-l1';
-import { g2u08l2 } from './g2-u08-l2';
-import { g2u08l3 } from './g2-u08-l3';
-import { g2u08l4 } from './g2-u08-l4';
-import { g2u08l5 } from './g2-u08-l5';
-import { g2u09l1 } from './g2-u09-l1';
-import { g2u09l2 } from './g2-u09-l2';
-import { g2u09l3 } from './g2-u09-l3';
-import { g2u09l4 } from './g2-u09-l4';
-import { g2u09l5 } from './g2-u09-l5';
-import { g2u10l1 } from './g2-u10-l1';
-import { g2u10l2 } from './g2-u10-l2';
-import { g2u10l3 } from './g2-u10-l3';
-import { g2u10l4 } from './g2-u10-l4';
-import { g2u10l5 } from './g2-u10-l5';
-import { g1u01l1 } from './g1-u01-l1';
-import { g1u01l2 } from './g1-u01-l2';
-import { g1u01l3 } from './g1-u01-l3';
-import { g1u01l4 } from './g1-u01-l4';
-import { g1u01l5 } from './g1-u01-l5';
-import { g1u02l1 } from './g1-u02-l1';
-import { g1u02l2 } from './g1-u02-l2';
-import { g1u02l3 } from './g1-u02-l3';
-import { g1u02l4 } from './g1-u02-l4';
-import { g1u02l5 } from './g1-u02-l5';
-import { g1u03l1 } from './g1-u03-l1';
-import { g1u03l2 } from './g1-u03-l2';
-import { g1u03l3 } from './g1-u03-l3';
-import { g1u03l4 } from './g1-u03-l4';
-import { g1u03l5 } from './g1-u03-l5';
-import { g1u04l1 } from './g1-u04-l1';
-import { g1u04l2 } from './g1-u04-l2';
-import { g1u04l3 } from './g1-u04-l3';
-import { g1u04l4 } from './g1-u04-l4';
-import { g1u04l5 } from './g1-u04-l5';
-import { g1u05l1 } from './g1-u05-l1';
-import { g1u05l2 } from './g1-u05-l2';
-import { g1u05l3 } from './g1-u05-l3';
-import { g1u05l4 } from './g1-u05-l4';
-import { g1u05l5 } from './g1-u05-l5';
-import { g1u06l1 } from './g1-u06-l1';
-import { g1u06l2 } from './g1-u06-l2';
-import { g1u06l3 } from './g1-u06-l3';
-import { g1u06l4 } from './g1-u06-l4';
-import { g1u06l5 } from './g1-u06-l5';
-import { g1u07l1 } from './g1-u07-l1';
-import { g1u07l2 } from './g1-u07-l2';
-import { g1u07l3 } from './g1-u07-l3';
-import { g1u07l4 } from './g1-u07-l4';
-import { g1u07l5 } from './g1-u07-l5';
-import { g1u08l1 } from './g1-u08-l1';
-import { g1u08l2 } from './g1-u08-l2';
-import { g1u08l3 } from './g1-u08-l3';
-import { g1u08l4 } from './g1-u08-l4';
-import { g1u08l5 } from './g1-u08-l5';
-import { g1u09l1 } from './g1-u09-l1';
-import { g1u09l2 } from './g1-u09-l2';
-import { g1u09l3 } from './g1-u09-l3';
-import { g1u09l4 } from './g1-u09-l4';
-import { g1u09l5 } from './g1-u09-l5';
-import { g1u10l1 } from './g1-u10-l1';
-import { g1u10l2 } from './g1-u10-l2';
-import { g1u10l3 } from './g1-u10-l3';
-import { g1u10l4 } from './g1-u10-l4';
-import { g1u10l5 } from './g1-u10-l5';
-import { g6u10l3 } from './g6-u10-l3';
-import { g2u01l1 } from './g2-u01-l1';
-import { g2u01l2 } from './g2-u01-l2';
-import { g2u01l3 } from './g2-u01-l3';
-import { g2u01l4 } from './g2-u01-l4';
-import { g2u01l5 } from './g2-u01-l5';
+import { g1GeometryTimeLogicLessons } from './g1-geometry-time-logic';
+import { g1MixedModelsPatterns } from './g1-mixed-models-patterns';
+import { g1PositionLessons } from './g1-foundations-position';
+import { g1NumberLessons } from './g1-foundations-numbers';
+import { g1ReviewLesson } from './g1-foundations-review';
+import { g1CountingLessons } from './g1-counting';
+import { g1Number100Lessons } from './g1-number100';
+import { g1Review100 } from './g1-review100';
+import { g1SubtractionLessons } from './g1-subtraction';
+import { g1TensOperationsLessons } from './g1-tens-operations';
+import { g1AdditionReview } from './g1-addition-review';
+import { g1AdditionLessons } from './g1-addition';
+import { g1OrderingLessons } from './g1-ordering';
+import { g1ComparisonLessons } from './g1-comparisons';
 
-/**
- * Lesson content registry: catalog lesson id → content.
- *
- * Catalog lessons without an entry here are listed as "coming soon". To add a
- * lesson, create its file next to `g6-u10-l3.ts` and register it below.
- */
-export const LESSON_CONTENT: Record<string, Lesson> = {
-  [g3u03l1.id]: g3u03l1,
-  [g3u03l2.id]: g3u03l2,
-  [g3u03l3.id]: g3u03l3,
-  [g3u03l4.id]: g3u03l4,
-  [g3u03l5.id]: g3u03l5,
-  [g3u02l1.id]: g3u02l1,
-  [g3u02l2.id]: g3u02l2,
-  [g3u02l3.id]: g3u02l3,
-  [g3u02l4.id]: g3u02l4,
-  [g3u02l5.id]: g3u02l5,
-  [g3u01l1.id]: g3u01l1,
-  [g3u01l2.id]: g3u01l2,
-  [g3u01l3.id]: g3u01l3,
-  [g3u01l4.id]: g3u01l4,
-  [g3u01l5.id]: g3u01l5,
-  [g1u01l1.id]: g1u01l1,
-  [g1u01l2.id]: g1u01l2,
-  [g1u01l3.id]: g1u01l3,
-  [g1u01l4.id]: g1u01l4,
-  [g1u01l5.id]: g1u01l5,
-  [g1u02l1.id]: g1u02l1,
-  [g1u02l2.id]: g1u02l2,
-  [g1u02l3.id]: g1u02l3,
-  [g1u02l4.id]: g1u02l4,
-  [g1u02l5.id]: g1u02l5,
-  [g1u03l1.id]: g1u03l1,
-  [g1u03l2.id]: g1u03l2,
-  [g1u03l3.id]: g1u03l3,
-  [g1u03l4.id]: g1u03l4,
-  [g1u03l5.id]: g1u03l5,
-  [g1u04l1.id]: g1u04l1,
-  [g1u04l2.id]: g1u04l2,
-  [g1u04l3.id]: g1u04l3,
-  [g1u04l4.id]: g1u04l4,
-  [g1u04l5.id]: g1u04l5,
-  [g1u05l1.id]: g1u05l1,
-  [g1u05l2.id]: g1u05l2,
-  [g1u05l3.id]: g1u05l3,
-  [g1u05l4.id]: g1u05l4,
-  [g1u05l5.id]: g1u05l5,
-  [g1u06l1.id]: g1u06l1,
-  [g1u06l2.id]: g1u06l2,
-  [g1u06l3.id]: g1u06l3,
-  [g1u06l4.id]: g1u06l4,
-  [g1u06l5.id]: g1u06l5,
-  [g1u07l1.id]: g1u07l1,
-  [g1u07l2.id]: g1u07l2,
-  [g1u07l3.id]: g1u07l3,
-  [g1u07l4.id]: g1u07l4,
-  [g1u07l5.id]: g1u07l5,
-  [g1u08l1.id]: g1u08l1,
-  [g1u08l2.id]: g1u08l2,
-  [g1u08l3.id]: g1u08l3,
-  [g1u08l4.id]: g1u08l4,
-  [g1u08l5.id]: g1u08l5,
-  [g1u09l1.id]: g1u09l1,
-  [g1u09l2.id]: g1u09l2,
-  [g1u09l3.id]: g1u09l3,
-  [g1u09l4.id]: g1u09l4,
-  [g1u09l5.id]: g1u09l5,
-  [g1u10l1.id]: g1u10l1,
-  [g1u10l2.id]: g1u10l2,
-  [g1u10l3.id]: g1u10l3,
-  [g1u10l4.id]: g1u10l4,
-  [g1u10l5.id]: g1u10l5,
-  [g6u10l3.id]: g6u10l3,
-  [g2u01l1.id]: g2u01l1,
-  [g2u01l2.id]: g2u01l2,
-  [g2u01l3.id]: g2u01l3,
-  [g2u01l4.id]: g2u01l4,
-  [g2u01l5.id]: g2u01l5,
-  [g2u02l1.id]: g2u02l1,
-  [g2u02l2.id]: g2u02l2,
-  [g2u02l3.id]: g2u02l3,
-  [g2u02l4.id]: g2u02l4,
-  [g2u02l5.id]: g2u02l5,
-  [g2u03l1.id]: g2u03l1,
-  [g2u03l2.id]: g2u03l2,
-  [g2u03l3.id]: g2u03l3,
-  [g2u03l4.id]: g2u03l4,
-  [g2u03l5.id]: g2u03l5,
-  [g2u04l1.id]: g2u04l1,
-  [g2u04l2.id]: g2u04l2,
-  [g2u04l3.id]: g2u04l3,
-  [g2u04l4.id]: g2u04l4,
-  [g2u04l5.id]: g2u04l5,
-  [g2u05l1.id]: g2u05l1,
-  [g2u05l2.id]: g2u05l2,
-  [g2u05l3.id]: g2u05l3,
-  [g2u05l4.id]: g2u05l4,
-  [g2u05l5.id]: g2u05l5,
-  [g2u06l1.id]: g2u06l1,
-  [g2u06l2.id]: g2u06l2,
-  [g2u06l3.id]: g2u06l3,
-  [g2u06l4.id]: g2u06l4,
-  [g2u06l5.id]: g2u06l5,
-  [g2u07l1.id]: g2u07l1,
-  [g2u07l2.id]: g2u07l2,
-  [g2u07l3.id]: g2u07l3,
-  [g2u07l4.id]: g2u07l4,
-  [g2u07l5.id]: g2u07l5,
-  [g2u08l1.id]: g2u08l1,
-  [g2u08l2.id]: g2u08l2,
-  [g2u08l3.id]: g2u08l3,
-  [g2u08l4.id]: g2u08l4,
-  [g2u08l5.id]: g2u08l5,
-  [g2u09l1.id]: g2u09l1,
-  [g2u09l2.id]: g2u09l2,
-  [g2u09l3.id]: g2u09l3,
-  [g2u09l4.id]: g2u09l4,
-  [g2u09l5.id]: g2u09l5,
-  [g2u10l1.id]: g2u10l1,
-  [g2u10l2.id]: g2u10l2,
-  [g2u10l3.id]: g2u10l3,
-  [g2u10l4.id]: g2u10l4,
-  [g2u10l5.id]: g2u10l5,
-};
+/** Content is attached to the catalog; unlisted lessons remain unavailable. */
+export const LESSON_CONTENT: Record<string, Lesson> = Object.fromEntries(
+  [...G8_FIRST_LESSONS.map(withGrade8Design), ...GRADE8_ALGEBRA_LESSONS.map(withGrade8Design), ...GRADE8_FUNCTIONS_LESSONS.map(withGrade8Design), ...GRADE8_GEOMETRY_LESSONS.map(withGrade8Design), ...GRADE8_YEAR_END_LESSONS.map(withGrade8Design), ...additionalLessons, ...g7Term2Lessons, ...g7Lessons43to57, ...g7Lessons27to42, ...g7CatchupLessons, ...g7Lessons16to24, ...g7Lessons1to15, ...g6Lessons67to68, ...g6Lessons63to72, ...g6Lessons47to62, ...g6Lessons33to46, ...g6FirstLessons, ...g6NextInstructionalLessons, ...g6CatchupLessons, ...g5YearEndLessons, ...g5FinalLessons, ...g5MeasurementMore, ...g5DecimalsPercents, ...g5TermReview, ...g5FractionOperations, ...g5FractionFoundations, ...g5SpeedLessons, ...g5Reviews, ...g5OperationsLessons, ...g5FirstLessons, ...g5DivisibilityLessons, ...g4Instructional60to72, ...g4LogicContinuation, ...g4LogicPatternLessons, g4DecimalLesson, g4FractionDecimalReview, ...g4FractionLessons, g4TimeMotionReview, ...g4MotionProbability, ...g4GeometryContinuation, ...g4FirstLessons, ...g4Lessons13to27, ...g4Lessons28to41, ...g3ExtraLogicLessons, ...g3ExtraStrategyLessons, ...g3LogicFractionLessons, ...g3WorldLessons, ...g3OperationsDataLessons, ...g2ConsolidatedLessons, ...g1ConsolidatedLessons, ...g3DivisionQuantityLessons, ...g3MultiplicationLessons, ...g1NumberBonds, ...g1SortingCharts, ...g3WordEquationLessons, ...g3FoundationScheduleLessons, ...g2TimeLogicFractionLessons, ...g2DataMeasureMoneyLessons, ...g2ComparisonModelLessons, ...g2AddSubLessons, ...g2FoundationLessons, ...g1MoneySharing, ...g1GeometryTimeLogicLessons, ...g1MixedModelsPatterns, ...g1PositionLessons, ...g1NumberLessons, g1ReviewLesson, ...g1CountingLessons, ...g1Number100Lessons, g1Review100, ...g1ComparisonLessons, ...g1OrderingLessons, ...g1AdditionLessons, g1AdditionReview, ...g1SubtractionLessons, ...g1TensOperationsLessons].map((item) => [item.id, redesignGrade7First(redesignGrade6Supplement(redesignGrade6More(redesignGrade6Lesson(redesignGrade5Lesson(redesignGrade4Lesson(redesignGrade3Lesson(redesignGrade2Lesson(redesignGrade1NumberLesson(item)))))))))]),
+);
 
 export const getLessonContent = (lessonId: string): Lesson | undefined => LESSON_CONTENT[lessonId];
 
-/**
- * Dev-only markers (the "placeholder content" badge, status chips) are shown
- * in development builds only, so students never see internal labels. The
- * lesson itself stays playable in every build so it can be reviewed.
- */
+/** Internal status markers are shown only in development. */
 export const showDevLabels = (): boolean => import.meta.env.DEV;

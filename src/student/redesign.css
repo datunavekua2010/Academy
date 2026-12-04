@@ -19,23 +19,6 @@
 .student-shell .student-brand .brand-name { color: #173e30; }
 .student-shell .student-avatar { background: #e2f1e5; color: #186446; }
 .student-shell .student-chip { border-color: #e2ebe1; }
-.student-workspace { width: min(1440px, 100%); margin: 0 auto; flex: 1; display: grid; grid-template-columns: 230px minmax(0, 1fr); }
-.student-sidebar { border-right: 1px solid #e8ede6; background: #fff; min-width: 0; }
-.student-navigation { position: sticky; top: 88px; padding: 28px 14px; }
-.student-navigation-heading { display: flex; align-items: center; gap: 10px; padding: 0 8px 20px; border-bottom: 1px solid #edf0eb; }
-.student-navigation-heading > div:not(.mascot-root) { display: grid; line-height: 1.4; }
-.student-navigation-heading strong { color: #193d2f; font-size: .87rem; }
-.student-navigation-heading span:not(.student-nav-toggle) { color: #5e7467; font-size: .7rem; }
-.student-navigation-heading .mascot-root.student-nav-mascot { --mascot-scale: .24; position: relative; flex: none; }
-.student-nav-toggle { margin-left: auto; color: #769084; font-size: 1.1rem; }
-.student-nav-list { display: grid; gap: 5px; padding-top: 20px; }
-.student-shell .student-nav-link.axi-bubble { display: flex; align-items: center; gap: 12px; width: 100%; max-width: none; min-height: 46px; padding: 9px 10px; border: 0; border-radius: 11px; background: transparent; box-shadow: none; animation: none; color: #587066; font-size: .78rem; font-weight: 700; line-height: 1.4; }
-.student-shell .student-nav-link.axi-bubble:hover { background: #f4f8f3; color: #176b4d; transform: none; }
-.student-shell .student-nav-link.axi-bubble.is-active { background: #eaf5eb; color: #146646; }
-.student-nav-icon { display: grid; place-items: center; flex: none; width: 28px; height: 28px; color: #789083; font-size: 1.35rem; }
-.student-nav-icon svg { width: 19px; height: 19px; }
-.student-nav-link.is-active .student-nav-icon { color: #187a57; }
-.student-workspace-content { min-width: 0; display: flex; flex-direction: column; }
 .student-shell .student-main { flex: 1; padding: 36px 0 56px; }
 .student-shell .student-main > .student-container, .student-shell .student-page { width: min(1080px, calc(100% - 64px)); }
 .student-shell .student-container.student-dashboard { width: min(1080px, calc(100% - 64px)); }
@@ -47,7 +30,7 @@
 .student-shell :focus-visible { outline-color: #187a57; }
 
 /* Dashboard */
-.student-dashboard { text-align: left; }
+.student-dashboard { text-align: left; touch-action: pan-y pinch-zoom; }
 .dash-welcome { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; }
 .dash-overline { margin: 0 0 6px; font-size: .67rem; line-height: 1.5; font-weight: 800; letter-spacing: .05em; color: #55816a; }
 .dash-overline > span { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: #73ae7d; }
@@ -125,19 +108,11 @@
 .student-shell .lp-bubble { border-color: #dbe9dc; box-shadow: none; }.student-shell .lp-actions-inner { max-width: 640px; }
 
 @media (max-width: 1000px) {
-  .student-workspace { grid-template-columns: 195px minmax(0, 1fr); }
   .student-shell .student-main > .student-container, .student-shell .student-page, .student-shell .student-container.student-dashboard, .student-shell .student-footer-inner { width: calc(100% - 40px); }
   .dash-columns { grid-template-columns: minmax(0, 1fr) 230px; gap: 16px; }
   .dash-hero { grid-template-columns: minmax(0, 1fr) 150px; }.dash-hero-art img { width: 150px; }
 }
 @media (max-width: 760px) {
-  .student-workspace { display: flex; flex-direction: column; }
-  .student-sidebar { border-right: 0; border-bottom: 1px solid #e8ede6; }
-  .student-navigation { position: static; padding: 8px 16px 10px; }
-  .student-navigation-heading { padding: 0 0 6px; border: 0; }
-  .student-navigation-heading .mascot-root.student-nav-mascot { --mascot-scale: .2; }
-  .student-nav-list { display: flex; gap: 6px; overflow-x: auto; padding: 0 0 3px; scrollbar-width: thin; }
-  .student-shell .student-nav-link.axi-bubble { flex: none; width: auto; min-height: 44px; padding: 8px 11px; white-space: nowrap; }
   .student-shell .student-header-inner { width: calc(100% - 32px); }
   .student-shell .student-main { padding: 24px 0 40px; }
   .student-shell .test-account-banner { margin: 14px 16px 0; }
@@ -152,4 +127,63 @@
   .student-shell .session-head { flex-direction: column; }.student-shell .session-head .score-meter { width: 100%; }
 }
 
-.student-navigation .mascot { animation: none; }
+
+/* Axi's original pop-up navigation, integrated into the dashboard. */
+.student-dashboard .axi-nav { margin: 0 auto 30px; text-align: center; }
+.student-dashboard .axi-stage { width: min(100%, 850px); }
+.student-dashboard .axi-nav:not(.is-open) .axi-stage { height: 280px; }
+.student-dashboard .axi-nav:not(.is-open) .axi-halo { width: 280px; height: 280px; }
+.student-dashboard .axi-nav:not(.is-open) .mascot-root.axi-nav-mascot { --mascot-scale: .9; }
+@media (max-width: 900px) {
+  .student-dashboard .axi-nav:not(.is-open) .axi-stage { height: auto; }
+  .student-dashboard .axi-nav:not(.is-open) .axi-halo { width: min(280px, 100%); height: auto; }
+}
+
+/* Swipeable student dashboard views and their persistent page icons. */
+.dash-switcher { outline: none; }
+.dash-switcher-bar { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 12px; max-width: 600px; margin: 0 auto; }
+.dash-switch-arrow { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #d8e9da; border-radius: 15px; background: #fff; color: #1c7754; font: inherit; font-size: 1.4rem; cursor: pointer; box-shadow: 0 5px 16px rgba(38,69,46,.05); }
+.dash-switch-arrow:hover:not([aria-disabled="true"]) { background: #eaf6e9; border-color: #a6d1ae; }
+.dash-switch-arrow[aria-disabled="true"] { opacity: .42; cursor: default; }
+.dash-switcher-label { display: flex; align-items: center; justify-content: center; gap: 10px; color: #244b37; font-size: .88rem; text-align: center; }
+.dash-switcher-label span { color: #728d7b; font-size: .7rem; white-space: nowrap; }
+.dash-switcher-hint { margin: 12px 0 22px; color: #678271; font-size: .73rem; text-align: center; line-height: 1.6; }
+.dash-views { position: relative; overflow: hidden; touch-action: pan-y pinch-zoom; }
+.dash-view { position: absolute; inset: 0; width: 100%; visibility: hidden; pointer-events: none; }
+.dash-view.is-current { position: relative; visibility: visible; pointer-events: auto; animation: dash-slide-in .3s ease both; }
+.student-shell .student-dashboard .dash-view .student-page { width: 100%; max-width: none; }
+.student-dashboard .dash-view .page-intro h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); margin: 12px 0 10px; letter-spacing: -.04em; }
+.dash-page-nav { position: sticky; z-index: 10; bottom: 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; width: min(100%, 560px); margin: 22px auto 0; padding: 7px; border: 1px solid #dce9dd; border-radius: 20px; background: rgba(255, 255, 253, .97); box-shadow: 0 10px 32px rgba(33, 71, 47, .13); }
+.dash-page-button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; min-height: 62px; padding: 5px 4px; border: 0; border-radius: 13px; background: transparent; color: #61786a; font: inherit; font-size: .66rem; font-weight: 700; line-height: 1.3; text-align: center; cursor: pointer; }
+.dash-page-button:hover { background: #f0f7ef; }
+.dash-page-button.is-current { background: #e5f4e7; color: #176c4b; }
+.dash-page-icon { display: grid; place-items: center; width: 29px; height: 29px; }
+.dash-page-icon svg { display: block; width: 23px; height: 23px; }
+.dash-page-icon img { width: 29px; height: 29px; object-fit: contain; }
+.dash-page-button:focus-visible { outline: 3px solid #187a57; outline-offset: 2px; }
+@keyframes dash-slide-in { from { opacity: .35; transform: translateX(var(--dash-slide-from)); } to { opacity: 1; transform: translateX(0); } }
+.student-footer-back { color: #26765a; font-weight: 700; }
+.grade-followups { margin: 32px auto 0; max-width: 760px; text-align: left; }
+@media (max-width: 600px) {
+  .dash-switcher-bar { grid-template-columns: 44px 1fr 44px; gap: 6px; }
+  .dash-switch-arrow { width: 44px; height: 44px; border-radius: 13px; }
+  .dash-switcher-label { font-size: .8rem; }
+  .dash-switcher-hint { font-size: .7rem; }
+}
+@media (prefers-reduced-motion: reduce) { .dash-view.is-current { animation: none; } }
+
+/* The navigation artwork consists of two calm, independently rotating spirals. */
+.student-shell .spiral-nav-trigger { position:absolute; left:50%; top:50%; z-index:2; margin:-109px 0 0 -109px; display:grid; place-items:center; width:218px; height:218px; padding:0; border:1px solid #eadff7; border-radius:50%; background:radial-gradient(circle at 42% 35%,#fff 0%,#fff8fb 48%,#f4edff 100%); box-shadow:0 14px 40px #442a6a1a; cursor:pointer; }
+.student-shell .spiral-nav-trigger:focus-visible { outline:3px solid #3b5bdb; outline-offset:5px; }
+.student-shell .spiral-art { position:relative; display:block; width:184px; height:184px; }
+.student-shell .spiral-layer { position:absolute; inset:0; width:100%; height:100%; animation:spiral-turn 24s linear infinite; animation-play-state:paused; }
+.student-shell .spiral-layer-two { animation-direction:reverse; animation-duration:30s; }
+.student-shell .axi-nav.is-moving .spiral-layer { animation-play-state:running; }
+.student-shell .spiral-spark { position:absolute; font-size:1.2rem; color:#eb4f8a; }
+.student-shell .spiral-spark-one { left:6%; top:22%; }.student-shell .spiral-spark-two { right:6%; top:18%; color:#e5a319; font-size:1.6rem; }.student-shell .spiral-spark-three { right:18%; bottom:8%; color:#208da8; font-size:.85rem; }
+.student-shell .axi-nav .axi-bubble { animation:none; }
+@keyframes spiral-turn { to { transform:rotate(360deg); } }
+@media(max-width:900px) { .student-shell .spiral-nav-trigger { position:relative; left:auto; top:auto; transform:none; flex:none; margin:12px auto; width:210px; height:210px; } }
+@media(prefers-reduced-motion:reduce) { .student-shell .spiral-layer { animation:none!important; } }
+.student-shell .grade-selection-brand-mark { display:grid; place-items:center; width:32px; height:32px; border-radius:10px; background:#262b29; color:#fff; }
+.student-shell .encouragement-spark { display:grid; place-items:center; flex:none; width:44px; height:44px; color:#8858ce; background:#f0e9ff; border-radius:14px; font-size:1.35rem; }

@@ -19,7 +19,7 @@ it('uses paginated scoped RPCs and server-checked operations without supplying a
   expect(rpc).toHaveBeenCalledWith('teacher_classroom_archive', { p_id:'class', p_revision:1 });
 });
 it('fails closed on malformed or rejected RPC responses', async () => {
-  const invalid = { rpc: () => ({ order() { return this; }, range: async () => ({ data:[{ ...room, grade:8 }], error:null }) }) } as unknown as SupabaseClient;
+  const invalid = { rpc: () => ({ order() { return this; }, range: async () => ({ data:[{ ...room, grade:9 }], error:null }) }) } as unknown as SupabaseClient;
   await expect(connectedClassrooms(invalid).list()).rejects.toThrow();
   const failed = { rpc: () => ({ order() { return this; }, range: async () => ({ data:null, error:{ message:'denied' } }) }) } as unknown as SupabaseClient;
   await expect(connectedClassrooms(failed).students('class')).rejects.toThrow();

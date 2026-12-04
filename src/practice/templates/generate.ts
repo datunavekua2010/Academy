@@ -303,7 +303,7 @@ export function generateFromTemplate(
       // the whole string as a number gives NaN for every item, and a NaN sort
       // leaves the list in draw order, which made this check compare the
       // scramble with itself and reject nothing.
-      const sortValue = (item: string): number => Number.parseFloat(item);
+      const sortValue = template.shuffle.value ?? ((item: string): number => Number.parseFloat(item));
       const sorted = [...values].sort((a, b) =>
         template.shuffle!.direction === 'asc'
           ? sortValue(a) - sortValue(b)
@@ -326,7 +326,7 @@ export function generateFromTemplate(
     // could not invent enough of them). A `time` answer is typed too — one
     // `HH:MM` field — but carries its own words when it needs them.
     const typed =
-      template.format?.entry === true || template.format?.time === true || Boolean(template.interaction);
+      template.format?.entry === true || template.format?.symbolic === true || template.format?.scientific === true || template.format?.polynomial === true || template.format?.factored === true || template.format?.inequality === true || template.format?.ratio === true || template.format?.time === true || Boolean(template.interaction);
     const entry = typed;
 
     // Distractors come from the drawn values, so they always relate to *this*
@@ -481,6 +481,7 @@ export function generateFromTemplate(
       grade: template.grade,
       topicId: template.topicId,
       subtopicId: template.subtopicId,
+      ...(template.unit ? {unit: template.unit, subtopic: template.subtopic, questionType: template.questionType, interactionType: template.interactionType, parameters: {...vars}, correctAnswer: normalised.display, validationRule: template.validationRule} : {}),
       prompt,
       visual: template.visual ? visual : undefined,
       clocks: clocks.length > 0 ? clocks : undefined,
@@ -491,12 +492,33 @@ export function generateFromTemplate(
           ? 'interactive'
           : template.format?.time
             ? 'time'
+            : template.format?.symbolic
+              ? 'symbolic'
+              : template.format?.inequality
+                ? 'inequality'
+              : template.format?.ratio
+                ? 'ratio'
+              : template.format?.factored
+                ? 'factored'
+              : template.format?.polynomial
+                ? 'polynomial'
+              : template.format?.scientific
+                ? 'scientific'
             : entry
               ? 'number'
               : 'choice',
       interaction: template.interaction ? template.interaction(vars) : undefined,
       pictures: template.pictures ? template.pictures(vars) : undefined,
       orderItems,
+      orderValues: template.shuffle?.value && orderItems ? orderItems.map(template.shuffle.value) : undefined,
+      acceptedAnswers: template.acceptedAnswers?.(vars),
+      answerDisplay: template.answerDisplay?.(vars),
+      inequalityVariable: template.inequalityVariable,
+      intervalOnly: template.intervalOnly,
+      ratioSimplified: template.ratioSimplified,
+      numericFraction: template.numericFraction,
+      symbolicNonzero: template.symbolicNonzero,
+      symbolicPositiveOnly: template.symbolicPositiveOnly,
       // A typed-answer or ordering question must not ship options: an option
       // list would be a second, contradictory way to answer it (and a student
       // could read the answer off it).

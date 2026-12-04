@@ -25,14 +25,14 @@ import type { Place } from './exercises/PlaceValueGeometry';
  * mathematics, e.g. `"გაამარტივე $3x + 2x$"`. See `RichText.tsx`.
  */
 
-export type GradeNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+export type GradeNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 // ───────────────────────────── hierarchy ─────────────────────────────
 
 export interface UnitData {
   number: number;
   title: string;
-  /** Exactly five lesson titles, in order. */
+  /** Lesson titles in the unit’s authored order. */
   lessons: string[];
 }
 export interface TopicData {
@@ -57,11 +57,17 @@ export interface LessonEntry {
   /** `U10` */
   unitCode: string;
   unitTitle: string;
-  /** 1–5 within the unit. */
+  /** Position within the unit. */
   number: number;
   /** `U10.3` */
   code: string;
   title: string;
+  /** Schedule-only entry: no lesson content or assignment is active yet. */
+  planned?: boolean;
+  /** Position in the full grade schedule, independent of unit position. */
+  sequenceNumber?: number;
+  /** Provisional curriculum references; not automatically assigned homework. */
+  homeworkRefs?: Array<{grade:GradeNumber; topicId:string; subtopicId:string; code:string; title:string}>;
 }
 export interface UnitEntry {
   /** `g6-u10` */
@@ -143,6 +149,7 @@ export interface FlatItem {
 /** How a question is answered, and what the right answer is. */
 export type ResponseSpec =
   | { type: 'choice'; options: ChoiceOption[]; answer: string }
+  | { type: 'table-pick'; options: ChoiceOption[]; answer: string; rows: string[][] }
   | { type: 'numeric'; answer: number; unit?: string }
   /** A typed algebraic expression, compared by algebra rather than spelling. */
   | { type: 'expression'; answer: string; placeholder?: string }
@@ -169,7 +176,9 @@ export type ResponseSpec =
    * from `direction`. With `lineAfterHint` a number line appears once a hint
    * has been opened. Stored as the comma-separated current order.
    */
-  | { type: 'order'; items: number[]; direction: 'asc' | 'desc'; lineAfterHint?: boolean; min?: number; max?: number }
+  | { type: 'order'; items: number[]; direction: 'asc' | 'desc'; lineAfterHint?: boolean; highlightFirstInversion?: boolean; min?: number; max?: number }
+  | { type: 'number-bins'; items: string[]; bins: string[]; answers: number[] }
+  | { type: 'coordinate-point'; x: number; y: number }
   /**
    * Two boxes and `total` counters; every counter starts in the first box and
    * the student moves them. Correct when the first box holds `answer`.
@@ -366,7 +375,7 @@ export type ResponseSpec =
    * the blocks must also be in standard form (no place holding ten or more), which is what "build 245" means.
    * Stored as `"h,t,o"`, the number of blocks in each place.
    */
-  | { type: 'place-build'; target: number; max?: number; allowRegroup?: boolean }
+  | { type: 'place-build'; target: number; max?: number; allowRegroup?: boolean; tensAndOnesOnly?: boolean }
   /**
    * Split a number into its three place-value cards and put them in order, highest place first. Correct when each card
    * is exactly that place's value — 300, 40, 5 for 345 — including a zero card for an empty place.
@@ -628,6 +637,25 @@ export type ObjectLayout = 'rows' | 'scatter';
 
 /** Something drawn next to a question. Purely visual: it is never the answer control. */
 export type VisualSpec =
+  | { type: 'g7-interval-diagram' }
+  | { type:'g7-set-diagram' }
+  | { type:'g6-area-diagram'; mode:'composite'|'shaded'|'prism'|'nets'|'boundaries' }
+  | { type:'g6-diagram'; mode:'coordinate'|'reflection'|'chart'|'triangle'|'right'|'thales'|'circles' }
+  | { type:'g2-thermometer'; value:number }
+  | { type:'g3-whole-shape'; shape:ShapeSpec; take?:number[] }
+  | { type:'g3-balance-puzzle'; left:string; right:string }
+  | { type:'g3-volume'; litres:number }
+  | { type:'g3-angle'; degrees: number }
+  | { type:'g4-measure-ruler'; start:number; end:number }
+  | { type:'g4-measure-angle'; degrees:number }
+  | { type:'g3-line'; form:'line'|'ray'|'segment' }
+  | { type:'g2-tally-table'; rows:Array<{label:string;count:number}> }
+  | { type:'g2-data-chart'; variant:'pictogram'|'bars'|'dots'; labels:string[]; counts:number[]; scale?:number }
+  /** Comparable objects from a shared baseline, or a balance drawn from relative weights. */
+  | { type: 'foundation-compare'; mode: 'height' | 'width' | 'weight'; a: number; b: number }
+  | { type: 'foundation-position'; position: 'above' | 'below' | 'beside' }
+  /** Text diagram supplied by an existing exercise-bank template. */
+  | { type: 'bank-text'; text: string; clocks?: number[] }
   /** `null` is the hidden number. `arrows` labels the step between neighbours, e.g. `+1`. */
   | { type: 'sequence'; items: Array<number | null>; arrows?: string }
   /** A number as groups of ten and single objects. */
@@ -768,6 +796,8 @@ export interface MascotLines {
 interface ActivityBase {
   id: string;
   stage: Stage;
+  /** Conceptual screen for lessons that group several activities together. */
+  screen?: number;
   /** Optional small heading above the prompt. */
   title?: string;
   prompt: string;
@@ -776,7 +806,14 @@ interface ActivityBase {
 
 export interface QuestionActivity extends ActivityBase, Question {
   kind: 'question';
+  /** Optional skill tag for reporting independent check responses. */
+  skill?: string;
+  /** Source bank template and seed, when this activity comes from an existing exercise. */
+  sourceTemplateId?: string;
+  sourceSeed?: number;
   visual?: VisualSpec;
+  /** Optional visual support shown after a hint or an unsuccessful attempt. */
+  hintVisual?: VisualSpec;
 }
 
 export interface TileGroup {
@@ -795,6 +832,57 @@ export interface TilesActivity extends ActivityBase, Question {
 
 /** Free exploration tools. Nothing here is graded. */
 export type ExploreTool =
+  | { tool: 'g6-temperature' }
+  | { tool: 'g6-catchup'; mode: 'progress'|'unfinished'|'summary' }
+  | { tool: 'g6-review'; mode: 'remediation'|'summary' }
+  | { tool: 'g5-review'; mode: 'remediation'|'summary' }
+  | { tool: 'g5-fraction-line' }
+  | { tool: 'g5-catchup'; mode: 'progress'|'guided'|'practice'|'unfinished'|'check'|'challenge'|'summary'|'personal'|'first'|'second'|'reteach'; scope?: 'term2' }
+  | { tool: 'g6-data-logic-lab'; mode:'data'|'logic' }
+  | { tool: 'g7-term2'; mode:'plan'|'select'|'outstanding'|'summary' }
+  | { tool: 'g7-term2-game' }
+  | { tool: 'g7-catchup'; mode:'progress'|'summary' }
+  | { tool: 'g7-geometry-lab'; mode:'turn'|'parallel'|'circle'|'radius'|'semicircle'|'area'|'isosceles'|'intersect'|'chords'|'tangentsecant'|'trianglecircles'|'polygon'|'congruence'|'quadrilaterals' }
+  | { tool: 'g7-applied-lab'; mode:'ratio'|'interval'|'coordinate'|'transform'|'venn'|'frequency'|'probability'|'counting'|'truth'|'distance' }
+  | { tool: 'g7-algebra-lab'; mode:'grid'|'balance'|'interval' }
+  | { tool: 'g7-review'; mode:'summary'|'remediation' }
+  | { tool: 'g7-lab'; mode:'line'|'fraction'|'sets'|'factor'|'sequence'|'roots'|'rounding'|'real'|'root-estimate'|'geometric'|'periodic'|'remainder' }
+  | { tool: 'g6-year-reflection' }
+  | { tool: 'g6-year-summary'; mode:'feedback'|'plan'|'celebrate' }
+  | { tool: 'g6-revision-starter' }
+  | { tool: 'g6-area-lab'; mode:'rectangle'|'composite'|'shaded'|'polygon'|'nets'|'prism'|'layers'|'surface'|'pyramid'|'cone' }
+  | { tool: 'g6-geometry'; mode: 'angles'|'central'|'chart'|'circle-regions'|'triangle'|'coordinates'|'protractor'|'circle-pairs'|'inscribed'|'pythagoras'|'thales'|'translation'|'powers' }
+  | { tool: 'g5-coordinate-lab'; mode: 'axes'|'plot'|'move' }
+  | { tool: 'g5-reflection'; scope?: 'year' }
+  | { tool: 'g5-year-summary' }
+  | { tool: 'g5-data-lab'; mode: 'pictogram'|'pie'|'bars' }
+  | { tool: 'g5-written-lab'; mode: 'multiply'|'divide'|'remainder' }
+  | { tool: 'g5-place-table' }
+  | { tool: 'g5-roman-lab' }
+  | { tool: 'g4-lines-lab' }
+  | { tool: 'g4-decimal-model' }
+  | { tool: 'g4-fraction-models'; mode: 'parts'|'line'|'multiply'|'equivalent' }
+  | { tool: 'g4-motion-probability'; mode: 'motion'|'outcomes'|'combinations'|'likelihood' }
+  | { tool: 'g4-world-tools'; mode: 'money'|'shop'|'time'|'protractor'|'circle'|'radius-pick'|'diameter-pick'|'quad'|'lines'|'grid'|'sequence'|'fill-shape'|'triangles'|'circumference' }
+  | { tool: 'g4-next-tools'; mode: 'product-grid'|'divide-single'|'divide-two'|'guess'|'story'|'equation'|'order' }
+  | { tool: 'g4-tools'; mode: 'roman-match'|'calendar'|'written-multiply'|'pyramid' }
+  | { tool: 'g3-logic-lab'; mode: 'interval'|'clues'|'color'|'conditions'|'advanced'|'gaps' }
+  | { tool: 'g3-world-lab'; mode: 'angles'|'lines'|'polygons'|'timeline'|'combinations' }
+  | { tool: 'g3-schedule-lab'; mode: 'mean'|'words'|'parity'|'select-even'|'table'|'equations'|'story-information'|'bracket-order'|'group-tap'|'multiply-table'|'zero-one'|'table-error'|'division-table'|'transfer-equal' }
+  | { tool: 'g3-schedule-lab'; mode: 'column'|'align'; a:number; b:number; op:'add'|'subtract' }
+  | { tool: 'g2-logic-lab'; mode: 'triangle'|'code'|'age'|'eliminate'|'color'|'conditions'|'estimate' }
+  | { tool: 'g2-data-geometry'; mode: 'survey'|'table'|'tally'|'tally-table'|'equal-shapes'|'pictogram'|'bars'|'dots'|'chance'|'thermometer'|'perimeter'|'inside' }
+  /** Grade 1 counting, grouping and sorting explorers. */
+  | { tool: 'hundred-chart'; start: number }
+  | { tool: 'ten-groups'; groups: number }
+  | { tool: 'count-path'; start: number; direction: 'forward' | 'backward'; steps: number }
+  | { tool: 'sort-symbols'; mode: 'parity' | 'symbols' }
+  /** Tap each classroom rule to learn what it means. */
+  | { tool: 'class-rules' }
+  /** Move a named object among three positions using buttons. */
+  | { tool: 'position-lab' }
+  /** Pair a variable number of objects, one pair at a time. */
+  | { tool: 'parity-lab'; start: number }
   /** A row of numbered tiles with a highlighted number and forward / backward arrows. */
   | { tool: 'tile-walk'; from: number; to: number; start: number }
   /** Numeral, number name and quantity shown side by side. */
@@ -810,6 +898,50 @@ export type ExploreTool =
   /** Numeral, number name and groups, plus a tray to add and remove objects. `names[n]` is the name of n. */
   | { tool: 'number-builder'; max: number; start: number; names: Record<number, string>; glyph: Glyph }
   /** Two groups to adjust, pair up, or show on a number line. */
+  | { tool: 'shape-detective'; mode: 'side' | 'corner' }
+  | { tool: 'open-closed-lab' }
+  | { tool: 'week-order' }
+  | { tool: 'g2-chart'; target: number }
+  | { tool: 'g2-word-match' }
+  | { tool: 'g2-ordinal-row' }
+  | { tool: 'g2-model-choice' }
+  | { tool: 'g2-line-walk'; start: number; target: number }
+  | { tool: 'g2-roman-lab' }
+  | { tool: 'g2-double' }
+  | { tool: 'g2-multi-add' }
+  | { tool: 'color-clues' }
+  | { tool: 'color-pattern-bank' }
+  | { tool: 'shape-turns' }
+  | { tool: 'season-match' }
+  | { tool: 'routine-order' }
+  | { tool: 'fewest-coin-rows' }
+  | { tool: 'enough-money' }
+  | { tool: 'pay-with-coins' }
+  | { tool: 'coin-collection'; target?: number }
+  | { tool: 'fair-groups' }
+  | { tool: 'fair-share'; total: number; groups: number }
+  | { tool: 'equal-part-pictures' }
+  | { tool: 'balance-number-clues' }
+  | { tool: 'number-clues' }
+  | { tool: 'different-clock' }
+  | { tool: 'symmetry-sort' }
+  | { tool: 'solid-shapes' }
+  | { tool: 'foundation-shape-sort' }
+  | { tool: 'remove-objects'; total: number; goal?: number }
+  | { tool: 'equal-halves'; total: number }
+  | { tool: 'g2-operation-strategy'; a: number; b: number; op: 'add' | 'subtract' }
+  | { tool: 'g2-helpful-pair' }
+  | { tool: 'subtraction-ways'; target: number }
+  | { tool: 'subtraction-table' }
+  | { tool: 'tens-work'; start: number }
+  | { tool: 'subtraction-strategy'; a: number; b: number }
+  | { tool: 'guided-order'; items: number[]; direction: 'asc' | 'desc' }
+  | { tool: 'addition-strategy'; a: number; b: number }
+  | { tool: 'build-double'; amount: number }
+  | { tool: 'joining'; groups: number[] }
+  | { tool: 'addition-table' }
+  | { tool: 'addition-ways'; target: number }
+  | { tool: 'pair-groups'; a: number; b: number }
   | { tool: 'compare'; max: number; start: [number, number]; glyph: Glyph }
   /** Place number tiles on a number line and read them left to right. */
   | { tool: 'order-line'; min: number; max: number; tiles: number[] }
@@ -900,7 +1032,7 @@ export type ExploreTool =
   /** Build a picture chart symbol by symbol and read the counts back. */
   | { tool: 'chart-lab'; glyph: ChartSpecData['glyph']; labels: string[]; target?: number[] }
   /** Put hundreds flats, tens rods and ones cubes on the mat and read the value back, with an exchange control. */
-  | { tool: 'place-lab'; start?: { hundreds: number; tens: number; ones: number }; max?: number; allowRegroup?: boolean }
+  | { tool: 'place-lab'; start?: { hundreds: number; tens: number; ones: number }; max?: number; allowRegroup?: boolean; tensAndOnesOnly?: boolean; maxValue?: number }
   /** Tap a digit of a three-digit number to light up its place and show what it is worth. */
   | { tool: 'digit-lab'; numbers: number[] }
   /** Split a number into its three place-value cards, or put the cards back together. */
@@ -990,7 +1122,7 @@ export type ExploreTool =
   | { tool: 'symbol-lab'; puzzles: Array<{ sentences: PuzzleSentence[]; symbols: string[] }> }
   | { tool: 'chain-lab'; puzzles: Array<{ start: number; steps: PuzzleStep[]; stages: number[] }> }
   | { tool: 'rounding-lab'; mode: 'navigate' | 'tens' | 'hundreds' | 'estimate' | 'context'; place: 10 | 100; examples: Array<{ number: number; other?: number; op?: '+' | '−' }> }
-  | { tool: 'three-digit-lab'; op: 'add' | 'subtract'; examples: Array<{ a: number; b: number }> }
+  | { tool: 'three-digit-lab'; op: 'add' | 'subtract'; examples: Array<{ a: number; b: number }>; allowExchange?: boolean }
   | { tool: 'mission-lab'; missions: Array<{ title: string; story: string; start: number; steps: Array<{ description: string; op: '+' | '−'; amount: number }> }> }
   | { tool: 'bar-model-lab'; buildSegments?: boolean; examples: Array<{ story: string; a: number; b: number; missing: 'a' | 'b' | 'whole' }> };
 
@@ -1198,6 +1330,10 @@ export type ExplainBlock =
 export interface ExplainActivity extends ActivityBase {
   kind: 'explain';
   blocks: ExplainBlock[];
+  /** Optional unscored hands-on exploration on the explanation page. */
+  interactive?: Pick<ExploreActivity, 'title' | 'prompt' | 'tool'>;
+  /** Additional optional explorations when one page combines related tools. */
+  additionalInteractives?: Pick<ExploreActivity, 'title' | 'prompt' | 'tool'>[];
 }
 
 export type Activity = QuestionActivity | TilesActivity | ExplainActivity | ExploreActivity;
@@ -1212,8 +1348,14 @@ export interface Lesson {
   prerequisites: string[];
   /** Rough duration, for display only. */
   minutes?: number;
+  /** Number of conceptual screens including the completion screen. */
+  screenCount?: number;
+  /** Text preview of a specifically supplied next topic; link only when it exists. */
+  nextPreview?: { label: string; lessonId?: string };
   /** Skills named on the completion screen. */
   concepts?: string[];
+  /** Shuffle contiguous guided-practice question blocks once per lesson run. */
+  shufflePractice?: boolean;
   activities: Activity[];
   completion: {
     /** Independent-check questions that must be answered correctly (within the allowed attempts). */

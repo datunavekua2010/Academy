@@ -1,0 +1,32 @@
+-- REVIEW ONLY: do not apply without approval.
+begin;
+insert into academy_private.lesson_practice_mappings (lesson_id, grade, topic_id, subtopic_id) values
+ ('g2-u01-l5@grade2-foundations-v1:g2HundredsPlace', 2, 'g2-ricxvebi100', 'u01-three-digit-place'),
+ ('g2-u02-l4@grade2-foundations-v1:g2CountHundreds', 2, 'g2-datvla-mimdevroba', 'u02-count-by-hundreds'),
+ ('g2-u02-l5@grade2-foundations-v1:g2Sequence', 2, 'g2-datvla-mimdevroba', 'u02-number-sequences'),
+ ('g2-u02-l5@grade2-foundations-v1:g2PatternRule', 2, 'g2-kanonzomiereba-logika', 'u14-describing-the-rule'),
+ ('g2-u03-l5@grade2-foundations-v1:g2AddStory', 2, 'g2-ornishna-sekreba', 'u04-word-problems-expressions'),
+ ('g2-u03-l5@grade2-foundations-v1:g2SubStory', 2, 'g2-ornishna-gamokleba', 'u05-word-problems'),
+ ('g2-u05-l5@grade2-foundations-v1:g2SubBorrow', 2, 'g2-ornishna-gamokleba', 'u05-with-regrouping'),
+ ('g2-u06-l5@grade2-foundations-v1:g2Compare1000', 2, 'g2-shedareba-dalageba', 'u06-comparing-to-1000'),
+ ('g2-u06-l5@grade2-foundations-v1:g2Order1000', 2, 'g2-shedareba-dalageba', 'u06-ordering-to-1000'),
+ ('g2-u07-l4@grade2-foundations-v1:g2ModelRead', 2, 'g2-raodenobis-modelebi', 'u07-number-from-model'),
+ ('g2-u07-l4@grade2-foundations-v1:g2ModelBuild', 2, 'g2-raodenobis-modelebi', 'u07-model-from-number'),
+ ('g2-u07-l5@grade2-foundations-v1:g2GroupTens', 2, 'g2-raodenobis-modelebi', 'u07-grouping-tens-ones'),
+ ('g2-u07-l5@grade2-foundations-v1:g2ModelAdd', 2, 'g2-raodenobis-modelebi', 'u07-adding-with-models'),
+ ('g2-u09-l3@grade2-foundations-v1:g2Round5', 2, 'g2-damrgvaleba', 'u09-nearest-5'),
+ ('g2-u09-l4@grade2-foundations-v1:g2Round10', 2, 'g2-damrgvaleba', 'u09-nearest-10'),
+ ('g2-u09-l4@grade2-foundations-v1:g2Round20', 2, 'g2-damrgvaleba', 'u09-nearest-20'),
+ ('g2-u09-l5@grade2-foundations-v1:g2RoundSum', 2, 'g2-damrgvaleba', 'u09-rounding-sums'),
+ ('g2-u09-l5@grade2-foundations-v1:g2RoundDifference', 2, 'g2-damrgvaleba', 'u09-rounding-differences'),
+ ('g2-u10-l4@grade2-foundations-v1:g2Pictogram', 2, 'g2-monacemebi-albatoba', 'u10-pictograms'),
+ ('g2-u10-l4@grade2-foundations-v1:g2Bars', 2, 'g2-monacemebi-albatoba', 'u10-bar-charts'),
+ ('g2-u10-l5@grade2-foundations-v1:g2Likelihood', 2, 'g2-monacemebi-albatoba', 'u10-more-less-equally-likely'),
+ ('g2-u10-l5@grade2-foundations-v1:g2Possible', 2, 'g2-monacemebi-albatoba', 'u10-possible-impossible'),
+ ('g2-u12-l5@grade2-foundations-v1:g2MoneyOperations', 2, 'g2-fuli', 'u12-money-addition-subtraction'),
+ ('g2-u12-l5@grade2-foundations-v1:g2Funds', 2, 'g2-fuli', 'u12-sufficient-funds'),
+ ('g2-u13-l5@grade2-foundations-v1:g2Elapsed', 2, 'g2-dro', 'u13-time-spent'),
+ ('g2-u13-l5@grade2-foundations-v1:g2TimeUnits', 2, 'g2-dro', 'u13-time-units-sequence'),
+ ('g2-u15-l2@grade2-foundations-v1:g2Halves', 2, 'g2-wiladebi', 'u15-halves'),
+ ('g2-u15-l2@grade2-foundations-v1:g2Quarters', 2, 'g2-wiladebi', 'u15-quarters');
+commit;

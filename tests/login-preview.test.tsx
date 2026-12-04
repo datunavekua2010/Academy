@@ -10,7 +10,7 @@ it('opens the login page from the preview entry and fails closed without configu
   window.scrollTo = vi.fn();
   const fetch = vi.spyOn(globalThis, 'fetch');
   render(<Entry />);
-  expect(screen.getByRole('link', { name: 'შესვლა' }).getAttribute('href')).toBe('#/account/login');
+  expect(within(await screen.findByRole('banner')).getByRole('link', { name: 'შესვლა' }).getAttribute('href')).toBe('#/account/login');
   window.location.hash = '#/account/login'; fireEvent(window, new HashChangeEvent('hashchange'));
   expect(await screen.findByRole('heading', { name: 'ვისთვის არის სივრცე?' }, { timeout: 15000 })).toBeTruthy();
   expect(screen.getByRole('status').textContent).toContain('ამ გარემოში ჯერ არ არის ხელმისაწვდომი');
@@ -18,7 +18,7 @@ it('opens the login page from the preview entry and fails closed without configu
 }, 30000);
 it('provides the login link in the landing navigation', () => {
   render(<App />);
-  expect(within(screen.getByRole('navigation', { name: 'მთავარი ნავიგაცია' })).getByRole('link', { name: 'შესვლა' }).getAttribute('href')).toBe('#/account/login');
+  expect(within(screen.getByRole('banner')).getByRole('link', { name: 'შესვლა' }).getAttribute('href')).toBe('#/account/login');
 });
 it('routes signed-out users to role-specific login and allows a shared session to sign out', async () => {
   let listener: (event: string, session: { user: { id: string } } | null) => void = () => {};

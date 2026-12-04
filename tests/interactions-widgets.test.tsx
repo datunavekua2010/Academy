@@ -305,7 +305,7 @@ describe('in a practice session', () => {
     const wrong = Number(question.answer) === 0 ? '1' : '0';
     fireEvent.click(screen.getByRole('button', { name: wrong }));
     fireEvent.click(screen.getByRole('button', { name: 'შემოწმება' }));
-    expect(screen.getByText('არასწორია.')).toBeTruthy();
+    expect(screen.getByText('ჯერ არ გამოვიდა.')).toBeTruthy();
     expect(screen.getByRole('button', { name: question.answer }).className).toContain('is-correct');
   });
 

@@ -36,7 +36,7 @@ describe('Grade 2 — U05: ორნიშნა რიცხვების გ
   });
 
   it('contains all core authored templates (Q01–Q60) and review templates (Q61–Q70)', () => {
-    expect(G2_U05_TEMPLATES.length).toBe(70);
+    expect(G2_U05_TEMPLATES.length).toBe(71);
     for (let i = 1; i <= 70; i += 1) {
       const id = `g2-u05-${String(i).padStart(2, '0')}`;
       expect(templateFor(id)).toBeDefined();

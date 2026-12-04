@@ -76,7 +76,7 @@ export function Lessons({ sub = '' }: { sub?: string }) {
         description="აქ ნახავ ინტერაქტიულ გაკვეთილებს და შენს მიმდინარე გაკვეთილებს. თითოეული თემა ეყრდნობა წინა ცოდნას, ამიტომ თანმიმდევრობა მნიშვნელოვანია."
       />
       {preview && <p className="guest-preview-note">სტუმრის რეჟიმი: დაათვალიერე გაკვეთილები. პასუხებისთვის საჭიროა აკადემიის ანგარიში.</p>}
-      <LessonLibrary />
+      <LessonLibrary selectedGrade={route.grade} />
       {!preview && <LessonSchedule />}
     </div>
   );

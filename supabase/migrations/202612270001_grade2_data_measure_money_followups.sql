@@ -1,0 +1,33 @@
+-- REVIEW ONLY: student-initiated practice; do not apply without approval.
+begin;
+insert into academy_private.lesson_practice_mappings (lesson_id, grade, topic_id, subtopic_id) values
+ ('g2-u10-l1@grade2-foundations-v1:g2TableData', 2, 'g2-monacemebi-albatoba', 'u10-choosing-tables-charts'),
+ ('g2-u10-l1@grade2-foundations-v1:g2Tallies', 2, 'g2-monacemebi-albatoba', 'u10-tally-marks'),
+ ('g2-u10-l1@grade2-foundations-v1:g2CollectData', 2, 'g2-monacemebi-albatoba', 'u10-collecting-data'),
+ ('g2-u10-l2@grade2-foundations-v1:g2Pictogram', 2, 'g2-monacemebi-albatoba', 'u10-pictograms'),
+ ('g2-u10-l2@grade2-foundations-v1:g2Bars', 2, 'g2-monacemebi-albatoba', 'u10-bar-charts'),
+ ('g2-u10-l2@grade2-foundations-v1:g2DotPlots', 2, 'g2-monacemebi-albatoba', 'u10-dot-plots'),
+ ('g2-u10-l3@grade2-foundations-v1:g2Likelihood', 2, 'g2-monacemebi-albatoba', 'u10-more-less-equally-likely'),
+ ('g2-u10-l3@grade2-foundations-v1:g2Possible', 2, 'g2-monacemebi-albatoba', 'u10-possible-impossible'),
+ ('g2-u10-l3@grade2-foundations-v1:g2ChanceChange', 2, 'g2-monacemebi-albatoba', 'u10-changing-chances'),
+ ('g2-u11-l1@grade2-foundations-v1:g2Meters', 2, 'g2-gazomva-geometria', 'u11-meters-and-centimeters'),
+ ('g2-u11-l1@grade2-foundations-v1:g2LengthUnits', 2, 'g2-gazomva-geometria', 'u11-units-of-length'),
+ ('g2-u11-l1@grade2-foundations-v1:g2WeightUnits', 2, 'g2-gazomva-geometria', 'u11-units-of-weight'),
+ ('g2-u11-l2@grade2-foundations-v1:g2Temperature', 2, 'g2-gazomva-geometria', 'u11-thermometer'),
+ ('g2-u11-l2@grade2-foundations-v1:g2SolidFlat', 2, 'g2-gazomva-geometria', 'u11-flat-and-solid-shapes'),
+ ('g2-u11-l3@grade2-foundations-v1:g2Perimeter', 2, 'g2-gazomva-geometria', 'u11-perimeter'),
+ ('g2-u11-l3@grade2-foundations-v1:g2SideCount', 2, 'g2-gazomva-geometria', 'u11-counting-sides'),
+ ('g2-u11-l3@grade2-foundations-v1:g2AngleCount', 2, 'g2-gazomva-geometria', 'u11-counting-angles'),
+ ('g2-u11-l4@grade2-foundations-v1:g2ShapeGroups', 2, 'g2-gazomva-geometria', 'u11-grouping-by-sides'),
+ ('g2-u11-l4@grade2-foundations-v1:g2InsideOutside', 2, 'g2-gazomva-geometria', 'u11-inside-and-outside'),
+ ('g2-u11-l5@grade2-foundations-v1:g2EqualShapes', 2, 'g2-gazomva-geometria', 'u11-equal-shapes'),
+ ('g2-u11-l5@grade2-foundations-v1:g2Symmetry', 2, 'g2-gazomva-geometria', 'u11-symmetry'),
+ ('g2-u12-l1@grade2-foundations-v1:g2Tetri', 2, 'g2-fuli', 'u12-counting-tetri'),
+ ('g2-u12-l1@grade2-foundations-v1:g2MoneyCount', 2, 'g2-fuli', 'u12-counting-money'),
+ ('g2-u12-l1@grade2-foundations-v1:g2FewestCoins', 2, 'g2-fuli', 'u12-minimum-coins'),
+ ('g2-u12-l2@grade2-foundations-v1:g2EqualMoney', 2, 'g2-fuli', 'u12-equivalent-amounts'),
+ ('g2-u12-l2@grade2-foundations-v1:g2MoneyOperations', 2, 'g2-fuli', 'u12-money-addition-subtraction'),
+ ('g2-u12-l3@grade2-foundations-v1:g2MoneyOperations', 2, 'g2-fuli', 'u12-money-addition-subtraction'),
+ ('g2-u12-l3@grade2-foundations-v1:g2MoneyCompare', 2, 'g2-fuli', 'u12-comparing-money'),
+ ('g2-u12-l3@grade2-foundations-v1:g2Funds', 2, 'g2-fuli', 'u12-sufficient-funds');
+commit;

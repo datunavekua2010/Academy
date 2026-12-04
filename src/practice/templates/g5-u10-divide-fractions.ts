@@ -59,12 +59,19 @@ const mixedDivision = pool((add) => {
   for (const d1 of [2, 3, 4, 5, 6])
     for (const d2 of [2, 3, 4, 5, 6]) {
       for (let w1 = 1; w1 <= 4; w1 += 1)
-        for (let n1 = 0; n1 < d1; n1 += 1)
+        for (let n1 = 1; n1 < d1; n1 += 1)
           for (let n2 = 1; n2 < d2; n2 += 1) {
             const top = (w1 * d1 + n1) * d2;
             if (top % (d1 * n2) === 0) add(`${w1}|${n1}|${d1}|1|${n2}|${d2}`);
           }
     }
+});
+
+/** Mixed ÷ mixed, restricted to exact positive integer quotients. */
+const mixedByMixed = pool((add) => {
+  for (const d1 of [2,3,4,5,6]) for (const d2 of [2,3,4,5,6])
+    for (let w1=1; w1<=4; w1++) for (let n1=1; n1<d1; n1++) for (let n2=1; n2<d2; n2++)
+      if (((w1*d1+n1)*d2) % (d1*(d2+n2)) === 0) add(`${w1}|${n1}|${d1}|1|${n2}|${d2}`);
 });
 
 export const G5_U10_TEMPLATES: QuestionTemplate[] = [
@@ -269,14 +276,14 @@ export const G5_U10_TEMPLATES: QuestionTemplate[] = [
     difficulty: 3,
     prompt: 'გამოთვალე: {w} {n}/{d} ÷ 1 {n2}/{d2}',
     variables: {
-      spec: { kind: 'choice', values: mixedDivision },
+      spec: { kind: 'choice', values: mixedByMixed },
       w: { kind: 'choice', values: (v) => [at(v.spec, 0)] },
       n: { kind: 'choice', values: (v) => [at(v.spec, 1)] },
       d: { kind: 'choice', values: (v) => [at(v.spec, 2)] },
       n2: { kind: 'choice', values: (v) => [at(v.spec, 4)] },
       d2: { kind: 'choice', values: (v) => [at(v.spec, 5)] },
     },
-    answer: (v) => ((Number(v.w) * Number(v.d) + Number(v.n)) * Number(v.d2)) / (Number(v.d) * Number(v.n2)),
+    answer: (v) => ((Number(v.w) * Number(v.d) + Number(v.n)) * Number(v.d2)) / (Number(v.d) * (Number(v.d2) + Number(v.n2))),
     format: { kind: 'integer', min: 1 },
     distractors: (ctx) => {
       const answer = Number(ctx.answer);
@@ -327,14 +334,14 @@ export const G5_U10_TEMPLATES: QuestionTemplate[] = [
     difficulty: 3,
     prompt: 'გამოთვალე: {w} {n}/{d} ÷ 1 {n2}/{d2}',
     variables: {
-      spec: { kind: 'choice', values: mixedDivision },
+      spec: { kind: 'choice', values: mixedByMixed },
       w: { kind: 'choice', values: (v) => [at(v.spec, 0)] },
       n: { kind: 'choice', values: (v) => [at(v.spec, 1)] },
       d: { kind: 'choice', values: (v) => [at(v.spec, 2)] },
       n2: { kind: 'choice', values: (v) => [at(v.spec, 4)] },
       d2: { kind: 'choice', values: (v) => [at(v.spec, 5)] },
     },
-    answer: (v) => ((Number(v.w) * Number(v.d) + Number(v.n)) * Number(v.d2)) / (Number(v.d) * Number(v.n2)),
+    answer: (v) => ((Number(v.w) * Number(v.d) + Number(v.n)) * Number(v.d2)) / (Number(v.d) * (Number(v.d2) + Number(v.n2))),
     format: { kind: 'integer', min: 1 },
     distractors: (ctx) => {
       const answer = Number(ctx.answer);
@@ -426,7 +433,7 @@ export const G5_U10_TEMPLATES: QuestionTemplate[] = [
     subtopicId: 'u10-05',
     topicId: TOPIC,
     difficulty: 3,
-    prompt: 'თოკის სიგრძეა {w} {n}/{d} მ. რამდენი 1/{d2}-მეტრიანი ნაჭერი გამოვა?',
+    prompt: 'თოკის სიგრძეა {w} {n}/{d} მ. რამდენი {n2}/{d2}-მეტრიანი ნაჭერი გამოვა?',
     variables: {
       spec: { kind: 'choice', values: mixedDivision },
       w: { kind: 'choice', values: (v) => [at(v.spec, 0)] },

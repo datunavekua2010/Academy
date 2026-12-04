@@ -64,16 +64,16 @@ const specOf = (shape: ShapeKind, parts: number): ShapeSpec => {
 describe('catalog: Grade 2 U07 is the fractions unit', () => {
   it('has the approved titles, ids and codes', () => {
     const unit = getUnit('g2-u07');
-    expect(unit?.title).toBe('Halves, Quarters, Thirds, & Unit Fractions');
+    expect(unit?.title).toBe('რაოდენობის მოდელები');
     expect(unit?.grade).toBe(2);
     expect(unit?.lessons.map((l) => l.id)).toEqual(U07);
     expect(unit?.lessons.map((l) => l.code)).toEqual(['U07.1', 'U07.2', 'U07.3', 'U07.4', 'U07.5']);
     expect(unit?.lessons.map((l) => l.title)).toEqual([
-      'Understanding Fractions as Equal Parts of a Whole',
-      'Recognizing and Representing Halves',
-      'Recognizing and Representing Quarters',
-      'Recognizing and Representing Thirds',
-      'Understanding Unit Fractions and Their Numerators and Denominators',
+      'რიცხვები და რაოდენობის მოდელები',
+      'დაჯგუფება და შეკრება მოდელებით',
+      'შედარებისა და მოდელების გამეორება',
+      'შემდგომი გაკვეთილი — დასაზუსტებელია',
+      'შემდგომი გაკვეთილი — დასაზუსტებელია',
     ]);
   });
 

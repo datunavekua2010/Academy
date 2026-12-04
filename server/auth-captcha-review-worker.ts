@@ -1,6 +1,7 @@
+import {handleChildAccount} from './child-account-worker';
 /** Worker entry point for the app assets and CAPTCHA precheck.
  * Supabase must enforce CAPTCHA independently for direct Auth API requests. */
-type Env = { ASSETS: { fetch(request: Request): Promise<Response> }; TURNSTILE_REVIEW_ENABLED?: string; TURNSTILE_WORKER_SECRET?: string; TURNSTILE_ALLOWED_ORIGIN?: string };
+type Env = { ASSETS: { fetch(request: Request): Promise<Response> }; TURNSTILE_REVIEW_ENABLED?: string; TURNSTILE_WORKER_SECRET?: string; TURNSTILE_ALLOWED_ORIGIN?: string; CHILD_ACCOUNTS_ENABLED?: string; CHILD_ACCOUNT_ALLOWED_ORIGIN?: string; CHILD_ACCOUNT_RATE_KEY?: string; SUPABASE_URL?: string; SUPABASE_SERVICE_ROLE_KEY?: string; SUPABASE_PUBLISHABLE_KEY?: string };
 const reply = (status: number) => new Response(status === 204 ? null : 'Unavailable', { status, headers: { 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff' } });
 // Only Cloudflare's documented error codes are returned or logged. Never expose
 // the token, secret, hostname, IP, exception or arbitrary upstream response data.
@@ -82,6 +83,7 @@ export async function handleSignupVerify(request: Request, env: Env, fetcher: ty
 }
 export default { fetch(request: Request, env: Env) {
   const path = new URL(request.url).pathname;
+  if (path === '/api/child/list' || path === '/api/child/create' || path === '/api/child/reset' || path === '/api/child/login') return handleChildAccount(request,env);
   if (path === '/api/auth/signup-verify') return handleSignupVerify(request, env);
   if (path === '/api/auth/google-proof/start' || path === '/api/auth/google-proof/callback') {
     // Retired: do not fall through to the SPA or start a Google proof flow.

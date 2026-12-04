@@ -1,8 +1,8 @@
 import { Link } from '../router';
 import { getUnit } from './catalog';
 import { LESSON_CONTENT, showDevLabels } from './content';
-import { useLessonProgress } from './progress';
-import { lessonHref, LESSONS_HOME, ROMAN } from './routes';
+import { getLessonProgress, useLessonProgress } from './progress';
+import { lessonHref, LESSONS_HOME, ROMAN, gradeLibraryHref } from './routes';
 
 /** The five lessons of one unit. */
 export function UnitPage({ unitId, preview = false }: { unitId: string; preview?: boolean }) {
@@ -25,7 +25,7 @@ export function UnitPage({ unitId, preview = false }: { unitId: string; preview?
   return (
     <div className="student-page lib-unit-page">
       <div className="page-intro">
-        <Link to={LESSONS_HOME} className="back-link">
+        <Link to={gradeLibraryHref(unit.grade)} className="back-link">
           <span aria-hidden="true">←</span> ჩემი გაკვეთილები
         </Link>
         <span className="eyebrow">
@@ -37,16 +37,18 @@ export function UnitPage({ unitId, preview = false }: { unitId: string; preview?
         <p className="lead">{unit.topicTitle}</p>
       </div>
 
+      {unit.grade === 8 && <div className="lib-plan-notice" role="note">გაკვეთილების ხელმისაწვდომობა ქვემოთაა მითითებული. მითითებული საშინაო ქვეთემები წინასწარია და ეროვნული სასწავლო გეგმის, თემებთან შესაბამისობისა და U14–U16 კითხვებისა და პასუხების შემოწმებას საჭიროებს; ისინი ავტომატურად არ ინიშნება.</div>}
       <ol className="unit-lessons">
         {unit.lessons.map((lesson) => {
-          const content = LESSON_CONTENT[lesson.id];
-          const status = progress[lesson.id]?.status;
+          const content = lesson.planned ? undefined : LESSON_CONTENT[lesson.id];
+          const status = getLessonProgress(progress, lesson.id)?.status;
           return (
             <li key={lesson.id} className={`unit-lesson ${content ? 'is-ready' : 'is-soon'}`}>
               <span className="unit-lesson-num" aria-hidden="true">{lesson.number}</span>
               <div className="unit-lesson-main">
-                <span className="unit-lesson-code">{lesson.code}</span>
+                <span className="unit-lesson-code">{lesson.sequenceNumber ? `გაკვეთილი ${lesson.sequenceNumber} · ` : ''}{lesson.code}</span>
                 <h2>{lesson.title}</h2>
+                {lesson.homeworkRefs && <p className="unit-lesson-plan">დაგეგმილი საშინაო ქვეთემები: {lesson.homeworkRefs?.map(ref => `${ref.code} — ${ref.title}`).join('; ')}.</p>}
                 {content && showDevLabels() && content.status !== 'published' && (
                   <span className="lp-dev-chip" data-testid="dev-label">DEV · დროებითი შინაარსი</span>
                 )}
@@ -56,9 +58,9 @@ export function UnitPage({ unitId, preview = false }: { unitId: string; preview?
                   {status === 'completed' ? 'გამეორება' : status === 'started' ? 'გაგრძელება' : 'დაწყება'}
                 </Link>
               ) : (
-                <span className="unit-lesson-soon">მალე</span>
+                <span className="unit-lesson-soon">{lesson.planned ? 'დაგეგმილია' : 'მალე'}</span>
               )}
-              {status === 'completed' && <span className="unit-lesson-done">✓ დასრულებული</span>}
+              {content && status === 'completed' && <span className="unit-lesson-done">✓ დასრულებული</span>}
             </li>
           );
         })}

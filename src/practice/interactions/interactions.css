@@ -222,3 +222,37 @@
 .ix-plane-spot.is-wrong { fill: rgba(232,71,63,.35); stroke: #e8473f; }
 .ix-place-comma { align-self: center; font-size: 2rem; font-weight: 900; color: #33415c; padding-top: 18px; }
 .ix-place-col.is-decimal { background: #fff7e0; border-color: #ecd9a0; }
+
+.ix-function-table { overflow-x:auto; }
+.ix-function-table table { border-collapse:collapse; margin:1rem auto; }
+.ix-function-table td { min-width:3.5rem; padding:.5rem; border:1px solid #bdcadb; text-align:center; }
+.ix-function-table input { width:4.5rem; max-width:100%; padding:.45rem; border:1px solid #768ba5; border-radius:.4rem; }
+.ix-linear-slider { display:grid; justify-items:center; gap:.8rem; }
+.ix-linear-slider label { display:grid; width:min(100%,24rem); gap:.25rem; }
+.ix-linear-slider input[type=range] { width:100%; }
+
+.ix-machine-path { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; padding:1rem; border:1px solid #bdcadb; border-radius:.6rem; }
+.ix-machine-path input { width:5rem; padding:.4rem; }
+
+.ix-set-fields { display:grid; gap:.8rem; }
+.ix-set-fields label { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
+.ix-set-fields input, .ix-set-fields select { padding:.5rem; max-width:100%; }
+
+.ix-graph-match { display:flex; flex-wrap:wrap; gap:1rem; }
+.ix-graph-card { width:min(100%, 12rem); display:grid; gap:.4rem; }
+.ix-graph-card svg { width:100%; }
+.ix-graph-card label { display:grid; gap:.3rem; }
+.ix-graph-card select { max-width:100%; }
+
+.ix-equation-balance { display:grid; gap:.5rem; max-width:30rem; }
+.ix-balance-row { display:grid; grid-template-columns:1fr auto 1fr; gap:.5rem; text-align:center; align-items:center; }
+.ix-balance-row span { border-bottom:3px solid #7990b0; padding:.5rem; }
+
+.ix-coordinate-entry { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.5rem; }
+.ix-coordinate-entry input { width:4rem; padding:.45rem; }
+.ix-coordinate-entry button { min-height:2.5rem; }
+.ix-geometry-angle { display:grid; gap:.6rem; justify-items:center; }
+.ix-geometry-angle svg { width:min(100%, 420px); height:auto; }
+.ix-geometry-angle label { width:min(100%, 22rem); display:grid; gap:.3rem; }
+.ix-geometry-angle input[type=range] { width:100%; }
+.ix-geometry-angle input[type=text] { padding:.5rem; }

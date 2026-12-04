@@ -167,7 +167,7 @@ describe('G6 U09.7 — estimating', () => {
     });
     eachDraw(id(41), (d) => {
       const xs = nums(d.prompt).slice(0, 3);
-      expect(Number(d.answer), d.prompt).toBe(xs.reduce((s, x) => s + half(x, 100), 0));
+      expect(Number(d.answer), d.prompt).toBe(xs.reduce((s, x) => s + half(x, 1), 0));
     });
     eachDraw(id(42), (d) => {
       const [n, g] = nums(d.prompt) as [number, number];

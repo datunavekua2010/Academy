@@ -1518,11 +1518,12 @@ const u047: QuestionTemplate[] = [
     // The candidates are printed in the sentence, so every variation is a
     // different question — without them the wording is identical every time and
     // the engine treats all of them as one question it has already asked.
-    prompt: 'რომელი რიცხვია კენტი: {shown}?',
+    prompt: 'რომელი რიცხვია {parity}: {shown}?',
     variables: {
       // Three evens and one odd, or three odds and one even — the outsider is
       // derived by construction, never drawn and then checked.
       mode: { kind: 'choice', values: ['odd', 'even'] },
+      parity: { kind: 'choice', values: (v: Vars) => [v.mode === 'odd' ? 'კენტი' : 'ლუწი'] },
       base: { kind: 'int', min: 1, max: 40 },
       a: { kind: 'int', min: 0, max: 2 },
       b: { kind: 'int', min: 0, max: 2 },
@@ -1596,9 +1597,10 @@ const u047: QuestionTemplate[] = [
    */
   defineTemplate({
     ...at({ id: 'g1-u04-7-count-parity', subtopicId: 'luwi-kenti-danayi', difficulty: 2 }),
-    prompt: 'მოცემულია რიცხვები: {shown}. რამდენი ლუწი რიცხვია?',
+    prompt: 'მოცემულია რიცხვები: {shown}. რამდენი {parity} რიცხვია?',
     variables: {
       mode: { kind: 'choice', values: ['even', 'odd'] },
+      parity: { kind: 'choice', values: (v: Vars) => [v.mode === 'even' ? 'ლუწი' : 'კენტი'] },
       items: { kind: 'list', pick: { values: range(1, 100), length: 6, unique: true } },
       shown: { kind: 'choice', values: (v: Vars) => [numbersOf(v, 'items').join(', ')] },
     },
@@ -1719,7 +1721,6 @@ const u048: QuestionTemplate[] = [
     ...at({ id: 'g1-u04-8-digit-or-letter', subtopicId: 'cifrebi-asoebi', difficulty: 1 }),
     prompt: 'რომელი სიმბოლოა ციფრი: {a}, {b}, {c} თუ {d}?',
     variables: {
-      mode: { kind: 'choice', values: ['digit', 'letter'] },
       digit: { kind: 'choice', values: [...SYMBOLS] },
       letters: { kind: 'list', pick: { values: [...LETTERS], length: 3, unique: true } },
       a: { kind: 'choice', values: (v: Vars) => [String(v.digit)] },
@@ -1727,7 +1728,7 @@ const u048: QuestionTemplate[] = [
       c: { kind: 'choice', values: (v: Vars) => [(v.letters as string[])[1]] },
       d: { kind: 'choice', values: (v: Vars) => [(v.letters as string[])[2]] },
     },
-    answer: (v: Vars) => (v.mode === 'digit' ? String(v.digit) : (v.letters as string[])[0]),
+    answer: (v: Vars) => String(v.digit),
     format: { kind: 'text' },
     optionCount: 3,
     // The four symbols printed in the stem are the options and nothing else: a
@@ -1751,7 +1752,6 @@ const u048: QuestionTemplate[] = [
     ...at({ id: 'g1-u04-8-count-digits', subtopicId: 'cifrebi-asoebi', difficulty: 1 }),
     prompt: 'მოცემულია სიმბოლოები: {shown}. რამდენი ციფრია?',
     variables: {
-      mode: { kind: 'choice', values: ['digits', 'letters'] },
       digitCount: { kind: 'int', min: 1, max: 3 },
       letterCount: { kind: 'int', min: 1, max: 3 },
       digits: { kind: 'list', pick: { values: [...SYMBOLS], length: 3, unique: true } },
@@ -1771,12 +1771,11 @@ const u048: QuestionTemplate[] = [
         },
       },
     },
-    answer: (v: Vars) =>
-      v.mode === 'digits' ? Number(v.digitCount) : Number(v.letterCount),
+    answer: (v: Vars) => Number(v.digitCount),
     format: { kind: 'integer', min: 1, max: 3 },
     optionCount: 3,
     distractors: ({ vars }) => {
-      const other = Number(vars.mode === 'digits' ? vars.letterCount : vars.digitCount);
+      const other = Number(vars.letterCount);
       return [other, Number(vars.digitCount) + Number(vars.letterCount), other + 1];
     },
     explanation: ({ vars, answer }) =>

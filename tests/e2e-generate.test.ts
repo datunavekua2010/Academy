@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CURRICULUM } from '../src/practice/curriculum';
 import { topicSubtopics } from '../src/practice/types';
-import { generateBatch, regenerateFromId } from '../src/practice/generator';
+import { generateBatch, regenerateFromId, hasTemplates } from '../src/practice/generator';
 import { startSession, submitAnswer, advance } from '../src/practice/session';
 
 /**
@@ -19,6 +19,7 @@ describe('end to end: generate → play → restore', () => {
       for (const topic of grade.topics) {
         for (const subtopic of topicSubtopics(topic)) {
           const ref = { grade: grade.grade, topicId: topic.id, subtopicId: subtopic.id };
+          if (subtopic.placeholderQuestion && !hasTemplates(ref)) continue; // Non-playable placeholders only.
           const size = batchSizeFor(grade.grade);
           // Seeded so the run is reproducible. Without a seed, `generateBatch`
           // picks a random seed and a randomly-scrambled ordering question can
@@ -33,8 +34,13 @@ describe('end to end: generate → play → restore', () => {
           // typed-answer question has no options and must not.
           if (current.answerMode === 'choice') {
             expect(current.options).toContain(current.answer);
+          } else if (current.answerMode === 'multi') {
+            const marked = current.answer.split(',').map(part => part.trim());
+            expect(marked.length).toBeGreaterThan(0);
+            expect(marked.length).toBeLessThan(current.options.length);
+            expect(marked.every(option => current.options.includes(option))).toBe(true);
           } else {
-            // Typed and ordering questions carry their key instead of options.
+            // Typed, symbolic, interactive, and ordering questions carry their key instead of options.
             expect(current.options).toEqual([]);
           }
 

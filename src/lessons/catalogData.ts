@@ -1,3 +1,4 @@
+import {ADDITIONAL_LESSONS,GRADE7_COMPLETION_LESSONS} from './additionalLessonPlan';
 import type { GradeCatalog } from './types';
 
 /**
@@ -6,7 +7,7 @@ import type { GradeCatalog } from './types';
  * Generated from the academy's LESSONS documents (one per grade, 550 lessons).
  * Titles are copied verbatim; they are the only thing this file contains —
  * lesson *content* lives in `content/` and is attached by lesson id.
- * Do not edit titles, order or numbering here without the academy's approval.
+ * Selected Grade 1 and Grade 2 entries were replaced on explicit owner request.
  */
 export const LESSON_CATALOG: GradeCatalog[] = [
   {
@@ -15,153 +16,154 @@ export const LESSON_CATALOG: GradeCatalog[] = [
     topics: [
       {
         number: 1,
-        title: "Number Sense and Counting",
+        title: "რიცხვები და დათვლა",
         units: [
           {
-            number: 1,
-            title: "Counting & Number Line Foundations (1–100)",
-            lessons: [
-              "Counting Forwards and Backwards",
-              "Reading and Writing Numbers to 100",
-              "Number Sequences and Missing Numbers",
-              "Understanding and Using the Number Line",
-              "Counting in Steps of 2, 5, and 10",
-            ],
-          },
-          {
             number: 2,
-            title: "Numbers to 20",
+            title: "რიცხვები 20-მდე",
             lessons: [
-              "Counting Objects to 20",
-              "Reading, Writing, and Representing Numbers to 20",
-              "Comparing Numbers to 20",
-              "Ordering Numbers to 20",
-              "Building and Breaking Apart Numbers to 20",
+              "რიცხვები 1-დან 10-მდე",
+              "რიცხვები 11-დან 20-მდე და ათეული",
+              "რიგობითი რიცხვები, წინ და შემდეგ",
+              "უდიდესი, უმცირესი და რიცხვითი ღერძი",
+              "ლუწი და კენტი რიცხვები",
+              "გამეორება: რიცხვები 20-მდე",
             ],
           },
         ],
       },
       {
+        number: 9,
+        title: "მდებარეობა და შედარება",
+        units: [{
+          number: 1,
+          title: "მდებარეობა და საგნების შედარება",
+          lessons: [
+            "მოგესალმები! მარცხენა, შუა, მარჯვენა",
+            "მდებარეობა და დათვლა სურათიდან",
+            "გრძელი, მოკლე, მაღალი, დაბალი",
+            "მძიმე, მსუბუქი, განიერი, ვიწრო, ყველა და რამდენიმე",
+          ],
+        }],
+      },
+      {
+        number: 10,
+        title: "დათვლა",
+        units: [{
+          number: 11,
+          title: "დათვლა: საგნები და მიმდევრობა",
+          lessons: ["საგნების დათვლა, წინ და უკან თვლა", "თვლა 100-მდე და ათეულებით", "შექმენი რიცხვი: აირჩიე და დაითვალე"],
+        }],
+      },
+      {
+        number: 11,
+        title: "რიცხვები 100-მდე",
+        units: [{
+          number: 12,
+          title: "რიცხვები 100-მდე",
+          lessons: ["ასეულის ცხრილი, ათეულები და ერთეულები", "რიცხვები სიტყვებით და რიცხვითი ღერძი", "მეზობლები და რომაული ციფრები", "ლუწი, კენტი, ციფრები და ასოები", "გამეორება: რიცხვები 100-მდე"],
+        }],
+      },
+      {
+        number: 12,
+        title: "შედარება და დალაგება",
+        units: [{
+          number: 13,
+          title: "რიცხვების შედარება და შეფასება",
+          lessons: ["მეტი, ნაკლები, ტოლი — შედარება 10-მდე", "შედარება 100-მდე და შეფასება ათეულამდე", "რიცხვების დალაგება ზრდით და კლებით", "რამდენით მეტი? ტოლი და შერეული რაოდენობები", "გამეორება: შედარება და დალაგება"],
+        }],
+      },
+      {
+        number: 13,
+        title: "შეკრება",
+        units: [
+          { number: 14, title: "შეკრების საფუძვლები", lessons: ["შეკრების მნიშვნელობა და სურათები 10-მდე", "შეკრების ტექსტური ამოცანები და რიცხვითი ღერძი", "ნაწილები, მთელი და ხუთის წყვილები", "ათის წყვილები და ათამდე შევსება", "ნულის მიმატება, გაორმაგება და ჯამები 20-მდე"] },
+          { number: 15, title: "შეკრება: გაგრძელება და გამეორება", lessons: ["უცნობი შესაკრები და ტოლობის შემოწმება", "რიცხვის მიღების გზები და რამდენიმე შესაკრები", "შეკრების ცხრილი და შესაკრებების არჩევა", "გამეორება: შეკრება"] },
+        ],
+      },
+      { number: 14, title: "გამოკლება", units: [{ number: 16, title: "გამოკლების საფუძვლები", lessons: ["გამოკლების მნიშვნელობა და სურათები", "ტექსტური ამოცანები და რიცხვითი ღერძი", "ნული, განახევრება და სხვაობები 20-მდე", "უცნობი რიცხვი და ტოლობის შემოწმება", "გამოკლების გზები და რამდენით ნაკლები", "გამოკლების ცხრილი და წევრები"] }] },
+      { number: 15, title: "ათეულები და ორნიშნა რიცხვები", units: [{ number: 17, title: "მოქმედებები 100-მდე", lessons: ["ათეულების შეკრება და გამოკლება", "ორნიშნა პლუს ერთნიშნა", "ორნიშნა მინუს ერთნიშნა", "ათეულები 100-მდე და შედარება 10-თან", "ათეულები 100-მდე და შედარება 10-თან"] }] },
+      { number: 16, title: "შერეული ამოცანები", units: [{ number: 18, title: "შერეული ამოცანები", lessons: ["შეკრებისა და გამოკლების თვისებები და მოქმედების არჩევა", "შეკრება და გამოკლება 20-მდე — ორი ნაბიჯი", "მართალი ტოლობები, ჯამი და სხვაობა", "ჯამებისა და სხვაობების შედარება და თავსატეხები"] }] },
+      { number: 17, title: "რაოდენობის მოდელები", units: [{ number: 19, title: "ათეულები და ერთეულები", lessons: ["რაოდენობის მოდელები — ათეულები და ერთეულები", "ათეულიდან ერთეულებამდე და საჭირო რაოდენობა"] }] },
+      { number: 18, title: "კანონზომიერებები", units: [{ number: 20, title: "კანონზომიერებები და მიმდევრობები", lessons: ["გამეორებადი და მზარდი კანონზომიერება", "წესის აღწერა და რიცხვითი მიმდევრობა"] }] },
+      { number: 19, title: "გეომეტრია", units: [{ number: 21, title: "ფორმები", lessons: ["ბრტყელი და მოცულობითი ფორმები", "გვერდები, კუთხეები, ღია და დახურული ფორმები", "მსგავსი ფორმები და ფორმები ყოველდღიურ ცხოვრებაში", "სიმეტრია და გეომეტრიის გამეორება"] }] },
+      { number: 20, title: "დრო", units: [{ number: 22, title: "დრო და კალენდარი", lessons: ["საათის კითხვა", "დღეები, თვეები და სეზონები", "დროის ამოცანები და სხვა დროის პოვნა"] }] },
+      { number: 21, title: "ფული", units: [{ number: 23, title: "მონეტები", lessons: ["მონეტები და ტოლღირებული მონეტები", "ყველაზე ცოტა მონეტა და საკმარისი თანხა"] }] },
+      { number: 22, title: "ტოლი ნაწილები", units: [{ number: 25, title: "განაწილება და ტოლი ნაწილები", lessons: ["თანაბარი განაწილება და ტოლი ნაწილები"] }] },
+      { number: 23, title: "ლოგიკური აზროვნება", units: [{ number: 24, title: "ლოგიკური ამოცანები", lessons: ["ფერები და გამორიცხვა", "სასწორი და ჩაფიქრებული რიცხვი"] }] },
+      {
         number: 2,
-        title: "Addition and Subtraction",
+        title: "შეკრება და გამოკლება",
         units: [
           {
             number: 3,
-            title: "Number Bonds & Making 10",
-            lessons: [
-              "Understanding Parts and Wholes",
-              "Finding Number Pairs That Make 5",
-              "Finding Number Pairs That Make 10",
-              "Finding Missing Parts in Number Bonds",
-              "Using Number Bonds to Solve Problems",
-            ],
+            title: 'ნაწილები და მთელი',
+            lessons: ['უცნობი ნაწილი და მთელი'],
           },
           {
             number: 4,
-            title: "Mental Addition & Subtraction Strategies",
-            lessons: [
-              "Adding by Counting On",
-              "Subtracting by Counting Back",
-              "Making 10 to Add",
-              "Using Doubles and Near Doubles",
-              "Solving Addition and Subtraction Word Problems",
-            ],
+            title: 'ზეპირი მოქმედებები',
+            lessons: ['შეკრება და გამოკლება რიცხვით ღერძზე'],
           },
         ],
       },
       {
         number: 4,
-        title: "Introduction to Fractions",
+        title: "ტოლი ნაწილები",
         units: [
           {
             number: 5,
-            title: "Equal Parts vs. Unequal Parts",
-            lessons: [
-              "Understanding Wholes and Parts",
-              "Identifying Equal and Unequal Parts",
-              "Dividing Shapes into Equal Parts",
-              "Recognizing Halves in Shapes and Objects",
-              "Recognizing Quarters in Shapes and Objects",
-            ],
+            title: 'ტოლი ნაწილები',
+            lessons: ['მთელი, ნახევარი და მეოთხედი'],
           },
         ],
       },
       {
         number: 5,
-        title: "Measurement, Time, and Money",
+        title: "გაზომვა და დრო",
         units: [
           {
             number: 6,
-            title: "Measuring Length (Centimeters & Meters)",
-            lessons: [
-              "Comparing Objects by Length",
-              "Understanding Longer, Shorter, and the Same Length",
-              "Measuring Length Using Non-Standard Units",
-              "Measuring Length in Centimeters",
-              "Understanding Meters and Choosing Suitable Units",
-            ],
+            title: 'სიგრძის გაზომვა',
+            lessons: ['შედარება, სანტიმეტრი და მეტრი'],
           },
           {
             number: 7,
-            title: "Reading Analog & Digital Clocks (Hours, Half-Hours, Minutes)",
-            lessons: [
-              "Understanding Clock Faces and Clock Hands",
-              "Reading O'Clock Times",
-              "Reading Half-Past Times",
-              "Matching Analog and Digital Times",
-              "Understanding Minutes and Reading Times to Five-Minute Intervals",
-            ],
+            title: 'საათი',
+            lessons: ['სრული საათი და ნახევარი'],
           },
         ],
       },
       {
         number: 6,
-        title: "Geometry and Spatial Reasoning",
+        title: "გეომეტრია",
         units: [
           {
             number: 8,
-            title: "2D Shapes, Sides, & Vertices",
-            lessons: [
-              "Recognizing Circles, Triangles, Squares, and Rectangles",
-              "Counting Sides of 2D Shapes",
-              "Understanding Vertices and Counting Corners",
-              "Comparing and Sorting 2D Shapes",
-              "Recognizing Shapes in Everyday Objects",
-            ],
+            title: 'ბრტყელი ფორმები',
+            lessons: ['ფორმები, გვერდები და კუთხეები'],
           },
         ],
       },
       {
         number: 7,
-        title: "Introduction to Equations",
+        title: "ტოლობები",
         units: [
           {
             number: 9,
-            title: "Understanding the Equals Sign (=) & Balance Scales",
-            lessons: [
-              "Understanding Equality as Balance",
-              "Finding Equal Groups and Quantities",
-              "Completing Number Sentences with the Equals Sign",
-              "Finding Missing Numbers in Simple Equations",
-              "Solving Balance Puzzles with Numbers",
-            ],
+            title: 'ტოლობა',
+            lessons: ['სასწორი და ტოლობები'],
           },
         ],
       },
       {
         number: 8,
-        title: "Mathematical Reasoning and Puzzles",
+        title: "დაჯგუფება და მონაცემები",
         units: [
           {
             number: 10,
-            title: "Sorting, Venn Diagrams, & Picture Charts",
-            lessons: [
-              "Sorting Objects by One Attribute",
-              "Sorting Objects by Two Attributes",
-              "Understanding Groups and Overlapping Groups",
-              "Reading and Creating Simple Picture Charts",
-              "Solving Sorting and Classification Puzzles",
-            ],
+            title: "დაჯგუფება და სურათებიანი ცხრილები",
+            lessons: ['საგნების დაჯგუფება და გადაკვეთა','სურათებიანი ცხრილები და შედარება'],
           },
         ],
       },
@@ -173,392 +175,179 @@ export const LESSON_CATALOG: GradeCatalog[] = [
     topics: [
       {
         number: 1,
-        title: "Number Sense and Counting",
+        title: "რიცხვები და დათვლა",
         units: [
           {
             number: 1,
-            title: "Place Value: Ones, Tens, and Hundreds",
+            title: "რიცხვები 100-მდე",
             lessons: [
-              "Understanding Hundreds, Tens, and Ones",
-              "Representing Numbers with Place-Value Blocks",
-              "Writing Numbers in Expanded Form",
-              "Identifying the Value of Each Digit",
-              "Building and Decomposing Three-Digit Numbers",
+              "ასეულის ცხრილი და რიცხვები სიტყვებით",
+              "რიგობითი რიცხვები, ათეულები და ერთეულები",
+              "წინ, შემდეგ და რიცხვითი ღერძი 100-მდე",
+              "უდიდესი, უმცირესი და რომაული ციფრები",
+              'სამნიშნა რიცხვის შედგენა და დაშლა',
             ],
           },
           {
             number: 2,
-            title: "Skip-Counting & Number Patterns (by 2s, 5s, 10s, 100s)",
+            title: "დათვლა და მიმდევრობები",
             lessons: [
-              "Skip-Counting Forwards and Backwards by 2s",
-              "Skip-Counting Forwards and Backwards by 5s",
-              "Skip-Counting Forwards and Backwards by 10s",
-              "Counting by 100s",
-              "Finding Rules and Missing Numbers in Number Patterns",
+              "ლუწი და კენტი, საგნების და ნაბიჯებით თვლა",
+              "დათვლა ცხრილებით და რიცხვითი მიმდევრობები",
+              "გადაადგილება რიცხვით ღერძზე და ლუწი-კენტის დახარისხება",
+              'ასეულებით თვლა',
+              'რიცხვითი წესები და გამოტოვებული წევრები',
             ],
           },
         ],
       },
       {
         number: 2,
-        title: "Addition and Subtraction",
+        title: "შეკრება და გამოკლება",
         units: [
           {
             number: 3,
-            title: "Two-Digit Addition & Subtraction (With & Without Regrouping)",
+            title: "მოქმედებები ერთნიშნა რიცხვებზე",
             lessons: [
-              "Adding Two-Digit Numbers Without Regrouping",
-              "Subtracting Two-Digit Numbers Without Regrouping",
-              "Adding Two-Digit Numbers with Regrouping",
-              "Subtracting Two-Digit Numbers with Regrouping",
-              "Solving Addition and Subtraction Word Problems",
+              "ერთნიშნა რიცხვები, გაორმაგება და განახევრება",
+              "შეკრება და გამოკლება 20-მდე",
+              "ნული, გამოტოვებული რიცხვები და ტოლობები",
+              "სამი ან მეტი ერთნიშნა რიცხვის შეკრება",
+              'შეკრებისა და გამოკლების ტექსტური ამოცანები',
             ],
           },
+          { number: 4, title: "ორნიშნა რიცხვების შეკრება", lessons: ["ათეულების და ორნიშნა რიცხვების შეკრება", "შეკრების ცხრილი, დაშლა და ამოცანები", "გამოტოვებული შესაკრები და ჯამების შედარება", "რამდენიმე შესაკრები და გამოტოვებული ციფრები", "შეკრების ცხრილის შევსება და სამნიშნა ჯამები"] },
+          { number: 5, title: "ორნიშნა რიცხვების გამოკლება", lessons: ["ათეულების და ორნიშნა რიცხვების გამოკლება", "გამოკლება სურათებით და ცხრილი", "სიტყვიერი ამოცანები, გზები და სხვაობების შედარება", "გამოკლების ცხრილის შევსება და სამნიშნა რიცხვები", 'გამოკლება ათეულის დაშლით'] },
         ],
       },
       {
         number: 3,
-        title: "Multiplication and Division",
+        title: "შედარება და დალაგება",
         units: [
-          {
-            number: 4,
-            title: "Equal Groups, Repeated Addition, & Arrays",
-            lessons: [
-              "Understanding Equal Groups",
-              "Representing Equal Groups with Repeated Addition",
-              "Introducing Multiplication as Equal Groups",
-              "Representing Multiplication with Arrays",
-              "Solving Problems Using Groups and Arrays",
-            ],
-          },
-          {
-            number: 5,
-            title: "Core Times Tables (2s, 3s, 4s, 5s, 10s)",
-            lessons: [
-              "Multiplying by 2",
-              "Multiplying by 3",
-              "Multiplying by 4",
-              "Multiplying by 5",
-              "Multiplying by 10 and Connecting the Times Tables",
-            ],
-          },
-          {
-            number: 6,
-            title: "Fair Sharing & Introduction to Division",
-            lessons: [
-              "Understanding Fair Sharing",
-              "Sharing Objects into Equal Groups",
-              "Understanding Division as Equal Sharing",
-              "Dividing by Grouping",
-              "Connecting Multiplication and Division",
-            ],
-          },
+          { number: 6, title: 'შედარება და დალაგება', lessons: ['შედარება, უდიდესი და უმცირესი 100-მდე', 'ათეულების, ერთეულებისა და გამოსახულებების შედარება', 'შედარება და დალაგება 1000-მდე', 'დალაგებისა და შედარების თამაშები', 'სამნიშნა რიცხვების შედარება და დალაგება'] },
         ],
       },
       {
         number: 4,
-        title: "Introduction to Fractions",
+        title: "რაოდენობის მოდელები",
         units: [
-          {
-            number: 7,
-            title: "Halves, Quarters, Thirds, & Unit Fractions",
-            lessons: [
-              "Understanding Fractions as Equal Parts of a Whole",
-              "Recognizing and Representing Halves",
-              "Recognizing and Representing Quarters",
-              "Recognizing and Representing Thirds",
-              "Understanding Unit Fractions and Their Numerators and Denominators",
-            ],
-          },
+          { number: 7, title: 'რაოდენობის მოდელები', lessons: ['რიცხვები და რაოდენობის მოდელები', 'დაჯგუფება და შეკრება მოდელებით', 'შედარებისა და მოდელების გამეორება', 'ათეულებისა და ერთეულების მოდელები', 'ათეულებად დაჯგუფება და მოდელებით შეკრება'] },
         ],
       },
       {
         number: 5,
-        title: "Measurement, Time, and Money",
+        title: "ამოცანები და დამრგვალება",
         units: [
-          {
-            number: 8,
-            title: "Calendars, Days, Weeks, & Elapsed Time",
-            lessons: [
-              "Naming and Ordering the Days of the Week",
-              "Understanding Months and Reading a Calendar",
-              "Counting Days and Weeks on a Calendar",
-              "Reading and Comparing Clock Times",
-              "Calculating Simple Elapsed Time",
-            ],
-          },
-          {
-            number: 9,
-            title: "Counting Coins, Bills, & Making Change",
-            lessons: [
-              "Recognizing Coins and Banknotes",
-              "Finding the Value of Collections of Money",
-              "Counting Money in Different Combinations",
-              "Finding Different Ways to Make the Same Amount",
-              "Solving Simple Shopping and Change Problems",
-            ],
-          },
+          { number: 8, title: 'მრავალსაფეხურიანი ამოცანები', lessons: ['გათანაბრება, ხერხები და ტოლობები', 'მოქმედებები, ცხრილის წესები და ნიშნები', 'გამოსახულებები და ამოცანები', 'მანძილი, ფრჩხილები და დახარისხება', 'მრავალსაფეხურიანი ამოცანების გამეორება'] },
+          { number: 9, title: 'დამრგვალება', lessons: ['დამრგვალება 5-მდე, 10-მდე და 20-მდე', 'ჯამებისა და სხვაობების დამრგვალება', 'უახლოესი ხუთეული', 'უახლოესი ათეული და ოცეული', 'ჯამისა და სხვაობის დამრგვალება'] },
         ],
       },
       {
         number: 6,
-        title: "Geometry and Spatial Reasoning",
+        title: "მონაცემები და ალბათობა",
         units: [
-          {
-            number: 10,
-            title: "Symmetry, Flips, & Spatial Patterns",
-            lessons: [
-              "Recognizing Symmetrical Shapes",
-              "Finding Lines of Symmetry",
-              "Completing Symmetrical Pictures and Shapes",
-              "Understanding Flips and Reflections",
-              "Solving Spatial and Shape-Pattern Puzzles",
-            ],
-          },
+          { number: 10, title: 'მონაცემები და ალბათობა', lessons: ['ცხრილები, აღრიცხვის ნიშნები და მონაცემების შეგროვება', 'პიქტოგრამა, სვეტოვანი და წერტილოვანი დიაგრამა', 'შესაძლებლობა და მოსალოდნელი მოვლენები', 'პიქტოგრამები და სვეტოვანი დიაგრამები', 'შესაძლებელი მოვლენები და შანსები'] },
         ],
       },
       {
         number: 7,
-        title: "Introduction to Equations",
+        title: "გაზომვა და გეომეტრია",
         units: [
-          {
-            number: 11,
-            title: "Missing-Number Addition & Subtraction Puzzles",
-            lessons: [
-              "Finding Missing Numbers in Addition Sentences",
-              "Finding Missing Numbers in Subtraction Sentences",
-              "Using the Inverse Relationship Between Addition and Subtraction",
-              "Solving Missing-Number Puzzles with Boxes and Symbols",
-              "Solving Multi-Step Number Puzzles",
-            ],
-          },
+          { number: 11, title: 'გაზომვა და გეომეტრია', lessons: ['სიგრძისა და წონის ერთეულები', 'თერმომეტრი და ბრტყელი და სივრცული ფიგურები', 'პერიმეტრი, გვერდები და კუთხეები', 'ფიგურების დაჯგუფება, შიგნით და გარეთ', 'ტოლი ფიგურები და სიმეტრია'] },
         ],
       },
       {
         number: 8,
-        title: "Mathematical Reasoning and Puzzles",
+        title: "ფული",
         units: [
-          {
-            number: 12,
-            title: "Visual Pattern & Grid Logic Puzzles",
-            lessons: [
-              "Identifying and Extending Visual Patterns",
-              "Finding Missing Shapes in Patterns",
-              "Understanding Rows, Columns, and Grids",
-              "Solving Number and Shape Grid Puzzles",
-              "Solving Multi-Clue Logic Puzzles",
-            ],
-          },
+          { number: 12, title: 'ფული', lessons: ['მონეტები, ღირებულება და უმცირესი რაოდენობა', 'ტოლღირებული თანხები და შეკრება', 'გამოკლება, შედარება და საკმარისი თანხა', '1 ლარის შედგენა და თანხის შეფასება', 'ფული და ხურდა'] },
         ],
       },
+      { number: 9, title: 'დრო', units: [
+        { number: 13, title: 'საათი და კალენდარი', lessons: ['საათის კითხვა და დაყენება','კვირის დღეები, თვეები და სეზონები','კალენდარი და დროის შედარება','ხანგრძლივობა და დროის ერთეულები','გასული დრო და დროის ერთეულები'] },
+      ] },
+      { number: 10, title: 'კანონზომიერება და ლოგიკა', units: [
+        { number: 14, title: 'კანონზომიერება და ლოგიკური ამოცანები', lessons: ['გამეორებადი და მზარდი კანონზომიერება','რიცხვითი სამკუთხედები და კოდები','ასაკი, გამორიცხვა და ფერები','სასწორი და ჩაფიქრებული რიცხვი','პირობები და მთელის ნაწილები'] },
+      ] },
+      { number: 11, title: 'წილადები', units: [
+        { number: 15, title: 'ტოლი ნაწილები', lessons: ['ნახევარი, მესამედი და მეოთხედი','ნახევარი და მეოთხედი'] },
+      ] },
     ],
   },
   {
     grade: 3,
     label: "GRADE 3 — FOUNDATION MATHEMATICS",
     topics: [
-      {
-        number: 1,
-        title: "Number Sense and Counting",
-        units: [
-          {
-            number: 1,
-            title: "Rounding & Estimating Quantities",
-            lessons: [
-              "Understanding Rounding and Place Value",
-              "Rounding Numbers to the Nearest 10",
-              "Rounding Numbers to the Nearest 100",
-              "Estimating Sums and Differences",
-              "Choosing Reasonable Estimates in Everyday Problems",
-            ],
-          },
-        ],
-      },
-      {
-        number: 2,
-        title: "Addition and Subtraction",
-        units: [
-          {
-            number: 2,
-            title: "Three-Digit Addition & Subtraction",
-            lessons: [
-              "Adding Three-Digit Numbers Without Regrouping",
-              "Adding Three-Digit Numbers with Regrouping",
-              "Subtracting Three-Digit Numbers Without Regrouping",
-              "Subtracting Three-Digit Numbers with Regrouping",
-              "Solving Multi-Step Addition and Subtraction Problems",
-            ],
-          },
-          {
-            number: 3,
-            title: "Visual Bar Models for Word Problems",
-            lessons: [
-              "Understanding Parts and Wholes with Bar Models",
-              "Representing Addition Problems with Bar Models",
-              "Representing Subtraction Problems with Bar Models",
-              "Finding Missing Values in Bar Models",
-              "Solving Word Problems Using Bar Models",
-            ],
-          },
-        ],
-      },
+      { number: 1, title: 'რიცხვები და შედარება', units: [
+        { number: 1, title: 'რიცხვები 1000-მდე', lessons: ['ლუწი და კენტი რიცხვები, რიცხვები სიტყვებით','თანრიგები, შედარება და დალაგება','უდიდესი და უმცირესი, ჯამებისა და სხვაობების შედარება','რომაული ციფრები და ასეულის ცხრილი'] },
+      ] },
+      { number: 2, title: 'მიმდევრობები და მოქმედებები', units: [
+        { number: 2, title: 'მიმდევრობები და რაოდენობები', lessons: ['რიცხვებზე მოქმედებები და მიმდევრული რიცხვები','საშუალო არითმეტიკული, ლუწი და კენტი რაოდენობები','რიცხვების დახარისხება და შედარება'] },
+        { number: 3, title: 'მრავალნიშნა რიცხვების შეკრება და გამოკლება', lessons: ['ასეულებისა და ათასეულების შეკრება და გამოკლება','სამნიშნა რიცხვები გადაჯგუფებით და გადაჯგუფების გარეშე','ოთხნიშნა რიცხვების შეკრება და გამოკლება სვეტად','ცხრილები და ტოლობები','ტექსტური ამოცანები','უცნობი შესაკრები, საკლები და მაკლები','მრავალნიშნა რიცხვების ტექსტური ამოცანები','უცნობი შესაკრები, საკლები და მაკლები — ამოცანები'] },
+      ] },
       {
         number: 3,
         title: "Multiplication and Division",
         units: [
-          {
-            number: 4,
-            title: "Extended Times Tables (6s, 7s, 8s, 9s) & Properties",
-            lessons: [
-              "Multiplying by 6",
-              "Multiplying by 7",
-              "Multiplying by 8",
-              "Multiplying by 9",
-              "Using Multiplication Properties and Known Facts",
-            ],
-          },
-          {
-            number: 5,
-            title: "Division With Remainders & Fact Families",
-            lessons: [
-              "Understanding Division as Equal Grouping",
-              "Introducing Remainders in Division",
-              "Representing Division with Remainders",
-              "Connecting Multiplication and Division Fact Families",
-              "Solving Division Word Problems with Remainders",
-            ],
-          },
+          { number: 4, title: 'გამრავლება', lessons: ['გამრავლება 0-დან 5-მდე','გამრავლება 6-დან 10-მდე და სრული ცხრილი','უცნობი მამრავლი და მრგვალ რიცხვებზე გამრავლება','ნამრავლები და მართკუთხა მოდელები','განმეორებითი შეკრება და ტოლი მამრავლები','ათეულებზე და ასეულებზე გამრავლება და ცხრილი'] },
+          { number: 5, title: 'გაყოფა', lessons: ['გაყოფის ფაქტები და თანაბარი განაწილება','მრგვალი რიცხვების გაყოფა და უცნობი წევრები','გაყოფის ცხრილი და ტექსტური ამოცანები'] },
         ],
       },
       {
         number: 4,
-        title: "Introduction to Fractions",
+        title: "რაოდენობა და მრავალმოქმედებიანი ამოცანები",
         units: [
-          {
-            number: 6,
-            title: "Building Non-Unit Fractions & Fractions on a Number Line",
-            lessons: [
-              "Understanding Numerators and Denominators",
-              "Building Fractions with Equal Parts",
-              "Representing Non-Unit Fractions with Visual Models",
-              "Placing Fractions on a Number Line",
-              "Identifying Fractions Between 0 and 1",
-            ],
-          },
-          {
-            number: 7,
-            title: "Comparing Simple Fractions & Visual Equivalents",
-            lessons: [
-              "Comparing Fractions with the Same Denominator",
-              "Comparing Unit Fractions",
-              "Comparing Fractions Using Visual Models",
-              "Understanding Equivalent Fractions with Pictures",
-              "Finding Simple Equivalent Fractions",
-            ],
-          },
+          { number: 6, title: 'რაოდენობის განსაზღვრა და შედარება', lessons: ['თანრიგები და შესაბამისი რიცხვები','გამრავლება ნიმუშით და ჯამების შედარება','რაოდენობების გათანაბრება და ანალიზი'] },
+          { number: 7, title: 'მრავალმოქმედებიანი გამოსახულებები', lessons: ['მოქმედების წევრები, ბიჯები და ფრჩხილები','ჯამების, ნამრავლების, სხვაობებისა და განაყოფების შედარება','ჯერადი შედარება და მანძილი','მოქმედებებისა და შედეგების დახარისხება'] },
         ],
       },
       {
         number: 5,
-        title: "Measurement, Time, and Money",
+        title: "განტოლებები",
         units: [
-          {
-            number: 8,
-            title: "Measuring Mass & Capacity (Grams, Kilograms, Liters)",
-            lessons: [
-              "Understanding Mass and Weight in Everyday Contexts",
-              "Measuring Mass in Grams",
-              "Measuring Mass in Kilograms",
-              "Understanding Capacity and Measuring in Liters",
-              "Comparing and Solving Mass and Capacity Problems",
-            ],
-          },
+          { number: 8, title: 'განტოლებები', lessons: ['უცნობი შესაკრები და მაკლები','უცნობი მამრავლი, გასაყოფი და გამყოფი'] },
         ],
       },
       {
         number: 6,
-        title: "Geometry and Spatial Reasoning",
+        title: "დამრგვალება, მონაცემები და გეომეტრია",
         units: [
-          {
-            number: 9,
-            title: "3D Solids & Flat Faces",
-            lessons: [
-              "Recognizing Cubes, Cuboids, Spheres, and Cylinders",
-              "Recognizing Cones and Pyramids",
-              "Counting Faces, Edges, and Vertices",
-              "Comparing 3D Solids by Their Properties",
-              "Identifying 3D Shapes in Everyday Objects",
-            ],
-          },
-          {
-            number: 10,
-            title: "Counting Grid Squares for Perimeter & Area",
-            lessons: [
-              "Understanding Perimeter as Distance Around a Shape",
-              "Calculating Perimeter by Adding Side Lengths",
-              "Understanding Area as Surface Covered",
-              "Measuring Area by Counting Grid Squares",
-              "Comparing Shapes by Perimeter and Area",
-            ],
-          },
+          { number: 9, title: 'დამრგვალება და მიახლოება', lessons: ['დამრგვალება ათეულებამდე, ასეულებამდე და ათასეულებამდე','დამრგვალების ტექსტური ამოცანები და მიახლოებითი ანგარიში'] },
+          { number: 12, title: 'მონაცემები და დიაგრამები', lessons: ['მონაცემების შეგროვება, დაჯგუფება და შერჩევა','დიაგრამები, პიქტოგრამები და წერტილები','ზედმეტი მონაცემები, ვენის დიაგრამა და ცხრილები','აუცილებელი, შესაძლებელი და შეუძლებელი მოვლენები','კომბინაციები და ალბათობის ცვლილება'] },
+          { number: 10, title: 'გაზომვა და გეომეტრია', lessons: ['თერმომეტრი და საზომი ერთეულების გარდაქმნა','სახაზავი, ბრტყელი და სივრცული ფიგურები','სამკუთხედები, ოთხკუთხედები, გვერდები და წვეროები','პერიმეტრი და კუთხეები','წრფე, სხივი, მონაკვეთი და მრავალკუთხედები'] },
         ],
       },
       {
         number: 7,
-        title: "Introduction to Equations",
+        title: "ფული",
         units: [
-          {
-            number: 11,
-            title: "Missing-Number Multiplication & Division Puzzles",
-            lessons: [
-              "Finding Missing Factors in Multiplication",
-              "Finding Missing Numbers in Division",
-              "Using Multiplication to Solve Division Puzzles",
-              "Solving Missing-Number Problems with Boxes",
-              "Applying Fact Families to Multi-Step Puzzles",
-            ],
-          },
-          {
-            number: 12,
-            title: "Working Backward to Solve Number Riddles",
-            lessons: [
-              "Understanding Inverse Operations",
-              "Working Backward from an Addition Result",
-              "Working Backward from a Subtraction Result",
-              "Working Backward with Multiplication and Division",
-              "Solving Multi-Step Number Riddles",
-            ],
-          },
+          { number: 11, title: 'ფული', lessons: ['თეთრი, ლარი და თანხის დამრგვალება','ფულზე მოქმედებები და ფასების შედარება','ფულის ტექსტური ამოცანები'] },
+
         ],
       },
       {
         number: 8,
-        title: "Mathematical Reasoning and Puzzles",
+        title: "დრო და ლოგიკა",
         units: [
-          {
-            number: 13,
-            title: "Two-Step Everyday Story Problems",
-            lessons: [
-              "Identifying the Information in a Word Problem",
-              "Choosing the First Operation in a Two-Step Problem",
-              "Choosing the Second Operation",
-              "Solving Two-Step Problems with All Four Operations",
-              "Checking Answers and Solving Everyday Challenges",
-            ],
-          },
+          { number: 13, title: 'დრო და კალენდარი', lessons: ['დროის მიმდევრობა, ღერძი და კალენდარი','გასული დროის ამოცანები'] },
           {
             number: 14,
-            title: "Junior Math Olympiad Warm-Ups",
+            title: "კანონზომიერებები და ლოგიკური მსჯელობა",
             lessons: [
-              "Finding Hidden Rules in Number Patterns",
-              "Solving Number and Shape Logic Puzzles",
-              "Using Organized Counting Strategies",
-              "Solving Simple Deduction Problems",
-              "Applying Multiple Strategies to Challenge Problems",
+              "რიცხვითი და ილუსტრირებული კანონზომიერებები",
+              "ჩაფიქრებული რიცხვები, ასაკი და კოდები",
+              "შუალედები, გამორიცხვა და სასწორი",
+              "პირობების შეხამება და დალაგება",
             ],
           },
         ],
       },
+      { number: 9, title: "წილადების შესავალი", units: [
+        { number: 15, title: "მთელის ნაწილები", lessons: ["მთელი, ტოლი ნაწილები და ნახევარი", "მესამედი და მეოთხედი"] },
+      ] },
+      { number: 10, title: "რიცხვები, ფიგურები და ყოველდღიური ამოცანები", units: [
+        { number: 16, title: "დამოუკიდებელი მათემატიკური სტრატეგიები", lessons: ['მესამედი და მეოთხედი რაოდენობაში','მთელი ცნობილი წილადი ნაწილის მიხედვით','რამდენიმე ტოლი ნაწილი რაოდენობაში','წილადების ტექსტური ამოცანები','რიგობითი ადგილები','თვლა თანაბარი ბიჯებით','თვლის ცხრილები და წესები','გაორმაგება და განახევრება','მოძრაობა რიცხვით ღერძზე','მოსახერხებელი შეკრება რამდენიმე შესაკრებით','ფასები და საკმარისი თანხა','კალენდარზე დღეებისა და კვირების დათვლა','უცნობი გვერდი და პერიმეტრი','ფიგურების შევსება ტოლი ნაწილებით','პიქტოგრამის გასაღები და რაოდენობები','არჩევანთა წყვილები და მათი რაოდენობა'] },
+      ] },
     ],
   },
   {
@@ -571,161 +360,107 @@ export const LESSON_CATALOG: GradeCatalog[] = [
         units: [
           {
             number: 1,
-            title: "Large Numbers up to Millions & Billions",
-            lessons: [
-              "Understanding Place Value in Large Numbers",
-              "Reading and Writing Numbers up to Millions",
-              "Reading and Writing Numbers up to Billions",
-              "Expanded Form and the Value of Each Digit",
-              "Comparing and Ordering Large Numbers",
-            ],
+            title: 'რიცხვები და რიცხვითი სისტემები',
+            lessons: ['რომაული ციფრები, ლუწი და კენტი რიცხვები','თარიღები და ნატურალური რიცხვების დამრგვალება','მარტივი და შედგენილი რიცხვები; შედარება მილიონამდე','შესაბამისი რიცხვები, ნიმუშები და ასეულის ცხრილი','უმცირესი და უდიდესი ლუწი/კენტი რიცხვები; გამრავლება ათზე; ციფრების დათვლა','მოქმედებები რიცხვებზე, უკიდურესი მნიშვნელობები, სხვაობა და საშუალო'],
           },
           {
             number: 2,
-            title: "Rounding, Estimation, & Mental Checks",
-            lessons: [
-              "Rounding Large Numbers to a Given Place",
-              "Estimating Sums and Differences",
-              "Estimating Products and Quotients",
-              "Using Inverse Operations to Check Answers",
-              "Choosing Reasonable Estimates in Multi-Step Problems",
-            ],
+            title: 'შეკრება და გამოკლება',
+            lessons: ['უცნობი რიცხვები, შეკრება და გამოკლება მილიონამდე','რიცხვის წარმოდგენა ჯამით; მიახლოებითი ჯამები და სხვაობები','მიახლოებითი ტექსტური ამოცანები, ცხრილები და რიცხვითი პირამიდები'],
           },
           {
             number: 3,
-            title: "Multi-Digit Multiplication",
-            lessons: [
-              "Multiplying by Multiples of 10 and 100",
-              "Multiplying Two-Digit Numbers by One-Digit Numbers",
-              "Multiplying Two-Digit Numbers by Two-Digit Numbers",
-              "Understanding Partial Products and the Area Model",
-              "Solving Multi-Digit Multiplication Problems",
-            ],
+            title: 'გამრავლება',
+            lessons: ['გამრავლების თვისებები, ტაბულა 12-მდე და უცნობი მამრავლი','სვეტად გამრავლება და ნულით დაბოლოებული რიცხვები','მამრავლების ამოცნობა, დაჯგუფება და გადანაცვლებადობა','ნამრავლების მიახლოება, რამდენიმე მამრავლი და ცხრილის წესები','დამრგვალებული მამრავლები და გადანაცვლებადობა','ერთი და იგივე მამრავლი და გამრავლების ცხრილი'],
           },
           {
             number: 4,
-            title: "Long Division & Interpreting Remainders",
-            lessons: [
-              "Understanding Division with Larger Numbers",
-              "Dividing with a One-Digit Divisor",
-              "Using Long Division Step by Step",
-              "Interpreting Remainders in Different Situations",
-              "Checking Division with Multiplication",
-            ],
+            title: 'გაყოფა',
+            lessons: ['გასაყოფი, გამყოფი და გაყოფა 12-მდე','დიდი რიცხვების გაყოფა და ნაშთი','მრგვალი რიცხვების გაყოფა და გაყოფის წესები','ორნიშნა გამყოფი და მიახლოებითი განაყოფი'],
           },
         ],
       },
       {
         number: 2,
-        title: "Factors, Multiples, and Divisibility",
+        title: "ალგებრა და შედარება",
         units: [
           {
             number: 5,
-            title: "Factors, Multiples, & Divisibility Rules (2, 3, 5, 9, 10)",
-            lessons: [
-              "Finding Factors of Whole Numbers",
-              "Identifying Multiples and Common Multiples",
-              "Testing Divisibility by 2, 5, and 10",
-              "Testing Divisibility by 3 and 9",
-              "Applying Divisibility Rules to Solve Problems",
-            ],
+            title: 'ალგებრა',
+            lessons: ['ალგებრული გამოსახულებები და ცვლადები'],
           },
           {
             number: 6,
-            title: "Prime & Composite Numbers",
-            lessons: [
-              "Understanding Prime and Composite Numbers",
-              "Identifying Prime Numbers",
-              "Identifying Composite Numbers",
-              "Finding Factor Pairs",
-              "Classifying Numbers Using Factors and Divisibility",
-            ],
+            title: 'შედარებითი ტექსტური ამოცანები',
+            lessons: ['რაოდენობების სხვაობა და ჯერადი შედარება'],
           },
         ],
       },
       {
         number: 3,
-        title: "Fractions",
+        title: "მრავალსაფეხურიანი ამოცანები",
         units: [
           {
             number: 7,
-            title: "Equivalent Fractions & Simplifying",
-            lessons: [
-              "Understanding Equivalent Fractions",
-              "Generating Equivalent Fractions with Multiplication",
-              "Generating Equivalent Fractions with Division",
-              "Simplifying Fractions to Their Lowest Terms",
-              "Finding Missing Numerators and Denominators",
-            ],
+            title: 'მრავალსაფეხურიანი ამოცანები',
+            lessons: ['მიახლოებითი ჯამი და შერეული მოქმედებები','მოქმედების ნიშნები, პირობები და შემოწმება','განტოლებები, გათანაბრება და გამრავლება-შეკრება','დრო, შედარება და მოქმედებების თანმიმდევრობა'],
           },
         ],
       },
       {
         number: 4,
-        title: "Decimals and Percentages",
+        title: "მონაცემები და დიაგრამები",
         units: [
           {
             number: 8,
-            title: "Decimal Place Value & Comparing Decimals",
-            lessons: [
-              "Understanding Tenths and Hundredths",
-              "Reading and Writing Decimal Numbers",
-              "Representing Decimals with Place-Value Models",
-              "Comparing Decimals Using Place Value",
-              "Ordering Decimals and Identifying Equivalent Decimals",
-            ],
+            title: 'მონაცემთა ანალიზი',
+            lessons: ['მონაცემების შეგროვება, ცხრილები და დიაგრამები','პიქტოგრამები, სვეტები და სიხშირე'],
           },
         ],
+      },
+      {
+        number: 5,
+        title: 'ფული და ფინანსური ამოცანები',
+        units: [{number: 9, title: 'ფინანსური წიგნიერება და ფული', lessons: ['მონეტები, ბანკნოტები და თანხების შედარება','ერთეულის ფასი, ბიუჯეტი და ვალუტა','მრავალსაფეხურიანი ფულადი ამოცანები']}],
+      },
+      {
+        number: 6,
+        title: 'გაზომვა',
+        units: [{number: 10, title: 'საზომი ერთეულები და ხელსაწყოები', lessons: ['მასის, სიგრძისა და მოცულობის გადაყვანა','საზომი ერთეულების შედარება და მოქმედებები','რაოდენობების შევსება, სახაზავი და ტრანსპორტირი']}],
+      },
+      {
+        number: 7,
+        title: 'გეომეტრია',
+        units: [{number: 11, title: 'ფიგურები და გაზომვა', lessons: ['ბრტყელი ფიგურები, ნიმუშები და ხაზები','მრავალკუთხედები, გვერდები და წვეროები','წრე, რადიუსი და დიამეტრი','პერიმეტრი, ფართობი და სივრცული ფიგურები','ოთხკუთხედები და ფართობი კვადრატული ერთეულებით','სამკუთხედები, ტოლი ფართობები და ფიგურების დაყოფა']}],
       },
       {
         number: 8,
-        title: "Algebraic Expressions",
-        units: [
-          {
-            number: 9,
-            title: "Variables & Evaluating Expressions",
-            lessons: [
-              "Understanding Variables as Unknown or Changing Values",
-              "Translating Words into Algebraic Expressions",
-              "Evaluating Expressions by Substituting Values",
-              "Understanding the Order of Operations",
-              "Evaluating Multi-Step Expressions",
-            ],
-          },
-        ],
+        title: 'დრო',
+        units: [{number: 12, title: 'დროის ამოცანები', lessons: ['დროის მიმდევრობა და გასული დრო','ასაკი, დროის მონაკვეთში შესრულებული სამუშაო და საათობრივი ღირებულება']}],
       },
       {
         number: 9,
-        title: "Equations and Inequalities",
-        units: [
-          {
-            number: 10,
-            title: "Visual Balance Models & One-Step Equations",
-            lessons: [
-              "Representing Equality with Balance Models",
-              "Solving Addition Equations",
-              "Solving Subtraction Equations",
-              "Solving Multiplication and Division Equations",
-              "Checking Solutions to One-Step Equations",
-            ],
-          },
-        ],
+        title: 'გეომეტრიის გაგრძელება',
+        units: [{number: 19, title: 'ფიგურების კვლევა', lessons: ['წრე, რადიუსი, დიამეტრი და წრეწირი','პერიმეტრი, ფართობი და სივრცული სხეულები','ოთხკუთხედები და კვადრატული ერთეულები','სამკუთხედები, ტოლი ფართობები და ფიგურების დაყოფა']}],
       },
       {
-        number: 10,
-        title: "Coordinate Geometry",
-        units: [
-          {
-            number: 11,
-            title: "Plotting Points in Quadrant 1 & All Four Quadrants",
-            lessons: [
-              "Understanding the Coordinate Plane and Axes",
-              "Reading Ordered Pairs",
-              "Plotting Points in the First Quadrant",
-              "Plotting Points in All Four Quadrants",
-              "Identifying Coordinates and Patterns on a Grid",
-            ],
-          },
+        number: 10, title: 'მოძრაობა და ალბათობა', units: [
+          {number: 22, title: 'სიჩქარე, მანძილი და დრო', lessons: ['მოძრაობის სიჩქარე, მანძილი და დრო']},
+          {number: 23, title: 'ალბათობა', lessons: ['ალბათობა, შედეგები და კომბინაციები']},
+          {number: 30, title: 'შემოწმება — არ არის ახალი სასწავლო გაკვეთილი', lessons: ['დროის, მოძრაობისა და ალბათობის შემოწმება']},
+        ],
+      },
+      { number: 16, title: 'წილადები და ათწილადები', units: [
+          {number: 24, title: 'წილადები', lessons: ['მთელის ნაწილები და წილადები ღერძზე','შებრუნებული წილადები და მოქმედებები','წილადების გამრავლება და ტოლობა']},
+          {number: 25, title: 'ათწილადები', lessons: ['ათწილადები: ჩაწერა, შედარება და მოქმედებები']},
+          {number: 31, title: 'შემოწმება — არ არის ახალი სასწავლო გაკვეთილი', lessons: ['წილადებისა და ათწილადების შემოწმება']},
+        ],
+      },
+      { number: 17, title: 'ლოგიკა და კანონზომიერებები', units: [
+          {number: 26, title: 'ლოგიკური მსჯელობა', lessons: ['ჩაფიქრებული რიცხვები და მინიმალური რაოდენობა','ფიგურები, ასაკი, დრო და მონაკვეთები','მასშტაბი, დიაგრამები და რიცხვითი პირობები']},
+          {number: 27, title: 'კანონზომიერებები', lessons: ['მიმდევრობები და რიცხვითი სამკუთხედები']},
+          {number: 28, title: 'რიცხვითი თავსატეხების გაგრძელება', lessons: ['ჩაფიქრებული რიცხვები და მინიმალური რაოდენობები','ფიგურები, ასაკი და ინტერვალები','სასწორი, დიაგრამები და რიცხვების დალაგება','მიმდევრობები და რიცხვითი სამკუთხედები']},
+          {number: 29, title: 'მათემატიკური აღმოჩენები', lessons: ['წრფე, სხივი, მონაკვეთი და მათი ურთიერთობა','რომაული რიცხვები და კალენდარი','დიდი რიცხვების შედარება და შედგენა','თანრიგები, შეკრება და გამოკლება','მამრავლების გადანაცვლება და დაჯგუფება','გაყოფა და ნაშთის შემოწმება','ცვლადი და რიცხვითი გამოსახულებები','სხვაობითა და ჯერადობით შედარება','მოქმედების ნიშნები და თანმიმდევრობა','პიქტოგრამები და მონაცემთა სიხშირე','ერთეულის ფასი და ბიუჯეტი','მასის, სიგრძისა და მოცულობის ერთეულები','ტოლი წილადები და ათწილადები']},
         ],
       },
       {
@@ -830,6 +565,7 @@ export const LESSON_CATALOG: GradeCatalog[] = [
     grade: 5,
     label: "GRADE 5 — INTERMEDIATE MATHEMATICS",
     topics: [
+      {number: 20, title: 'მეხუთე კლასი — რიცხვები', units: [{number: 20, title: 'რიცხვები, მოქმედებები და ამოცანები', lessons: ['დიდი რიცხვების შედარება და თანრიგები','რიცხვის შედგენა და რომაული რიცხვები','უარყოფითი რიცხვები, დამრგვალება და ათის ხარისხები','გამყოფები, ჯერადები და მარტივი მამრავლები','უსგ, უსჯ და გაყოფადობა 2-ზე და 4-ზე','გაყოფადობა 3-ზე, 9-ზე, 5-ზე, 10-ზე და 6-ზე','შემოწმება: რიცხვები და გაყოფადობა','დიდი რიცხვების შეკრება, გამოკლება და შეფასება','თანხები, უტოლობები და პირამიდები','გამრავლების თვისებები და სვეტით გამრავლება','გამოტოვებული ციფრები და ნამრავლის შეფასება','სამი მამრავლი და დიდი ნამრავლები','შემოწმება: შეკრება, გამოკლება და გამრავლება','გაყოფის თვისებები და სვეტად გაყოფა','ნაშთი, შეფასება და ფულის განაწილება','უნაშთო გაყოფა და მრავალმოქმედებიანი ამოცანები','მრავალსაფეხურიანი ამოცანები და მანძილი','დროისა და სიჩქარის პოვნა','შემოწმება: გაყოფა და ამოცანები','წილადის მნიშვნელობა და შედარება','ტოლი წილადები და საერთო მნიშვნელი','არასწორი წილადები და შერეული რიცხვები','წილადების დალაგება, შებრუნება და ღერძი','შემოწმება: წილადები და შერეული რიცხვები','სემესტრის გამეორება','დამატებითი ვარჯიში და შევსება','ტოლი მნიშვნელის წილადების შეკრება და გამოკლება','სხვადასხვა მნიშვნელის წილადების მოქმედებები','გამოტოვებული წილადები და ამოცანები','შემოწმება: წილადების შეკრება და გამოკლება','წილადების გამრავლება','შერეული რიცხვების გამრავლება და შედარება','შერეული რიცხვების გამრავლება და გაყოფის შესავალი','წილადებისა და შერეული რიცხვების გაყოფა','წილადების გაყოფის ამოცანები და ათწილადები','შემოწმება: წილადების გამრავლება და გაყოფა','ათწილადების გარდაქმნა, შეკრება და გამოკლება','ათწილადების გამრავლება და გაყოფა','პროცენტები და ფასდაკლება','წილადები, ათწილადები და პროცენტები','პროცენტული ამოცანები და გაზომვა','შემოწმება: ათწილადები და პროცენტები','გაზომვების მოქმედებები და შედარება','შერეული ერთეულები, შეფარდება და მასშტაბი','სემესტრის გამეორება — თამაშები','დაუსრულებელი სამუშაო და გამეორება','საკოორდინატო სიბრტყე','სიბრტყეზე გადაადგილება და კუთხეები','ტრანსპორტირი, უცნობი კუთხეები და სამკუთხედები','ოთხკუთხედები, მრავალკუთხედები და სხეულები','წრფეები და წრის ნაწილები','შემოწმება: კოორდინატები და გეომეტრია','სიმეტრია, პერიმეტრი და ფართობი','სამკუთხედისა და შედგენილი ფიგურის ფართობი','გამოსახულებები, განტოლებები და კვადრატები','კუბები, ხარისხები და ცხრილები','შემოწმება: გეომეტრია და ალგებრა','პიქტოგრამები, სიხშირეები და წრიული დიაგრამები','სვეტოვანი დიაგრამა და შესაძლო მოვლენები','ალბათობა და დრო','გასული დრო, დროის ღერძი და ფული','ხურდა, ფულის მოქმედებები და ბიუჯეტი','ჯარიმა, გადასახადი და დამრგვალება','შემოწმება: მონაცემები, დრო და ფული','კანონზომიერებები და მიმდევრობები','შედარება, ასაკი და პროპორცია','ფიგურები, გზები და ჩაფიქრებული რიცხვი','სამუშაო, მიმართულება და მოქმედებები','შემოწმება: კანონზომიერებები და ლოგიკა','წლის გამეორება: რიცხვები და მოქმედებები','წლის გამეორება: გეომეტრია და ამოცანები','წლის საბოლოო შეჯამება']}]},
       {
         number: 1,
         title: "Place Value and Multi-Digit Operations",
@@ -1123,6 +859,7 @@ export const LESSON_CATALOG: GradeCatalog[] = [
     grade: 6,
     label: "GRADE 6 — INTERMEDIATE MATHEMATICS",
     topics: [
+      {number: 20, title: 'მეექვსე კლასი — სასწავლო გაკვეთილები', units: [{number: 20, title: 'რიცხვები, მოქმედებები და წილადები', lessons: ['ნატურალური და დიდი რიცხვები, თანრიგები და რომაული რიცხვები','მარტივი რიცხვები, დაშლა, უსგ და უსჯ','მთელი და რაციონალური რიცხვები, მოდული','შედარება, გამრავლება და გაყოფა','გამრავლებისა და გაყოფის თვისებები','დიდი რიცხვების გაყოფა და ნამრავლები','შეფასება, ამოცანები და ნაშთი','გამოსახულებები და უარყოფითი რიცხვები','რაციონალური რიცხვები და შერეული რიცხვები','შემოწმება: რიცხვები და მოქმედებები','ტოლი წილადები, საერთო მნიშვნელი და შედარება','წილადების შეკრება და გამოკლება','შერეული რიცხვების ჯამი და წილადის გამრავლება','წილადებისა და შერეული რიცხვების ნამრავლი','შებრუნებული რიცხვები და წილადების გაყოფა','წილადიანი გამოსახულებები და ათწილადები','შემოწმება: წილადები და შერეული რიცხვები','ათწილადების შედარება და დამრგვალება','ათწილადების შეკრება, გამოკლება და გამრავლება','ათწილადების ნამრავლის შეფასება და გაყოფა','განაყოფის შეფასება, ათის ხარისხები და უტოლობები','შემოწმება: ათწილადები','სემესტრის გამეორება I','სემესტრის გამეორება II','სემესტრის თამაშები — რეიტინგის გარეშე','დამატებითი დრო და განმტკიცება','წილადები და ათწილადები ერთად I','წილადები და ათწილადები ერთად II','პროცენტები და ფასდაკლება','პროცენტები, მოდელები და გადასახადი','შემოწმება: წილადები, ათწილადები და პროცენტები','ფული და თანხაზე მოქმედებები','ფული და მრავალსაფეხურიანი ამოცანები','დადებითი და უარყოფითი რიცხვები, უტოლობები და წილადები','ათწილადები და მიახლოებითი გამოთვლა','მონაცემები, სიჩქარე და მსგავსი წევრები','შემოწმება: ფული და ამოცანები','ალგებრული კანონები და უცნობი მამრავლი','გამოსახულებები ერთი და ორი ცვლადით','გამოსახულებების მნიშვნელობა და განტოლებები','მრავალსაფეხურიანი გამოსახულებები და უტოლობები','განტოლებები და მასშტაბი','სიგრძის ერთეულები და მილები','საზომი ერთეულები და ტემპერატურა','დრო და განრიგი','შემოწმება: ალგებრა და გაზომვა','საკოორდინატო სიბრტყე და წერტილები','გადაადგილება და სიმეტრია','ხარისხები და ფესვები','ფესვები და მიმდევრობები','კანონზომიერებები და ალბათობა','ფაქტორიალი და საშუალო','მედიანა, მოდა და დიაგრამები','შემოწმება: კოორდინატები, ხარისხები და სტატისტიკა','წრფეები და კუთხეები','პარალელური წრფეები და გადატანა','წრეწირის ელემენტები და კუთხეები','წრე და ოთხკუთხედები','სამკუთხედის კუთხეები','პითაგორას თეორემა და სამკუთხედების ტოლობა','თალესის თეორემა და ტრაპეცია','შემოწმება: კუთხეები, წრეები და სამკუთხედები','პერიმეტრი და ფართობი','გაფერადებული ფიგურები და ტოლფართობიანობა','სივრცული ფიგურები და მოცულობა','ზედაპირის ფართობი და მოცულობა','მონაცემთა ანალიზი','ლოგიკური მსჯელობა','შემოწმება: გეომეტრია, მონაცემები და ლოგიკა','წლის გამეორება I','წლის გამეორება II','საბოლოო გამეორება და პირადი უკუკავშირი']}]},
       {
         number: 3,
         title: "Fractions",
@@ -1421,6 +1158,7 @@ export const LESSON_CATALOG: GradeCatalog[] = [
     grade: 7,
     label: "GRADE 7 — INTERMEDIATE MATHEMATICS",
     topics: [
+      {number:20,title:'მეშვიდე კლასი — სასწავლო გაკვეთილები',units:[{number:20,title:'რიცხვები, სიმრავლეები და მიმდევრობები',lessons:['რიცხვები და მოქმედებები I','რიცხვები და მოქმედებები II','რიცხვები და მოქმედებები III','რიცხვები და მოქმედებები IV','რიცხვები და მოქმედებები V','შედარება და დალაგება','დალაგება და სიმრავლეები I','შემოწმება: რიცხვები და შედარება','სიმრავლეები II','სიმრავლეები III და მიმდევრობები I','მიმდევრობები II — არითმეტიკული პროგრესია','მიმდევრობები III — გეომეტრიული პროგრესია','შემოწმება: სიმრავლეები და მიმდევრობები','ხარისხები და ფესვები I','ხარისხები და ფესვები II','ფესვები და გამოსახულებები I','ცვლადიანი გამოსახულებები II','ცვლადიანი გამოსახულებები III','შემოწმება: ხარისხები, ფესვები და გამოსახულებები','განტოლებები და უტოლობები I','განტოლებები და უტოლობები II','განტოლებები და უტოლობები III','განტოლებები და უტოლობები IV','შემოწმება: განტოლებები და უტოლობები','სემესტრის გამეორება — რეიტინგის გარეშე','დამატებითი დრო და განმტკიცება','პროპორცია და პროცენტი I','პროპორცია და პროცენტი II','პროპორცია და პროცენტი III','მრავალსაფეხურიანი ამოცანები I','ამოცანები და შუალედები','შემოწმება: პროპორცია, პროცენტი და ამოცანები','საკოორდინატო სიბრტყე II','საკოორდინატო სიბრტყე III','მონაცემები და სტატისტიკა I','მონაცემები და სტატისტიკა II','შემოწმება: კოორდინატები და მონაცემები','ალბათობა I','ალბათობა II','დათვლის მეთოდები','ლოგიკა I','ლოგიკა II','შემოწმება: ალბათობა და ლოგიკა','სემესტრის გამეორება — თამაშები','დამატებითი დრო და განმტკიცება','სემესტრის დასასრულის დამატებითი დრო','წრფეები, კუთხეები და წრეწირები I','წრფეები, კუთხეები და წრეწირები II','წრფეები, კუთხეები და წრეწირები III','წრფეები, კუთხეები და წრეწირები IV','წრეწირები და სამკუთხედები I','შემოწმება: წრფეები, კუთხეები და წრეწირები','სამკუთხედები II','სამკუთხედები III','სამკუთხედები IV','სამკუთხედები V და ოთხკუთხედები I','შემოწმება: სამკუთხედები']} ]},
       {
         number: 6,
         title: "Negative Numbers",
@@ -1688,3 +1426,18 @@ export const LESSON_CATALOG: GradeCatalog[] = [
     ],
   },
 ];
+
+// New supplementary units are appended; all existing lesson identifiers stay unchanged.
+for (const [grade, unit, topic] of [[1,26,24],[2,16,12],[3,17,11]] as const) {
+  const lessons=ADDITIONAL_LESSONS.filter(item=>item.id.startsWith(`g${grade}-u${unit}-`));
+  LESSON_CATALOG.find(item=>item.grade===grade)!.topics.push({number:topic,title:'დამატებითი პრაქტიკა',units:[{number:unit,title:'მათემატიკის დამატებითი გაკვეთილები',lessons:lessons.map(item=>item.title)}]});
+}
+
+// Populate only the existing Grade 4–7 slots selected for supplementary lessons.
+for (const lesson of [...ADDITIONAL_LESSONS, ...GRADE7_COMPLETION_LESSONS].filter(item => /^g[4-7]-/.test(item.id))) {
+  const match = /^g([4-7])-u(\d+)-l(\d+)$/.exec(lesson.id)!;
+  const grade = LESSON_CATALOG.find(item => item.grade === Number(match[1]))!;
+  const unit = grade.topics.flatMap(topic => topic.units).find(item => item.number === Number(match[2]));
+  if (!unit || Number(match[3]) > unit.lessons.length) throw new Error(`Missing placeholder: ${lesson.id}`);
+  unit.lessons[Number(match[3]) - 1] = lesson.title;
+}

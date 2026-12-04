@@ -20,14 +20,16 @@ beforeEach(() => { window.location.hash = ''; localStorage.clear(); window.scrol
 afterEach(() => { cleanup(); window.location.hash = ''; localStorage.clear(); });
 
 it('keeps both previews isolated and their links inside preview routes', async () => {
+  go('#/spaces');
   render(<Entry />);
   expect(screen.getByRole('link', { name: 'შესვლა' }).getAttribute('href')).toBe('#/account/login');
   expect(screen.getByRole('link', { name: /მოსწავლე/ }).getAttribute('href')).toBe('#/preview/student');
   go('#/preview/student');
-  expect(await screen.findByRole('button', { name: 'Axi-ს ნავიგაციის დახურვა' }, { timeout: 10000 })).toBeTruthy();
+  fireEvent.click(await screen.findByRole('button', { name: 'Axi-ს ნავიგაციაზე გადასვლა' }, { timeout: 10000 }));
+  fireEvent.click(screen.getByRole('button', { name: 'Axi-ს ნავიგაციის გახსნა' }));
   expect(screen.getByText(/ადგილობრივი სივრცე · დავალებები სანიმუშოა/)).toBeTruthy();
-  const footer = screen.getByRole('navigation', { name: 'მოსწავლის სექციები' });
-  expect(within(footer).getAllByRole('link').every(link => link.getAttribute('href')?.startsWith('#/preview/student'))).toBe(true);
+  const axi = screen.getByRole('navigation', { name: 'მოსწავლის სექციები' });
+  expect(within(axi).getAllByRole('link').every(link => link.getAttribute('href')?.startsWith('#/preview/student'))).toBe(true);
   go('#/preview/teacher');
   const nav = await screen.findByRole('navigation', { name: 'მასწავლებლის ნავიგაცია' });
   expect(within(nav).getAllByRole('link').every(link => link.getAttribute('href')?.startsWith('#/preview/teacher/'))).toBe(true);

@@ -1,3 +1,6 @@
+import { buildSkillEvidence, type SkillEvidence } from '../adaptive/evidence';
+import { recommendNext } from '../adaptive/recommend';
+import type { Attempt } from '../practice/store';
 import { getGrade } from '../practice/curriculum';
 import { topicSubtopics, type GradeId } from '../practice/types';
 
@@ -5,7 +8,7 @@ import { topicSubtopics, type GradeId } from '../practice/types';
 export const REPORT_TIME_ZONE = 'Asia/Tbilisi';
 export type ReportRow = { attempt_id: string; student_id: string; grade: number; topic_id: string; subunit_id: string; result: unknown };
 export type ReportTopic = { name: string; correct: number; incorrect: number; metadataMissing: boolean };
-export type ProgressReport = { name: string; start: string; end: string; correct: number; incorrect: number; topics: ReportTopic[]; excluded: number; test: boolean };
+export type ProgressReport = { name: string; start: string; end: string; correct: number; incorrect: number; topics: ReportTopic[]; excluded: number; test: boolean; skills: SkillEvidence[] };
 
 function parseDay(value: string): Date {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
@@ -28,7 +31,7 @@ export function accuracy(correct: number, incorrect: number): string {
   return correct + incorrect ? `${(100 * correct / (correct + incorrect)).toFixed(1)}%` : 'მონაცემები არასაკმარისია';
 }
 function topicName(row: ReportRow): { name: string; missing: boolean } {
-  if (!Number.isInteger(row.grade) || row.grade < 1 || row.grade > 7) return { name: 'თემა მიუწვდომელია', missing: true };
+  if (!Number.isInteger(row.grade) || row.grade < 1 || row.grade > 8) return { name: 'თემა მიუწვდომელია', missing: true };
   const topic = getGrade(row.grade as GradeId).topics.find((t) => t.id === row.topic_id);
   if (!topic || !topicSubtopics(topic).some((sub) => sub.id === row.subunit_id)) return { name: 'თემა მიუწვდომელია', missing: true };
   return { name: `${row.grade} კლასი · ${topic.title}`, missing: false };
@@ -67,7 +70,13 @@ export function buildProgressReport(rows: ReportRow[], studentId: string, name: 
       topics.set(key, topic);
     }
   }
-  return { name: name.trim() || 'მოსწავლე', start, end, correct, incorrect, topics: [...topics.values()], excluded, test };
+  const compatible = rows.filter(row=>row.student_id===studentId && Number.isInteger(row.grade) && row.grade>=1 && row.grade<=8).map(row=>{
+    const value = row.result as {answers?: unknown} | null;
+    const answers = Array.isArray(value?.answers) ? value.answers.filter((answer: {at?: unknown}) => typeof answer?.at === 'string' && Date.parse(answer.at)>=startMs && Date.parse(answer.at)<endMs) : [];
+    return {id:row.attempt_id,ref:{grade:row.grade,topicId:row.topic_id,subtopicId:row.subunit_id},answers} as unknown as Attempt;
+  });
+  const skills = buildSkillEvidence(compatible, endMs);
+  return { skills, name: name.trim() || 'მოსწავლე', start, end, correct, incorrect, topics: [...topics.values()], excluded, test };
 }
 
 export function reportMessage(report: ProgressReport): string {
@@ -82,6 +91,17 @@ export function reportMessage(report: ProgressReport): string {
     const practice = topics.filter((t) => !t.metadataMissing && t.correct + t.incorrect >= 10 && t.correct / (t.correct + t.incorrect) < .6);
     if (stronger.length) lines.push(`არჩეულ პერიოდში მაღალი სიზუსტე დაფიქსირდა: ${stronger.map((t) => t.name).join(', ')}.`);
     if (practice.length) lines.push(`დამატებითი ვარჯიშისთვის შეიძლება განვიხილოთ: ${practice.map((t) => t.name).join(', ')}.`);
+  }
+  if (report.skills.length) {
+    lines.push('სავარჯიშოს ქვეთემების მიხედვით (არ არის დადასტურებული ცოდნის შეფასება):');
+    for (const skill of report.skills) {
+      const status=skill.status==='insufficient'?'მონაცემი არასაკმარისია':skill.status==='developing'?'დამატებითი ვარჯიში':skill.status==='revision'?'სურვილისამებრ გამეორება':'ბოლო პასუხები დამაიმედებელია';
+      lines.push(`${skill.title}: ${skill.correct}/${skill.total} სწორი, ბოლო ${skill.recentCorrect}/${skill.recentTotal}; ${status}.`);
+      if (skill.previousTotal>=5) lines.push(`წინა ${skill.previousTotal} პასუხიდან სწორი ${skill.previousCorrect}, ბოლო ${skill.recentTotal}-დან ${skill.recentCorrect}.`);
+      if (skill.repeatedErrors.length) lines.push('ერთსა და იმავე ტიპის სავარჯიშოზე განმეორებითი შეცდომები დაფიქსირდა; მიზეზი დაზუსტებული არ არის.');
+    }
+    const recommendation=recommendNext(report.skills);
+    if (recommendation) lines.push(`შემდეგი ნაბიჯი: ${recommendation.title}. ${recommendation.reason}`);
   }
   if (report.excluded) lines.push('ზოგი ჩანაწერი არასრული ან ურთიერთსაწინააღმდეგოა და დათვლაში არ შედის.');
   lines.push(report.test ? 'მონაცემები მხოლოდ ამ ბრაუზერშია (მაქსიმუმ 400 შენახული სესია); შედეგები და დრო სერვერის მიერ არ დასტურდება.' : 'შენახული პასუხები და მათი დრო მოწყობილობაზეა ჩაწერილი და სერვერის მიერ არ არის დადასტურებული; შეუნახავი სესიები არ ჩანს.');

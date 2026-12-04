@@ -1,0 +1,35 @@
+-- REVIEW ONLY: additive student-requested follow-ups; not teacher homework or verified results.
+-- Requires the earlier lesson follow-up migration. Do not apply without approval.
+begin;
+insert into academy_private.lesson_practice_mappings (lesson_id, grade, topic_id, subtopic_id) values
+ ('g1-u11-l2@grade1-foundations-v1:count100', 1, 'datvla', '100-mde'),
+ ('g1-u11-l2@grade1-foundations-v1:skipTens', 1, 'datvla', 'atobit-nabijebit'),
+ ('g1-u11-l3@grade1-foundations-v1:targetCount', 1, 'datvla', 'sagvnebamde'),
+ ('g1-u11-l3@grade1-foundations-v1:selectCount', 1, 'datvla', 'airCe-da-daTvale'),
+ ('g1-u12-l1@grade1-foundations-v1:hundredChart', 1, 'ricxvebi100', 'aseulis-cxrili'),
+ ('g1-u12-l1@grade1-foundations-v1:place100', 1, 'ricxvebi100', 'ateulebi-erteulebi'),
+ ('g1-u12-l2@grade1-foundations-v1:words100', 1, 'ricxvebi100', 'ricxvebi-sityvebiT'),
+ ('g1-u12-l2@grade1-foundations-v1:line100', 1, 'ricxvebi100', 'ricxviTi-xazi100'),
+ ('g1-u12-l3@grade1-foundations-v1:neighbors100', 1, 'ricxvebi100', 'mezoblebi'),
+ ('g1-u12-l3@grade1-foundations-v1:roman100', 1, 'ricxvebi100', 'romaulti'),
+ ('g1-u12-l4@grade1-foundations-v1:sortParity', 1, 'ricxvebi100', 'luwi-kenti-danayi'),
+ ('g1-u12-l4@grade1-foundations-v1:sortSymbols', 1, 'ricxvebi100', 'cifrebi-asoebi'),
+ ('g1-u12-l5@grade1-foundations-v1:objectsU03', 1, 'datvla', 'sruli-datvla'),
+ ('g1-u12-l5@grade1-foundations-v1:forwardBackU03', 1, 'datvla', 'win-ukan'),
+ ('g1-u12-l5@grade1-foundations-v1:count100', 1, 'datvla', '100-mde'),
+ ('g1-u12-l5@grade1-foundations-v1:skipTens', 1, 'datvla', 'atobit-nabijebit'),
+ ('g1-u12-l5@grade1-foundations-v1:targetCount', 1, 'datvla', 'sagvnebamde'),
+ ('g1-u12-l5@grade1-foundations-v1:selectCount', 1, 'datvla', 'airCe-da-daTvale'),
+ ('g1-u12-l5@grade1-foundations-v1:hundredChart', 1, 'ricxvebi100', 'aseulis-cxrili'),
+ ('g1-u12-l5@grade1-foundations-v1:place100', 1, 'ricxvebi100', 'ateulebi-erteulebi'),
+ ('g1-u12-l5@grade1-foundations-v1:words100', 1, 'ricxvebi100', 'ricxvebi-sityvebiT'),
+ ('g1-u12-l5@grade1-foundations-v1:line100', 1, 'ricxvebi100', 'ricxviTi-xazi100'),
+ ('g1-u12-l5@grade1-foundations-v1:neighbors100', 1, 'ricxvebi100', 'mezoblebi'),
+ ('g1-u12-l5@grade1-foundations-v1:roman100', 1, 'ricxvebi100', 'romaulti'),
+ ('g1-u12-l5@grade1-foundations-v1:sortParity', 1, 'ricxvebi100', 'luwi-kenti-danayi'),
+ ('g1-u12-l5@grade1-foundations-v1:sortSymbols', 1, 'ricxvebi100', 'cifrebi-asoebi'),
+ ('g1-u13-l1@grade1-foundations-v1:moreLess', 1, 'Sedareba', 'meti-naklebi-toli'),
+ ('g1-u13-l1@grade1-foundations-v1:compare10', 1, 'Sedareba', 'Sedareba10'),
+ ('g1-u13-l2@grade1-foundations-v1:compare100', 1, 'Sedareba', 'Sedareba100'),
+ ('g1-u13-l2@grade1-foundations-v1:roundTens', 1, 'Sedareba', 'SeFaseba-aTeulamde');
+commit;
