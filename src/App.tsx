@@ -11,6 +11,9 @@ import { FAMILY_PLANS } from './legal/plans';
 const navigation = [
   ['#platform', 'პლატფორმა'], ['#students', 'მოსწავლეებისთვის'], ['#tutors', 'მასწავლებლებისთვის'], ['#approach', 'რატომ Axiom?'], ['#pricing', 'ფასები'],
 ] as const;
+/** Grades with a local, tab-only placement preview. */
+const PREVIEW_GRADES: number[] = [1, 2, 3];
+
 const topics = CURRICULUM.find((grade) => grade.grade === 3)!.topics.filter((topic) => [
   'g3-ricxvebi100', 'g3-ertnishna-moqmedebebi', 'g3-gamravleba', 'g3-gazomva-geometria', 'g3-kanonzomiereba-logika', 'g3-wiladebi-shesavali',
 ].includes(topic.id));
@@ -99,8 +102,8 @@ export default function App() {
             {diagnosticOpen && <div id="landing-diagnostic" className="al-diagnostic-panel" ref={diagnosticPanel} tabIndex={-1} onKeyDown={event => { if (event.key === 'Escape') { setDiagnosticOpen(false); diagnosticButton.current?.focus(); } }}>
               <h2>აირჩიეთ კლასი</h2><p>აირჩიეთ ბავშვის კლასი. საწყისი შეფასება უფასოდ არის დაგეგმილი.</p>
               <fieldset className="al-diagnostic-grades"><legend>ბავშვის კლასი</legend>{CURRICULUM.map(grade => <label key={grade.grade}><input type="radio" name="diagnostic-grade" value={grade.grade} checked={diagnosticGrade === grade.grade} onChange={() => setDiagnosticGrade(grade.grade)} /><span>{grade.roman} კლასი</span></label>)}</fieldset>
-              {diagnosticGrade !== null && <div className="al-diagnostic-status" role="status">{(diagnosticGrade === 1 || diagnosticGrade === 2) ? <p>{diagnosticGrade === 1 ? 'პირველი' : 'მეორე'} კლასის შეფასების სანიმუშო ვერსია მზადაა. მშობლის ანგარიშით ბავშვის შექმნა და ტესტის ანგარიშით გავლა ჯერ მიუწვდომელია.</p> : <p>ამ კლასის საწყისი შეფასება ჯერ არ არის ხელმისაწვდომი.</p>}</div>}
-              {(diagnosticGrade === 1 || diagnosticGrade === 2) && <a className="al-button al-button-primary" href="#/account/register/parent">მშობლის რეგისტრაცია <span aria-hidden="true">↗</span></a>}
+              {diagnosticGrade !== null && <div className="al-diagnostic-status" role="status">{PREVIEW_GRADES.includes(diagnosticGrade) ? <p>{['','პირველი','მეორე','მესამე'][diagnosticGrade]} კლასის შეფასების სანიმუშო ვერსია მზადაა. მშობლის ანგარიშით ბავშვის შექმნა და ტესტის ანგარიშით გავლა ჯერ მიუწვდომელია.</p> : <p>ამ კლასის საწყისი შეფასება ჯერ არ არის ხელმისაწვდომი.</p>}</div>}
+              {diagnosticGrade !== null && PREVIEW_GRADES.includes(diagnosticGrade) && <a className="al-button al-button-primary" href="#/account/register/parent">მშობლის რეგისტრაცია <span aria-hidden="true">↗</span></a>}
               <button type="button" className="al-diagnostic-close" onClick={() => { setDiagnosticOpen(false); diagnosticButton.current?.focus(); }}>დახურვა</button>
             </div>}
           </div>

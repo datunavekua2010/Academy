@@ -7,6 +7,7 @@ import { snapshotMatchesCurriculum, type PathSnapshot, type PathTopic } from './
 import { Diagnostic } from './Diagnostic';
 import { Grade1Diagnostic } from './Grade1Diagnostic';
 import { Grade2Diagnostic } from './Grade2Diagnostic';
+import { Grade3Diagnostic } from './Grade3Diagnostic';
 import { Link } from '../router';
 import { getUnit } from '../lessons/catalog';
 import './learning-path.css';
@@ -29,6 +30,7 @@ function PathTrack({ topics, baseline, grade }: { topics: PathTopic[]; baseline?
 export function LearningPath(props: Props) {
   if (props.grade === 1) return <Grade1Diagnostic key={props.studentId} preview={props.preview} />;
   if (props.grade === 2) return <Grade2Diagnostic key={props.studentId} preview={props.preview} />;
+  if (props.grade === 3) return <Grade3Diagnostic key={props.studentId} preview={props.preview} />;
   return <LegacyLearningPath {...props} />;
 }
 

@@ -15,6 +15,7 @@ import { StudentSessionProvider, useStudentSession } from './session';
 import { LoadingScreen } from '../components/LoadingScreen';
 import { Grade1Diagnostic } from '../learning-path/Grade1Diagnostic';
 import { Grade2Diagnostic } from '../learning-path/Grade2Diagnostic';
+import { Grade3Diagnostic } from '../learning-path/Grade3Diagnostic';
 
 type StudentPages = { Dashboard: ComponentType; Lessons: ComponentType<{sub?: string}>; GradeSelection: ComponentType };
 
@@ -70,9 +71,9 @@ function GradeHomework({ grade }: { grade: GradeId }) {
   return preview || grade === 8 ? <Practice onGradeChange={() => navigate('/student/practice')} /> : <Homework />;
 }
 
-function PlacementDiagnosticPage({ grade }: { grade: 1 | 2 }) {
+function PlacementDiagnosticPage({ grade }: { grade: 1 | 2 | 3 }) {
   const { mode } = useStudentSession();
-  return <div className="student-page">{grade === 1 ? <Grade1Diagnostic preview={mode === 'test'} /> : <Grade2Diagnostic preview={mode === 'test'} />}</div>;
+  return <div className="student-page">{grade === 1 ? <Grade1Diagnostic preview={mode === 'test'} /> : grade === 2 ? <Grade2Diagnostic preview={mode === 'test'} /> : <Grade3Diagnostic preview={mode === 'test'} />}</div>;
 }
 
 function StudentRoutes({ Dashboard, Lessons, GradeSelection }: StudentPages) {
@@ -103,7 +104,7 @@ function StudentRoutes({ Dashboard, Lessons, GradeSelection }: StudentPages) {
       break;
     }
     case 'diagnostic':
-      page = rest === 'grade-1' ? <PlacementDiagnosticPage grade={1} /> : rest === 'grade-2' ? <PlacementDiagnosticPage grade={2} /> : <NotFound />;
+      page = rest === 'grade-1' ? <PlacementDiagnosticPage grade={1} /> : rest === 'grade-2' ? <PlacementDiagnosticPage grade={2} /> : rest === 'grade-3' ? <PlacementDiagnosticPage grade={3} /> : <NotFound />;
       break;
     case 'practice':
       page = <Practice />;

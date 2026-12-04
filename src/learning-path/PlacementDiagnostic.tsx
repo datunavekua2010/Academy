@@ -11,7 +11,7 @@ function savedPath(key: string): boolean {
 }
 
 interface Props {
-  grade: 1 | 2;
+  grade: 1 | 2 | 3;
   items: readonly PlacementItem[];
   order: (answers: readonly number[]) => string[];
   preview: boolean;
@@ -48,7 +48,7 @@ export function PlacementDiagnostic({ grade, items, order, preview }: Props) {
 
   return (
     <section className="learning-path grade1-check" aria-labelledby="placement-title">
-      <h2 id="placement-title">{grade === 1 ? 'პირველი' : 'მეორე'} კლასის სასწავლო გზა</h2>
+      <h2 id="placement-title">{['','პირველი','მეორე','მესამე'][grade]} კლასის სასწავლო გზა</h2>
       {!preview ? (
         <p role="status">ანგარიშით საწყისი შეფასება ამჟამად მიუწვდომელია. სასწავლო გზისა და კურსზე წვდომის დასადასტურებლად სანდო სერვისია საჭირო.</p>
       ) : (

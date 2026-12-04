@@ -114,7 +114,7 @@ it('offers the Grade 2 preview and parent registration from the landing page', (
   fireEvent.click(within(group).getByRole('radio', { name: 'II კლასი' }));
   expect(screen.getByText(/მეორე კლასის შეფასების სანიმუშო ვერსია მზადაა/)).toBeTruthy();
   expect(screen.getByRole('link', { name: /მშობლის რეგისტრაცია/ }).getAttribute('href')).toBe('#/account/register/parent');
-  fireEvent.click(within(group).getByRole('radio', { name: 'III კლასი' }));
+  fireEvent.click(within(group).getByRole('radio', { name: 'IV კლასი' }));
   expect(screen.getByText('ამ კლასის საწყისი შეფასება ჯერ არ არის ხელმისაწვდომი.')).toBeTruthy();
   expect(screen.queryByRole('link', { name: /მშობლის რეგისტრაცია/ })).toBeNull();
 });
