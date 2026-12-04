@@ -1,0 +1,60 @@
+import type {SupabaseClient} from '@supabase/supabase-js';
+import type {ChildGatewayService} from './child-account-gateway';
+import {childAccountRateLimiter,verifiedChildParent} from './child-account-runtime';
+
+type ChildCreate={requestId:string;name:string;username:string;password:string;relationship:'parent'|'legal_guardian';noticeVersion:string;declared:true;consented:true};
+const uuid=(v:unknown):v is string=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+const obj=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const fail=()=>new Error('Unavailable');
+function temporaryPassword(){const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');}
+/** The public Auth client must be isolated per request with persistence and
+ * automatic token refresh disabled. The privileged client stays server-only. */
+export function createSupabaseChildService(privileged:SupabaseClient,publicAuth:SupabaseClient,trustedNetwork:(request:Request)=>Promise<string|null>):ChildGatewayService {
+ const rpc=async(name:string,params:Record<string,unknown>)=>{const {data,error}=await privileged.rpc(name,params);if(error)throw fail();return data;};
+ const lookup=async(username:string)=>{
+  const data=await rpc('child_account_login_target',{p_username:username});
+  if(!Array.isArray(data)||data.length!==1||!obj(data[0])||!uuid(data[0].id)||typeof data[0].internal_email!=='string'||!/^[a-f0-9]{32}@child\.invalid$/.test(data[0].internal_email))return null;
+  return {id:data[0].id,email:data[0].internal_email};
+ };
+ return {
+  parent:verifiedChildParent(privileged),consumeRate:childAccountRateLimiter(privileged),trustedNetwork,
+  async list(parentId){
+   const data=await rpc('child_account_list',{p_parent:parentId});if(!Array.isArray(data)||data.length>100)throw fail();
+   return data.map((row:unknown)=>{if(!obj(row)||!uuid(row.id)||typeof row.name!=='string'||!row.name.trim()||row.name.length>100||typeof row.username!=='string'||!/^[a-z0-9_]{4,24}$/.test(row.username))throw fail();return {id:row.id,name:row.name,username:row.username};});
+  },
+  async create(parentId,input:ChildCreate){
+   const data=await rpc('child_account_reserve',{p_request:input.requestId,p_parent:parentId,p_username:input.username,p_name:input.name,p_relationship:input.relationship,p_notice_version:input.noticeVersion,p_declared:input.declared,p_consented:input.consented});
+   if(!Array.isArray(data)||data.length!==1||!obj(data[0])||!uuid(data[0].child_id)||typeof data[0].internal_email!=='string'||!/^[a-f0-9]{32}@child\.invalid$/.test(data[0].internal_email))throw fail();
+   const row=data[0];
+   // Never repeat an uncertain Auth create/unban or silently overwrite credentials.
+   if(row.state!=='reserved')throw fail();
+   if(await rpc('child_account_claim',{p_request:input.requestId,p_parent:parentId})!==true)throw fail();
+   const result=await privileged.auth.admin.createUser({id:row.child_id as string,email:row.internal_email as string,password:temporaryPassword(),email_confirm:true,ban_duration:'8760h'});
+   const user=result.data?.user,ban=typeof user?.banned_until==='string'?Date.parse(user.banned_until):NaN;
+   if(result.error||!user||user.id!==row.child_id||user.email!==row.internal_email||!user.email_confirmed_at||!Number.isFinite(ban)||ban<=Date.now()+7200000)throw fail();
+   // The user-selected password is installed only after confirming the
+   // provider returned a banned identity. An uncertain result stays claimed.
+   const credential=await privileged.auth.admin.updateUserById(row.child_id as string,{password:input.password});
+   const credentialUser=credential.data?.user,credentialBan=typeof credentialUser?.banned_until==='string'?Date.parse(credentialUser.banned_until):NaN;
+   if(credential.error||credentialUser?.id!==row.child_id||!Number.isFinite(credentialBan)||credentialBan<=Date.now()+7200000)throw fail();
+   if(await rpc('child_account_finish',{p_request:input.requestId,p_parent:parentId})!=='ready')throw fail();
+   if(await rpc('child_account_mark_active',{p_request:input.requestId,p_parent:parentId})!==true)throw fail();
+   const activation=await privileged.auth.admin.updateUserById(row.child_id as string,{ban_duration:'none'});
+   if(activation.error||activation.data?.user?.id!==row.child_id||(activation.data.user.banned_until!=null&&(!Number.isFinite(Date.parse(activation.data.user.banned_until))||Date.parse(activation.data.user.banned_until)>Date.now())))throw fail();
+   const check=await rpc('child_account_reset_check',{p_parent:parentId,p_child:row.child_id});if(check!==true)throw fail();
+  },
+  async reset(parentId,input){
+   if(await rpc('child_account_claim_reset',{p_request:input.requestId,p_parent:parentId,p_child:input.childId})!==true)throw fail();
+   const updated=await privileged.auth.admin.updateUserById(input.childId,{password:input.password});
+   if(updated.error||updated.data?.user?.id!==input.childId)throw fail();
+   if(await rpc('child_account_finish_reset',{p_request:input.requestId,p_parent:parentId,p_child:input.childId})!==true)throw fail();
+  },
+  async login(input){
+   const target=await lookup(input.username);if(!target)return null;
+   const result=await publicAuth.auth.signInWithPassword({email:target.email,password:input.password});
+   if(result.error||!result.data.user||result.data.user.id!==target.id||!result.data.session)return null;
+   const again=await lookup(input.username);if(!again||again.id!==target.id||again.email!==target.email)return null;
+   return {accessToken:result.data.session.access_token,refreshToken:result.data.session.refresh_token};
+  }
+ };
+}
