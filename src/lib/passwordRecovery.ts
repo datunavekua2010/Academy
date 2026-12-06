@@ -35,8 +35,23 @@ export const recoveryClient: SupabaseClient | null = (() => {
   } catch { return null; }
 })();
 
-export interface RecoveryCallback { code: string | null }
+import type { RecoveryCallback } from './recoveryCallbackUrl';
+export type { RecoveryCallback };
 export { consumeRecoveryCallback } from './authCallbacks';
+
+/**
+ * Why a recovery link did not produce a session. These are display hints, not
+ * authorisation decisions: the code exchange still has to succeed.
+ *  - 'missing-code'   the link arrived without a code (expired, already used, or rejected)
+ *  - 'expired'        the server said the link is invalid or was already used
+ *  - 'not-recovery'   the exchanged session was not a recovery session
+ *  - 'unavailable'    the SDK is not configured, or the exchange failed
+ */
+export type RecoveryFailure = 'missing-code' | 'expired' | 'not-recovery' | 'unavailable';
+export class RecoveryError extends Error {
+  readonly reason: RecoveryFailure;
+  constructor(reason: RecoveryFailure) { super('Recovery unavailable'); this.name = 'RecoveryError'; this.reason = reason; }
+}
 
 /** The request must use a fixed same-origin callback, never a caller-supplied redirect. */
 export async function requestRecovery(client: SupabaseClient, email: string, origin: string, pathname: string, captchaToken?: string): Promise<void> {
@@ -49,7 +64,8 @@ export type RecoveryReady = { userId: string };
 /** The SDK marks the locally created PKCE verifier as a recovery flow. A normal
  * sign-in code or an existing session is never sufficient to enter this flow. */
 export async function exchangeRecovery(client: SupabaseClient | null, callback: RecoveryCallback): Promise<RecoveryReady> {
-  if (!client || !callback.code) throw new Error('Recovery unavailable');
+  if (!client) throw new RecoveryError('unavailable');
+  if (!callback.code) throw new RecoveryError(callback.errorCode ? 'expired' : 'missing-code');
   let recoveryUser: string | null = null;
   const { data: { subscription } } = client.auth.onAuthStateChange((event, session) => {
     if (event === 'PASSWORD_RECOVERY') recoveryUser = session?.user?.id ?? null;
@@ -57,15 +73,21 @@ export async function exchangeRecovery(client: SupabaseClient | null, callback: 
   let result;
   try { result = await client.auth.exchangeCodeForSession(callback.code); }
   finally { subscription.unsubscribe(); }
-  if (result.error || !result.data.user?.id || !result.data.session || recoveryUser !== result.data.user.id) {
-    if (!result.error) await client.auth.signOut({ scope: 'local' }).catch(() => {});
-    throw new Error('Recovery unavailable');
+  if (result.error) {
+    // A rejected code is almost always expiry or reuse; the SDK still leaves a
+    // local session behind on some paths, so tear it down before reporting.
+    await client.auth.signOut({ scope: 'local' }).catch(() => {});
+    throw new RecoveryError('expired');
+  }
+  if (!result.data.user?.id || !result.data.session || recoveryUser !== result.data.user.id) {
+    await client.auth.signOut({ scope: 'local' }).catch(() => {});
+    throw new RecoveryError('not-recovery');
   }
   const userId = result.data.user.id;
   const verified = await client.auth.getUser();
   if (verified.error || verified.data.user?.id !== userId) {
     await client.auth.signOut({ scope: 'local' }).catch(() => {});
-    throw new Error('Recovery unavailable');
+    throw new RecoveryError('unavailable');
   }
   return { userId };
 }

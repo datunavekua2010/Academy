@@ -5,7 +5,14 @@ import { requestRecovery, updateRecoveryPassword, type RecoveryReady } from '../
 import './passwordRecovery.css';
 import { useTurnstileReview } from './TurnstileReview';
 
-export type RecoveryResult = { ready: RecoveryReady } | { error: true };
+import type { RecoveryFailure } from '../lib/passwordRecovery';
+export type RecoveryResult = { ready: RecoveryReady } | { error: true; failure?: RecoveryFailure };
+const FAILURE_COPY: Record<RecoveryFailure, string> = {
+  'missing-code': 'ბმულს აკლია დამადასტურებელი კოდი. მოითხოვეთ ახალი ბმული და გახსენით იმავე ბრაუზერსა და მოწყობილობაზე.',
+  expired: 'ბმული აღარ არის მოქმედი ან უკვე გამოყენებულია. მოითხოვეთ ახალი ბმული — თითოეული ბმული მხოლოდ ერთხელ მუშაობს.',
+  'not-recovery': 'ეს ბმული პაროლის აღდგენისთვის არ არის განკუთვნილი. მოითხოვეთ ახალი ბმული.',
+  unavailable: 'ბმულის დადასტურება ვერ მოხერხდა. მოითხოვეთ ახალი ბმული და გახსენით იმავე ბრაუზერსა და მოწყობილობაზე.',
+};
 export function RecoveryRequest({ client }: { client: SupabaseClient | null }) {
   const [open, setOpen] = useState(false); const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false); const [message, setMessage] = useState(''); const [error, setError] = useState('');
@@ -31,10 +38,11 @@ export function RecoveryRequest({ client }: { client: SupabaseClient | null }) {
 
 export function PasswordRecovery({ client, result }: { client: SupabaseClient | null; result: Promise<RecoveryResult> | null }) {
   const [state, setState] = useState<'loading'|'ready'|'error'|'done'|'signout-failed'>(result && client ? 'loading' : 'error');
+  const [failure, setFailure] = useState<RecoveryFailure>('unavailable');
   const [ready, setReady] = useState<RecoveryReady | null>(null);
   const [password, setPassword] = useState(''); const [confirm, setConfirm] = useState('');
   const [busy, setBusy] = useState(false); const [error, setError] = useState(''); const pending = useRef(false);
-  useEffect(() => { let active = true; if (result && client) void result.then(value => { if (!active) return; if ('ready' in value) {setReady(value.ready); setState('ready');} else setState('error'); }); return () => {active = false;}; }, [result, client]);
+  useEffect(() => { let active = true; if (result && client) void result.then(value => { if (!active) return; if ('ready' in value) {setReady(value.ready); setState('ready');} else {setFailure(value.failure ?? 'unavailable'); setState('error');} }); return () => {active = false;}; }, [result, client]);
   const submit = async (event: FormEvent) => {
     event.preventDefault(); if (!client || !ready || pending.current) return;
     if (password.length < 10 || password.length > 128) {setError('პაროლი უნდა შეიცავდეს 10–128 სიმბოლოს.');return;}
@@ -46,7 +54,7 @@ export function PasswordRecovery({ client, result }: { client: SupabaseClient | 
   };
   return <main className="recovery-page"><section className="recovery-card"><h1>პაროლის აღდგენა</h1>
     {state === 'loading' && <p role="status">ბმული მოწმდება…</p>}
-    {state === 'error' && <p role="alert">ბმულის დადასტურება ვერ მოხერხდა. მოითხოვეთ ახალი ბმული და გახსენით იმავე ბრაუზერსა და მოწყობილობაზე.</p>}
+    {state === 'error' && <p role="alert">{FAILURE_COPY[failure]}</p>}
     {state === 'ready' && <form onSubmit={submit} className="recovery-form">
       <p>შეიყვანეთ ახალი პაროლი.</p>
       <label>ახალი პაროლი<input type="password" required minLength={10} maxLength={128} autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)} /></label>

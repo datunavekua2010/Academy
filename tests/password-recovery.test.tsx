@@ -13,14 +13,18 @@ function mockClient() {
 it('is disabled in the public test account',()=>{expect(recoveryClient).toBeNull();});
 it('scrubs callback parameters and fragments before exchanging and rejects duplicate codes',()=>{
  const history={replaceState:vi.fn()};
- expect(consumeRecoveryCallback('https://example.test/sub/index.html?recovery=1&code=secret&x=1#access_token=secret',history)).toEqual({code:'secret'});
- expect(history.replaceState).toHaveBeenCalledWith(null,'','/sub/index.html#/account/recovery');
- expect(consumeRecoveryCallback('https://example.test/?recovery=1&code=a&code=b#x',history)).toEqual({code:null});
+ expect(consumeRecoveryCallback('https://example.test/recovery?code=secret&x=1#access_token=secret',history)).toEqual({code:'secret',errorCode:null});
+ expect(history.replaceState).toHaveBeenCalledWith(null,'','/#/account/recovery');
+ // Legacy links already in inboxes keep working.
+ expect(consumeRecoveryCallback('https://example.test/?recovery=1&code=secret',history)).toEqual({code:'secret',errorCode:null});
+ expect(consumeRecoveryCallback('https://example.test/?recovery=1&code=a&code=b#x',history)?.code).toBeNull();
  expect(consumeRecoveryCallback('https://example.test/#/teacher',history)).toBeNull();
 });
 it('requests only an HTTPS same-origin fixed callback and surfaces failures without backend details',async()=>{
  const {client,auth}=mockClient();await requestRecovery(client,' user@example.test ','https://example.test','/index.html');
- expect(auth.resetPasswordForEmail).toHaveBeenCalledWith('user@example.test',{redirectTo:'https://example.test/index.html?recovery=1'});
+ // The recovery callback must carry no query string: Supabase appends `?code=`
+ // to this URL, and appending to a URL that already has a query is lossy.
+ expect(auth.resetPasswordForEmail).toHaveBeenCalledWith('user@example.test',{redirectTo:'https://example.test/recovery'});
  await expect(requestRecovery(client,'x','https://example.test','//evil.test/path')).rejects.toThrow();
  await expect(requestRecovery(client,'x','http://example.test','/')).rejects.toThrow();
  auth.resetPasswordForEmail.mockResolvedValueOnce({error:new Error('secret') as never});await expect(requestRecovery(client,'x','https://example.test','/')).rejects.not.toThrow('secret');
