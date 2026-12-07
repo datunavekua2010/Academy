@@ -29,9 +29,9 @@ it('links all six policies in the public footer and loads every route and direct
 },30000);
 it('does not misrepresent a checkout or ask for card details',async()=>{
  render(<Entry/>);await screen.findByRole('navigation',{name:'მთავარი ნავიგაცია'},{timeout:15000});
- expect(screen.getByText(/რეგისტრაცია და ონლაინ შეძენა ამჟამად მიუწვდომელია/)).toBeTruthy();
+ expect(screen.getByText(/ბეტა პერიოდში მშობლებისთვის ხელმისაწვდომია ერთი პაკეტი/)).toBeTruthy();
  expect(document.querySelector('input[autocomplete="cc-number"],input[autocomplete="cc-csc"]')).toBeNull();
- go('#/policies/payment');expect(await screen.findByText(/No automatic charges, access activation or recurring billing currently occur/)).toBeTruthy();
+ go('#/policies/payment');expect(await screen.findByText(/During the beta there is no self-service cancellation control and no automatic charging/)).toBeTruthy();
 });
 it('keeps the policy text readable and structured with mobile layout rules',()=>{
  const css=readFileSync('src/legal/policies.css','utf8');
@@ -43,17 +43,16 @@ it('includes policy navigation in the public preview choice',async()=>{
  expect(await screen.findByRole('navigation',{name:'პოლიტიკები და პირობები'})).toBeTruthy();
 });
 
-it('shows the confirmed intended plans and makes their unavailable status clear',async()=>{
+it('shows the single beta plan and its price',async()=>{
  render(<Entry/>);await screen.findByRole('navigation',{name:'მთავარი ნავიგაცია'},{timeout:15000});
  const prices=screen.getByText('Solo').closest('.al-price-rows')!;
- for(const [name,price,students] of [['Solo','19.99','1 მოსწავლე'],['Duo','34.99','2 მოსწავლე'],['Trio','53.99','3 მოსწავლე']]){
-  const row=within(prices as HTMLElement).getByText(name).closest('div')!;expect(row.textContent).toContain(price);expect(row.textContent).toContain(students);
- }
- expect(prices.textContent).not.toContain('Four');expect(prices.textContent?.match(/30 დღე/g)).toHaveLength(3);expect(screen.getByText(/ავტომატური განახლება ყოველ 30 დღეში/)).toBeTruthy();
- go('#/policies/payment');expect(await screen.findByText(/Solo: ₾19.99 for 1 student; Duo: ₾34.99 for 2 students; Trio: ₾53.99 for 3 students/)).toBeTruthy();
+ const row=within(prices as HTMLElement).getByText('Solo').closest('div')!;
+ expect(row.textContent).toContain('19.99');expect(row.textContent).toContain('1 მოსწავლე');
+ expect(prices.textContent).not.toContain('34.99');expect(prices.textContent).not.toContain('53.99');
+ go('#/policies/payment');expect(await screen.findByText(/Solo: ₾19.99 for 1 student/)).toBeTruthy();
  expect(screen.getByText(/renew automatically every 30 days/)).toBeTruthy();
  expect(screen.getByText(/eight lessons per 30-day period/)).toBeTruthy();
- expect(screen.getByText(/Neither a subscription cancellation control nor a verified support email is available/)).toBeTruthy();
+ expect(screen.getByText(/no self-service cancellation control/)).toBeTruthy();
 });
 it('preserves the undecided refund policy and distinguishes legal withdrawal from the business refund window',async()=>{
  window.location.hash='#/policies/refund-cancellation';render(<Entry/>);

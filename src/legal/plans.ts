@@ -1,6 +1,6 @@
-/** Intended prices; no plan can currently be purchased or activated. */
+/** The single plan offered during the closed beta: one child, 19.99 GEL per
+ * 30-day period. Multiple-child plans are not sold while the beta runs, so no
+ * per-family student limit has to be enforced in software. */
 export const FAMILY_PLANS = [
  {name:'Solo', price:'19.99', students:1},
- {name:'Duo', price:'34.99', students:2},
- {name:'Trio', price:'53.99', students:3},
 ] as const;
