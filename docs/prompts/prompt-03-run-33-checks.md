@@ -71,6 +71,12 @@ SECTION A — beta grants (1-7)
 SECTION B — child deletion (8-15)
  8. As parentB: child_account_delete(gen_random_uuid(), <parentB>, <childC>, 'x')
     -> raises 'Unavailable'.
+ 8b. *** IMPERSONATION *** As parentB, but claiming to be parentA:
+      select child_account_delete(gen_random_uuid(), <parentA>, <childC>, 'attack');
+    Must raise 'Unavailable'. A success here is a CRITICAL failure: any signed-in
+    user could destroy another family's child data and forge the audit row.
+    Then re-check that childC's attempts, progress and parent_students counts are
+    unchanged.
  9. As parentA: child_account_delete(gen_random_uuid(), <parentA>, <childC>, 'request')
     -> returns true.
 10. exercise_attempts, student_progress, parent_students, user_roles for childC -> 0 rows.
