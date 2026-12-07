@@ -7,6 +7,7 @@ import './passwordRecovery.css';
 import './signupConfirmation.css';
 import type { ReactNode } from 'react';
 import {useTurnstileReview} from './TurnstileReview';
+import {POLICY_VERSION} from '../legal/policies';
 export type SignupResult={ok:true}|{error:true};
 const signupErrors:Record<string,string>={
  security_check_failed:'უსაფრთხოების შემოწმება ვერ მოხერხდა. სცადეთ მოგვიანებით.',
@@ -17,19 +18,20 @@ const signupErrors:Record<string,string>={
  over_request_rate_limit:'მოთხოვნების ლიმიტი ამოიწურა. სცადეთ მოგვიანებით.',
  signup_disabled:'რეგისტრაცია ამჟამად მიუწვდომელია.',
  invalid_signup:'შეამოწმეთ ელფოსტა, პაროლი და არჩეული სივრცე.',
+ terms_required:'დაადასტურეთ წესები და პირობები.',
 };
 export function SignupForm({client,appClient=supabaseConfiguration.client,initialRole='student'}:{client:SupabaseClient|null;appClient?:SupabaseClient|null;initialRole?:SignupRole}){
  const captcha=useTurnstileReview();
- const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[confirm,setConfirm]=useState(''),[role,setRole]=useState<SignupRole>(initialRole),[adult,setAdult]=useState(false),[busy,setBusy]=useState(false),[done,setDone]=useState(false),[error,setError]=useState('');
+ const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[confirm,setConfirm]=useState(''),[role,setRole]=useState<SignupRole>(initialRole),[adult,setAdult]=useState(false),[terms,setTerms]=useState(false),[busy,setBusy]=useState(false),[done,setDone]=useState(false),[error,setError]=useState('');
  const pending=useRef(false);
  const [submittedEmail,setSubmittedEmail]=useState('');
  const submit=async(e:FormEvent)=>{e.preventDefault();if(!client||pending.current)return;
-  if(!adult||password!==confirm){setError('დაადასტურეთ მოთხოვნები და გადაამოწმეთ პაროლები.');return;}
+  if(!adult||!terms||password!==confirm){setError(!terms&&adult?'დაადასტურეთ წესები და პირობები.':'დაადასტურეთ მოთხოვნები და გადაამოწმეთ პაროლები.');return;}
   pending.current=true;setBusy(true);setError('');
   const requestedEmail=email.trim();
   try{
    const token=await captcha.verify({email:requestedEmail,password,role});
-   const session=await requestSignup(client,requestedEmail,password,window.location.origin,window.location.pathname,token,role,Boolean(appClient));
+   const session=await requestSignup(client,requestedEmail,password,window.location.origin,window.location.pathname,token,role,Boolean(appClient),{version:POLICY_VERSION,accepted:terms});
    if(!session){setSubmittedEmail(requestedEmail);setDone(true);return;}
    if(!appClient)throw new Error('signup_unavailable');
    // Do not silently replace an existing, different signed-in account.
@@ -69,6 +71,7 @@ export function SignupForm({client,appClient=supabaseConfiguration.client,initia
    <label>გაიმეორეთ პაროლი<input type="password" autoComplete="new-password" minLength={10} maxLength={128} required value={confirm} onChange={e=>setConfirm(e.target.value)}/></label>
    <label>სივრცე<select value={role} onChange={e=>setRole(e.target.value as SignupRole)}><option value="student">მოსწავლე</option><option value="parent">მშობელი</option></select></label>
    <label><input type="checkbox" checked={adult} onChange={e=>setAdult(e.target.checked)} required/> ვარ სრულწლოვანი და ამ ანგარიშის მოთხოვნის უფლება მაქვს</label>
+   <label><input type="checkbox" checked={terms} onChange={e=>setTerms(e.target.checked)} required/> ვეთანხმები <a href="#/policies/terms" target="_blank" rel="noreferrer">წესებსა და პირობებს</a>, <a href="#/policies/privacy" target="_blank" rel="noreferrer">კონფიდენციალურობის</a> და <a href="#/policies/payment" target="_blank" rel="noreferrer">გადახდის</a> პოლიტიკას</label>
    {error&&<p role="alert">{error}</p>}{captcha.widgets}<button disabled={busy||!captcha.ready}>{busy?<><span className="signup-spinner" aria-hidden="true" /> იტვირთება…</>:'მოთხოვნის გაგზავნა'}</button>
   </form></>}
   <p><Link to="/account/login">ანგარიშში შესვლა</Link> · <Link to="/teacher">მასწავლებლის შესვლა</Link></p>

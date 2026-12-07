@@ -23,10 +23,14 @@ export const signupClient:SupabaseClient|null=(()=>{
  try{const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash||!window.crypto?.subtle||!window.crypto.getRandomValues)return null;window.localStorage.getItem('axiom-signup-check');return makeSignupClient(url,key);}catch{return null;}
 })();
 export type SignupRole = 'student' | 'parent';
-export async function requestSignup(client:SupabaseClient,email:string,password:string,origin:string,pathname:string,captchaToken?:string,role:SignupRole='student',acceptImmediateSession=false):Promise<Session|null>{
+/** Acceptance is carried in signup metadata so the database records it in the
+ * same statement that provisions the account, and it cannot be added later. */
+export type SignupTerms={version:string;accepted:boolean};
+export async function requestSignup(client:SupabaseClient,email:string,password:string,origin:string,pathname:string,captchaToken?:string,role:SignupRole='student',acceptImmediateSession=false,terms:SignupTerms|null=null):Promise<Session|null>{
  const callback=authCallbackUrl(origin,pathname,'signup');
  if(password.length<10||password.length>128||!email.trim()||email.trim().length>254||(role!=='student'&&role!=='parent'))throw new Error('invalid_signup');
- const result=await client.auth.signUp({email:email.trim(),password,options:{emailRedirectTo:callback,data:{role},...(captchaToken?{captchaToken}:{})}});
+ if(!terms||!terms.version||terms.accepted!==true)throw new Error('terms_required');
+ const result=await client.auth.signUp({email:email.trim(),password,options:{emailRedirectTo:callback,data:{role,terms_version:terms.version,terms_accepted:'true'},...(captchaToken?{captchaToken}:{})}});
  if(result.error){
   const allowed=new Set(['weak_password','email_address_invalid','over_email_send_rate_limit','over_request_rate_limit','captcha_failed','signup_disabled']);
   throw new Error(result.error.code && allowed.has(result.error.code) ? result.error.code : 'signup_unavailable');
