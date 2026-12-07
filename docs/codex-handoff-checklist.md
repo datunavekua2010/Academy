@@ -206,7 +206,7 @@ after any role/link change.
 | Child create / reset routes | 503 |
 | Durable attempt outbox | prototype, never opened by the app |
 | Verified achievements & streaks | not built; client scores are not evidence |
-| Email | no SMTP; ~2/hour default |
+| Email | **Staging `iywg` has Resend SMTP configured** (`noreply@axiacad.uk`, port 465, 60/hr). Not a blocker. Only the separate production copy lacks it. |
 | Monitoring, backup/restore rehearsal | not built, not rehearsed |
 
 ---
