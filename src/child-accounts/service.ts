@@ -23,7 +23,29 @@ export function createChildAccountService(client:SupabaseClient,parentId:string)
    if(!record(data)||!Array.isArray(data.children)||data.children.length>100)throw new Error('Unavailable');
    return data.children.map((value:unknown):ManagedChild=>{if(!record(value)||typeof value.id!=='string'||!uid(value.id)||typeof value.name!=='string'||!value.name.trim()||value.name.length>100||typeof value.username!=='string'||!/^[a-z0-9_]{4,24}$/.test(value.username))throw new Error('Unavailable');return {id:value.id,name:value.name,username:value.username};});},
   async create(input){const token=await parentToken(client,parentId);await post('/api/child/create',{requestId:crypto.randomUUID(),...input},token);await stillParent(client,parentId);},
-  async reset(input){const token=await parentToken(client,parentId);await post('/api/child/reset',{requestId:crypto.randomUUID(),...input},token);await stillParent(client,parentId);}
+  async reset(input){const token=await parentToken(client,parentId);
+   // The claim is not retried blindly: an uncertain reset is released first, so a
+   // later attempt is not refused by the one-pending rule. Released means the
+   // reset did not finish, and the caller is told so.
+   await post('/api/child/reset',{requestId:crypto.randomUUID(),...input},token);
+   await stillParent(client,parentId);},
+  async pendingReset(childId){await parentToken(client,parentId);
+   const {data,error}=await client.rpc('child_account_pending_reset',{p_child:childId});await stillParent(client,parentId);
+   if(error||!Array.isArray(data)||data.length>1)throw new Error('Unavailable');
+   if(!data.length)return null;
+   const row=data[0];
+   if(!record(row)||typeof row.request_id!=='string'||!uid(row.request_id)||typeof row.releasable_after!=='string'||Number.isNaN(Date.parse(row.releasable_after)))throw new Error('Unavailable');
+   return {requestId:row.request_id,releasableAfter:row.releasable_after};},
+  async releaseReset(childId){await parentToken(client,parentId);
+   // Reading first keeps the release bound to a claim this parent actually has,
+   // rather than to an id supplied by the page.
+   const pending=await this.pendingReset(childId);
+   if(!pending)return false;
+   const {data,error}=await client.rpc('child_account_release_reset',{p_request:pending.requestId,p_parent:parentId,p_child:childId});
+   await stillParent(client,parentId);
+   if(error){if(String(error.message??'').includes('Too soon'))throw new Error('Too soon');throw new Error('Unavailable');}
+   if(typeof data!=='string'||Number.isNaN(Date.parse(data)))throw new Error('Unavailable');
+   return true;}
  };
 }
 /** Child sign-in must not intentionally replace a parent session. Concurrent

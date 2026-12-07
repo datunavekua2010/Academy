@@ -8,6 +8,10 @@ export type ChildAccountService = {
  notice():Promise<{version:string;notice:string}>;
  create(input:{name:string;username:string;password:string;relationship:'parent'|'legal_guardian';noticeVersion:string;declared:true;consented:true}):Promise<void>;
  reset(input:{childId:string;password:string}):Promise<void>;
+ /** A reset that never finished leaves the child locked out until it is
+  * released. Null means nothing is pending. */
+ pendingReset(childId:string):Promise<{requestId:string;releasableAfter:string}|null>;
+ releaseReset(childId:string):Promise<boolean>;
 };
 export type ChildSignInService = { signIn(input:{username:string;password:string}):Promise<void> };
 const usernameValid=(username:string)=>/^[a-z0-9_]{4,24}$/.test(username);
@@ -17,7 +21,7 @@ const passwordValid=(password:string)=>password.length>=10 && password.length<=1
  * while the server and guardian authorization are unavailable. */
 export function ChildAccountManager({service=null}:{service?:ChildAccountService|null}) {
  const [children,setChildren]=useState<ManagedChild[]>([]), [name,setName]=useState(''), [username,setUsername]=useState(''), [password,setPassword]=useState('');
- const [childId,setChildId]=useState(''), [resetPassword,setResetPassword]=useState('');
+ const [childId,setChildId]=useState(''), [resetPassword,setResetPassword]=useState(''), [stuck,setStuck]=useState<string|null>(null);
  const [notice,setNotice]=useState<{version:string;notice:string}|null>(null),[relationship,setRelationship]=useState<'parent'|'legal_guardian'>('parent'),[declared,setDeclared]=useState(false),[consented,setConsented]=useState(false);
  const [busy,setBusy]=useState(false), [message,setMessage]=useState('');
  const pending=useRef(false), alive=useRef(false), request=useRef(0);
@@ -42,8 +46,22 @@ export function ChildAccountManager({service=null}:{service?:ChildAccountService
   event.preventDefault();if(pending.current || !children.some(child=>child.id===childId) || !passwordValid(resetPassword))return;
   pending.current=true;setBusy(true);setMessage('');const generation=++request.current;const secret=resetPassword;setResetPassword('');
   try {await service.reset({childId,password:secret});if(alive.current&&generation===request.current)setMessage('პაროლი განახლდა.');}
-  catch {if(alive.current&&generation===request.current)setMessage('პაროლის შეცვლა ვერ დადასტურდა.');}
+  catch {
+   // A failed reset can leave a claim that blocks the child entirely. Say so,
+   // and offer the release, instead of only reporting that it did not work.
+   if(alive.current&&generation===request.current){
+    setMessage('პაროლის შეცვლა ვერ დადასტურდა.');
+    void service.pendingReset(childId).then(p=>{if(alive.current&&generation===request.current)setStuck(p?.requestId??null);},()=>{});
+   }
+  }
   finally {if(alive.current&&generation===request.current){pending.current=false;setResetPassword('');setBusy(false);}}
+ };
+ const release=async()=>{
+  if(pending.current||!stuck)return;
+  pending.current=true;setBusy(true);setMessage('');
+  try {await service.releaseReset(childId);setStuck(null);setMessage('დაუსრულებელი შეცვლა გაუქმდა. ბავშვს ისევ შეუძლია შესვლა.');}
+  catch(e){setMessage(e instanceof Error&&e.message==='Too soon'?'ჯერ კიდევ ადრეა. სცადეთ რამდენიმე წუთში.':'გაუქმება ვერ დადასტურდა.');}
+  finally {pending.current=false;setBusy(false);}
  };
  return <section aria-labelledby="child-account-title"><h2 id="child-account-title">ბავშვის ანგარიში</h2>
   <form onSubmit={event=>void create(event)}><fieldset disabled={busy}><legend>მოსწავლის ანგარიშის შექმნა</legend>
@@ -59,6 +77,8 @@ export function ChildAccountManager({service=null}:{service?:ChildAccountService
    <label>მოსწავლე<select value={childId} onChange={e=>setChildId(e.target.value)} required><option value="">აირჩიეთ</option>{children.map(child=><option key={child.id} value={child.id}>{child.name} · {child.username}</option>)}</select></label>
    <label>ახალი პაროლი<input type="password" value={resetPassword} onChange={e=>setResetPassword(e.target.value)} minLength={10} maxLength={128} autoComplete="new-password" required /></label>
    <button type="submit">პაროლის განახლება</button></fieldset></form>}
+  {stuck&&<div role="alert"><p>ბავშვის ანგარიში ახლა დაბლოკილია დაუსრულებელი პაროლის შეცვლის გამო. გააუქმეთ ის, რომ ბავშვმა ისევ შეძლოს შესვლა.</p>
+   <button type="button" disabled={busy} onClick={()=>void release()}>დაუსრულებელი შეცვლის გაუქმება</button></div>}
   {message&&<p role="status">{message}</p>}
  </section>;
 }
