@@ -69,28 +69,33 @@ create trigger beta_grant_events_immutable
 
 -- Only an existing admin may record money. The check reads the same
 -- public.user_roles table the admin area uses, so there is one notion of admin.
-create function academy_private.beta_require_admin(p_actor uuid) returns void
+create function academy_private.beta_require_admin() returns uuid
 language plpgsql security definer set search_path = '' as $$
+declare actor uuid := (select auth.uid());
 begin
-  if p_actor is null then raise exception 'Unavailable'; end if;
+  -- The caller's identity comes from the verified session. It is never accepted
+  -- as an argument: a parameter would let any signed-in account name an admin
+  -- and act as one, and the audit trail would name the admin who did nothing.
+  if actor is null then raise exception 'Unavailable'; end if;
   perform 1 from public.user_roles r
-    where r.user_id = p_actor and r.role = 'admin' limit 1;
+    where r.user_id = actor and r.role = 'admin' limit 1;
   if not found then raise exception 'Unavailable'; end if;
   perform 1 from auth.users u
-    where u.id = p_actor and u.email_confirmed_at is not null
+    where u.id = actor and u.email_confirmed_at is not null
       and u.deleted_at is null and not coalesce(u.is_anonymous, false)
       and (u.banned_until is null or u.banned_until <= statement_timestamp());
   if not found then raise exception 'Unavailable'; end if;
+  return actor;
 end $$;
 
 create function public.beta_grant_record(
-  p_request uuid, p_actor uuid, p_parent uuid,
+  p_request uuid, p_parent uuid,
   p_amount_tetri integer, p_days integer, p_reference text, p_note text
 ) returns uuid
 language plpgsql security definer set search_path = '' as $$
-declare grant_id uuid; existing academy_private.beta_grants%rowtype;
+declare grant_id uuid; existing academy_private.beta_grants%rowtype; p_actor uuid;
 begin
-  perform academy_private.beta_require_admin(p_actor);
+  p_actor := academy_private.beta_require_admin();
   if p_request is null or p_parent is null then raise exception 'Unavailable'; end if;
   if p_days is null or p_days < 1 or p_days > 90 then raise exception 'Unavailable'; end if;
   if p_amount_tetri is null or p_amount_tetri < 1 or p_amount_tetri > 10000000 then raise exception 'Unavailable'; end if;
@@ -127,12 +132,12 @@ begin
   return grant_id;
 end $$;
 
-create function public.beta_grant_revoke(p_actor uuid, p_parent uuid)
+create function public.beta_grant_revoke(p_parent uuid)
 returns boolean
 language plpgsql security definer set search_path = '' as $$
-declare grant_id uuid;
+declare grant_id uuid; p_actor uuid;
 begin
-  perform academy_private.beta_require_admin(p_actor);
+  p_actor := academy_private.beta_require_admin();
   if p_parent is null then raise exception 'Unavailable'; end if;
 
   update academy_private.beta_grants g
@@ -177,11 +182,11 @@ begin
     from academy_private.beta_grants g order by g.created_at desc limit 500;
 end $$;
 
-revoke all on function public.beta_grant_record(uuid,uuid,uuid,integer,integer,text,text),
-  public.beta_grant_revoke(uuid,uuid), public.beta_access_state(),
+revoke all on function public.beta_grant_record(uuid,uuid,integer,integer,text,text),
+  public.beta_grant_revoke(uuid), public.beta_access_state(),
   public.beta_grant_ledger() from public, anon;
-grant execute on function public.beta_grant_record(uuid,uuid,uuid,integer,integer,text,text),
-  public.beta_grant_revoke(uuid,uuid), public.beta_grant_ledger() to authenticated;
+grant execute on function public.beta_grant_record(uuid,uuid,integer,integer,text,text),
+  public.beta_grant_revoke(uuid), public.beta_grant_ledger() to authenticated;
 grant execute on function public.beta_access_state() to authenticated;
 
 commit;
