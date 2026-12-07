@@ -19,7 +19,7 @@ Do NOT edit any existing migration. Do NOT cascade the role lifecycle tables.
 REPO: datunavekua2010/Academy, branch arena/f9570f51-academy
 BEFORE STARTING: git fetch && git checkout arena/f9570f51-academy &&
 git reset --hard origin/arena/f9570f51-academy && ls supabase/migrations | wc -l
-Expected 97 files. If not, stop and report.
+Expected 98 files. If not, stop and report.
 
 THE DEFECT (independently reproduced on a full 97-migration local build)
 Deleting an auth user walks this chain and never completes:
@@ -44,7 +44,7 @@ public.profiles(id) are ON DELETE RESTRICT, and it holds real audit history that
 must survive erasure.
 
 WHAT TO BUILD
-Create supabase/migrations/202702240001_account_erasure.sql, wrapped in
+Create supabase/migrations/202702250001_account_erasure.sql, wrapped in
 begin; ... commit;, containing:
 
 1. Ordering guard
@@ -114,7 +114,7 @@ begin; ... commit;, containing:
    the commitments row exists and the auth row is banned by the time it runs.
 
 VERIFY ON A FULL LOCAL BUILD BEFORE APPLYING
-Apply all migrations 20261120154717 through 202702230001, then this file, to a
+Apply all migrations 20261120154717 through 202702240001, then this file, to a
 throwaway PostgreSQL instance. Then run:
 
   - Create user U with a student role, and a revoked role so an audit row exists.
@@ -146,7 +146,7 @@ DO NOT
 - Delete audit history.
 
 REPORT: the full verification output, the ledger count after applying
-(must be 98), and every constraint you dropped, by name.
+(must be 99), and every constraint you dropped, by name.
 ```
 
 ---
