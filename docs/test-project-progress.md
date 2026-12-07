@@ -97,6 +97,13 @@ The probe does not test signup, email delivery, CAPTCHA, refresh/sign-out/revoca
 
 Independent security/privacy review and explicit production approval are still required. Do not share passwords, service keys or tokens in chat.
 
+### Account lifecycle verification during this session
+
+- Local account/Auth UI suite: 18 test files and 79 tests passed. These tests use mocked Auth/provider boundaries; they do not prove real signup email delivery, OAuth, password recovery, sessions or PostgREST authorization.
+- `npm run test:review-policies`: every script in the full local review-policy chain completed successfully, including profile provisioning/reconciliation, parent requests/links/dashboard, role lifecycle/restoration, homework, classroom and teacher-link policies. These are synthetic local database tests, not remote project tests.
+- The application gates were left at their existing defaults. Enabling connected mode in this workspace would not complete an end-to-end account test: staging Auth is unreachable here, and test SMTP, CAPTCHA enforcement, callback allowlists and provider configuration are not in place. No remote accounts, links, settings or deployments were changed.
+- **Lifecycle checklist remains open** for real staging email confirmation, sign-in/token refresh/expiry/sign-out, recovery and replay, CAPTCHA/provider behavior, and linked/unlinked/revoked access through real Auth/PostgREST. Close it only after those checks run against the isolated staging project with synthetic accounts and the results are recorded. Production review/authorization remains a separate release gate.
+
 ## Google login draft
 
 A default-off local Google OAuth/PKCE draft exists; it has not been enabled or configured in this test project and has not been tested with Google. See `accounts-parent-launch-readiness.md` for provider setup, identity-linking and safety requirements. Do not use real student accounts.

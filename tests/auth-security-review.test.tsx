@@ -16,6 +16,8 @@ vi.mock('@marsidev/react-turnstile', () => ({
 afterEach(()=>{cleanup();vi.unstubAllEnvs();vi.unstubAllGlobals();});
 it('pins connected-mode callback to a configured exact HTTPS origin and root path',()=>{
  expect(validateAuthCallback('https://academy.example','/','signup','https://academy.example',true)).toBe('https://academy.example/?signup=1');
+ // Recovery uses a path segment so an appended `code` cannot collide.
+ expect(validateAuthCallback('https://academy.example','/','recovery','https://academy.example',true)).toBe('https://academy.example/recovery');
  for(const [origin,path,pin] of [['https://evil.example','/','https://academy.example'],['https://academy.example','/elsewhere','https://academy.example'],['https://academy.example','/','https://academy.example/'],['https://academy.example','/',undefined],['http://localhost','/','http://localhost']]) {
   expect(()=>validateAuthCallback(origin!,path!,'signup',pin,true)).toThrow();
  }
