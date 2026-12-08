@@ -14,7 +14,7 @@ const setup=()=>{
 };
 it('creates through verified consent, single claim, banned Auth user, DB finish, then activation',async()=>{
  const x=setup();await x.service.create(parent,input);expect(x.rpc.mock.calls.map(c=>c[0])).toEqual(['child_account_reserve','child_account_claim','child_account_finish','child_account_mark_active','child_account_reset_check']);
- expect(x.createUser).toHaveBeenCalledWith({id:child,email,password:expect.stringMatching(/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[A-Za-z0-9]{32,}$/),email_confirm:true,ban_duration:'8760h'});expect(x.createUser.mock.calls[0][0].password).not.toBe(input.password);expect(x.updateUserById).toHaveBeenCalledWith(child,{password:input.password});
+ expect(x.createUser).toHaveBeenCalledWith({id:child,email,password:expect.stringMatching(/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[A-Za-z0-9]{32,}$/),email_confirm:true,ban_duration:'8760h',user_metadata:{terms_accepted:'true',terms_version:input.noticeVersion,role:'student'}});expect(x.createUser.mock.calls[0][0].password).not.toBe(input.password);expect(x.updateUserById).toHaveBeenCalledWith(child,{password:input.password});
  expect(x.updateUserById).toHaveBeenCalledWith(child,{ban_duration:'none'});expect(JSON.stringify(x.rpc.mock.calls)).not.toContain(input.password);
 });
 it('fails closed on an uncertain claim and never calls the Auth provider',async()=>{

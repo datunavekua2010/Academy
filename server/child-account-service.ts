@@ -40,7 +40,14 @@ export function createSupabaseChildService(privileged:SupabaseClient,publicAuth:
    // Never repeat an uncertain Auth create/unban or silently overwrite credentials.
    if(row.state!=='reserved')throw fail();
    if(await rpc('child_account_claim',{p_request:input.requestId,p_parent:parentId})!==true)throw fail();
-   const result=await privileged.auth.admin.createUser({id:row.child_id as string,email:row.internal_email as string,password:temporaryPassword(),email_confirm:true,ban_duration:'8760h'});
+   let result;
+   try {
+    result=await privileged.auth.admin.createUser({id:row.child_id as string,email:row.internal_email as string,password:temporaryPassword(),email_confirm:true,ban_duration:'8760h',user_metadata:{terms_accepted:'true',terms_version:input.noticeVersion,role:'student'}});
+   } catch(err:any) {
+    console.error('[child-create] createUser failed',JSON.stringify({message:err?.message,status:err?.status,code:err?.code,name:err?.name}));
+    throw err;
+   }
+   if(result.error)console.error('[child-create] createUser failed',JSON.stringify({message:result.error.message,status:(result.error as any).status,code:(result.error as any).code,name:result.error.name}));
    const user=result.data?.user,ban=typeof user?.banned_until==='string'?Date.parse(user.banned_until):NaN;
    if(result.error||!user||user.id!==row.child_id||user.email!==row.internal_email||!user.email_confirmed_at||!Number.isFinite(ban)||ban<=Date.now()+7200000)throw fail();
    // The user-selected password is installed only after confirming the
