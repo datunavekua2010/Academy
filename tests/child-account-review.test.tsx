@@ -16,6 +16,7 @@ const fill=async()=>{
  fireEvent.change(screen.getByLabelText('მომხმარებლის სახელი (არა ელფოსტა)'),{target:{value:'Child_1'}});
  fireEvent.change(screen.getByLabelText('პაროლი'),{target:{value:'long-password'}});
  fireEvent.change(screen.getByLabelText('პაროლის დადასტურება'),{target:{value:'long-password'}});
+ fireEvent.change(screen.getByLabelText('ბავშვის კლასი'),{target:{value:'3'}});
  fireEvent.click(screen.getByLabelText('წავიკითხე და გავიგე თანხმობის შეტყობინება'));
  fireEvent.click(screen.getByLabelText('ვარ ბავშვის მშობელი ან კანონიერი მეურვე და ვაძლევ თანხმობას'));
 };
@@ -43,7 +44,7 @@ it('renders the database notice, starts both consent boxes unchecked, and submit
  fireEvent.click(screen.getByRole('button',{name:'ანგარიშის შექმნა'}));
  expect(create).toHaveBeenCalledTimes(1);
  const input=create.mock.calls[0][0];
- expect(input).toMatchObject({name:'Child',username:'child_1',password:'long-password',relationship:'parent',noticeVersion:'v1',declared:true,consented:true});
+ expect(input).toMatchObject({name:'Child',username:'child_1',password:'long-password',relationship:'parent',noticeVersion:'v1',grade:3,declared:true,consented:true});
  expect(input.requestId).toMatch(UUID);
  fireEvent.submit(screen.getByRole('button',{name:'ანგარიშის შექმნა'}).closest('form')!);
  expect(create).toHaveBeenCalledTimes(1);
@@ -73,6 +74,7 @@ it('keeps the form and reuses the same uuid after a network failure, and starts 
  fireEvent.change(screen.getByLabelText('მომხმარებლის სახელი (არა ელფოსტა)'),{target:{value:'second_1'}});
  fireEvent.change(screen.getByLabelText('პაროლი'),{target:{value:'long-password'}});
  fireEvent.change(screen.getByLabelText('პაროლის დადასტურება'),{target:{value:'long-password'}});
+ fireEvent.change(screen.getByLabelText('ბავშვის კლასი'),{target:{value:'3'}});
  fireEvent.click(screen.getByLabelText('წავიკითხე და გავიგე თანხმობის შეტყობინება'));
  fireEvent.click(screen.getByLabelText('ვარ ბავშვის მშობელი ან კანონიერი მეურვე და ვაძლევ თანხმობას'));
  fireEvent.click(screen.getByRole('button',{name:'ანგარიშის შექმნა'}));

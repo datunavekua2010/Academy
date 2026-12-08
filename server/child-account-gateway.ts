@@ -17,7 +17,7 @@ export interface ChildGatewayService {
   /** Each operation must independently enforce parent role, authority, current
    * link, required consent and its own race-safe rate/provisioning protocol. */
   list(parentId:string):Promise<{id:string;name:string;username:string}[]>;
-  create(parentId:string,input:{requestId:string;name:string;username:string;password:string;relationship:'parent'|'legal_guardian';noticeVersion:string;declared:true;consented:true}):Promise<void>;
+  create(parentId:string,input:{requestId:string;name:string;username:string;password:string;relationship:'parent'|'legal_guardian';noticeVersion:string;grade:number;declared:true;consented:true}):Promise<void>;
   reset(parentId:string,input:{requestId:string;childId:string;password:string}):Promise<void>;
   /** Must reject inactive/unlinked/unconsented child identities before returning
    * a session and isolate child-only roles even on direct Auth API requests. */
@@ -71,8 +71,8 @@ export function createChildAccountGateway(config:ChildGatewayConfig) {
    // verified provider must explicitly attest to a recent authentication.
    if(parent.recentAuth!==true)return fail(403);
    if(action==='create'){
-    if(!exact(body,['requestId','name','username','password','relationship','noticeVersion','declared','consented'])||!uid(body.requestId)||typeof body.name!=='string'||!body.name.trim()||body.name.length>100||!username(body.username)||!password(body.password)||(body.relationship!=='parent'&&body.relationship!=='legal_guardian')||typeof body.noticeVersion!=='string'||!/^[a-zA-Z0-9._-]{1,64}$/.test(body.noticeVersion)||body.declared!==true||body.consented!==true)return fail(400);
-    await config.service.create(parent.id,{requestId:body.requestId,name:body.name.trim(),username:body.username,password:body.password,relationship:body.relationship,noticeVersion:body.noticeVersion,declared:true,consented:true});return response(200,{status:'completed'});
+    if(!exact(body,['requestId','name','username','password','relationship','noticeVersion','grade','declared','consented'])||!uid(body.requestId)||typeof body.name!=='string'||!body.name.trim()||body.name.length>100||!username(body.username)||!password(body.password)||(body.relationship!=='parent'&&body.relationship!=='legal_guardian')||typeof body.noticeVersion!=='string'||!/^[a-zA-Z0-9._-]{1,64}$/.test(body.noticeVersion)||typeof body.grade!=='number'||!Number.isInteger(body.grade)||body.grade<1||body.grade>8||body.declared!==true||body.consented!==true)return fail(400);
+    await config.service.create(parent.id,{requestId:body.requestId,name:body.name.trim(),username:body.username,password:body.password,relationship:body.relationship,noticeVersion:body.noticeVersion,grade:body.grade,declared:true,consented:true});return response(200,{status:'completed'});
    }
    if(!exact(body,['requestId','childId','password'])||!uid(body.requestId)||!uid(body.childId)||!password(body.password))return fail(400);
    await config.service.reset(parent.id,{requestId:body.requestId,childId:body.childId,password:body.password});return response(200,{status:'completed'});

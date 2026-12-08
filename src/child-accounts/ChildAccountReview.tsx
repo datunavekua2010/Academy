@@ -11,7 +11,7 @@ export class ChildAccountFailure extends Error {
 }
 export type ChildAccountCreateInput = {
  requestId:string; name:string; username:string; password:string;
- relationship:'parent'|'legal_guardian'; noticeVersion:string; declared:true; consented:true;
+ relationship:'parent'|'legal_guardian'; noticeVersion:string; grade:number; declared:true; consented:true;
 };
 export type ChildAccountService = {
  list():Promise<ManagedChild[]>;
@@ -55,6 +55,7 @@ export function ChildAccountManager({service=null}:{service?:ChildAccountService
  const [password,setPassword]=useState('');
  const [confirmation,setConfirmation]=useState('');
  const [relationship,setRelationship]=useState<'parent'|'legal_guardian'|'other'>('parent');
+ const [grade,setGrade]=useState('');
  const [declared,setDeclared]=useState(false), [consented,setConsented]=useState(false);
  const [notice,setNotice]=useState<{version:string;notice:string}|null>(null), [noticeFailed,setNoticeFailed]=useState(false);
  const [failure,setFailure]=useState<ChildAccountFailureKind|null>(null), [message,setMessage]=useState(''), [formError,setFormError]=useState('');
@@ -84,7 +85,7 @@ export function ChildAccountManager({service=null}:{service?:ChildAccountService
   <p>ბავშვის ანგარიშის შექმნა ამ გარემოში ჩართული არ არის.</p></section>;
 
  const otherRelationship=relationship==='other';
- const canSubmit=!busy&&!pending.current&&notice!==null&&!otherRelationship&&declared&&consented;
+ const canSubmit=!busy&&!pending.current&&notice!==null&&!otherRelationship&&grade!==''&&declared&&consented;
 
  const create=async(event:FormEvent)=>{
   event.preventDefault();
@@ -96,11 +97,12 @@ export function ChildAccountManager({service=null}:{service?:ChildAccountService
    :password!==confirmation?'პაროლები არ ემთხვევა.'
    :otherRelationship?'ანგარიშის შექმნა შესაძლებელია მხოლოდ მშობლის ან კანონიერი მეურვის მიერ.'
    :!declared||!consented?'გაგრძელებამდე მონიშნეთ ორივე დადასტურება.'
+   :grade===''?'აირჩიეთ ბავშვის კლასი.'
    :null;
   if(invalid){setFormError(invalid);return;}
   if(busy||pending.current)return;
   setFormError('');
-  const fingerprint=JSON.stringify([cleanName,normalized,password,confirmation,relationship,declared,consented]);
+  const fingerprint=JSON.stringify([cleanName,normalized,password,confirmation,relationship,grade,declared,consented]);
   if(!attemptId.current||attemptFingerprint.current!==fingerprint){
    attemptId.current=newRequestId();
    attemptFingerprint.current=fingerprint;
@@ -109,7 +111,7 @@ export function ChildAccountManager({service=null}:{service?:ChildAccountService
   pending.current=true;setBusy(true);setFailure(null);setMessage('');setCreated(null);
   const generation=++request.current;
   try {
-   await service.create({requestId,name:cleanName,username:normalized,password,relationship:relationship as 'parent'|'legal_guardian',noticeVersion:notice.version,declared:true,consented:true});
+   await service.create({requestId,name:cleanName,username:normalized,password,relationship:relationship as 'parent'|'legal_guardian',noticeVersion:notice.version,grade:Number(grade),declared:true,consented:true});
    if(!alive.current||generation!==request.current)return;
    // The credential itself is never rendered or kept after a completed create.
    attemptId.current=null;attemptFingerprint.current=null;
@@ -172,6 +174,16 @@ export function ChildAccountManager({service=null}:{service?:ChildAccountService
    <label>პაროლი<input type="password" value={password} onChange={e=>{setPassword(e.target.value);setCreated(null);}} minLength={10} maxLength={128} autoComplete="new-password" required /></label>
    <label>პაროლის დადასტურება<input type="password" value={confirmation} onChange={e=>{setConfirmation(e.target.value);setCreated(null);}} minLength={10} maxLength={128} autoComplete="new-password" required /></label>
    {confirmation.length>0&&confirmation!==password&&<p role="alert">პაროლები არ ემთხვევა.</p>}
+   <label>ბავშვის კლასი<select value={grade} onChange={e=>{setGrade(e.target.value);setCreated(null);}} required>
+    <option value="">აირჩიეთ</option>
+    <option value="1">I კლასი</option>
+    <option value="2">II კლასი</option>
+    <option value="3">III კლასი</option>
+    <option value="4">IV კლასი</option>
+    <option value="5">V კლასი</option>
+    <option value="6">VI კლასი</option>
+    <option value="7">VII კლასი</option>
+   </select></label>
    <label>თქვენი კავშირი ბავშვთან<select value={relationship} onChange={e=>{setRelationship(e.target.value as 'parent'|'legal_guardian'|'other');setCreated(null);}}>
     <option value="parent">მშობელი</option>
     <option value="legal_guardian">კანონიერი მეურვე</option>

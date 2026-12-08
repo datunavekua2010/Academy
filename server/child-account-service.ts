@@ -2,7 +2,7 @@ import type {SupabaseClient} from '@supabase/supabase-js';
 import type {ChildGatewayService} from './child-account-gateway';
 import {childAccountRateLimiter,verifiedChildParent} from './child-account-runtime';
 
-type ChildCreate={requestId:string;name:string;username:string;password:string;relationship:'parent'|'legal_guardian';noticeVersion:string;declared:true;consented:true};
+type ChildCreate={requestId:string;name:string;username:string;password:string;relationship:'parent'|'legal_guardian';noticeVersion:string;grade:number;declared:true;consented:true};
 const uuid=(v:unknown):v is string=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 const obj=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const fail=()=>new Error('Unavailable');
@@ -60,6 +60,14 @@ export function createSupabaseChildService(privileged:SupabaseClient,publicAuth:
    const activation=await privileged.auth.admin.updateUserById(row.child_id as string,{ban_duration:'none'});
    if(activation.error||activation.data?.user?.id!==row.child_id||(activation.data.user.banned_until!=null&&(!Number.isFinite(Date.parse(activation.data.user.banned_until))||Date.parse(activation.data.user.banned_until)>Date.now())))throw fail();
    const check=await rpc('child_account_reset_check',{p_parent:parentId,p_child:row.child_id});if(check!==true)throw fail();
+   // The child exists and is authorized; a grade failure must be visible without
+   // rolling the reservation back, so the same request id can be retried.
+   try{
+    if(await rpc('set_child_grade',{p_child:row.child_id,p_grade:input.grade})!==true)throw fail();
+   }catch(err:any){
+    console.error('[child-create] set_child_grade failed',JSON.stringify({message:err?.message,status:err?.status,code:err?.code}));
+    throw fail();
+   }
   },
   async reset(parentId,input){
    if(await rpc('child_account_claim_reset',{p_request:input.requestId,p_parent:parentId,p_child:input.childId})!==true)throw fail();

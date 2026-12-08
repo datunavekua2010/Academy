@@ -6,7 +6,7 @@ const parent='00000000-0000-4000-8000-000000000001',other='00000000-0000-4000-80
 afterEach(()=>vi.unstubAllGlobals());
 function client(){let id=parent;const getUser=vi.fn(async()=>({data:{user:{id}},error:null}));const getSession=vi.fn(async()=>({data:{session:{user:{id},access_token:'parent-token'}},error:null}));const setSession=vi.fn();return {api:{auth:{getUser,getSession,setSession}} as unknown as SupabaseClient,getUser,getSession,setSession,change:(value:string)=>{id=value;}};}
 it('uses a verified parent session and does not expose the token in the URL',async()=>{const c=client();const fetcher=vi.fn().mockResolvedValue(new Response(JSON.stringify({children:[]}),{status:200}));vi.stubGlobal('fetch',fetcher);await createChildAccountService(c.api,parent).list();expect(fetcher).toHaveBeenCalledWith('/api/child/list',expect.objectContaining({credentials:'omit',headers:expect.objectContaining({authorization:'Bearer parent-token'})}));});
-it('refuses an account switch or 503 instead of inventing a child account',async()=>{const c=client();const fetcher=vi.fn().mockResolvedValue(new Response('Unavailable',{status:503}));vi.stubGlobal('fetch',fetcher);await expect(createChildAccountService(c.api,parent).create({requestId:'33333333-3333-4333-8333-333333333333',name:'Child',username:'child_1',password:'long-password',relationship:'parent',noticeVersion:'v1',declared:true,consented:true})).rejects.toThrow();c.change(other);await expect(createChildAccountService(c.api,parent).list()).rejects.toThrow();expect(fetcher).toHaveBeenCalledTimes(1);});
+it('refuses an account switch or 503 instead of inventing a child account',async()=>{const c=client();const fetcher=vi.fn().mockResolvedValue(new Response('Unavailable',{status:503}));vi.stubGlobal('fetch',fetcher);await expect(createChildAccountService(c.api,parent).create({requestId:'33333333-3333-4333-8333-333333333333',name:'Child',username:'child_1',password:'long-password',relationship:'parent',noticeVersion:'v1',grade:3,declared:true,consented:true})).rejects.toThrow();c.change(other);await expect(createChildAccountService(c.api,parent).list()).rejects.toThrow();expect(fetcher).toHaveBeenCalledTimes(1);});
 it('loads the consent notice and its version only from child_account_notice()',async()=>{const c=client();
  const notice='ნ'.repeat(150);
  const rpc=vi.fn().mockResolvedValue({data:[{version:'db-notice-v9',notice_ka:notice}],error:null});
@@ -18,7 +18,7 @@ it('tells a lost connection apart from a rejected security attestation',async()=
  vi.stubGlobal('fetch',vi.fn().mockRejectedValue(new TypeError('Failed to fetch')));
  await expect(createChildAccountService(c.api,parent).list()).rejects.toMatchObject({kind:'network'});
  vi.stubGlobal('fetch',vi.fn().mockResolvedValue(new Response(JSON.stringify({error:'unavailable'}),{status:403})));
- const failure=await createChildAccountService(c.api,parent).create({requestId:'44444444-4444-4444-8444-444444444444',name:'Child',username:'child_1',password:'long-password',relationship:'parent',noticeVersion:'v1',declared:true,consented:true}).catch(e=>e);
+ const failure=await createChildAccountService(c.api,parent).create({requestId:'44444444-4444-4444-8444-444444444444',name:'Child',username:'child_1',password:'long-password',relationship:'parent',noticeVersion:'v1',grade:3,declared:true,consented:true}).catch(e=>e);
  expect(failure).toBeInstanceOf(ChildAccountFailure);
  expect(failure.kind).toBe('recent-auth');
 });

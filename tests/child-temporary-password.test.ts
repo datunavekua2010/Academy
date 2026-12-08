@@ -2,7 +2,7 @@ import {expect,it,vi} from 'vitest';
 import type {SupabaseClient} from '@supabase/supabase-js';
 import {createSupabaseChildService} from '../server/child-account-service';
 const parent='00000000-0000-4000-8000-000000000001',child='00000000-0000-4000-8000-000000000002',requestId='00000000-0000-4000-8000-000000000003',email='a'.repeat(32)+'@child.invalid';
-const input={requestId,name:'Child',username:'child_1',password:'long-password',relationship:'parent' as const,noticeVersion:'v1',declared:true as const,consented:true as const};
+const input={requestId,name:'Child',username:'child_1',password:'long-password',relationship:'parent' as const,noticeVersion:'v1',grade:3,declared:true as const,consented:true as const};
 // temporaryPassword() is module-private, so it is observed through the value
 // handed to the privileged Auth create for each child.
 const temporaryPasswords=async(count:number)=>{const seen:string[]=[];

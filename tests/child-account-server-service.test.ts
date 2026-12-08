@@ -2,7 +2,7 @@ import {expect,it,vi} from 'vitest';
 import type {SupabaseClient} from '@supabase/supabase-js';
 import {createSupabaseChildService} from '../server/child-account-service';
 const parent='00000000-0000-4000-8000-000000000001',child='00000000-0000-4000-8000-000000000002',requestId='00000000-0000-4000-8000-000000000003',email='a'.repeat(32)+'@child.invalid';
-const input={requestId,name:'Child',username:'child_1',password:'long-password',relationship:'parent' as const,noticeVersion:'v1',declared:true as const,consented:true as const};
+const input={requestId,name:'Child',username:'child_1',password:'long-password',relationship:'parent' as const,noticeVersion:'v1',grade:3,declared:true as const,consented:true as const};
 const setup=()=>{
  const rpc=vi.fn(async(name:string)=>name==='child_account_reserve'?{data:[{child_id:child,internal_email:email,state:'reserved'}],error:null}:name==='child_account_finish'?{data:'ready',error:null}:name==='child_account_login_target'?{data:[{id:child,internal_email:email}],error:null}:name==='child_account_list'?{data:[],error:null}:{data:true,error:null});
  const createUser=vi.fn().mockResolvedValue({data:{user:{id:child,email,email_confirmed_at:'yes',banned_until:new Date(Date.now()+86400000).toISOString()}},error:null});
@@ -13,7 +13,7 @@ const setup=()=>{
  return {rpc,createUser,updateUserById,signInWithPassword,service:createSupabaseChildService(privileged,publicClient,async()=>null)};
 };
 it('creates through verified consent, single claim, banned Auth user, DB finish, then activation',async()=>{
- const x=setup();await x.service.create(parent,input);expect(x.rpc.mock.calls.map(c=>c[0])).toEqual(['child_account_reserve','child_account_claim','child_account_finish','child_account_mark_active','child_account_reset_check']);
+ const x=setup();await x.service.create(parent,input);expect(x.rpc.mock.calls.map(c=>c[0])).toEqual(['child_account_reserve','child_account_claim','child_account_finish','child_account_mark_active','child_account_reset_check','set_child_grade']);
  expect(x.createUser).toHaveBeenCalledWith({id:child,email,password:expect.stringMatching(/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[A-Za-z0-9]{32,}$/),email_confirm:true,ban_duration:'8760h',user_metadata:{terms_accepted:'true',terms_version:input.noticeVersion,role:'student'}});expect(x.createUser.mock.calls[0][0].password).not.toBe(input.password);expect(x.updateUserById).toHaveBeenCalledWith(child,{password:input.password});
  expect(x.updateUserById).toHaveBeenCalledWith(child,{ban_duration:'none'});expect(JSON.stringify(x.rpc.mock.calls)).not.toContain(input.password);
 });
