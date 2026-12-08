@@ -6,7 +6,18 @@ type ChildCreate={requestId:string;name:string;username:string;password:string;r
 const uuid=(v:unknown):v is string=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 const obj=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const fail=()=>new Error('Unavailable');
-function temporaryPassword(){const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');}
+const passwordClasses=['abcdefghijkmnopqrstuvwxyz','ABCDEFGHJKLMNPQRSTUVWXYZ','23456789'];
+// Base-256 rejection sampling keeps the choice uniform over the alphabet.
+function pickIndexes(limit:number,count:number){const ceiling=256-(256%limit),out:number[]=[];while(out.length<count){const bytes=new Uint8Array(count*2);crypto.getRandomValues(bytes);for(const b of bytes)if(b<ceiling&&out.length<count)out.push(b%limit);}return out;}
+function temporaryPassword(){
+ const alphabet=passwordClasses.join('');
+ // Place one character of each required class, fill to 32, then shuffle.
+ const chars=passwordClasses.map(set=>set[pickIndexes(set.length,1)[0]]);
+ for(const i of pickIndexes(alphabet.length,29))chars.push(alphabet[i]);
+ const shuffle=new Uint8Array(chars.length);crypto.getRandomValues(shuffle);
+ for(let i=chars.length-1;i>0;i-=1){const j=shuffle[i]%(i+1);const swap=chars[i];chars[i]=chars[j];chars[j]=swap;}
+ return chars.join('');
+}
 /** The public Auth client must be isolated per request with persistence and
  * automatic token refresh disabled. The privileged client stays server-only. */
 export function createSupabaseChildService(privileged:SupabaseClient,publicAuth:SupabaseClient,trustedNetwork:(request:Request)=>Promise<string|null>):ChildGatewayService {
