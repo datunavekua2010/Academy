@@ -4,6 +4,7 @@ import type { GradeId } from '../../practice/types';
 import { topicSubtopics } from '../../practice/types';
 import { dueLabel } from '../../practice/format';
 import { assignmentStatus } from '../../practice/store';
+import { TopicIcon } from '../../practice/components/icons';
 import { PageIntro } from './PageIntro';
 import { Link } from '../../router';
 import { useStudentSession } from '../session';
@@ -106,7 +107,7 @@ export function Homework() {
                 >
                   <div className="homework-main">
                     <span className="homework-path">
-                      {topic.emoji} {topic.title} <span aria-hidden="true">/</span> {subtopic.title}
+                      <TopicIcon emoji={topic.emoji} tone={topic.tone} small /> {topic.title} <span aria-hidden="true">/</span> {subtopic.title}
                     </span>
                     {assignment.title && <strong>{assignment.title}</strong>}
                     {assignment.instructions && <p>{assignment.instructions}</p>}

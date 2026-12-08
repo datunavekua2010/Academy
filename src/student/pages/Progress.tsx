@@ -3,6 +3,7 @@ import { ScoringRules } from '../../practice/components/ScoringRules';
 import { formatDateTime, formatDuration } from '../../practice/format';
 import { needsWork, overallStats, progressFor } from '../../practice/store';
 import { topicSubtopics } from '../../practice/types';
+import { TopicIcon } from '../../practice/components/icons';
 import { PageIntro } from './PageIntro';
 import { Link } from '../../router';
 import { ProgressTrack } from '../../ui/ProgressTrack';
@@ -72,7 +73,7 @@ export function Progress({ embedded = false }: { embedded?: boolean } = {}) {
             <div className="student-card-head">
               <div>
                 <h3>
-                  {topic.emoji} {topic.title}
+                  <TopicIcon emoji={topic.emoji} tone={topic.tone} small /> {topic.title}
                 </h3>
                 <p>
                   {touched}/{subtopics.length} ქვეთემა დაწყებული

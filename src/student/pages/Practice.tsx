@@ -3,6 +3,7 @@ import { CURRICULUM, getGrade, usePractice, PracticeHostSlot } from '../../pract
 import { ScoringRules } from '../../practice/components/ScoringRules';
 import { SubtopicRow } from '../../practice/components/SubtopicRow';
 import { CurriculumAccordion } from '../../practice/components/CurriculumAccordion';
+import { Icon, TopicIcon } from '../../practice/components/icons';
 import { dueLabel, romanGrade } from '../../practice/format';
 import { assignmentStatus } from '../../practice/store';
 import { topicSubtopics, type GradeId } from '../../practice/types';
@@ -10,6 +11,15 @@ import { PageIntro } from './PageIntro';
 import { Link } from '../../router';
 import { useStudentSession } from '../session';
 import { filterCatalog, type CatalogFilter } from '../../practice/catalogView';
+
+/** One glyph per catalogue filter, matching the topic and action icons. */
+const FILTER_ICONS: Record<CatalogFilter, 'list' | 'spark' | 'half' | 'check' | 'pin'> = {
+  all: 'list',
+  'not-started': 'spark',
+  'in-progress': 'half',
+  completed: 'check',
+  homework: 'pin',
+};
 
 /**
  * The unified practice system.
@@ -119,7 +129,7 @@ export function Practice({onGradeChange}: {onGradeChange?: (grade: GradeId) => v
             <small>{romanGrade(lastAttempt.ref.grade)} კლასი · ბოლო შედეგი {lastAttempt.score} ქულა</small>
           </span>
           <button type="button" className="btn btn-primary btn-small" onClick={() => startPractice(lastAttempt.ref)}>
-            გაგრძელება →
+            <Icon name="play" /> გაგრძელება →
           </button>
         </div>
       )}
@@ -131,13 +141,13 @@ export function Practice({onGradeChange}: {onGradeChange?: (grade: GradeId) => v
       {preview && <p className="guest-preview-note">სტუმრის რეჟიმი: დაათვალიერე სავარჯიშოები. პასუხებისთვის საჭიროა აკადემიის ანგარიში.</p>}
       {!preview && <section className="assignments-panel" aria-labelledby="assigned-heading">
         <div className="section-label" style={{ marginTop: 0 }}>
-          <h2 id="assigned-heading">📌 მასწავლებლის მიერ მინიჭებული</h2>
+          <h2 id="assigned-heading"><Icon name="pin" /> მასწავლებლის მიერ მინიჭებული</h2>
           <span>{grade} კლასი · {open.length} აქტიური</span>
         </div>
 
         {open.length === 0 ? (
           <div className="empty-state">
-            <span aria-hidden="true">✅</span>
+            <span aria-hidden="true"><Icon name="check" /></span>
             <p>{assignmentsForGrade.length === 0 ? 'ამ კლასისთვის დავალება არ არის.' : 'ამ კლასის ყველა დავალება დასრულებულია. შეგიძლია თავისუფლად ივარჯიშო.'}</p>
           </div>
         ) : (
@@ -153,7 +163,7 @@ export function Practice({onGradeChange}: {onGradeChange?: (grade: GradeId) => v
                 <li key={assignment.id} className="assignment-item">
                   <div className="assignment-body">
                     <span className="assignment-topic">
-                      {topic.emoji} {topic.title} <span aria-hidden="true">→</span> {subtopic.title}
+                      <TopicIcon emoji={topic.emoji} tone={topic.tone} small /> {topic.title} <span aria-hidden="true">→</span> {subtopic.title}
                     </span>
                     <span className="assignment-due">
                       ვადა: {dueLabel(assignment)} ·{' '}
@@ -166,6 +176,7 @@ export function Practice({onGradeChange}: {onGradeChange?: (grade: GradeId) => v
                     className="btn btn-primary btn-small"
                     onClick={() => startPractice(assignment.ref, assignment)}
                   >
+                    <Icon name={status === 'in-progress' ? 'continue' : 'play'} />
                     {status === 'in-progress' ? 'გაგრძელება' : 'დაწყება'} <span aria-hidden="true">→</span>
                   </button>
                 </li>
@@ -213,14 +224,17 @@ export function Practice({onGradeChange}: {onGradeChange?: (grade: GradeId) => v
         <div className="catalog-tools">
           <label className="catalog-search" htmlFor="catalog-search-input">
             <span>თემის ან ქვეთემის ძიება</span>
-            <input id="catalog-search-input" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="მოძებნე თემა" />
+            <span className="catalog-search-field">
+              <Icon name="search" />
+              <input id="catalog-search-input" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="მოძებნე თემა" />
+            </span>
           </label>
           <div className="catalog-filters" role="group" aria-label="ქვეთემების გაფილტვრა">
-            {filters.map(item => <button type="button" key={item.value} className="catalog-filter" aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}>{item.label}</button>)}
+            {filters.map(item => <button type="button" key={item.value} className="catalog-filter" aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}><Icon name={FILTER_ICONS[item.value]} />{item.label}</button>)}
           </div>
           <p className="catalog-results" role="status">{visibleTopics.length} თემა · {matchingSubtopics} ქვეთემა</p>
         </div>
-        {visibleTopics.length === 0 ? <div className="catalog-empty"><p>ამ ძიებით თემა ვერ მოიძებნა. სცადე სხვა სიტყვა ან ფილტრი.</p><button type="button" className="btn btn-ghost" onClick={() => { setQuery(''); setFilter('all'); }}>ფილტრების გასუფთავება</button></div> : <CurriculumAccordion
+        {visibleTopics.length === 0 ? <div className="catalog-empty"><p>ამ ძიებით თემა ვერ მოიძებნა. სცადე სხვა სიტყვა ან ფილტრი.</p><button type="button" className="btn btn-ghost" onClick={() => { setQuery(''); setFilter('all'); }}><Icon name="reset" /> ფილტრების გასუფთავება</button></div> : <CurriculumAccordion
           topics={visibleTopics}
           topicNumbers={topicNumbers}
           openTopicId={openTopicId}

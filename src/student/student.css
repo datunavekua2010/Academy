@@ -652,17 +652,6 @@
 .accordion-chevron.is-small { width: 18px; height: 18px; }
 .accordion-chevron.is-small svg { width: 15px; height: 15px; }
 
-.accordion-topic-emoji {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: #fff;
-  border: 1px solid var(--tone-border, #dbeafe);
-  font-size: .95rem;
-}
 .accordion-topic-text { display: grid; gap: 1px; min-width: 0; flex: 1; }
 .accordion-topic-text strong {
   font-size: .95rem;

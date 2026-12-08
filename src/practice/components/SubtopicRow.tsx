@@ -1,4 +1,5 @@
 import { dueLabel } from '../format';
+import { Icon } from './icons';
 import { ScoreMeter } from './ScoreMeter';
 import type { Assignment, SubtopicProgress } from '../store';
 import type { Topic } from '../types';
@@ -44,7 +45,7 @@ export function SubtopicRow({
           <span className={`status-pill ${status.cls}`}>{status.label}</span>
           {assignment && (
             <span className="status-pill is-assigned" title="მასწავლებლის მიერ მინიჭებული">
-              📌 ვადა: {dueLabel(assignment)}
+              <Icon name="pin" /> ვადა: {dueLabel(assignment)}
             </span>
           )}
         </div>
@@ -78,6 +79,9 @@ export function SubtopicRow({
           disabled={!playable}
           title={playable ? undefined : 'ამ ქვეთემაზე კითხვები ჯერ არ არის დამატებული'}
         >
+          {playable && (
+            <Icon name={status.cls === 'is-complete' ? 'replay' : status.cls === 'is-progress' ? 'continue' : 'play'} />
+          )}
           {!playable
             ? 'მალე დაემატება'
             : status.cls === 'is-complete'

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Topic } from '../types';
 import { topicSubtopics } from '../types';
+import { TopicIcon } from './icons';
 
 interface CurriculumAccordionProps {
   topics: Topic[];
@@ -75,9 +76,7 @@ export function CurriculumAccordion({
                   </svg>
                 </span>
                 {topicNumbers?.[topic.id] !== undefined && <span className="catalog-topic-number" aria-label={`თემა ${topicNumbers[topic.id]}`}>{String(topicNumbers[topic.id]).padStart(2, '0')}</span>}
-                <span className="accordion-topic-emoji" aria-hidden="true">
-                  {topic.emoji}
-                </span>
+                <TopicIcon emoji={topic.emoji} tone={topic.tone} />
                 <span className="accordion-topic-text">
                   <strong>{topic.title}</strong>
                   <span>{topic.summary}</span>

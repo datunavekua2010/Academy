@@ -7,6 +7,7 @@ import { MAX_SCORE } from '../scoring';
 import type { Submission } from '../session';
 import { bandForLevel, levelForScore, usesLevelBands } from '../levels';
 import { ScoreMeter } from './ScoreMeter';
+import { Icon, TopicIcon } from './icons';
 import { learningStage } from '../../ui/learningStage';
 import { Encouragement } from './Encouragement';
 import { PictureView, pictureTargets } from '../pictures/PictureView';
@@ -283,14 +284,14 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
           <span aria-hidden="true">←</span> სესიიდან გასვლა
         </button>
         <span className={`session-mode ${activeAssignment ? 'is-homework' : ''}`}>
-          {preview ? 'სტუმრის რეჟიმი' : <>{activeAssignment ? '📌 ' : '✦ '}{attemptMode}</>}
+          {preview ? 'სტუმრის რეჟიმი' : <><Icon name={activeAssignment ? 'pin' : 'spark'} /> {attemptMode}</>}
         </span>
       </div>
 
       <div className="session-head">
         <div>
           <span className="session-path">
-            {topic.emoji} {topic.title} <span aria-hidden="true">/</span> {subtopic.title}
+            <TopicIcon emoji={topic.emoji} tone={topic.tone} small /> {topic.title} <span aria-hidden="true">/</span> {subtopic.title}
           </span>
           <h1 className="session-title" tabIndex={-1}>
             {activeAssignment ? 'საშინაო დავალება' : subtopic.title}
@@ -315,7 +316,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
       ) : exhausted ? (
         <div className="session-complete" role="status">
           <div className="complete-badge" aria-hidden="true">
-            ✅
+            <Icon name="check" />
           </div>
           <h2>ამ თემის კითხვები ამოიწურა.</h2>
           <SessionSummary score={session.score} correct={session.correct} incorrect={session.incorrect} />
@@ -333,7 +334,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
       ) : complete ? (
         <div className="session-complete" role="status">
           <div className="complete-badge" aria-hidden="true">
-            🎉
+            <Icon name="star" />
           </div>
           <h2>{MAX_SCORE} ქულა! სესია დასრულებულია.</h2>
           <SessionSummary score={session.score} correct={session.correct} incorrect={session.incorrect} />

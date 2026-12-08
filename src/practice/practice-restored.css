@@ -16,8 +16,9 @@
 .student-shell :is(.practice-page,.practice-stage) .btn.btn-primary { background:#187a57; border-color:#187a57; color:white; box-shadow:none; }
 .student-shell :is(.practice-page,.practice-stage) .btn.btn-primary:hover:not(:disabled) { background:#106244; border-color:#106244; color:white; }
 .student-shell :is(.practice-page,.practice-stage) :focus-visible { outline:3px solid #187a57; outline-offset:3px; }
-.student-shell .practice-page .grade-tab.is-active { border-color:#31855e; background:#edf7ed; }
-.student-shell .practice-page .grade-tab.is-active .grade-tab-roman { color:#176e50; }
+.student-shell .practice-page .grade-tab.is-active { border-color:#31855e; background:#edf7ed; box-shadow:0 6px 16px rgba(24,122,87,.18); }
+.student-shell .practice-page .grade-tab.is-active .grade-tab-roman { color:#106244; }
+.student-shell .practice-page .grade-tab.is-active .grade-tab-label { color:#3f7a5f; }
 .student-shell .practice-page .accordion-topic.is-open { background:#f8fbf7; }
 .student-shell .practice-page .catalog-topic-number { display:grid; place-items:center; flex:none; width:36px; height:36px; border-radius:10px; background:#edf7ed; color:#176e50; font-weight:800; }
 .student-shell .practice-page .catalog-tools { display:grid; gap:14px; padding:18px 0 22px; }
@@ -54,3 +55,21 @@
 .session-stats dt { color: var(--muted); font-size: .72rem; font-weight: 700; }
 .session-stats dd { margin: 2px 0 0; color: var(--navy); font-size: 1.2rem; font-weight: 800; }
 @media (max-width: 560px) { .session-stats { width: 100%; } .session-stats > div { flex: 1; min-width: 0; } }
+
+/* ---------- vector topic and button icons (no emoji font needed) ---------- */
+.topic-icon { width:34px; height:34px; flex-shrink:0; display:grid; place-items:center; border-radius:10px; background:var(--tone-soft, #f1f5ff); border:1px solid var(--tone-border, #dbeafe); color:var(--tone, #2563eb); }
+.topic-icon > svg { width:20px; height:20px; }
+.topic-icon.is-small { display:inline-grid; width:22px; height:22px; border-radius:7px; vertical-align:-5px; margin-right:2px; }
+.topic-icon.is-small > svg { width:14px; height:14px; }
+.icon { width:15px; height:15px; flex-shrink:0; vertical-align:-2px; }
+.btn .icon { margin-right:6px; }
+h2 .icon, h3 .icon { width:17px; height:17px; vertical-align:-3px; margin-right:6px; color:var(--tone, #187a57); }
+.status-pill .icon { width:12px; height:12px; vertical-align:-1px; margin-right:3px; }
+.session-mode .icon { width:13px; height:13px; vertical-align:-2px; margin-right:5px; }
+.complete-badge .icon { width:24px; height:24px; }
+.empty-state .icon { width:26px; height:26px; }
+.catalog-search-field { position:relative; display:block; }
+.catalog-search-field .icon { position:absolute; left:13px; top:50%; transform:translateY(-50%); width:17px; height:17px; color:var(--muted, #566c5d); pointer-events:none; }
+.student-shell .practice-page .catalog-search-field input { padding-left:40px; }
+.student-shell .practice-page .catalog-filter { display:inline-flex; align-items:center; gap:6px; }
+.student-shell .practice-page .catalog-filter .icon { width:14px; height:14px; }
