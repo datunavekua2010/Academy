@@ -3,45 +3,145 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 /** Review UI contract only. A real server adapter must independently verify
  * identity, guardianship, current links, child-only roles and rate limits. */
 export type ManagedChild = { id:string; name:string; username:string };
+/** Distinguishes a lost connection from a rejected security attestation so the
+ * gateway's opaque {"error":"unavailable"} body never reaches a parent. */
+export type ChildAccountFailureKind = 'network'|'recent-auth'|'unavailable'|'invalid'|'rate-limited';
+export class ChildAccountFailure extends Error {
+ constructor(readonly kind:ChildAccountFailureKind){super(kind);this.name='ChildAccountFailure';}
+}
+export type ChildAccountCreateInput = {
+ requestId:string; name:string; username:string; password:string;
+ relationship:'parent'|'legal_guardian'; noticeVersion:string; declared:true; consented:true;
+};
 export type ChildAccountService = {
  list():Promise<ManagedChild[]>;
  notice():Promise<{version:string;notice:string}>;
- create(input:{name:string;username:string;password:string;relationship:'parent'|'legal_guardian';noticeVersion:string;declared:true;consented:true}):Promise<void>;
+ create(input:ChildAccountCreateInput):Promise<void>;
  reset(input:{childId:string;password:string}):Promise<void>;
  /** A reset that never finished leaves the child locked out until it is
   * released. Null means nothing is pending. */
  pendingReset(childId:string):Promise<{requestId:string;releasableAfter:string}|null>;
  releaseReset(childId:string):Promise<boolean>;
+ /** Re-establishes a recent password/totp authentication without leaving the
+  * screen, so a stale consent read does not discard a filled-in form. */
+ reauthenticate(input:{email:string;password:string}):Promise<void>;
 };
 export type ChildSignInService = { signIn(input:{username:string;password:string}):Promise<void> };
 const usernameValid=(username:string)=>/^[a-z0-9_]{4,24}$/.test(username);
 const passwordValid=(password:string)=>password.length>=10 && password.length<=128;
+/** crypto.randomUUID is not available in every supported browser runtime. */
+const newRequestId=():string=>{
+ if(typeof crypto.randomUUID==='function')return crypto.randomUUID();
+ const bytes=crypto.getRandomValues(new Uint8Array(16));
+ bytes[6]=(bytes[6]&0x0f)|0x40;bytes[8]=(bytes[8]&0x3f)|0x80;
+ const hex=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+ return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
+};
+
+const FAILURE_TEXT:Record<ChildAccountFailureKind,string> = {
+ 'recent-auth':'უსაფრთხოებისთვის გთხოვთ ხელახლა შეხვიდეთ სისტემაში, რომ გააგრძელოთ. თქვენ მიერ შევსებული მონაცემები აქ რჩება.',
+ 'unavailable':'ეს მოქმედება ახლა ვერ შესრულდა. სცადეთ მოგვიანებით.',
+ 'network':'სერვერთან დაკავშირება ვერ მოხერხდა. თქვენი მონაცემები აქ არის — სცადეთ ხელახლა.',
+ 'invalid':'შეამოწმეთ შეყვანილი მონაცემები და სცადეთ ხელახლა.',
+ 'rate-limited':'ძალიან ბევრი მცდელობა. დაელოდეთ რამდენიმე წუთს და სცადეთ ხელახლა.'
+};
 
 /** Null service is the only shipped configuration; no credentials are collected
  * while the server and guardian authorization are unavailable. */
 export function ChildAccountManager({service=null}:{service?:ChildAccountService|null}) {
- const [children,setChildren]=useState<ManagedChild[]>([]), [name,setName]=useState(''), [username,setUsername]=useState(''), [password,setPassword]=useState('');
+ const [children,setChildren]=useState<ManagedChild[]>([]);
+ const [name,setName]=useState('');
+ const [username,setUsername]=useState('');
+ const [password,setPassword]=useState('');
+ const [confirmation,setConfirmation]=useState('');
+ const [relationship,setRelationship]=useState<'parent'|'legal_guardian'|'other'>('parent');
+ const [declared,setDeclared]=useState(false), [consented,setConsented]=useState(false);
+ const [notice,setNotice]=useState<{version:string;notice:string}|null>(null), [noticeFailed,setNoticeFailed]=useState(false);
+ const [failure,setFailure]=useState<ChildAccountFailureKind|null>(null), [message,setMessage]=useState(''), [formError,setFormError]=useState('');
+ const [created,setCreated]=useState<{username:string}|null>(null);
+ const [reauthOpen,setReauthOpen]=useState(false), [reauthEmail,setReauthEmail]=useState(''), [reauthPassword,setReauthPassword]=useState('');
+ const [reauthBusy,setReauthBusy]=useState(false), [reauthFailed,setReauthFailed]=useState(false);
  const [childId,setChildId]=useState(''), [resetPassword,setResetPassword]=useState(''), [stuck,setStuck]=useState<string|null>(null);
- const [notice,setNotice]=useState<{version:string;notice:string}|null>(null),[relationship,setRelationship]=useState<'parent'|'legal_guardian'>('parent'),[declared,setDeclared]=useState(false),[consented,setConsented]=useState(false);
- const [busy,setBusy]=useState(false), [message,setMessage]=useState('');
+ const [busy,setBusy]=useState(false);
  const pending=useRef(false), alive=useRef(false), request=useRef(0);
+ // One submission attempt keeps one UUID across transport failures, because the
+ // reservation ledger deduplicates on it. Editing any field starts a new attempt.
+ const attemptId=useRef<string|null>(null), attemptFingerprint=useRef<string|null>(null);
+
  useEffect(()=>{alive.current=true;return()=>{alive.current=false;request.current++;};},[]);
  useEffect(()=>{
-  const id=++request.current;setChildren([]);setChildId('');setPassword('');setResetPassword('');setNotice(null);setDeclared(false);setConsented(false);setMessage('');setBusy(false);pending.current=false;
+  const id=++request.current;pending.current=false;setChildren([]);setChildId('');setPassword('');setConfirmation('');setResetPassword('');
+  setNotice(null);setNoticeFailed(false);setDeclared(false);setConsented(false);setFailure(null);setMessage('');setFormError('');setCreated(null);
+  setReauthOpen(false);setReauthEmail('');setReauthPassword('');setReauthFailed(false);setBusy(false);
+  attemptId.current=null;attemptFingerprint.current=null;
   if(!service)return;
-  void service.notice().then(value=>{if(alive.current&&id===request.current)setNotice(value);},()=>{if(alive.current&&id===request.current)setMessage('თანხმობის შეტყობინება მიუწვდომელია.');});
-  void service.list().then(rows=>{if(alive.current&&id===request.current)setChildren(rows);},()=>{if(alive.current&&id===request.current)setMessage('მოსწავლის ანგარიშები ვერ ჩაიტვირთა.');});
+  void service.notice().then(value=>{if(alive.current&&id===request.current)setNotice(value);},()=>{if(alive.current&&id===request.current)setNoticeFailed(true);});
+  void service.list().then(rows=>{if(alive.current&&id===request.current)setChildren(rows);},()=>{if(alive.current&&id===request.current)setMessage('ბავშვის ანგარიშების სია ვერ ჩაიტვირთა.');});
   return()=>{request.current++;};
  },[service]);
- if(!service)return <section aria-labelledby="child-account-title"><h2 id="child-account-title">ბავშვის ანგარიში</h2><p>ეს ფუნქცია ჯერ მიუწვდომელია. დაგეგმილია, რომ მშობელი შექმნის ბავშვის ანგარიშს და შეურჩევს მომხმარებლის სახელსა და პაროლს. ამ მონაცემებით ბავშვი საკუთარი ელფოსტის გარეშე შევა. პაროლის ნახვა შეუძლებელი იქნება, მაგრამ მშობელს შეეძლება მისი შეცვლა.</p></section>;
+
+ if(!service)return <section aria-labelledby="child-account-title"><h2 id="child-account-title">ბავშვის ანგარიში</h2>
+  <p>ბავშვის ანგარიშის შექმნა ამ გარემოში ჩართული არ არის.</p></section>;
+
+ const otherRelationship=relationship==='other';
+ const canSubmit=!busy&&!pending.current&&notice!==null&&!otherRelationship&&declared&&consented;
+
  const create=async(event:FormEvent)=>{
-  event.preventDefault(); const normalized=username.trim().toLowerCase(), cleanName=name.trim();
-  if(pending.current || !cleanName || cleanName.length>100 || !usernameValid(normalized) || !passwordValid(password) || !notice || !declared || !consented)return;
-  pending.current=true;setBusy(true);setMessage('');const generation=++request.current;const secret=password;setPassword('');
-  try {await service.create({name:cleanName,username:normalized,password:secret,relationship,noticeVersion:notice.version,declared:true,consented:true});const rows=await service.list();if(alive.current&&generation===request.current){setChildren(rows);setName('');setUsername('');setDeclared(false);setConsented(false);setMessage('მოსწავლის ანგარიში შეიქმნა.');}}
-  catch {if(alive.current&&generation===request.current)setMessage('ანგარიშის შექმნა ვერ დადასტურდა. შეამოწმეთ ანგარიშების სია ხელახლა ცდამდე.');}
-  finally {if(alive.current&&generation===request.current){pending.current=false;setPassword('');setBusy(false);}}
+  event.preventDefault();
+  const normalized=username.trim().toLowerCase(), cleanName=name.trim();
+  if(!notice)return;
+  const invalid=!cleanName||cleanName.length>100?'შეიყვანეთ ბავშვის სახელი (მაქსიმუმ 100 სიმბოლო).'
+   :!usernameValid(normalized)?'მომხმარებლის სახელი უნდა შედგებოდეს 4–24 ლათინური ასოს, ციფრის ან ქვედა ტირისგან.'
+   :!passwordValid(password)?'პაროლი უნდა შედგებოდეს მინიმუმ 10 სიმბოლოსგან.'
+   :password!==confirmation?'პაროლები არ ემთხვევა.'
+   :otherRelationship?'ანგარიშის შექმნა შესაძლებელია მხოლოდ მშობლის ან კანონიერი მეურვის მიერ.'
+   :!declared||!consented?'გაგრძელებამდე მონიშნეთ ორივე დადასტურება.'
+   :null;
+  if(invalid){setFormError(invalid);return;}
+  if(busy||pending.current)return;
+  setFormError('');
+  const fingerprint=JSON.stringify([cleanName,normalized,password,confirmation,relationship,declared,consented]);
+  if(!attemptId.current||attemptFingerprint.current!==fingerprint){
+   attemptId.current=newRequestId();
+   attemptFingerprint.current=fingerprint;
+  }
+  const requestId=attemptId.current;
+  pending.current=true;setBusy(true);setFailure(null);setMessage('');setCreated(null);
+  const generation=++request.current;
+  try {
+   await service.create({requestId,name:cleanName,username:normalized,password,relationship:relationship as 'parent'|'legal_guardian',noticeVersion:notice.version,declared:true,consented:true});
+   if(!alive.current||generation!==request.current)return;
+   // The credential itself is never rendered or kept after a completed create.
+   attemptId.current=null;attemptFingerprint.current=null;
+   setCreated({username:normalized});
+   setName('');setUsername('');setPassword('');setConfirmation('');setDeclared(false);setConsented(false);
+   setReauthOpen(false);setReauthPassword('');
+   try{const rows=await service.list();if(alive.current&&generation===request.current)setChildren(rows);}
+   catch{if(alive.current&&generation===request.current)setMessage('ანგარიში შეიქმნა, მაგრამ სია ვერ განახლდა.');}
+  } catch(error) {
+   if(!alive.current||generation!==request.current)return;
+   // The form stays populated (including the password) so the retry can reuse
+   // the same request UUID and the server can deduplicate it.
+   setFailure(error instanceof ChildAccountFailure?error.kind:'network');
+   if(!(error instanceof ChildAccountFailure&&error.kind==='recent-auth'))setReauthOpen(false);
+  } finally {
+   if(alive.current&&generation===request.current){pending.current=false;setBusy(false);}
+  }
  };
+
+ const signInAgain=async(event:FormEvent)=>{
+  event.preventDefault();
+  if(reauthBusy||!reauthEmail.trim()||!reauthPassword)return;
+  setReauthBusy(true);setReauthFailed(false);
+  try{
+   await service.reauthenticate({email:reauthEmail.trim(),password:reauthPassword});
+   if(!alive.current)return;
+   setReauthOpen(false);setReauthPassword('');setFailure(null);
+   setMessage('ხელახლა შეხვედით სისტემაში. შეგიძლიათ გააგრძელოთ ანგარიშის შექმნა.');
+  }catch{if(alive.current)setReauthFailed(true);}
+  finally{if(alive.current){setReauthBusy(false);setReauthPassword('');}}
+ };
+
  const reset=async(event:FormEvent)=>{
   event.preventDefault();if(pending.current || !children.some(child=>child.id===childId) || !passwordValid(resetPassword))return;
   pending.current=true;setBusy(true);setMessage('');const generation=++request.current;const secret=resetPassword;setResetPassword('');
@@ -63,16 +163,50 @@ export function ChildAccountManager({service=null}:{service?:ChildAccountService
   catch(e){setMessage(e instanceof Error&&e.message==='Too soon'?'ჯერ კიდევ ადრეა. სცადეთ რამდენიმე წუთში.':'გაუქმება ვერ დადასტურდა.');}
   finally {pending.current=false;setBusy(false);}
  };
+
  return <section aria-labelledby="child-account-title"><h2 id="child-account-title">ბავშვის ანგარიში</h2>
-  <form onSubmit={event=>void create(event)}><fieldset disabled={busy}><legend>მოსწავლის ანგარიშის შექმნა</legend>
-   <label>მოსწავლის სახელი<input value={name} onChange={e=>setName(e.target.value)} maxLength={100} required /></label>
-   <label>მომხმარებლის სახელი<input value={username} onChange={e=>setUsername(e.target.value)} autoComplete="off" minLength={4} maxLength={24} pattern="[A-Za-z0-9_]{4,24}" required /></label><small>4–24 ლათინური ასო, ციფრი ან ქვედა ტირე.</small>
-   <label>საწყისი პაროლი<input type="password" value={password} onChange={e=>setPassword(e.target.value)} minLength={10} maxLength={128} autoComplete="new-password" required /></label>
-   {notice ? <><label>თქვენი კავშირი ბავშვთან<select value={relationship} onChange={e=>setRelationship(e.target.value as 'parent'|'legal_guardian')}><option value="parent">მშობელი</option><option value="legal_guardian">კანონიერი მეურვე</option></select></label>
-   <label><input type="checkbox" checked={declared} onChange={e=>setDeclared(e.target.checked)} required /> ვაცხადებ, რომ ვარ ბავშვის მშობელი ან კანონიერი მეურვე.</label>
-   <p style={{whiteSpace:'pre-wrap'}}>{notice.notice}</p><p>შეტყობინების ვერსია: {notice.version}</p>
-   <label><input type="checkbox" checked={consented} onChange={e=>setConsented(e.target.checked)} required /> ვეთანხმები ამ შეტყობინებაში აღწერილ დამუშავებას.</label></>:<p role="status">თანხმობის შეტყობინება მიუწვდომელია.</p>}
-   <button type="submit" disabled={!notice||!declared||!consented}>ანგარიშის შექმნა</button></fieldset></form>
+  <form onSubmit={event=>void create(event)} noValidate><fieldset disabled={busy}><legend>მოსწავლის ანგარიშის შექმნა</legend>
+   <label>ბავშვის სახელი<input value={name} onChange={e=>{setName(e.target.value);setCreated(null);}} maxLength={100} required autoComplete="off" /></label>
+   <label>მომხმარებლის სახელი (არა ელფოსტა)<input value={username} onChange={e=>{setUsername(e.target.value);setCreated(null);}} autoComplete="off" minLength={4} maxLength={24} pattern="[A-Za-z0-9_]{4,24}" required /></label>
+   <small>ბავშვი ამ სახელით შევა სისტემაში. ეს ელფოსტის მისამართი არ არის და ელფოსტა საჭირო არ არის. გამოიყენეთ 4–24 ლათინური ასო, ციფრი ან ქვედა ტირე.</small>
+   <label>პაროლი<input type="password" value={password} onChange={e=>{setPassword(e.target.value);setCreated(null);}} minLength={10} maxLength={128} autoComplete="new-password" required /></label>
+   <label>პაროლის დადასტურება<input type="password" value={confirmation} onChange={e=>{setConfirmation(e.target.value);setCreated(null);}} minLength={10} maxLength={128} autoComplete="new-password" required /></label>
+   {confirmation.length>0&&confirmation!==password&&<p role="alert">პაროლები არ ემთხვევა.</p>}
+   <label>თქვენი კავშირი ბავშვთან<select value={relationship} onChange={e=>{setRelationship(e.target.value as 'parent'|'legal_guardian'|'other');setCreated(null);}}>
+    <option value="parent">მშობელი</option>
+    <option value="legal_guardian">კანონიერი მეურვე</option>
+    <option value="other">სხვა</option>
+   </select></label>
+   {otherRelationship&&<p role="alert">ამ გვერდზე ანგარიშის შექმნა შესაძლებელია მხოლოდ მშობლის ან კანონიერი მეურვის მიერ. თუ სხვა კავშირი გაქვთ, დაუკავშირდით აკადემიას.</p>}
+   {notice ? <>
+    <p id="child-account-notice-heading"><strong>თანხმობის შეტყობინება</strong> <small>(ვერსია: {notice.version})</small></p>
+    <div role="region" aria-labelledby="child-account-notice-heading" tabIndex={0}
+      style={{maxHeight:'14rem',overflowY:'auto',whiteSpace:'pre-wrap',border:'1px solid #c8dcd2',borderRadius:'9px',padding:'12px 14px',background:'#fff'}}>{notice.notice}</div>
+    <label><input type="checkbox" checked={declared} onChange={e=>{setDeclared(e.target.checked);setCreated(null);}} required /> წავიკითხე და გავიგე თანხმობის შეტყობინება</label>
+    <label><input type="checkbox" checked={consented} onChange={e=>{setConsented(e.target.checked);setCreated(null);}} required /> ვარ ბავშვის მშობელი ან კანონიერი მეურვე და ვაძლევ თანხმობას</label>
+   </> : noticeFailed ? <p role="alert">თანხმობის შეტყობინება ვერ ჩაიტვირთა. გვერდის განახლების გარეშე ანგარიშის შექმნა შესაძლებელი არ არის.</p> : <p role="status">თანხმობის შეტყობინება იტვირთება…</p>}
+   {formError&&<p role="alert">{formError}</p>}
+   <button type="submit" disabled={!canSubmit}>ანგარიშის შექმნა</button>
+  </fieldset></form>
+
+  {failure&&<div role="alert"><p>{FAILURE_TEXT[failure]}</p>
+   {failure==='recent-auth'&&<>
+    <button type="button" disabled={busy||reauthBusy} onClick={()=>setReauthOpen(open=>!open)}>ხელახლა შესვლა</button>
+    {reauthOpen&&<form className="child-account-reauth" onSubmit={event=>void signInAgain(event)} noValidate><fieldset disabled={reauthBusy}>
+     <label>ელფოსტა<input type="email" value={reauthEmail} onChange={e=>setReauthEmail(e.target.value)} autoComplete="username" required /></label>
+     <label>პაროლი<input type="password" value={reauthPassword} onChange={e=>setReauthPassword(e.target.value)} autoComplete="current-password" required /></label>
+     {reauthFailed&&<p role="alert">შესვლა ვერ დადასტურდა. გადაამოწმეთ ელფოსტა და პაროლი.</p>}
+     <button type="submit" disabled={reauthBusy}>შესვლა და გაგრძელება</button>
+    </fieldset></form>}
+   </>}
+  </div>}
+
+  {created&&<div role="status">
+   <p><strong>ბავშვის ანგარიში შეიქმნა.</strong></p>
+   <p>ბავშვი სისტემაში შევა მომხმარებლის სახელით: <strong>{created.username}</strong> — ელფოსტის გარეშე.</p>
+   <p>პაროლი ახლა არ ჩანს. მშობელს შეუძლია ბავშვის პაროლი მოგვიანებით შეცვალოს ქვემოთ მოცემული ფორმით.</p>
+  </div>}
+
   {children.length>0&&<form onSubmit={event=>void reset(event)}><fieldset disabled={busy}><legend>ბავშვის პაროლის შეცვლა</legend>
    <label>მოსწავლე<select value={childId} onChange={e=>setChildId(e.target.value)} required><option value="">აირჩიეთ</option>{children.map(child=><option key={child.id} value={child.id}>{child.name} · {child.username}</option>)}</select></label>
    <label>ახალი პაროლი<input type="password" value={resetPassword} onChange={e=>setResetPassword(e.target.value)} minLength={10} maxLength={128} autoComplete="new-password" required /></label>

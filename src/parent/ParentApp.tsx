@@ -27,10 +27,15 @@ export function ParentReviewApp({client}: {client:SupabaseClient}) {
   const consentService=useMemo(()=>access.kind==='ready' && import.meta.env.VITE_PARENT_CONSENT_REVIEW==='true' ? createConsentReviewService(client,access.parentId):null,[client,access]);
   const [selected,setSelected]=useState<string|null>(null);
   const [detail,setDetail]=useState<{attempts:ParentAttempt[];notes:ParentNote[]}|null>(null);
-  const [detailError,setDetailError]=useState(false);const revision=useRef(0);const detailRevision=useRef(0);
+  const [detailError,setDetailError]=useState(false);const revision=useRef(0);const detailRevision=useRef(0);const parentRef=useRef<string|null>(null);
+  useEffect(()=>{parentRef.current=access.kind==='ready'?access.parentId:null;},[access]);
   useEffect(()=>{
     let active=true;
-    const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{
+    const {data:{subscription}}=client.auth.onAuthStateChange((event,session)=>{
+      // Re-authenticating the same parent refreshes the session token in place.
+      // Do not tear down the page: a filled-in child-account form must survive
+      // the step-up sign-in that a stale recent-auth attestation asks for.
+      if(session?.user&&parentRef.current===session.user.id&&(event==='SIGNED_IN'||event==='TOKEN_REFRESHED'))return;
       const current=++revision.current;detailRevision.current++;setDetail(null);setSelected(null);setDetailError(false);
       if(!session?.user){setAccess({kind:'signed-out'});return;}
       const parentId=session.user.id;setAccess({kind:'loading'});
