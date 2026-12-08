@@ -72,7 +72,7 @@ export function SignupForm({client,appClient=supabaseConfiguration.client,initia
    <label>სივრცე<select value={role} onChange={e=>setRole(e.target.value as SignupRole)}><option value="student">მოსწავლე</option><option value="parent">მშობელი</option></select></label>
    <label><input type="checkbox" checked={adult} onChange={e=>setAdult(e.target.checked)} required/> ვარ სრულწლოვანი და ამ ანგარიშის მოთხოვნის უფლება მაქვს</label>
    <label><input type="checkbox" checked={terms} onChange={e=>setTerms(e.target.checked)} required/> ვეთანხმები <a href="#/policies/terms" target="_blank" rel="noreferrer">წესებსა და პირობებს</a>, <a href="#/policies/privacy" target="_blank" rel="noreferrer">კონფიდენციალურობის</a> და <a href="#/policies/payment" target="_blank" rel="noreferrer">გადახდის</a> პოლიტიკას</label>
-   {error&&<p role="alert">{error}</p>}{captcha.widgets}<button disabled={busy||!captcha.ready}>{busy?<><span className="signup-spinner" aria-hidden="true" /> იტვირთება…</>:'მოთხოვნის გაგზავნა'}</button>
+   {error&&<p role="alert">{error}</p>}{captcha.widgets}<button disabled={busy||(captcha.enabled&&!captcha.ready)}>{busy?<><span className="signup-spinner" aria-hidden="true" /> იტვირთება…</>:'მოთხოვნის გაგზავნა'}</button>
   </form></>}
   <p><Link to="/account/login">ანგარიშში შესვლა</Link> · <Link to="/teacher">მასწავლებლის შესვლა</Link></p>
  </section></main>;

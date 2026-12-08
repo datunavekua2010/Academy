@@ -30,7 +30,7 @@ export function RecoveryRequest({ client }: { client: SupabaseClient | null }) {
     {open && <form onSubmit={submit} className="recovery-form">
       <label>ანგარიშის ელფოსტა<input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} /></label>
       {captcha.widgets}
-      <button type="submit" disabled={busy || !captcha.ready}>{busy ? 'იტვირთება…' : 'აღდგენის მოთხოვნა'}</button>
+      <button type="submit" disabled={busy || (captcha.enabled && !captcha.ready)}>{busy ? 'იტვირთება…' : 'აღდგენის მოთხოვნა'}</button>
       {message && <p role="status">{message}</p>}{error && <p role="alert">{error}</p>}
     </form>}
   </div>;

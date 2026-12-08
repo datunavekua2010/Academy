@@ -25,7 +25,7 @@ export function EmailSignIn({ client }: { client: SupabaseClient }) {
       <label>ელფოსტა<input type="email" autoComplete="username" required maxLength={254} value={email} onChange={e=>setEmail(e.target.value)}/></label>
       <label>პაროლი<input type="password" autoComplete="current-password" required maxLength={128} value={password} onChange={e=>setPassword(e.target.value)}/></label>
       {captcha.widgets}{error&&<p role="alert">{error}</p>}
-      <button type="submit" disabled={busy||!captcha.ready}>{busy?'იტვირთება…':'შესვლა'}</button>
+      <button type="submit" disabled={busy||(captcha.enabled&&!captcha.ready)}>{busy?'იტვირთება…':'შესვლა'}</button>
     </form>
     {signupClient&&<p><Link to="/account/register">ანგარიშის შექმნა</Link></p>}
     {recoveryClient&&<RecoveryRequest client={recoveryClient}/>}

@@ -35,7 +35,7 @@ export function TeacherSignIn({ client, onSignedIn }: { client: SupabaseClient; 
       <label>ელფოსტა<input type="email" required autoComplete="username" value={email} onChange={event => setEmail(event.target.value)} /></label>
       <label>პაროლი<input type="password" required autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} /></label>
       {captcha.widgets}
-      <button type="submit" className="teacher-button" disabled={busy || !captcha.ready}>{busy ? 'იტვირთება…' : 'შესვლა'}</button>
+      <button type="submit" className="teacher-button" disabled={busy || (captcha.enabled && !captcha.ready)}>{busy ? 'იტვირთება…' : 'შესვლა'}</button>
     </form>
     {signupClient && <p><Link to="/account/register">ანგარიშის მოთხოვნა</Link></p>}
     {recoveryClient ? <RecoveryRequest client={recoveryClient} /> : <p>პაროლის აღსადგენად დაუკავშირდით აკადემიას.</p>}

@@ -1,11 +1,10 @@
 import { useRef, useState } from 'react';
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
-import { TEST_ACCOUNT_MODE } from '../student/accountMode';
 
 /** Review-only: two independent single-use tokens, one for the Worker and one for Supabase Auth.
  * The Worker precheck is NOT an auth boundary: enforce CAPTCHA in Supabase too. */
 export function useTurnstileReview() {
-  const enabled = !TEST_ACCOUNT_MODE || import.meta.env.VITE_TURNSTILE_REVIEW === 'true';
+  const enabled = import.meta.env.VITE_TURNSTILE_REVIEW === 'true';
   const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY?.trim() ?? '';
   const worker = useRef<TurnstileInstance>(null), auth = useRef<TurnstileInstance>(null);
   const [workerToken, setWorkerToken] = useState(''), [authToken, setAuthToken] = useState('');
@@ -29,5 +28,5 @@ export function useTurnstileReview() {
     <Turnstile ref={worker} siteKey={siteKey} options={{ action:'academy_auth' }} onSuccess={setWorkerToken} onExpire={() => setWorkerToken('')} onError={() => setWorkerToken('')} />
     <Turnstile ref={auth} siteKey={siteKey} options={{ action:'supabase_auth' }} onSuccess={setAuthToken} onExpire={() => setAuthToken('')} onError={() => setAuthToken('')} />
   </div>;
-  return { widgets, ready: !enabled || Boolean(siteKey && workerToken && authToken && workerToken !== authToken), verify, reset };
+  return { enabled, widgets, ready: !enabled || Boolean(siteKey && workerToken && authToken && workerToken !== authToken), verify, reset };
 }
