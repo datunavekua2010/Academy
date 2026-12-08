@@ -1,7 +1,7 @@
 /* Axi the raccoon. The artwork is a transparent adaptation of the supplied
    WebP; whole-character animation remains scoped to .mascot-root. */
 .mascot-root {
-  --m-navy: #24324a;
+  --m-navy: #4a2c1c;
   /* A placement sets --mascot-scale to grow the fox (see the per-placement
      rules); without one it falls back to the `scale` prop. The layout box, the
      drawn art and the tap target all derive from this single value, so they
@@ -22,7 +22,7 @@
   position: absolute; inset: 0; padding: 0; margin: 0; border: 0; background: none;
   cursor: pointer; border-radius: 40px; outline-offset: 4px;
 }
-.mascot-root .mascot-btn:focus-visible { outline: 3px solid #8cc8ff; }
+.mascot-root .mascot-btn:focus-visible { outline: 3px solid #ea580c; }
 .mascot-root .mascot-scale {
   position: absolute; left: 0; bottom: 0;
   width: 220px; height: 248px;
@@ -56,8 +56,8 @@
 
 /* speech / thought bubble (outside the scaled fox so text stays crisp) */
 .mascot-bubble {
-  position: absolute; z-index: 5; padding: 9px 14px; border: 2px solid #d9e6f8;
-  border-radius: 18px 18px 4px 18px; background: white; color: #172b4d;
+  position: absolute; z-index: 5; padding: 9px 14px; border: 2px solid #ea580c;
+  border-radius: 18px 18px 4px 18px; background: white; color: #4a2c1c;
   font-size: .8rem; font-weight: 700; line-height: 1.35; box-shadow: 0 8px 22px rgba(23,43,77,.12);
   animation: m-pop .28s ease-out; pointer-events: none; width: max-content; max-width: 190px;
 }

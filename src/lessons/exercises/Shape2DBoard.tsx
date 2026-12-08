@@ -20,13 +20,13 @@ import {
 const PAD = 10;
 
 const FILL: Record<Flat, string> = {
-  circle: '#cfe0ff',
+  circle: '#ea580c',
   triangle: '#fde9a8',
   square: '#c9efd3',
   rectangle: '#fbd0c8',
 };
 
-const EDGE = '#1e3a8a';
+const EDGE = '#9a3412';
 
 const r1 = (n: number): string => String(Math.round(n * 100) / 100);
 

@@ -307,7 +307,7 @@ export function ReassembleBoard({ shape, decoys, value, onChange, disabled, labe
               onPointerUp={up}
               onPointerCancel={() => ((start.current = null), setDrag(null))}
             >
-              <path className="sh-poly" d={pathOf(item.piece.poly)} style={{ ['--fill' as string]: item.fill, ['--edge' as string]: '#1e3a8a' }} />
+              <path className="sh-poly" d={pathOf(item.piece.poly)} style={{ ['--fill' as string]: item.fill, ['--edge' as string]: '#9a3412' }} />
               {isSel && <path className="sh-ring" d={pathOf(item.piece.poly)} />}
               {isSel && (
                 <g className="sh-badge" transform={`translate(${r1(item.piece.cx)} ${r1(item.piece.cy)})`} aria-hidden="true">

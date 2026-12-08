@@ -13,7 +13,7 @@ const SPREAD = 13;
 
 // ─────────────────────────── looks ───────────────────────────
 
-const PALETTE = ['#cfe0ff', '#fde9a8', '#c9efd3', '#fbd0c8'];
+const PALETTE = ['#ea580c', '#fde9a8', '#c9efd3', '#fbd0c8'];
 
 export interface Skin {
   base: string;
@@ -24,7 +24,7 @@ export interface Skin {
 const dots = (points: Pt[], r: number, fill: string): ReactNode => points.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={r} fill={fill} />);
 
 export const SKINS: Record<SkinId, Skin> = {
-  plain: { base: PALETTE[0], edge: '#1e3a8a' },
+  plain: { base: PALETTE[0], edge: '#9a3412' },
   chocolate: {
     base: '#8b5a3c',
     edge: '#3f2514',
@@ -50,9 +50,9 @@ export const SKINS: Record<SkinId, Skin> = {
   },
   paper: {
     base: '#ffffff',
-    edge: '#475569',
+    edge: '#6b4a34',
     decor: () => (
-      <g stroke="#cbd5e1" strokeWidth={1.2}>
+      <g stroke="#ea580c" strokeWidth={1.2}>
         {[20, 35, 50, 65, 80].map((y) => (
           <line key={y} x1={12} x2={138} y1={y} y2={y} />
         ))}
@@ -320,7 +320,7 @@ export function CompareStage({ a, b, overlaid, nameA, nameB }: StageProps) {
       <defs>
         <pattern id={`${uid}${HATCH}`} width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <rect width={6} height={6} fill="rgba(37,99,235,.14)" />
-          <line x1={0} y1={0} x2={0} y2={6} stroke="#2563eb" strokeWidth={2.4} />
+          <line x1={0} y1={0} x2={0} y2={6} stroke="#ea580c" strokeWidth={2.4} />
         </pattern>
       </defs>
       <g transform={`translate(${r1(bx)} ${r1(cy)})`}>

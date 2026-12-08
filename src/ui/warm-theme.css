@@ -1,0 +1,78 @@
+/*
+ * Axiom Academy — warm surface palette.
+ *
+ * Cream page (#FFF7ED), orange for actions (#EA580C), violet for quiz and
+ * activity highlights (#7C3AED), bright green reserved for completion states
+ * (#16A34A). This file is imported last so it is the final word on the shared
+ * tokens; component stylesheets keep their own layout rules.
+ */
+
+:root {
+  /* shared Axiom tokens */
+  --axi-canvas: #fff7ed;
+  --axi-surface: #fffdf9;
+  --axi-ink: #3b2416;
+  --axi-muted: #8a6b54;
+  --axi-action: #ea580c;
+  --axi-action-hover: #c2410c;
+  --axi-action-edge: #9a3412;
+  --axi-secondary: #7c3aed;
+  --axi-success: #16a34a;
+  --axi-success-surface: #ecfdf5;
+  --axi-attention: #b45309;
+  --axi-attention-surface: #fff1e6;
+  --axi-gold: #f59e0b;
+  --axi-border: #f2e0cd;
+  --axi-focus: #ea580c;
+  --axi-shadow-card: 0 8px 24px rgba(59, 36, 22, .07);
+  --axi-shadow-action: 0 3px 0 var(--axi-action-edge), 0 7px 14px rgba(234, 88, 12, .18);
+
+  /* legacy names still referenced by component stylesheets */
+  --page: #fff7ed;
+  --surface: #fffdf9;
+  --navy: #3b2416;
+  --ink: #3b2416;
+  --muted: #8a6b54;
+  --line: #f2e0cd;
+  --blue: #ea580c;
+  --blue-dark: #c2410c;
+  --teal: #7c3aed;
+}
+
+/* Topic tones: warm tints for structure, violet for activity, green for success. */
+.tone-blue { --tone: #ea580c; --tone-soft: #fff1e6; --tone-border: #ffe0c7; }
+.tone-teal { --tone: #7c3aed; --tone-soft: #f5f3ff; --tone-border: #ddd6fe; }
+.tone-yellow { --tone: #b45309; --tone-soft: #fffbeb; --tone-border: #fde68a; }
+.tone-pink { --tone: #db2777; --tone-soft: #fdf2f8; --tone-border: #fbcfe8; }
+.tone-violet { --tone: #7c3aed; --tone-soft: #f5f3ff; --tone-border: #ddd6fe; }
+.tone-green { --tone: #16a34a; --tone-soft: #ecfdf5; --tone-border: #bbf7d0; }
+
+/* ---------- smoother scrolling ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  background: var(--page);
+}
+body {
+  background: var(--page);
+  color: var(--ink);
+  /* keeps a scrollbar gutter so smooth-scrolled sections do not jump sideways */
+  scrollbar-gutter: stable;
+}
+::selection { background: #ffd8b5; color: #3b2416; }
+
+/* Quiet, warm scrollbars; the browser default reads as a chrome-blue stripe. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #e8c8a6 transparent;
+}
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: #e8c8a6; border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-thumb:hover { background: #d9b087; background-clip: content-box; }
+
+/* The anchor jump itself should never be animated for motion-sensitive users. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}

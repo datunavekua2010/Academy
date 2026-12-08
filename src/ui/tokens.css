@@ -1,20 +1,20 @@
 /* Shared Axiom visual vocabulary. Existing Georgian font stacks remain intact. */
 :root {
-  --axi-canvas: #f8f9f4;
+  --axi-canvas: #fffaf2;
   --axi-surface: #fffefa;
-  --axi-ink: #203b33;
-  --axi-muted: #53675e;
-  --axi-action: #245ad5;
-  --axi-action-hover: #1948b2;
-  --axi-action-edge: #163b9c;
-  --axi-secondary: #5548a9;
-  --axi-success: #12663f;
-  --axi-success-surface: #e9f7ed;
+  --axi-ink: #3b2416;
+  --axi-muted: #ea580c;
+  --axi-action: #ea580c;
+  --axi-action-hover: #c2410c;
+  --axi-action-edge: #8a3d12;
+  --axi-secondary: #6d28d9;
+  --axi-success: #ea580c;
+  --axi-success-surface: #fffaf2;
   --axi-attention: #a3452d;
   --axi-attention-surface: #fff1eb;
   --axi-gold: #c18a20;
   --axi-border: #dce7e0;
-  --axi-focus: #2858c4;
+  --axi-focus: #9a3412;
   --axi-radius-card: 20px;
   --axi-radius-control: 14px;
   --axi-radius-pill: 999px;

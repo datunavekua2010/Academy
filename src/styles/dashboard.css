@@ -1,8 +1,8 @@
 /* Dashboard reskin. Tokens only. Landing declares no --ink/--amber/--blue/--coral/--mint/--bg,
    so the explicit fallback palette is used. No new colours, no new dependency. */
 .parent-review {
-  --dash-bg:#FFF8EC; --dash-ink:#1F2A44; --dash-navy:#1F2A44;
-  --dash-yellow:#FFC93C; --dash-coral:#FF6B6B; --dash-blue:#4DA6FF; --dash-mint:#3DCB9A;
+  --dash-bg:#FFF8EC; --dash-ink:#4a2c1c; --dash-navy:#4a2c1c;
+  --dash-yellow:#FFC93C; --dash-coral:#FF6B6B; --dash-blue:#ea580c; --dash-mint:#ea580c;
   --dash-radius:24px; --dash-radius-sm:14px;
   --dash-border:3px solid var(--dash-navy);
   --dash-shadow:0 6px 0 rgba(31,42,68,.15);

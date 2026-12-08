@@ -22,7 +22,7 @@ import {
 
 const COLOUR_INK: Record<Colour, { fill: string; edge: string; ink: string }> = {
   red: { fill: '#fecaca', edge: '#b91c1c', ink: '#7f1d1d' },
-  blue: { fill: '#bfdbfe', edge: '#1d4ed8', ink: '#1e3a8a' },
+  blue: { fill: '#ea580c', edge: '#c2410c', ink: '#9a3412' },
   yellow: { fill: '#fef08a', edge: '#a16207', ink: '#713f12' },
 };
 

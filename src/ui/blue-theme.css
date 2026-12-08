@@ -1,60 +1,60 @@
-/* Shared blue identity for the existing student and teacher interfaces.
+/* Shared warm identity for the existing student and teacher interfaces.
    Correct/incorrect feedback retains its distinct semantic colours. */
 .student-shell {
-  --navy: #14213d; --ink: #14213d; --muted: #465976; --line: #dce4f1;
-  --page: #f5f7fc; --blue: #3b5bdb; --blue-dark: #2947b5; --teal: #3b5bdb;
-  background: #f5f7fc; color: #14213d;
+  --navy: #3b2416; --ink: #3b2416; --muted: #8a6b54; --line: #f2e0cd;
+  --page: #fff7ed; --blue: #ea580c; --blue-dark: #c2410c; --teal: #7c3aed;
+  background: #fff7ed; color: #3b2416;
 }
-.student-shell .student-header { background: rgba(255,255,255,.97); border-color: #dce4f1; }
-.student-shell .student-brand .brand-mark { background: #3b5bdb; }
-.student-shell .student-brand .brand-name { color: #14213d; }
-.student-shell .student-avatar { background: #e8eeff; color: #2947a5; }
-.student-shell .student-chip, .student-shell .student-footer { border-color: #dce4f1; }
-.student-shell .student-footer-inner { color: #465976; }
-.student-shell .test-account-banner { background: #eef3ff; border-color: #d6e1f8; color: #304a7a; }
-.student-shell .btn-primary { background: #3b5bdb; border-color: #3b5bdb; color: #fff; }
-.student-shell .btn-primary:hover:not(:disabled) { background: #2947b5; border-color: #2947b5; }
-.student-shell :focus-visible { outline-color: #2947b5; }
-.student-shell .page-intro .eyebrow { color: #304fae; background: #edf1ff; }
-.student-shell .student-card, .student-shell .grade-panel, .student-shell .assignments-panel, .student-shell .unit-lesson { border-color: #dce4f1; box-shadow: 0 6px 22px rgba(20,33,61,.05); }
-.student-shell .dash-welcome h1, .student-shell .dash-hero h2, .student-shell .dash-section-head h2, .student-shell .dash-card-header h2, .student-shell .dash-card h3, .student-shell .dash-milestone h2, .student-shell .dash-profile-card h2, .student-shell .dash-switcher-label, .student-shell .streak-dashboard-copy h2 { color: #14213d; }
-.student-shell .dash-welcome > div > p:last-child, .student-shell .dash-welcome-grade span, .student-shell .dash-card-label, .student-shell .dash-card p:not(.dash-overline), .student-shell .dash-progress-row, .student-shell .dash-activity-info small, .student-shell .dashboard-note, .student-shell .dash-switcher-hint, .student-shell .dash-switcher-label span { color: #465976; }
-.student-shell .dash-overline, .student-shell .dash-hero-kicker, .student-shell .dash-card-link, .student-shell .dash-section-head a, .student-shell .dash-card-header a, .student-shell .dash-profile-card > a, .student-shell .student-footer-back { color: #304fae; }
-.student-shell .dash-overline > span, .student-shell .dash-progress-track > span { background: #3b5bdb; }
-.student-shell .dash-hero { background: #edf2ff; border-color: #d5e0f5; }
-.student-shell .dash-hero-copy > p:not(.dash-hero-kicker), .student-shell .dash-hero-copy > p strong { color: #405575; }
-.student-shell .dash-primary-link { background: #3b5bdb; color: white; }
-.student-shell .dash-primary-link:hover { background: #2947b5; color: white; }
-.student-shell .dash-hero-art:before { background: #dce6ff; }
-.student-shell .dash-card-icon.green, .student-shell .dash-activity-icon, .student-shell .dash-profile-avatar { background: #edf1ff; color: #304fae; }
-.student-shell .dash-progress-track { background: #e7edfa; }
-.student-shell .dash-progress-row strong, .student-shell .dash-activity-score { color: #304fae; }
-.student-shell .dash-switch-arrow { color: #304fae; border-color: #d6e0f1; }
-.student-shell .dash-switch-arrow:hover:not([aria-disabled="true"]), .student-shell .dash-page-button:hover { background: #edf2ff; }
-.student-shell .dash-page-nav { border-color: #dce4f1; }
-.student-shell .dash-page-button { color: #465976; }
-.student-shell .dash-page-button.is-current { background: #e4ebff; color: #2947a5; }
-.student-shell .lp-root { background: #f5f7fc; }
-.student-shell .lp-bar { background: #e4ebf8; }
-.student-shell .lp-bar-fill { background: #3b5bdb; }
-.student-shell .lp-stage-label { color: #304fae; }
-.student-shell .lp-heading { color: #14213d; }
-.student-shell .lp-choice:hover:not(.is-locked), .student-shell .lp-choice.is-selected { background: #edf2ff; border-color: #3b5bdb; }
-.teacher-shell, .teacher-gate { --teacher-ink: #14213d; --teacher-green: #3b5bdb; --teacher-muted: #465976; color: #14213d; background: #f5f7fc; }
-.teacher-shell .teacher-brand, .teacher-gate .teacher-brand { color: #2947a5; }
-.teacher-shell .teacher-brand span, .teacher-gate .teacher-brand span { background: #3b5bdb; }
-.teacher-shell .teacher-sidebar { border-color: #dce4f1; }
-.teacher-shell .teacher-sidebar nav a:hover, .teacher-shell .teacher-sidebar nav a.active { background: #e8eeff; color: #2947a5; }
-.teacher-shell .teacher-student-link, .teacher-shell .teacher-top p, .teacher-shell .teacher-eyebrow, .teacher-shell .teacher-panel a:not(.teacher-button), .teacher-shell .teacher-back { color: #304fae; }
-.teacher-shell .teacher-welcome { background: #edf2ff; border-color: #d5e0f5; }
-.teacher-shell .teacher-button, .teacher-gate .teacher-button { background: #3b5bdb; color: white; }
-.teacher-shell .teacher-button:hover, .teacher-gate .teacher-button:hover { background: #2947b5; }
-.teacher-shell .teacher-metrics strong { color: #2947a5; }
-.teacher-shell .teacher-avatar, .teacher-shell .teacher-count { background: #e8eeff; color: #2947a5; }
-.teacher-shell .teacher-notice, .teacher-shell .teacher-preview-banner { background: #eef3ff; border-color: #d6e1f8; color: #304a7a !important; }
-.teacher-shell .teacher-preview-banner a { color: #304fae; }
-.teacher-shell input[type="checkbox"], .teacher-shell input[type="radio"] { accent-color: #3b5bdb; }
+.student-shell .student-header { background: rgba(255,253,249,.97); border-color: #f2e0cd; }
+.student-shell .student-brand .brand-mark { background: #ea580c; }
+.student-shell .student-brand .brand-name { color: #3b2416; }
+.student-shell .student-avatar { background: #fff1e6; color: #c2410c; }
+.student-shell .student-chip, .student-shell .student-footer { border-color: #f2e0cd; }
+.student-shell .student-footer-inner { color: #4a2c1c; }
+.student-shell .test-account-banner { background: #fff1e6; border-color: #f6ddc7; color: #8a6b54; }
+.student-shell .btn-primary { background: #ea580c; border-color: #ea580c; color: #fff; }
+.student-shell .btn-primary:hover:not(:disabled) { background: #c2410c; border-color: #c2410c; }
+.student-shell :focus-visible { outline-color: #ea580c; }
+.student-shell .page-intro .eyebrow { color: #c2410c; background: #fff1e6; }
+.student-shell .student-card, .student-shell .grade-panel, .student-shell .assignments-panel, .student-shell .unit-lesson { border-color: #f2e0cd; box-shadow: 0 6px 22px rgba(59,36,22,.06); }
+.student-shell .dash-welcome h1, .student-shell .dash-hero h2, .student-shell .dash-section-head h2, .student-shell .dash-card-header h2, .student-shell .dash-card h3, .student-shell .dash-milestone h2, .student-shell .dash-profile-card h2, .student-shell .dash-switcher-label, .student-shell .streak-dashboard-copy h2 { color: #3b2416; }
+.student-shell .dash-welcome > div > p:last-child, .student-shell .dash-welcome-grade span, .student-shell .dash-card-label, .student-shell .dash-card p:not(.dash-overline), .student-shell .dash-progress-row, .student-shell .dash-activity-info small, .student-shell .dashboard-note, .student-shell .dash-switcher-hint, .student-shell .dash-switcher-label span { color: #4a2c1c; }
+.student-shell .dash-overline, .student-shell .dash-hero-kicker, .student-shell .dash-card-link, .student-shell .dash-section-head a, .student-shell .dash-card-header a, .student-shell .dash-profile-card > a, .student-shell .student-footer-back { color: #9a3412; }
+.student-shell .dash-overline > span, .student-shell .dash-progress-track > span { background: #7c3aed; }
+.student-shell .dash-hero { background: #ea580c; border-color: #ea580c; }
+.student-shell .dash-hero-copy > p:not(.dash-hero-kicker), .student-shell .dash-hero-copy > p strong { color: #4a2c1c; }
+.student-shell .dash-primary-link { background: #7c3aed; color: white; }
+.student-shell .dash-primary-link:hover { background: #9a3412; color: white; }
+.student-shell .dash-hero-art:before { background: #ea580c; }
+.student-shell .dash-card-icon.green, .student-shell .dash-activity-icon, .student-shell .dash-profile-avatar { background: #fff4e8; color: #9a3412; }
+.student-shell .dash-progress-track { background: #fffaf2; }
+.student-shell .dash-progress-row strong, .student-shell .dash-activity-score { color: #9a3412; }
+.student-shell .dash-switch-arrow { color: #9a3412; border-color: #ea580c; }
+.student-shell .dash-switch-arrow:hover:not([aria-disabled="true"]), .student-shell .dash-page-button:hover { background: #ea580c; }
+.student-shell .dash-page-nav { border-color: #ea580c; }
+.student-shell .dash-page-button { color: #4a2c1c; }
+.student-shell .dash-page-button.is-current { background: #ea580c; color: #9a3412; }
+.student-shell .lp-root { background: #fffaf2; }
+.student-shell .lp-bar { background: #ea580c; }
+.student-shell .lp-bar-fill { background: #7c3aed; }
+.student-shell .lp-stage-label { color: #9a3412; }
+.student-shell .lp-heading { color: #3b2416; }
+.student-shell .lp-choice:hover:not(.is-locked), .student-shell .lp-choice.is-selected { background: #ea580c; border-color: #7c3aed; }
+.teacher-shell, .teacher-gate { --teacher-ink: #2b1a10; --teacher-green: #7c3aed; --teacher-muted: #4a2c1c; color: #3b2416; background: #fffaf2; }
+.teacher-shell .teacher-brand, .teacher-gate .teacher-brand { color: #9a3412; }
+.teacher-shell .teacher-brand span, .teacher-gate .teacher-brand span { background: #7c3aed; }
+.teacher-shell .teacher-sidebar { border-color: #ea580c; }
+.teacher-shell .teacher-sidebar nav a:hover, .teacher-shell .teacher-sidebar nav a.active { background: #ea580c; color: #9a3412; }
+.teacher-shell .teacher-student-link, .teacher-shell .teacher-top p, .teacher-shell .teacher-eyebrow, .teacher-shell .teacher-panel a:not(.teacher-button), .teacher-shell .teacher-back { color: #9a3412; }
+.teacher-shell .teacher-welcome { background: #ea580c; border-color: #ea580c; }
+.teacher-shell .teacher-button, .teacher-gate .teacher-button { background: #7c3aed; color: white; }
+.teacher-shell .teacher-button:hover, .teacher-gate .teacher-button:hover { background: #9a3412; }
+.teacher-shell .teacher-metrics strong { color: #9a3412; }
+.teacher-shell .teacher-avatar, .teacher-shell .teacher-count { background: #ea580c; color: #9a3412; }
+.teacher-shell .teacher-notice, .teacher-shell .teacher-preview-banner { background: #ea580c; border-color: #ea580c; color: #4a2c1c !important; }
+.teacher-shell .teacher-preview-banner a { color: #9a3412; }
+.teacher-shell input[type="checkbox"], .teacher-shell input[type="radio"] { accent-color: #7c3aed; }
 .student-shell .practice-page .btn.btn-primary,
-.student-shell .practice-stage .btn.btn-primary { background: #ffb703; border-color: #df9f00; color: #14213d; }
+.student-shell .practice-stage .btn.btn-primary { background: #ffb703; border-color: #df9f00; color: #3b2416; }
 .student-shell .practice-page .btn.btn-primary:hover:not(:disabled),
-.student-shell .practice-stage .btn.btn-primary:hover:not(:disabled) { background: #f2aa00; border-color: #c48800; color: #14213d; }
+.student-shell .practice-stage .btn.btn-primary:hover:not(:disabled) { background: #f2aa00; border-color: #c48800; color: #3b2416; }

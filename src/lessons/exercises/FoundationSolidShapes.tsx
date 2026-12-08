@@ -25,10 +25,10 @@ export function FoundationSolidShapes() {
  return <div className="lab" role="group" aria-label="მოცულობითი ფორმების გამოკვლევა">
    <div className="xt-modes" role="group" aria-label="აირჩიე ფორმა">{(Object.keys(SHAPES) as Solid[]).map(k=><button type="button" className="xt-mode" key={k} aria-pressed={shape===k} onClick={()=>setShape(k)}>{SHAPES[k].name}</button>)}</div>
    <svg viewBox="0 0 200 200" role="img" aria-label={`${SHAPES[shape].name}, მობრუნება ${angle} გრადუსით`} style={{display:'block',width:'min(100%, 200px)',margin:'1rem auto'}}>
-    {shape==='sphere' ? <circle cx="100" cy="100" r="49" fill="#cfe0ff" stroke="#1e3a8a" strokeWidth="3"/> : <g fill="none" stroke="#1e3a8a" strokeWidth="2.5" strokeLinejoin="round">
+    {shape==='sphere' ? <circle cx="100" cy="100" r="49" fill="#ea580c" stroke="#9a3412" strokeWidth="3"/> : <g fill="none" stroke="#9a3412" strokeWidth="2.5" strokeLinejoin="round">
       {(shape==='cube'||shape==='cuboid') && edges.map(([a,b])=><line key={`${a}-${b}`} x1={project(corners[a],angle).split(',')[0]} y1={project(corners[a],angle).split(',')[1]} x2={project(corners[b],angle).split(',')[0]} y2={project(corners[b],angle).split(',')[1]}/>)}
-      {(shape==='cylinder'||shape==='cone') && <polygon points={points(bottom)} fill="#cfe0ff"/>}
-      {shape==='cylinder' && <><polygon points={points(top)} fill="#cfe0ff"/>{[0,6,12,18].map(i=><line key={i} x1={project(top[i],angle).split(',')[0]} y1={project(top[i],angle).split(',')[1]} x2={project(bottom[i],angle).split(',')[0]} y2={project(bottom[i],angle).split(',')[1]}/>)}</>}
+      {(shape==='cylinder'||shape==='cone') && <polygon points={points(bottom)} fill="#ea580c"/>}
+      {shape==='cylinder' && <><polygon points={points(top)} fill="#ea580c"/>{[0,6,12,18].map(i=><line key={i} x1={project(top[i],angle).split(',')[0]} y1={project(top[i],angle).split(',')[1]} x2={project(bottom[i],angle).split(',')[0]} y2={project(bottom[i],angle).split(',')[1]}/>)}</>}
       {shape==='cone' && [0,6,12,18].map(i=><line key={i} x1="100" y1="52" x2={project(bottom[i],angle).split(',')[0]} y2={project(bottom[i],angle).split(',')[1]}/>)}
     </g>}
    </svg>

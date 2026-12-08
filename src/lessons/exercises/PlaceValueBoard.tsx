@@ -32,7 +32,7 @@ import {
  * picture, and a student who cannot see the picture is told the same number.
  */
 
-const PLACE_INK: Record<Place, string> = { hundreds: '#1d4ed8', tens: '#0e9488', ones: '#b45309' };
+const PLACE_INK: Record<Place, string> = { hundreds: '#c2410c', tens: '#16a34a', ones: '#b45309' };
 
 /** One hundreds flat: a 10 × 10 square, the whole of the next place down. */
 function HundredsFlat({ size = 54 }: { size?: number }) {

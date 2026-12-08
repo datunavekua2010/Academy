@@ -80,17 +80,17 @@ export function AngleWidget({ spec, answer, done, onSubmit }: InteractionProps &
         {Array.from({ length: 19 }, (_, i) => i * 10).map((d) => {
           const a = at(d, 120);
           const b = at(d, d % 30 === 0 ? 106 : 112);
-          return <line key={d} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#9aa6c0" strokeWidth={d % 30 === 0 ? 2 : 1} />;
+          return <line key={d} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#ea580c" strokeWidth={d % 30 === 0 ? 2 : 1} />;
         })}
-        <path d={`M ${at(0, 120).x} ${at(0, 120).y} A 120 120 0 0 0 ${at(180, 120).x} ${at(180, 120).y}`} fill="none" stroke="#c9d3ee" strokeWidth="2" />
-        <line x1={VX} y1={VY} x2={at(0, 170).x} y2={VY} stroke="#33415c" strokeWidth="4" strokeLinecap="round" />
+        <path d={`M ${at(0, 120).x} ${at(0, 120).y} A 120 120 0 0 0 ${at(180, 120).x} ${at(180, 120).y}`} fill="none" stroke="#ea580c" strokeWidth="2" />
+        <line x1={VX} y1={VY} x2={at(0, 170).x} y2={VY} stroke="#4e3324" strokeWidth="4" strokeLinecap="round" />
         <path d={`M ${at(0, 46).x} ${VY} A 46 46 0 ${angle > 180 ? 1 : 0} 0 ${arcEnd.x} ${arcEnd.y}`} fill="rgba(232,71,63,0.12)" stroke="#e8473f" strokeWidth="3" />
         <line x1={VX} y1={VY} x2={tip.x} y2={tip.y} stroke="#e8473f" strokeWidth="4" strokeLinecap="round" />
-        <circle cx={VX} cy={VY} r="5" fill="#33415c" />
+        <circle cx={VX} cy={VY} r="5" fill="#4e3324" />
         {[0, 90, 180].map((d) => {
           const p = at(d, 134);
           return (
-            <text key={d} x={p.x} y={p.y + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill="#5b6b8c">
+            <text key={d} x={p.x} y={p.y + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill="#9a3412">
               {d}°
             </text>
           );
@@ -225,7 +225,7 @@ export function PlaneWidget({ spec, answer, done, chosen, onSubmit }: Interactio
       <svg className="ix-plane-svg" viewBox={`0 0 ${w + 18} ${h + 6}`} style={{ maxWidth: (w + 18) * 1.4 }} role="group" aria-label="საკოორდინატო სიბრტყე">
         <defs>
           <marker id="diagram-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-            <path d="M0,0 L8,4 L0,8 Z" fill="#33415c" />
+            <path d="M0,0 L8,4 L0,8 Z" fill="#4e3324" />
           </marker>
         </defs>
         <DrawItems items={base} />

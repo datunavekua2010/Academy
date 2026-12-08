@@ -23,12 +23,12 @@ export function FoxArt({ pupilStyle }: { pupilStyle: CSSProperties }) {
     >
       <defs>
         <linearGradient id="axi-fox-fur" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#24324A" />
-          <stop offset="1" stopColor="#1B263B" />
+          <stop offset="0" stopColor="#4a2c1c" />
+          <stop offset="1" stopColor="#4a2c1c" />
         </linearGradient>
         <linearGradient id="axi-fox-tail-fur" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#24324A" />
-          <stop offset="1" stopColor="#1B263B" />
+          <stop offset="0" stopColor="#4a2c1c" />
+          <stop offset="1" stopColor="#4a2c1c" />
         </linearGradient>
       </defs>
 
@@ -64,8 +64,8 @@ export function FoxArt({ pupilStyle }: { pupilStyle: CSSProperties }) {
         />
         <ellipse cx="102" cy="346" rx="24" ry="8" fill="#FFF9F2" />
         <ellipse cx="166" cy="346" rx="24" ry="8" fill="#FFF9F2" />
-        <ellipse cx="102" cy="348" rx="16" ry="5" fill="#24324A" />
-        <ellipse cx="166" cy="348" rx="16" ry="5" fill="#24324A" />
+        <ellipse cx="102" cy="348" rx="16" ry="5" fill="#4a2c1c" />
+        <ellipse cx="166" cy="348" rx="16" ry="5" fill="#4a2c1c" />
       </g>
 
       {/* Head: ears, glasses, muzzle, and interactive eyes */}
@@ -85,7 +85,7 @@ export function FoxArt({ pupilStyle }: { pupilStyle: CSSProperties }) {
 
         {/* Muzzle */}
         <g id="axi-muzzle">
-          <ellipse cx="134" cy="168" rx="14" ry="10" fill="#1B263B" />
+          <ellipse cx="134" cy="168" rx="14" ry="10" fill="#4a2c1c" />
           <ellipse cx="131.5" cy="165.5" rx="4.5" ry="2.5" fill="#FFFFFF" opacity="0.65" />
         </g>
 
@@ -93,20 +93,20 @@ export function FoxArt({ pupilStyle }: { pupilStyle: CSSProperties }) {
         <g id="axi-eye-left">
           <ellipse cx="106.6" cy="127.3" rx="10.5" ry="10.5" fill="#FFFFFF" />
           <g id="axi-pupil-left" style={pupilStyle}>
-            <ellipse cx="106.6" cy="127.3" rx="6" ry="6" fill="#1B263B" />
+            <ellipse cx="106.6" cy="127.3" rx="6" ry="6" fill="#4a2c1c" />
             <circle cx="104.2" cy="124.0" r="2.2" fill="#FFFFFF" />
           </g>
-          <circle cx="106.6" cy="127.3" r="10.5" fill="none" stroke="#1B263B" strokeWidth="1.8" />
+          <circle cx="106.6" cy="127.3" r="10.5" fill="none" stroke="#4a2c1c" strokeWidth="1.8" />
         </g>
 
         {/* Right eye: blinks via #axi-eye-right */}
         <g id="axi-eye-right">
           <ellipse cx="173.5" cy="127.3" rx="10.5" ry="10.5" fill="#FFFFFF" />
           <g id="axi-pupil-right" style={pupilStyle}>
-            <ellipse cx="173.5" cy="127.3" rx="6" ry="6" fill="#1B263B" />
+            <ellipse cx="173.5" cy="127.3" rx="6" ry="6" fill="#4a2c1c" />
             <circle cx="171.1" cy="124.0" r="2.2" fill="#FFFFFF" />
           </g>
-          <circle cx="173.5" cy="127.3" r="10.5" fill="none" stroke="#1B263B" strokeWidth="1.8" />
+          <circle cx="173.5" cy="127.3" r="10.5" fill="none" stroke="#4a2c1c" strokeWidth="1.8" />
         </g>
       </g>
 
@@ -115,7 +115,7 @@ export function FoxArt({ pupilStyle }: { pupilStyle: CSSProperties }) {
         <path
           d="M 245 105 L 248 113 L 256 116 L 248 119 L 245 127 L 242 119 L 234 116 L 242 113 Z"
           fill="#F7C84B"
-          stroke="#24324A"
+          stroke="#4a2c1c"
           strokeWidth="1.5"
           strokeLinejoin="round"
         />

@@ -2,14 +2,14 @@
 :root {
   --axiom-canvas: #faf8ff;
   --axiom-surface: #fff;
-  --axiom-border: #ece8fa;
-  --axiom-ink: #1e2142;
-  --axiom-muted: #50536c;
-  --axiom-primary: #5146e1;
-  --axiom-primary-dark: #3f35bf;
+  --axiom-border: #fffaf2;
+  --axiom-ink: #4a2c1c;
+  --axiom-muted: #4a2c1c;
+  --axiom-primary: #9a3412;
+  --axiom-primary-dark: #9a3412;
   --axiom-sun: #ffc94d;
-  --axiom-mint: #4fd1a5;
-  --axiom-sky: #5bb6ff;
+  --axiom-mint: #16a34a;
+  --axiom-sky: #ea580c;
   --axiom-coral: #ff8a7a;
   --axiom-pink: #ff6fb1;
   --axiom-card-radius: 20px;

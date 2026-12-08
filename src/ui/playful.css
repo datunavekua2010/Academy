@@ -26,10 +26,10 @@
   transition: transform var(--axi-duration) var(--axi-ease), box-shadow var(--axi-duration) var(--axi-ease), border-color var(--axi-duration), background-color var(--axi-duration);
 }
 .student-shell .answer-option:not(:disabled), .student-shell .lp-choice:not(.is-locked) { box-shadow: 0 3px 0 #dfe9e2; }
-.student-shell .answer-option:hover:not(:disabled):not(.is-correct):not(.is-wrong):not(.is-picked), .student-shell .lp-choice:not(.is-locked):not(.is-correct):not(.is-wrong):not(.is-selected):hover { border-color: #8da8e8; background: #f5f8ff; }
+.student-shell .answer-option:hover:not(:disabled):not(.is-correct):not(.is-wrong):not(.is-picked), .student-shell .lp-choice:not(.is-locked):not(.is-correct):not(.is-wrong):not(.is-selected):hover { border-color: #ea580c; background: #fffbf6; }
 .student-shell .answer-option:active:not(:disabled), .student-shell .lp-choice:not(.is-locked):active { transform: translateY(2px); box-shadow: 0 1px 0 #dfe9e2; }
-.student-shell .answer-option.is-picked, .student-shell .lp-choice.is-selected:not(.is-correct):not(.is-wrong) { border-color: var(--axi-action); background: #edf3ff; }
-.student-shell .answer-option.is-correct, .student-shell .lp-choice.is-correct { border-color: #4b9a6a; background: var(--axi-success-surface); color: #155535; }
+.student-shell .answer-option.is-picked, .student-shell .lp-choice.is-selected:not(.is-correct):not(.is-wrong) { border-color: var(--axi-action); background: #ea580c; }
+.student-shell .answer-option.is-correct, .student-shell .lp-choice.is-correct { border-color: #4b9a6a; background: var(--axi-success-surface); color: #ea580c; }
 .student-shell .answer-option.is-wrong, .student-shell .lp-choice.is-wrong { border-color: #d98b79; background: var(--axi-attention-surface); color: #813c2d; }
 .student-shell .answer-option.is-dim { opacity: .8; }
 .student-shell :is(.answer-entry-input,.lp-input,.ix-widget input:not([type=radio]):not([type=checkbox])) { border-radius: var(--axi-radius-control); }
@@ -43,7 +43,7 @@
 .student-shell :is(.grade-choice,.achievement-card,.lib-ready-link) { transition: transform var(--axi-duration) var(--axi-ease), box-shadow var(--axi-duration), border-color var(--axi-duration); }
 .student-shell :is(.grade-choice,.achievement-card,.lib-ready-link):hover { box-shadow: 0 5px 0 #e4e8dc, var(--axi-shadow-card); }
 .student-shell :is(.grade-choice,.achievement-card,.lib-ready-link):active { transform: translateY(2px); box-shadow: 0 1px 0 #e4e8dc; }
-.student-shell .grade-choice.is-selected { border-color: var(--axi-action); box-shadow: 0 3px 0 #bacbf6; }
+.student-shell .grade-choice.is-selected { border-color: var(--axi-action); box-shadow: 0 3px 0 #ea580c; }
 .student-shell .grade-continue { border-radius: var(--axi-radius-control); box-shadow: var(--axi-shadow-action); }
 .student-shell .grade-continue:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--axi-action-edge); }
 .student-shell .grade-continue:disabled { box-shadow: none; }
@@ -67,7 +67,7 @@
 :is(.teacher-shell,.teacher-gate) .teacher-button:active:not(:disabled), .parent-review button:active:not(:disabled) { transform: translateY(2px); }
 .diagnostic-overlay .diagnostic-dialog { border-radius: var(--axi-radius-card); box-shadow: 0 18px 55px rgba(25, 49, 38, .2); }
 .diagnostic-overlay .diagnostic-options label { border-radius: var(--axi-radius-control); min-height: 48px; }
-.diagnostic-overlay .diagnostic-options label:has(input:checked) { border-color: var(--axi-action); background: #edf3ff; }
+.diagnostic-overlay .diagnostic-options label:has(input:checked) { border-color: var(--axi-action); background: #ea580c; }
 .diagnostic-overlay .diagnostic-options label:focus-within { outline: 3px solid var(--axi-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   :is(.student-shell,.teacher-shell,.teacher-gate,.parent-review,.diagnostic-overlay) :is(.btn,.grade-choice,.grade-continue,.achievement-card,.lib-ready-link,.answer-option,.lp-choice,.teacher-button,button,.score-meter-fill,.lp-bar-fill,.student-progress-fill) { transition: none !important; }

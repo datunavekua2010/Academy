@@ -23,12 +23,12 @@ const r1 = (n: number): string => String(Math.round(n * 100) / 100);
 const OBJECT_FILL: Record<MeasureKind, { body: string; edge: string; dark: string }> = {
   pencil: { body: '#fcd34d', edge: '#92400e', dark: '#b45309' },
   crayon: { body: '#f9a8d4', edge: '#9d174d', dark: '#be185d' },
-  ribbon: { body: '#93c5fd', edge: '#1e40af', dark: '#1d4ed8' },
+  ribbon: { body: '#ea580c', edge: '#9a3412', dark: '#c2410c' },
   stick: { body: '#d6b98c', edge: '#6b4f22', dark: '#8a6a33' },
-  book: { body: '#86efac', edge: '#166534', dark: '#15803d' },
+  book: { body: '#86efac', edge: '#15803d', dark: '#15803d' },
   eraser: { body: '#fda4af', edge: '#9f1239', dark: '#be123c' },
-  cube: { body: '#c7d2fe', edge: '#3730a3', dark: '#4338ca' },
-  clip: { body: '#cbd5e1', edge: '#475569', dark: '#64748b' },
+  cube: { body: '#ea580c', edge: '#9a3412', dark: '#9a3412' },
+  clip: { body: '#ea580c', edge: '#6b4a34', dark: '#9a3412' },
   ladder: { body: '#fdba74', edge: '#9a3412', dark: '#c2410c' },
   door: { body: '#d8b4fe', edge: '#6b21a8', dark: '#7e22ce' },
 };
@@ -204,7 +204,7 @@ export function AlignBoard({ a, b, starts, onStarts, disabled = false, label }: 
           </pattern>
         </defs>
         <rect x={0} y={0} width={4} height={height} fill={`url(#${uid}line)`} />
-        <line x1={0} y1={0} x2={0} y2={height} stroke="#166534" strokeWidth={2.4} />
+        <line x1={0} y1={0} x2={0} y2={height} stroke="#15803d" strokeWidth={2.4} />
         <text className="al-line-text" x={5} y={height - 2}>
           დასაწყისი
         </text>

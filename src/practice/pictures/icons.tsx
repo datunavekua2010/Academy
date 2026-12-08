@@ -11,7 +11,7 @@ import type { ReactElement } from 'react';
  * cross (see `PictureView`).
  */
 
-const OUT = '#33415c';
+const OUT = '#4e3324';
 
 type Draw = () => ReactElement;
 
@@ -73,8 +73,8 @@ export const ICONS: Record<string, Draw> = {
   ),
   blueberry: () => (
     <g {...stroke}>
-      <circle cx="20" cy="21" r="13" fill="#4a5fc1" />
-      <path d="M16 11l4 3 4-3-1 5h-6z" fill="#2f3e86" />
+      <circle cx="20" cy="21" r="13" fill="#9a3412" />
+      <path d="M16 11l4 3 4-3-1 5h-6z" fill="#4a2c1c" />
     </g>
   ),
   watermelon: () => (
@@ -147,13 +147,13 @@ export const ICONS: Record<string, Draw> = {
   ),
   plate: () => (
     <g {...stroke}>
-      <circle cx="20" cy="20" r="15" fill="#f1f4fa" />
+      <circle cx="20" cy="20" r="15" fill="#fffaf2" />
       <circle cx="20" cy="20" r="9" fill="#fff" />
     </g>
   ),
   fish: () => (
     <g {...stroke}>
-      <path d="M3 20c6-10 16-12 24-6l9-6v24l-9-6c-8 6-18 4-24-6z" fill="#4aa8e8" />
+      <path d="M3 20c6-10 16-12 24-6l9-6v24l-9-6c-8 6-18 4-24-6z" fill="#9a3412" />
       <circle cx="12" cy="18" r="1.6" fill={OUT} stroke="none" />
       <path d="M18 14c2 4 2 8 0 12" fill="none" strokeWidth="1.2" />
     </g>
@@ -178,9 +178,9 @@ export const ICONS: Record<string, Draw> = {
   ),
   mouse: () => (
     <g {...stroke}>
-      <circle cx="9" cy="10" r="5" fill="#cfd6e4" />
-      <circle cx="26" cy="10" r="5" fill="#cfd6e4" />
-      <ellipse cx="18" cy="22" rx="14" ry="12" fill="#b9c2d4" />
+      <circle cx="9" cy="10" r="5" fill="#ea580c" />
+      <circle cx="26" cy="10" r="5" fill="#ea580c" />
+      <ellipse cx="18" cy="22" rx="14" ry="12" fill="#ea580c" />
       <circle cx="12" cy="20" r="1.5" fill={OUT} stroke="none" />
       <circle cx="12" cy="26" r="2" fill="#ff8fb3" />
       <path d="M32 24c4 0 5 4 2 7" fill="none" />
@@ -188,7 +188,7 @@ export const ICONS: Record<string, Draw> = {
   ),
   bird: () => (
     <g {...stroke}>
-      <path d="M5 22c2-10 12-15 20-10l8-1-5 6c0 9-6 14-13 14S4 31 5 22z" fill="#5aa5e8" />
+      <path d="M5 22c2-10 12-15 20-10l8-1-5 6c0 9-6 14-13 14S4 31 5 22z" fill="#9a3412" />
       <circle cx="24" cy="15" r="1.5" fill={OUT} stroke="none" />
       <path d="M33 11l5 2-5 3z" fill="#f7a233" />
       <path d="M12 24c4 0 7 2 9 5" fill="none" strokeWidth="1.2" />
@@ -279,11 +279,11 @@ export const ICONS: Record<string, Draw> = {
       <path d="M13 9l14 6v5" fill="none" strokeWidth="1.1" />
     </g>
   ),
-  'book-blue': () => book('#3f6fd8'),
+  'book-blue': () => book('#ea580c'),
   'book-red': () => book('#d9413a'),
   books: () => (
     <g {...stroke}>
-      <rect x="5" y="9" width="8" height="26" rx="1.5" fill="#3f6fd8" />
+      <rect x="5" y="9" width="8" height="26" rx="1.5" fill="#ea580c" />
       <rect x="14" y="5" width="8" height="30" rx="1.5" fill="#e8473f" />
       <rect x="23" y="11" width="8" height="24" rx="1.5" fill="#4cae5a" />
     </g>
@@ -304,19 +304,19 @@ export const ICONS: Record<string, Draw> = {
   car: () => (
     <g {...stroke}>
       <path d="M4 26v-6l5-2 5-7h12l5 7 5 2v6z" fill="#e8473f" />
-      <path d="M15 13l-3 5h16l-3-5z" fill="#cfe9ff" />
-      <circle cx="12" cy="27" r="4.4" fill="#33415c" />
-      <circle cx="29" cy="27" r="4.4" fill="#33415c" />
+      <path d="M15 13l-3 5h16l-3-5z" fill="#ea580c" />
+      <circle cx="12" cy="27" r="4.4" fill="#4e3324" />
+      <circle cx="29" cy="27" r="4.4" fill="#4e3324" />
     </g>
   ),
   train: () => (
     <g {...stroke}>
-      <rect x="6" y="12" width="20" height="16" rx="3" fill="#3f6fd8" />
+      <rect x="6" y="12" width="20" height="16" rx="3" fill="#ea580c" />
       <rect x="22" y="6" width="12" height="22" rx="2" fill="#e8473f" />
-      <rect x="9" y="15" width="6" height="6" rx="1" fill="#cfe9ff" />
-      <rect x="25" y="9" width="6" height="6" rx="1" fill="#cfe9ff" />
-      <circle cx="12" cy="31" r="3.6" fill="#33415c" />
-      <circle cx="29" cy="31" r="3.6" fill="#33415c" />
+      <rect x="9" y="15" width="6" height="6" rx="1" fill="#ea580c" />
+      <rect x="25" y="9" width="6" height="6" rx="1" fill="#ea580c" />
+      <circle cx="12" cy="31" r="3.6" fill="#4e3324" />
+      <circle cx="29" cy="31" r="3.6" fill="#4e3324" />
     </g>
   ),
   bell: () => (
@@ -339,7 +339,7 @@ export const ICONS: Record<string, Draw> = {
   ),
   robot: () => (
     <g {...stroke}>
-      <rect x="8" y="12" width="24" height="20" rx="4" fill="#9db4d8" />
+      <rect x="8" y="12" width="24" height="20" rx="4" fill="#ea580c" />
       <path d="M20 12V6" fill="none" />
       <circle cx="20" cy="5" r="2" fill="#e8473f" />
       <circle cx="15" cy="20" r="3" fill="#fff" />
@@ -369,7 +369,7 @@ export const ICONS: Record<string, Draw> = {
   ),
   can: () => (
     <g {...stroke}>
-      <ellipse cx="20" cy="9" rx="11" ry="4" fill="#cfd6e4" />
+      <ellipse cx="20" cy="9" rx="11" ry="4" fill="#ea580c" />
       <path d="M9 9v22c0 2 5 4 11 4s11-2 11-4V9" fill="#e8473f" />
       <path d="M9 17h22M9 25h22" fill="none" stroke="#fff" strokeWidth="2" />
     </g>
@@ -377,19 +377,19 @@ export const ICONS: Record<string, Draw> = {
   roll: () => (
     <g {...stroke}>
       <ellipse cx="20" cy="10" rx="12" ry="5" fill="#fff" />
-      <path d="M8 10v20c0 3 5 5 12 5s12-2 12-5V10" fill="#f1f4fa" />
-      <ellipse cx="20" cy="10" rx="4" ry="2" fill="#b9c2d4" />
+      <path d="M8 10v20c0 3 5 5 12 5s12-2 12-5V10" fill="#fffaf2" />
+      <ellipse cx="20" cy="10" rx="4" ry="2" fill="#ea580c" />
     </g>
   ),
   window: () => (
     <g {...stroke}>
-      <rect x="6" y="6" width="28" height="28" rx="2" fill="#cfe9ff" />
+      <rect x="6" y="6" width="28" height="28" rx="2" fill="#ea580c" />
       <path d="M20 6v28M6 20h28" fill="none" strokeWidth="2" />
     </g>
   ),
   'ice-cube': () => (
     <g {...stroke}>
-      <path d="M6 12l14-6 14 6v16l-14 6-14-6z" fill="#cfe9ff" />
+      <path d="M6 12l14-6 14 6v16l-14 6-14-6z" fill="#ea580c" />
       <path d="M6 12l14 6 14-6M20 18v16" fill="none" />
     </g>
   ),
@@ -404,32 +404,32 @@ export const ICONS: Record<string, Draw> = {
   'dot-orange': dot('#f7a233'),
   'dot-yellow': dot('#f6d643'),
   'dot-green': dot('#4cae5a'),
-  'dot-blue': dot('#3f8be8'),
+  'dot-blue': dot('#9a3412'),
   'dot-purple': dot('#8b5fd1'),
   'dot-white': () => <circle cx="20" cy="20" r="14" fill="#fff" {...stroke} />,
-  'dot-black': dot('#33415c'),
+  'dot-black': dot('#4e3324'),
   'sq-red': square('#e8473f'),
   'sq-orange': square('#f7a233'),
   'sq-yellow': square('#f6d643'),
   'sq-green': square('#4cae5a'),
-  'sq-blue': square('#3f8be8'),
+  'sq-blue': square('#9a3412'),
   'sq-purple': square('#8b5fd1'),
   'sq-white': () => <rect x="6" y="6" width="28" height="28" rx="5" fill="#fff" strokeDasharray="4 3" {...stroke} />,
-  'sq-black': square('#33415c'),
-  'diamond-blue': () => <path d="M20 4l15 16-15 16L5 20z" fill="#3f8be8" {...stroke} />,
+  'sq-black': square('#4e3324'),
+  'diamond-blue': () => <path d="M20 4l15 16-15 16L5 20z" fill="#9a3412" {...stroke} />,
   'tri-red': () => <path d="M20 5l16 28H4z" fill="#e8473f" {...stroke} />,
   // geometry — outlines for the flat shapes children name, filled marks for counting
-  'shape-circle': () => <circle cx="20" cy="20" r="14" fill="#dcebff" {...stroke} />,
-  'shape-ellipse': () => <ellipse cx="20" cy="20" rx="16" ry="10" fill="#dcebff" {...stroke} />,
+  'shape-circle': () => <circle cx="20" cy="20" r="14" fill="#ea580c" {...stroke} />,
+  'shape-ellipse': () => <ellipse cx="20" cy="20" rx="16" ry="10" fill="#ea580c" {...stroke} />,
   'shape-triangle': () => <path d="M20 5l16 29H4z" fill="#ffe2c7" {...stroke} />,
   'shape-square': () => <rect x="7" y="7" width="26" height="26" fill="#d9f2dc" {...stroke} />,
   'shape-rectangle': () => <rect x="3" y="11" width="34" height="18" fill="#ead9ff" {...stroke} />,
   'shape-pentagon': () => <path d="M20 4l15 11-6 18H11L5 15z" fill="#ffd9e4" {...stroke} />,
   'shape-hexagon': () => <path d="M10 6h20l8 14-8 14H10L2 20z" fill="#fff0b8" {...stroke} />,
-  'shape-rhombus': () => <path d="M20 3l15 17-15 17L5 20z" fill="#cdeee9" {...stroke} />,
+  'shape-rhombus': () => <path d="M20 3l15 17-15 17L5 20z" fill="#ecfdf5" {...stroke} />,
   'mark-circle': dot('#8b5fd1'),
   'mark-triangle': () => <path d="M20 5l16 29H4z" fill="#e8473f" {...stroke} />,
-  'mark-square': square('#3f8be8'),
+  'mark-square': square('#9a3412'),
   'mark-diamond': () => <path d="M20 3l15 17-15 17L5 20z" fill="#4cae5a" {...stroke} />,
   'line-open': () => <path d="M6 8h22v24H6" fill="none" {...stroke} strokeWidth={3} />,
   'line-wave': () => (
@@ -438,8 +438,8 @@ export const ICONS: Record<string, Draw> = {
   'line-arc': () => <path d="M5 30c0-14 8-22 15-22s15 8 15 22" fill="none" {...stroke} strokeWidth={3} />,
   'rod-ten': () => (
     <g {...stroke}>
-      <rect x="15" y="2" width="10" height="36" rx="2" fill="#3f8be8" />
-      <path d="M15 11h10M15 20h10M15 29h10" fill="none" stroke="#cfe0fa" strokeWidth="1.2" />
+      <rect x="15" y="2" width="10" height="36" rx="2" fill="#9a3412" />
+      <path d="M15 11h10M15 20h10M15 29h10" fill="none" stroke="#ea580c" strokeWidth="1.2" />
     </g>
   ),
   unit: () => <rect x="12" y="12" width="16" height="16" rx="2" fill="#f6d643" {...stroke} />,
@@ -481,5 +481,5 @@ export function drawIcon(key: string): ReactElement {
     );
   }
   const draw = ICONS[key];
-  return draw ? draw() : <circle cx="20" cy="20" r="12" fill="#cfd6e4" {...stroke} />;
+  return draw ? draw() : <circle cx="20" cy="20" r="12" fill="#ea580c" {...stroke} />;
 }

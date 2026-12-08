@@ -84,10 +84,10 @@ export function Icon({ name, state, size }: { name: string; state?: 'crossed' | 
 }
 
 export function Rod({ color }: { color: string }) {
-  const fill = { blue: '#3f8be8', red: '#e8473f', green: '#4cae5a', yellow: '#f6d643', purple: '#8b5fd1', orange: '#f7a233' }[color] ?? '#3f8be8';
+  const fill = { blue: '#9a3412', red: '#e8473f', green: '#4cae5a', yellow: '#f6d643', purple: '#8b5fd1', orange: '#f7a233' }[color] ?? '#9a3412';
   return (
     <svg className="pic-rod" viewBox="0 0 16 48" aria-hidden="true" focusable="false">
-      <rect x="2" y="1" width="12" height="46" rx="2.5" fill={fill} stroke="#33415c" strokeWidth="1.5" />
+      <rect x="2" y="1" width="12" height="46" rx="2.5" fill={fill} stroke="#4e3324" strokeWidth="1.5" />
       {[10, 19, 28, 37].map((y) => (
         <path key={y} d={`M2 ${y}h12`} stroke="#fff" strokeOpacity=".55" strokeWidth="1" />
       ))}
@@ -333,24 +333,24 @@ function ClockPicture({ minutes }: { minutes: number }) {
   const minuteEnd = point(minuteAngle, 70);
   return (
     <svg className="pic-clock" viewBox="0 0 200 200" role="img" aria-label="ანალოგური საათი ისრებით">
-      <circle cx="100" cy="100" r="94" fill="#fff" stroke="#33415c" strokeWidth="5" />
+      <circle cx="100" cy="100" r="94" fill="#fff" stroke="#4e3324" strokeWidth="5" />
       {Array.from({ length: 60 }, (_, t) => {
         const long = t % 5 === 0;
         const a = point(t * 6, 88);
         const b = point(t * 6, long ? 79 : 84);
-        return <line key={t} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#33415c" strokeWidth={long ? 2.4 : 1} />;
+        return <line key={t} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#4e3324" strokeWidth={long ? 2.4 : 1} />;
       })}
       {Array.from({ length: 12 }, (_, n) => {
         const p = point((n + 1) * 30, 64);
         return (
-          <text key={n} x={p.x} y={p.y + 6} textAnchor="middle" fontSize="19" fontWeight="800" fill="#1d2a4a">
+          <text key={n} x={p.x} y={p.y + 6} textAnchor="middle" fontSize="19" fontWeight="800" fill="#321f12">
             {n + 1}
           </text>
         );
       })}
       <line x1="100" y1="100" x2={hourEnd.x} y2={hourEnd.y} stroke="#e8473f" strokeWidth="7" strokeLinecap="round" />
-      <line x1="100" y1="100" x2={minuteEnd.x} y2={minuteEnd.y} stroke="#1d2a4a" strokeWidth="4.5" strokeLinecap="round" />
-      <circle cx="100" cy="100" r="6" fill="#33415c" />
+      <line x1="100" y1="100" x2={minuteEnd.x} y2={minuteEnd.y} stroke="#321f12" strokeWidth="4.5" strokeLinecap="round" />
+      <circle cx="100" cy="100" r="6" fill="#4e3324" />
     </svg>
   );
 }
@@ -361,7 +361,7 @@ export const COIN_STYLE: Record<number, { fill: string; ring: string; r: number 
   5: { fill: '#d9b24a', ring: '#9a7a1c', r: 24 },
   10: { fill: '#d9b24a', ring: '#9a7a1c', r: 26 },
   20: { fill: '#e3c35a', ring: '#9a7a1c', r: 28 },
-  50: { fill: '#cfd6e4', ring: '#6b7a99', r: 30 },
+  50: { fill: '#ea580c', ring: '#9a3412', r: 30 },
 };
 
 function CoinsPicture({ picture, pick }: { picture: Extract<Picture, { kind: 'coins' }>; pick?: PickProps }) {
@@ -383,7 +383,7 @@ function CoinsPicture({ picture, pick }: { picture: Extract<Picture, { kind: 'co
             <svg viewBox="0 0 60 60" width={size} height={size} aria-hidden="true" focusable="false">
               <circle cx="30" cy="30" r={style.r} fill={style.fill} stroke={style.ring} strokeWidth="3" />
               <circle cx="30" cy="30" r={style.r - 5} fill="none" stroke={style.ring} strokeOpacity=".5" strokeWidth="1.2" strokeDasharray="2 2.4" />
-              <text x="30" y="36" textAnchor="middle" fontSize={value >= 10 ? 17 : 19} fontWeight="900" fill="#33415c">
+              <text x="30" y="36" textAnchor="middle" fontSize={value >= 10 ? 17 : 19} fontWeight="900" fill="#4e3324">
                 {value}
               </text>
             </svg>
@@ -501,8 +501,8 @@ function CellsPicture({ picture }: { picture: Extract<Picture, { kind: 'cells' }
                 width={size - 2}
                 height={size - 2}
                 rx="4"
-                fill={ch === '■' ? '#3f8be8' : '#f4f7fd'}
-                stroke={ch === '■' ? '#33415c' : '#d6e0f2'}
+                fill={ch === '■' ? '#9a3412' : '#fffaf2'}
+                stroke={ch === '■' ? '#4e3324' : '#ea580c'}
                 strokeWidth="1.4"
               />
             );
@@ -538,7 +538,7 @@ function BalancePicture({ picture }: { picture: Extract<Picture, { kind: 'balanc
     const rows = Math.max(1, Math.ceil(icons.length / per));
     return (
       <g>
-        <path d={`M${end.x - 3} ${end.y}L${end.x - 48} ${top}M${end.x + 3} ${end.y}L${end.x + 48} ${top}`} stroke="#33415c" strokeWidth="1.4" fill="none" />
+        <path d={`M${end.x - 3} ${end.y}L${end.x - 48} ${top}M${end.x + 3} ${end.y}L${end.x + 48} ${top}`} stroke="#4e3324" strokeWidth="1.4" fill="none" />
         {icons.map((icon, index) => {
           const row = Math.floor(index / per);
           const inRow = Math.min(per, icons.length - row * per);
@@ -551,7 +551,7 @@ function BalancePicture({ picture }: { picture: Extract<Picture, { kind: 'balanc
             </svg>
           );
         })}
-        <path d={`M${end.x - 54} ${top}h108c0 9-12 15-54 15s-54-6-54-15z`} fill="#dbe6f8" stroke="#33415c" strokeWidth="2.4" />
+        <path d={`M${end.x - 54} ${top}h108c0 9-12 15-54 15s-54-6-54-15z`} fill="#ea580c" stroke="#4e3324" strokeWidth="2.4" />
       </g>
     );
   };
@@ -560,9 +560,9 @@ function BalancePicture({ picture }: { picture: Extract<Picture, { kind: 'balanc
   return (
     <figure className="pic-balance">
       <svg viewBox="0 0 320 180" role="img" aria-label={describePicture(picture)}>
-        <path d="M160 44v118M126 168h68" stroke="#33415c" strokeWidth="6" strokeLinecap="round" fill="none" />
-        <path d={`M${leftEnd.x} ${leftEnd.y}L${rightEnd.x} ${rightEnd.y}`} stroke="#33415c" strokeWidth="7" strokeLinecap="round" />
-        <circle cx="160" cy="44" r="8" fill="#e8473f" stroke="#33415c" strokeWidth="2" />
+        <path d="M160 44v118M126 168h68" stroke="#4e3324" strokeWidth="6" strokeLinecap="round" fill="none" />
+        <path d={`M${leftEnd.x} ${leftEnd.y}L${rightEnd.x} ${rightEnd.y}`} stroke="#4e3324" strokeWidth="7" strokeLinecap="round" />
+        <circle cx="160" cy="44" r="8" fill="#e8473f" stroke="#4e3324" strokeWidth="2" />
         {pan(left, leftEnd)}
         {pan(right, rightEnd)}
       </svg>
@@ -611,7 +611,7 @@ export function TallyMarks({ count }: { count: number }) {
   const groups = Math.floor(count / 5);
   const rest = count % 5;
   const stick = (x: number, key: string) => (
-    <line key={key} x1={x} y1="4" x2={x} y2="34" stroke="#1d2a4a" strokeWidth="3.2" strokeLinecap="round" />
+    <line key={key} x1={x} y1="4" x2={x} y2="34" stroke="#321f12" strokeWidth="3.2" strokeLinecap="round" />
   );
   return (
     <span className="ix-tally" aria-hidden="true">
@@ -672,12 +672,12 @@ function LinePicture({ picture }: { picture: Extract<Picture, { kind: 'line' }> 
   const marked = new Set(picture.marks.map((m) => m.value));
   return (
     <svg className="pic-line" viewBox="0 0 400 86" role="img" aria-label={describePicture(picture)}>
-      <line x1="14" y1="40" x2="386" y2="40" stroke="#33415c" strokeWidth="3" strokeLinecap="round" />
+      <line x1="14" y1="40" x2="386" y2="40" stroke="#4e3324" strokeWidth="3" strokeLinecap="round" />
       {ticks.map((v) => (
         <g key={v}>
-          <line x1={x(v)} y1="32" x2={x(v)} y2="48" stroke="#33415c" strokeWidth="2.5" />
+          <line x1={x(v)} y1="32" x2={x(v)} y2="48" stroke="#4e3324" strokeWidth="2.5" />
           {(marked.has(v) || v === from || v === to || ticks.length <= 14) && (
-            <text x={x(v)} y="70" textAnchor="middle" fontSize="14" fontWeight="700" fill="#33415c">{v}</text>
+            <text x={x(v)} y="70" textAnchor="middle" fontSize="14" fontWeight="700" fill="#4e3324">{v}</text>
           )}
         </g>
       ))}
@@ -697,11 +697,11 @@ function RectPicture({ picture }: { picture: Extract<Picture, { kind: 'rect' }> 
   const h = Math.max(50, picture.hv * scale);
   return (
     <svg className="pic-rect" viewBox={`0 0 ${w + 90} ${h + 60}`} role="img" aria-label={describePicture(picture)}>
-      <rect x="45" y="30" width={w} height={h} fill="#fff3c4" stroke="#33415c" strokeWidth="3" rx="3" />
-      <text x={45 + w / 2} y="20" textAnchor="middle" fontSize="16" fontWeight="800" fill="#1d2a4a">{picture.width}</text>
-      <text x={45 + w / 2} y={h + 52} textAnchor="middle" fontSize="16" fontWeight="800" fill="#1d2a4a">{picture.width}</text>
-      <text x="38" y={30 + h / 2 + 5} textAnchor="end" fontSize="16" fontWeight="800" fill="#1d2a4a">{picture.height}</text>
-      <text x={w + 52} y={30 + h / 2 + 5} textAnchor="start" fontSize="16" fontWeight="800" fill="#1d2a4a">{picture.height}</text>
+      <rect x="45" y="30" width={w} height={h} fill="#fff3c4" stroke="#4e3324" strokeWidth="3" rx="3" />
+      <text x={45 + w / 2} y="20" textAnchor="middle" fontSize="16" fontWeight="800" fill="#321f12">{picture.width}</text>
+      <text x={45 + w / 2} y={h + 52} textAnchor="middle" fontSize="16" fontWeight="800" fill="#321f12">{picture.width}</text>
+      <text x="38" y={30 + h / 2 + 5} textAnchor="end" fontSize="16" fontWeight="800" fill="#321f12">{picture.height}</text>
+      <text x={w + 52} y={30 + h / 2 + 5} textAnchor="start" fontSize="16" fontWeight="800" fill="#321f12">{picture.height}</text>
     </svg>
   );
 }

@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import type { DrawItem, Picture } from './types';
 
-const NAVY = '#33415c';
+const NAVY = '#4e3324';
 
 /** The primitives of a diagram, drawn into an `<svg>` (also used under the plane widget). */
 export function DrawItems({ items }: { items: DrawItem[] }): ReactElement {
@@ -38,7 +38,7 @@ export function DrawItems({ items }: { items: DrawItem[] }): ReactElement {
             return <path key={i} d={item.d} fill={item.fill ?? 'none'} stroke={item.stroke ?? NAVY} strokeWidth={item.width ?? 2.5} strokeDasharray={item.dash ? '6 5' : undefined} strokeLinejoin="round" strokeLinecap="round" />;
           case 'text':
             return (
-              <text key={i} x={item.at[0]} y={item.at[1]} textAnchor={item.anchor ?? 'middle'} dominantBaseline="central" fontSize={item.size ?? 14} fontWeight={item.bold === false ? 500 : 800} fill={item.color ?? '#1d2a4a'}>
+              <text key={i} x={item.at[0]} y={item.at[1]} textAnchor={item.anchor ?? 'middle'} dominantBaseline="central" fontSize={item.size ?? 14} fontWeight={item.bold === false ? 500 : 800} fill={item.color ?? '#321f12'}>
                 {item.text}
               </text>
             );

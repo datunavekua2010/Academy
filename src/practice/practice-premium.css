@@ -2,11 +2,11 @@
    submission mechanics in their existing components. */
 .student-shell .practice-page,
 .student-shell .practice-stage {
-  --practice-ink: #14213d;
-  --practice-primary: #3b5bdb;
-  --practice-soft: #f2f5ff;
+  --practice-ink: #2b1a10;
+  --practice-primary: #7c3aed;
+  --practice-soft: #ea580c;
   --practice-amber: #ffb703;
-  --practice-muted: #44526b;
+  --practice-muted: #4a2c1c;
   --practice-border: rgba(20, 33, 61, .13);
   --practice-shadow: 0 10px 28px rgba(20, 33, 61, .06), 0 2px 6px rgba(20, 33, 61, .04);
   color: var(--practice-ink);
@@ -32,54 +32,54 @@
 .student-shell .practice-stage .btn.btn-primary:hover:not(:disabled) { background: #f2aa00; border-color: #c48800; color: var(--practice-ink); box-shadow: 0 6px 14px rgba(20,33,61,.1); transform: translateY(-1px); }
 .student-shell .practice-page .btn.btn-primary:active:not(:disabled),
 .student-shell .practice-stage .btn.btn-primary:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
-.student-shell :is(.practice-page,.practice-stage) :is(button,input,a):focus-visible { outline: 3px solid #2045b8; outline-offset: 3px; }
+.student-shell :is(.practice-page,.practice-stage) :is(button,input,a):focus-visible { outline: 3px solid #9a3412; outline-offset: 3px; }
 .student-shell .practice-page .grade-tabs { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
-.student-shell .practice-page .grade-tab { min-height: var(--practice-target); border-radius: 14px; border-color: #d7dfed; background: #f7f9ff; color: var(--practice-ink); }
-.student-shell .practice-page .grade-tab.is-active { border: 2px solid var(--practice-primary); background: #e7edff; box-shadow: none; }
+.student-shell .practice-page .grade-tab { min-height: var(--practice-target); border-radius: 14px; border-color: #ea580c; background: #ea580c; color: var(--practice-ink); }
+.student-shell .practice-page .grade-tab.is-active { border: 2px solid var(--practice-primary); background: #ea580c; box-shadow: none; }
 .student-shell .practice-page .grade-tab-roman { color: var(--practice-ink); }
 .student-shell .practice-page .grade-tab-label { color: var(--practice-muted); }
 .student-shell .practice-page .catalog-tools { display: grid; gap: 14px; padding: 18px 0 22px; }
 .student-shell .practice-page .catalog-search { display: grid; gap: 8px; color: var(--practice-ink); font-weight: 700; }
-.student-shell .practice-page .catalog-search input { width: 100%; min-height: var(--practice-target); padding: 12px 16px; color: var(--practice-ink); background: #fff; border: 1px solid #aebed4; border-radius: 14px; font: inherit; }
+.student-shell .practice-page .catalog-search input { width: 100%; min-height: var(--practice-target); padding: 12px 16px; color: var(--practice-ink); background: #fff; border: 1px solid #ea580c; border-radius: 14px; font: inherit; }
 .student-shell .practice-page .catalog-filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.student-shell .practice-page .catalog-filter { min-height: 48px; padding: 8px 14px; color: var(--practice-ink); border: 1px solid #c5d1e3; border-radius: 999px; background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
-.student-shell .practice-page .catalog-filter[aria-pressed="true"] { color: #203e9b; border-color: var(--practice-primary); background: #e8eeff; }
+.student-shell .practice-page .catalog-filter { min-height: 48px; padding: 8px 14px; color: var(--practice-ink); border: 1px solid #ea580c; border-radius: 999px; background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.student-shell .practice-page .catalog-filter[aria-pressed="true"] { color: #4a2c1c; border-color: var(--practice-primary); background: #ea580c; }
 .student-shell .practice-page .catalog-results { margin: 0; color: var(--practice-muted); }
 .student-shell .practice-page .catalog-empty { padding: 22px; border: 1px solid var(--practice-border); border-radius: 16px; background: var(--practice-soft); }
 .student-shell .practice-page .catalog-empty p { margin: 0 0 14px; }
 /* Keep the real Grade → Topic → Unit → Subtopic hierarchy and IDs intact. */
 .student-shell .practice-page .accordion { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; padding: 0; background: transparent; border: 0; box-shadow: none; }
 .student-shell .practice-page .accordion-topic { min-width: 0; border: 1px solid var(--practice-border); border-radius: 16px; background: #fff; box-shadow: var(--practice-shadow); }
-.student-shell .practice-page .accordion-topic.is-open { grid-column: 1 / -1; border-color: #a6b9ee; background: #f8faff; }
+.student-shell .practice-page .accordion-topic.is-open { grid-column: 1 / -1; border-color: #ea580c; background: #ea580c; }
 .student-shell .practice-page .accordion-topic-trigger { min-height: var(--practice-target); padding: 18px; }
-.student-shell .practice-page .catalog-topic-number { display: grid; flex: none; place-items: center; min-width: 38px; min-height: 38px; border-radius: 11px; color: #304fae; background: #edf1ff; font-weight: 800; }
-.student-shell .practice-page .accordion-topic-trigger:hover { background: #f2f5ff; }
+.student-shell .practice-page .catalog-topic-number { display: grid; flex: none; place-items: center; min-width: 38px; min-height: 38px; border-radius: 11px; color: #9a3412; background: #fff4e8; font-weight: 800; }
+.student-shell .practice-page .accordion-topic-trigger:hover { background: #ea580c; }
 .student-shell .practice-page .accordion-topic-text strong { color: var(--practice-ink); line-height: 1.5; }
 .student-shell .practice-page .accordion-topic-text span,
 .student-shell .practice-page .accordion-topic-count { color: var(--practice-muted); }
 .student-shell .practice-page .accordion-unit-trigger { min-height: var(--practice-target); }
 .student-shell .practice-page .accordion-subtopics .subtopic-row { border: 1px solid var(--practice-border); border-radius: 14px; background: #fff; }
-.student-shell .practice-page .status-pill.is-unavailable { color: #4a5870; background: #e9edf4; }
+.student-shell .practice-page .status-pill.is-unavailable { color: #4a2c1c; background: #ea580c; }
 .student-shell .practice-page .assignment-item { border: 1px solid var(--practice-border); border-radius: 14px; background: #fff; }
 .student-shell .practice-stage { max-width: 760px; }
 .student-shell .practice-stage .question-card { padding: clamp(20px, 4vw, 32px); }
 .student-shell .practice-stage .session-top { align-items: center; gap: 16px; }
 .student-shell .practice-stage .session-path, .student-shell .practice-stage .session-meta { color: var(--practice-muted); }
-.student-shell .practice-stage .session-mode { color: #294794; background: #edf1ff; border: 1px solid #d8e2f8; }
+.student-shell .practice-stage .session-mode { color: #4a2c1c; background: #fff4e8; border: 1px solid #ea580c; }
 .student-shell .practice-stage .session-mode.is-homework { color: #705000; background: #fff2ce; border-color: #e8d099; }
-.student-shell .practice-stage :is(.answer-option,.answer-order-item) { min-height: var(--practice-target); border: 1px solid #bac9dc; border-radius: 14px; background: #fff; color: var(--practice-ink); box-shadow: none; }
-.student-shell .practice-stage :is(.answer-option,.answer-order-item):hover:not(:disabled):not(.is-correct):not(.is-wrong):not(.is-picked) { border-color: var(--practice-primary); background: #f4f7ff; }
-.student-shell .practice-stage :is(.answer-option,.answer-order-item).is-picked { color: #203e9b; border: 2px solid var(--practice-primary); background: #edf1ff; }
-.student-shell .practice-stage .answer-option.is-correct { color: #155342; border-color: #5aaf91; background: #e8f7ef; }
+.student-shell .practice-stage :is(.answer-option,.answer-order-item) { min-height: var(--practice-target); border: 1px solid #ea580c; border-radius: 14px; background: #fff; color: var(--practice-ink); box-shadow: none; }
+.student-shell .practice-stage :is(.answer-option,.answer-order-item):hover:not(:disabled):not(.is-correct):not(.is-wrong):not(.is-picked) { border-color: var(--practice-primary); background: #ea580c; }
+.student-shell .practice-stage :is(.answer-option,.answer-order-item).is-picked { color: #4a2c1c; border: 2px solid var(--practice-primary); background: #fff4e8; }
+.student-shell .practice-stage .answer-option.is-correct { color: #16a34a; border-color: #16a34a; background: #e8f7ef; }
 .student-shell .practice-stage .answer-option.is-wrong { color: #714c06; border-color: #d9ac50; background: #fff4d8; }
 .student-shell .practice-stage .answer-option.is-wrong .answer-letter,
 .student-shell .practice-stage .answer-badge.is-wrong { color: #714c06; background: #ffe6a3; }
 .student-shell .practice-stage .answer-feedback.is-wrong { color: #714c06; border-color: #e0c279; background: #fff6df; }
-.student-shell .practice-stage .answer-feedback.is-correct { color: #155342; border-color: #a8dec7; background: #e8f7ef; }
+.student-shell .practice-stage .answer-feedback.is-correct { color: #16a34a; border-color: #ecfdf5; background: #e8f7ef; }
 .student-shell .practice-stage .answer-entry-result.is-wrong,
 .student-shell .practice-stage .stop-confirm { color: #714c06; }
-.student-shell .practice-stage .answer-entry-input { min-height: var(--practice-target); border: 1px solid #9aafc9; border-radius: 14px; }
-.student-shell .practice-stage .session-complete { background: #f7fbf8; }
+.student-shell .practice-stage .answer-entry-input { min-height: var(--practice-target); border: 1px solid #ea580c; border-radius: 14px; }
+.student-shell .practice-stage .session-complete { background: #fffaf2; }
 @media (max-width: 900px) {
   .student-shell .practice-page .accordion { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .student-shell .practice-page .grade-tabs { grid-template-columns: repeat(4,minmax(0,1fr)); }
@@ -112,25 +112,25 @@
 /* Axiom's shared, quiet practice palette. Existing question mechanics stay intact. */
 .student-shell .practice-page, .student-shell .practice-stage {
   --practice-ink:var(--axiom-ink); --practice-primary:var(--axiom-primary);
-  --practice-soft:#f2efff; --practice-muted:var(--axiom-muted);
+  --practice-soft:#ea580c; --practice-muted:var(--axiom-muted);
   --practice-border:var(--axiom-border); --practice-shadow:var(--axiom-shadow);
 }
 .student-shell .practice-page :is(.grade-panel,.assignments-panel,.accordion-topic),
 .student-shell .practice-stage :is(.question-card,.session-complete) { border:1.5px solid var(--axiom-border); border-radius:var(--axiom-card-radius); }
 .student-shell .practice-page .btn.btn-primary, .student-shell .practice-stage .btn.btn-primary { color:#fff; background:var(--axiom-primary); border-color:var(--axiom-primary); border-radius:var(--axiom-pill-radius); }
 .student-shell .practice-page .btn.btn-primary:hover:not(:disabled), .student-shell .practice-stage .btn.btn-primary:hover:not(:disabled) { color:#fff; background:var(--axiom-primary-dark); border-color:var(--axiom-primary-dark); }
-.student-shell .practice-page .accordion-topic-emoji { display:grid; place-items:center; flex:none; width:48px; height:48px; border-radius:14px; background:#f1edff; }
+.student-shell .practice-page .accordion-topic-emoji { display:grid; place-items:center; flex:none; width:48px; height:48px; border-radius:14px; background:#ea580c; }
 .student-shell .practice-page .accordion-topic:nth-child(4n+2) .accordion-topic-emoji { background:#fff4da; }
-.student-shell .practice-page .accordion-topic:nth-child(4n+3) .accordion-topic-emoji { background:#e7f6ff; }
-.student-shell .practice-page .accordion-topic:nth-child(4n+4) .accordion-topic-emoji { background:#e4f8f0; }
+.student-shell .practice-page .accordion-topic:nth-child(4n+3) .accordion-topic-emoji { background:#ea580c; }
+.student-shell .practice-page .accordion-topic:nth-child(4n+4) .accordion-topic-emoji { background:#ecfdf5; }
 .student-shell .practice-page .accordion-topic-trigger { min-width:0; }
 .student-shell .practice-page .accordion-topic-text { min-width:0; overflow-wrap:anywhere; }
 .student-shell .practice-stage { max-width:720px; }
 .student-shell .practice-stage .question-prompt { font-size:clamp(1.75rem,3vw,2.35rem); line-height:1.5; overflow-wrap:anywhere; }
 .student-shell .practice-stage :is(.answer-option,.answer-order-item,.answer-entry-input) { min-height:56px; }
 .student-shell .practice-stage .reading-controls { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
-.student-shell .practice-stage .reading-controls button { min-height:44px; padding:8px 14px; background:white; border:1px solid #b8b5d1; border-radius:999px; color:var(--axiom-ink); font:inherit; }
-.student-shell .practice-stage .reading-controls button[aria-pressed="true"] { background:#eae8ff; border-color:var(--axiom-primary); }
+.student-shell .practice-stage .reading-controls button { min-height:44px; padding:8px 14px; background:white; border:1px solid #ea580c; border-radius:999px; color:var(--axiom-ink); font:inherit; }
+.student-shell .practice-stage .reading-controls button[aria-pressed="true"] { background:#ea580c; border-color:var(--axiom-primary); }
 .student-shell .practice-stage.is-large-text .question-prompt { font-size:clamp(2.2rem,4vw,2.95rem); }
 .student-shell .practice-stage.is-large-text :is(.question-visual,.answer-option,.answer-order-item,.answer-entry-input) { font-size:1.25em; }
 .student-shell .practice-stage.is-spaced-text :is(.question-prompt,.answer-option,.answer-order-item,.answer-entry-input) { letter-spacing:.04em; }

@@ -1,12 +1,12 @@
 /* Shared Axiom palette, applied without changing the landing's existing routes. */
-.premium-landing { --ink:var(--axiom-ink); --blue:var(--axiom-primary); --bg:var(--axiom-canvas); --tint:#f2efff; --border:var(--axiom-border); --muted:var(--axiom-muted); --radius:var(--axiom-card-radius); --shadow:var(--axiom-shadow); }
+.premium-landing { --ink:var(--axiom-ink); --blue:var(--axiom-primary); --bg:var(--axiom-canvas); --tint:#ea580c; --border:var(--axiom-border); --muted:var(--axiom-muted); --radius:var(--axiom-card-radius); --shadow:var(--axiom-shadow); }
 .premium-landing .header { background:rgb(250 248 255 / 92%); backdrop-filter:blur(12px); }
 .premium-landing .button:not(.secondary) { background:var(--axiom-primary); color:white; border-color:var(--axiom-primary); border-radius:var(--axiom-pill-radius); }
 .premium-landing .button:not(.secondary):hover { background:var(--axiom-primary-dark); }
-.premium-landing .button.secondary { border-radius:var(--axiom-pill-radius); border-color:#b7b4d1; }
+.premium-landing .button.secondary { border-radius:var(--axiom-pill-radius); border-color:#ea580c; }
 .premium-landing .button[aria-disabled="true"] { opacity:.7; cursor:not-allowed; }
 .premium-landing .hero-grid { gap:clamp(32px,5vw,72px); }
-.premium-landing .demo-area { border-radius:var(--axiom-hero-radius); background:#eeebff; padding:clamp(24px,5vw,56px); min-width:0; overflow:hidden; }
+.premium-landing .demo-area { border-radius:var(--axiom-hero-radius); background:#ea580c; padding:clamp(24px,5vw,56px); min-width:0; overflow:hidden; }
 .premium-landing .demo { position:relative; z-index:1; border:1.5px solid var(--axiom-border); box-shadow:var(--axiom-shadow); }
 .premium-landing .math-symbols { pointer-events:none; }
 .premium-landing .math-symbols span { animation:none !important; }
@@ -15,11 +15,11 @@
 .premium-landing .card, .premium-landing .step, .premium-landing .info-card, .premium-landing .grade, .premium-landing .frame { border:1.5px solid var(--axiom-border); border-radius:var(--axiom-card-radius); box-shadow:var(--axiom-shadow); }
 .premium-landing .step:nth-child(3n+1) { background:#f4f0ff; }
 .premium-landing .step:nth-child(3n+2) { background:#fff8e7; }
-.premium-landing .step:nth-child(3n) { background:#edf8ff; }
-.premium-landing .final { color:var(--axiom-ink); background:#eeebff; border-radius:var(--axiom-hero-radius); margin:0 20px; }
+.premium-landing .step:nth-child(3n) { background:#ea580c; }
+.premium-landing .final { color:var(--axiom-ink); background:#ea580c; border-radius:var(--axiom-hero-radius); margin:0 20px; }
 .premium-landing .showcase-tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 auto 24px; }
-.premium-landing .showcase-tabs button, .premium-landing .companion-toggle { min-height:48px; padding:10px 16px; border:1px solid #b8b5d1; border-radius:var(--axiom-pill-radius); background:white; color:var(--axiom-ink); font:inherit; font-weight:700; }
-.premium-landing .showcase-tabs button[aria-selected="true"] { background:#eae8ff; border-color:var(--axiom-primary); color:#352b9f; }
+.premium-landing .showcase-tabs button, .premium-landing .companion-toggle { min-height:48px; padding:10px 16px; border:1px solid #ea580c; border-radius:var(--axiom-pill-radius); background:white; color:var(--axiom-ink); font:inherit; font-weight:700; }
+.premium-landing .showcase-tabs button[aria-selected="true"] { background:#ea580c; border-color:var(--axiom-primary); color:#4a2c1c; }
 .premium-landing .showcase-grid { display:block; max-width:650px; margin:auto; }
 .premium-landing .showcase-item[hidden] { display:none; }
 .premium-landing .header-actions { display:flex; align-items:center; gap:12px; }
@@ -38,7 +38,7 @@
  .premium-landing .final { margin-inline:16px; }
 }
 @media (prefers-reduced-motion:reduce) { .premium-landing * { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
-.premium-landing #confetti { color:#5146e1; font-size:24px; pointer-events:none; }
+.premium-landing #confetti { color:#9a3412; font-size:24px; pointer-events:none; }
 .premium-landing .showcase-item.reveal { opacity:1; transform:none; }
 .premium-landing :is(.mascot,.reward-icon,.pet-growth svg,.step,.grade,.frame) { animation:none!important; }
 .premium-landing .demo-area:before { display:none; }

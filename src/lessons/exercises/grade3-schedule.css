@@ -4,6 +4,6 @@
 @media (prefers-reduced-motion:reduce) { .g3-exchange-symbol { animation:none; } }
 
 .g3-bracket-expression { display:flex; flex-wrap:wrap; gap:.25rem; align-items:center; font-size:1.4rem; }
-.g3-expression-part { min-height:44px; padding:.45rem .75rem; border:2px solid #53637c; border-radius:.5rem; background:#fff; color:#1d2a4a; }
+.g3-expression-part { min-height:44px; padding:.45rem .75rem; border:2px solid #9a3412; border-radius:.5rem; background:#fff; color:#321f12; }
 .g3-expression-part[aria-pressed="true"] { background:#ffdf80; border-color:#704e00; }
-.g3-expression-part:focus-visible { outline:3px solid #315fb8; outline-offset:2px; }
+.g3-expression-part:focus-visible { outline:3px solid #9a3412; outline-offset:2px; }

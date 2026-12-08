@@ -4,9 +4,9 @@ export function Grade6TemperatureLab(){
  const [c,setC]=useState(20);const f=9*c/5+32;
  const thermometer=(name:string,current:string,top:string,bottom:string)=><div>
   <strong>{name}</strong><svg viewBox="0 0 80 150" width="80" height="150" aria-hidden="true">
-   <rect x="30" y="14" width="20" height="110" rx="10" fill="#eef3f7" stroke="#526477" strokeWidth="2"/>
+   <rect x="30" y="14" width="20" height="110" rx="10" fill="#fffaf2" stroke="#4a2c1c" strokeWidth="2"/>
    <rect x="35" y={114-(c+20)/60*95} width="10" height={(c+20)/60*95+10} rx="5" fill="#cb4c4c"/>
-   <circle cx="40" cy="125" r="12" fill="#cb4c4c" stroke="#526477" strokeWidth="2"/>
+   <circle cx="40" cy="125" r="12" fill="#cb4c4c" stroke="#4a2c1c" strokeWidth="2"/>
    <text x="1" y="18" fontSize="10">{top}</text><text x="1" y="119" fontSize="10">{bottom}</text>
   </svg><p>{current}</p>
  </div>;

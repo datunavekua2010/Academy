@@ -270,24 +270,24 @@ function ClockWidget({ spec, done, answer, chosen, onSubmit }: InteractionProps 
           dragging.current = false;
         }}
       >
-        <circle cx="100" cy="100" r="94" fill="#fff" stroke="#33415c" strokeWidth="5" />
+        <circle cx="100" cy="100" r="94" fill="#fff" stroke="#4e3324" strokeWidth="5" />
         {Array.from({ length: 60 }, (_, t) => {
           const long = t % 5 === 0;
           const a = point(t * 6, 88);
           const b = point(t * 6, long ? 79 : 84);
-          return <line key={t} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#33415c" strokeWidth={long ? 2.4 : 1} />;
+          return <line key={t} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#4e3324" strokeWidth={long ? 2.4 : 1} />;
         })}
         {Array.from({ length: 12 }, (_, n) => {
           const p = point((n + 1) * 30, 64);
           return (
-            <text key={n} x={p.x} y={p.y + 6} textAnchor="middle" fontSize="19" fontWeight="800" fill="#1d2a4a">
+            <text key={n} x={p.x} y={p.y + 6} textAnchor="middle" fontSize="19" fontWeight="800" fill="#321f12">
               {n + 1}
             </text>
           );
         })}
         <line x1="100" y1="100" x2={hourEnd.x} y2={hourEnd.y} stroke="#e8473f" strokeWidth={hand === 'hour' && !done ? 9 : 7} strokeLinecap="round" />
-        <line x1="100" y1="100" x2={minuteEnd.x} y2={minuteEnd.y} stroke="#1d2a4a" strokeWidth={hand === 'minute' && !done ? 6.5 : 4.5} strokeLinecap="round" />
-        <circle cx="100" cy="100" r="6" fill="#33415c" />
+        <line x1="100" y1="100" x2={minuteEnd.x} y2={minuteEnd.y} stroke="#321f12" strokeWidth={hand === 'minute' && !done ? 6.5 : 4.5} strokeLinecap="round" />
+        <circle cx="100" cy="100" r="6" fill="#4e3324" />
       </svg>
       <div className="ix-clock-controls">
         <span className="ix-clock-group">
@@ -481,7 +481,7 @@ function CoinFace({ value }: { value: number }) {
     <svg viewBox="0 0 60 60" width={size} height={size} aria-hidden="true" focusable="false">
       <circle cx="30" cy="30" r={style.r} fill={style.fill} stroke={style.ring} strokeWidth="3" />
       <circle cx="30" cy="30" r={style.r - 5} fill="none" stroke={style.ring} strokeOpacity=".5" strokeWidth="1.2" strokeDasharray="2 2.4" />
-      <text x="30" y="36" textAnchor="middle" fontSize={value >= 10 ? 17 : 19} fontWeight="900" fill="#33415c">
+      <text x="30" y="36" textAnchor="middle" fontSize={value >= 10 ? 17 : 19} fontWeight="900" fill="#4e3324">
         {value}
       </text>
     </svg>

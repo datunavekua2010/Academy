@@ -16,20 +16,20 @@ export function GlyphIcon({ glyph }: { glyph: Glyph }) {
       {glyph === 'apple' && (
         <>
           <circle cx="12" cy="14" r="8" fill="#f87171" stroke="#991b1b" strokeWidth="1.6" />
-          <path d="M12 6c0-2 1-3 3-4" fill="none" stroke="#166534" strokeWidth="2" strokeLinecap="round" />
+          <path d="M12 6c0-2 1-3 3-4" fill="none" stroke="#15803d" strokeWidth="2" strokeLinecap="round" />
         </>
       )}
       {glyph === 'fish' && (
         <>
-          <ellipse cx="11" cy="12" rx="8" ry="5.5" fill="#7dd3fc" stroke="#075985" strokeWidth="1.6" />
-          <polygon points="18,12 23.5,7 23.5,17" fill="#7dd3fc" stroke="#075985" strokeWidth="1.6" strokeLinejoin="round" />
-          <circle cx="7.5" cy="10.5" r="1.2" fill="#075985" />
+          <ellipse cx="11" cy="12" rx="8" ry="5.5" fill="#ea580c" stroke="#4a2c1c" strokeWidth="1.6" />
+          <polygon points="18,12 23.5,7 23.5,17" fill="#ea580c" stroke="#4a2c1c" strokeWidth="1.6" strokeLinejoin="round" />
+          <circle cx="7.5" cy="10.5" r="1.2" fill="#4a2c1c" />
         </>
       )}
       {glyph === 'ball' && (
         <>
-          <circle cx="12" cy="12" r="9" fill="#6ee7b7" stroke="#047857" strokeWidth="1.6" />
-          <path d="M4 9c5 3 11 3 16 0M4 15c5-3 11-3 16 0" fill="none" stroke="#047857" strokeWidth="1.4" />
+          <circle cx="12" cy="12" r="9" fill="#16a34a" stroke="#16a34a" strokeWidth="1.6" />
+          <path d="M4 9c5 3 11 3 16 0M4 15c5-3 11-3 16 0" fill="none" stroke="#16a34a" strokeWidth="1.4" />
         </>
       )}
     </svg>
