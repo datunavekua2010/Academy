@@ -128,17 +128,6 @@
 }
 
 
-/* Axi's original pop-up navigation, integrated into the dashboard. */
-.student-dashboard .axi-nav { margin: 0 auto 30px; text-align: center; }
-.student-dashboard .axi-stage { width: min(100%, 850px); }
-.student-dashboard .axi-nav:not(.is-open) .axi-stage { height: 280px; }
-.student-dashboard .axi-nav:not(.is-open) .axi-halo { width: 280px; height: 280px; }
-.student-dashboard .axi-nav:not(.is-open) .mascot-root.axi-nav-mascot { --mascot-scale: .9; }
-@media (max-width: 900px) {
-  .student-dashboard .axi-nav:not(.is-open) .axi-stage { height: auto; }
-  .student-dashboard .axi-nav:not(.is-open) .axi-halo { width: min(280px, 100%); height: auto; }
-}
-
 /* Swipeable student dashboard views and their persistent page icons. */
 .dash-switcher { outline: none; }
 .dash-switcher-bar { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 12px; max-width: 600px; margin: 0 auto; }
@@ -172,18 +161,5 @@
 }
 @media (prefers-reduced-motion: reduce) { .dash-view.is-current { animation: none; } }
 
-/* The navigation artwork consists of two calm, independently rotating spirals. */
-.student-shell .spiral-nav-trigger { position:absolute; left:50%; top:50%; z-index:2; margin:-109px 0 0 -109px; display:grid; place-items:center; width:218px; height:218px; padding:0; border:1px solid #eadff7; border-radius:50%; background:radial-gradient(circle at 42% 35%,#fff 0%,#fff8fb 48%,#f4edff 100%); box-shadow:0 14px 40px #442a6a1a; cursor:pointer; }
-.student-shell .spiral-nav-trigger:focus-visible { outline:3px solid #3b5bdb; outline-offset:5px; }
-.student-shell .spiral-art { position:relative; display:block; width:184px; height:184px; }
-.student-shell .spiral-layer { position:absolute; inset:0; width:100%; height:100%; animation:spiral-turn 24s linear infinite; animation-play-state:paused; }
-.student-shell .spiral-layer-two { animation-direction:reverse; animation-duration:30s; }
-.student-shell .axi-nav.is-moving .spiral-layer { animation-play-state:running; }
-.student-shell .spiral-spark { position:absolute; font-size:1.2rem; color:#eb4f8a; }
-.student-shell .spiral-spark-one { left:6%; top:22%; }.student-shell .spiral-spark-two { right:6%; top:18%; color:#e5a319; font-size:1.6rem; }.student-shell .spiral-spark-three { right:18%; bottom:8%; color:#208da8; font-size:.85rem; }
-.student-shell .axi-nav .axi-bubble { animation:none; }
-@keyframes spiral-turn { to { transform:rotate(360deg); } }
-@media(max-width:900px) { .student-shell .spiral-nav-trigger { position:relative; left:auto; top:auto; transform:none; flex:none; margin:12px auto; width:210px; height:210px; } }
-@media(prefers-reduced-motion:reduce) { .student-shell .spiral-layer { animation:none!important; } }
 .student-shell .grade-selection-brand-mark { display:grid; place-items:center; width:32px; height:32px; border-radius:10px; background:#262b29; color:#fff; }
 .student-shell .encouragement-spark { display:grid; place-items:center; flex:none; width:44px; height:44px; color:#8858ce; background:#f0e9ff; border-radius:14px; font-size:1.35rem; }

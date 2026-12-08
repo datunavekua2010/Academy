@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { usePractice } from '../PracticeProvider';
 import { PreviewAnswerGuard } from '../../components/PreviewAnswerGuard';
 import { getSubtopic, getTopic } from '../curriculum';
@@ -318,6 +318,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
             ✅
           </div>
           <h2>ამ თემის კითხვები ამოიწურა.</h2>
+          <SessionSummary score={session.score} correct={session.correct} incorrect={session.incorrect} />
           {preview ? <p>შენ ნახე ამ თემის ხელმისაწვდომი სავარჯიშოები.</p> : <p>
             ქულა: <strong>{session.score}</strong> / {MAX_SCORE} · {session.correct} სწორი და{' '}
             {session.incorrect} არასწორი პასუხი. ეს თემა ჯერ ამ რაოდენობის კითხვას გვაძლევს,
@@ -335,6 +336,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
             🎉
           </div>
           <h2>{MAX_SCORE} ქულა! სესია დასრულებულია.</h2>
+          <SessionSummary score={session.score} correct={session.correct} incorrect={session.incorrect} />
           {feedback && <Encouragement correct={feedback.result.correct} />}
           <p>
             {session.correct} სწორი და {session.incorrect} არასწორი პასუხი. შედეგი შენს პროგრესში შენახულია.
@@ -643,6 +645,23 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
 function normalisePick(value: string, answer: string): string {
   if (/^\d+$/.test(value) && answer === `${value} თეთრი`) return answer;
   return value;
+}
+
+/** Session result at a glance: score, answer split and accuracy. */
+function SessionSummary({ score, correct, incorrect }: { score: number; correct: number; incorrect: number }) {
+  const answered = correct + incorrect;
+  const accuracy = answered ? Math.round((correct / answered) * 100) : 0;
+  const pct = Math.round((Math.min(score, MAX_SCORE) / MAX_SCORE) * 100);
+  return <div className="session-summary">
+    <div className="session-ring" style={{ '--session-pct': `${pct * 3.6}deg` } as CSSProperties} role="img" aria-label={`სესიის ქულა ${score} / ${MAX_SCORE}`}>
+      <span><strong>{score}</strong><small>/{MAX_SCORE}</small></span>
+    </div>
+    <dl className="session-stats">
+      <div><dt>სწორი პასუხი</dt><dd>{correct}</dd></div>
+      <div><dt>არასწორი პასუხი</dt><dd>{incorrect}</dd></div>
+      <div><dt>სიზუსტე</dt><dd>{accuracy}%</dd></div>
+    </dl>
+  </div>;
 }
 
 /** How many correct answers remain until 100, using the current band. */

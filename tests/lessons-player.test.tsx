@@ -37,11 +37,12 @@ afterEach(() => {
 });
 
 describe('My lessons library', () => {
-  it('lives inside the existing lessons page, with the original schedule still there', () => {
+  it('lives inside the existing lessons page, without the retired demo schedule', () => {
     go('#/student/lessons');
     expect(screen.getByRole('heading', { name: 'ინტერაქტიული გაკვეთილები' })).toBeTruthy();
-    expect(screen.getByText('განრიგი')).toBeTruthy();
-    expect(screen.getAllByText('წილადები და მათი შედარება').length).toBeGreaterThan(0);
+    // The demo "განრიგი" block and its sample lesson cards were removed.
+    expect(screen.queryByText('განრიგი')).toBeNull();
+    expect(screen.queryByText('დემო მონაცემები — გაკვეთილების რეალური განრიგი და მასწავლებლები საიტის გაშვებისას უნდა შეავსოს აკადემიის სისტემამ.')).toBeNull();
   });
 
   it('shows the approved Grade → Topic → Unit titles and switches grade', () => {

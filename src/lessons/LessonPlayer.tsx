@@ -37,7 +37,7 @@ import { ProgressTrack } from '../ui/ProgressTrack';
 import { learningStage } from '../ui/learningStage';
 import { PreviewAnswerGuard } from '../components/PreviewAnswerGuard';
 import { Link } from '../router';
-import { allUnits, getUnit, getLessonEntry, nextLessonInUnit } from './catalog';
+import { allUnits, getUnit, getLessonEntry, nextLessonInUnit, previousLessonInUnit } from './catalog';
 import { lessonHref } from './routes';
 import { clearFeedback, initialAttempt, showNextHint, submitAnswer, type AttemptState } from './attempt';
 import { discoveryLine, introLine, reactionLine, tapLine } from './dialogue';
@@ -807,6 +807,20 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, term2 }: Pro
               {lesson.id === 'g6-u20-l72' && REDESIGNED_G6_IDS.includes(lesson.id) && <><Grade6ShortRemediation activities={activities} attempts={attempts}/><Grade6YearSummary mode="feedback" results={skillResults} preview={preview}/><Grade6YearSummary mode="plan" results={skillResults} preview={preview}/><Grade6YearSummary mode="celebrate" results={skillResults} preview={preview}/></>}
               {passed && !isFoundation && <LessonFollowup lessonId={lesson.id} />}
             </div>
+            <nav className="lp-done-nav" aria-label="გაკვეთილების ნავიგაცია">
+              {previousLessonInUnit(entry.id) ? (
+                <Link to={lessonHref(previousLessonInUnit(entry.id)!.id)} className="lp-done-link is-previous">
+                  <small>← წინა</small>
+                  <strong>{previousLessonInUnit(entry.id)!.title}</strong>
+                </Link>
+              ) : <span />}
+              {nextLessonInUnit(entry.id) ? (
+                <Link to={lessonHref(nextLessonInUnit(entry.id)!.id)} className="lp-done-link is-next">
+                  <small>შემდეგი →</small>
+                  <strong>{nextLessonInUnit(entry.id)!.title}</strong>
+                </Link>
+              ) : <span />}
+            </nav>
             <div className="lp-done-coach">
               <div className="lp-bubble is-intro">{passed ? (lesson.mascot?.complete ?? 'კარგი სამუშაო გააკეთე.') : (lesson.mascot?.retry ?? 'სცადე ისევ.')}</div>
             </div>

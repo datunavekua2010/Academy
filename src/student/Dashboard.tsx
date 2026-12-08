@@ -87,7 +87,7 @@ export function Dashboard() {
       </div>
       <p className="dash-switcher-hint">გადაუსვი მარცხნივ ან მარჯვნივ, ან აირჩიე გვერდი ქვემოთ</p>
       <div className="dash-views">
-        {panel('navigation', <AxiNav active={view === 'navigation'} />)}
+        {panel('navigation', <AxiNav />)}
         {panel('path', student && <LearningPath key={`${mode}:${student.id}`} grade={grade} studentId={student.id} preview={mode === 'test'} adaptive={<AdaptivePath />} />)}
         {panel('progress', visited.includes('progress') && <Progress embedded />)}
         {panel('profile', visited.includes('profile') && <Profile embedded />)}

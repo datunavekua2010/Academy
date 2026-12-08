@@ -65,6 +65,16 @@ export const allLessonEntries = (): LessonEntry[] => [...LESSONS.values()];
 export const allUnits = (): UnitEntry[] => [...UNITS.values()];
 export const topicsForGrade = (grade: GradeNumber): TopicEntry[] => CATALOG_TOPICS[grade] ?? [];
 
+/** The lesson before this one in the same unit, if any. */
+export function previousLessonInUnit(lessonId: string): LessonEntry | undefined {
+  const entry = LESSONS.get(lessonId);
+  if (!entry) return undefined;
+  const lessons = UNITS.get(entry.unitId)?.lessons;
+  if (!lessons) return undefined;
+  const index = lessons.findIndex((lesson) => lesson.id === lessonId);
+  return index > 0 ? lessons[index - 1] : undefined;
+}
+
 /** The lesson after this one in the same unit, if any. */
 export function nextLessonInUnit(lessonId: string): LessonEntry | undefined {
   const entry = LESSONS.get(lessonId);

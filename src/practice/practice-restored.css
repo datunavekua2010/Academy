@@ -41,3 +41,16 @@
 .student-shell .practice-stage .score-meter-band { color:#405d50; }
 .student-shell .practice-stage .answer-letter { background:#edf5ed; color:#315c44; }
 .student-shell .practice-stage .answer-option.is-picked .answer-letter { background:#dcefe1; color:#176e50; }
+
+/* ---------- exercise session summary ---------- */
+.session-summary { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; margin: 18px 0 6px; }
+.session-ring { --session-pct: 0deg; position: relative; width: 96px; height: 96px; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(var(--blue) var(--session-pct), var(--line) 0); }
+.session-ring::after { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: #fff; }
+.session-ring span { position: relative; z-index: 1; display: flex; align-items: baseline; gap: 1px; color: var(--blue-dark); }
+.session-ring strong { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+.session-ring small { font-size: .72rem; font-weight: 700; color: var(--muted); }
+.session-stats { display: flex; gap: 10px; margin: 0; }
+.session-stats > div { min-width: 92px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; text-align: center; }
+.session-stats dt { color: var(--muted); font-size: .72rem; font-weight: 700; }
+.session-stats dd { margin: 2px 0 0; color: var(--navy); font-size: 1.2rem; font-weight: 800; }
+@media (max-width: 560px) { .session-stats { width: 100%; } .session-stats > div { flex: 1; min-width: 0; } }

@@ -115,6 +115,43 @@
 .unit-lesson-main { display: grid; gap: 4px; min-width: 0; justify-items: start; }
 .unit-lesson-code { font-size: .7rem; font-weight: 800; color: var(--teal); }
 .unit-lesson h2 { margin: 0; font-size: 1rem; }
+
+/* ---------- unit page: facts, progress ring, resume card, unit pager ---------- */
+.unit-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.unit-fact { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; background: #eff6ff; border: 1px solid #cfe0fb; color: #33517f; font-size: .78rem; font-weight: 700; }
+.unit-fact strong { color: var(--blue-dark); font-size: .92rem; }
+.unit-ring { --unit-done: 0deg; position: relative; width: 52px; height: 52px; margin-left: auto; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(var(--blue) var(--unit-done), #e2ecfc 0); }
+.unit-ring::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: #fff; }
+.unit-ring span { position: relative; z-index: 1; font-size: .72rem; font-weight: 800; color: var(--blue-dark); }
+
+.resume-card { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; padding: 15px 18px; border: 1.5px solid var(--line); border-left: 4px solid var(--blue); border-radius: 16px; background: #fff; color: var(--navy); box-shadow: 0 6px 18px rgba(23, 43, 77, .07); transition: transform .18s ease, box-shadow .18s ease; }
+.resume-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(37, 99, 235, .16); }
+.resume-text { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.resume-kicker { font-size: .7rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--blue-dark); }
+.resume-text strong { font-size: 1rem; }
+.resume-text small { color: var(--muted); font-size: .75rem; font-weight: 600; }
+.resume-go { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 999px; background: var(--blue); color: #fff; font-weight: 800; }
+
+.unit-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.unit-pager-link { display: grid; gap: 3px; padding: 13px 16px; border: 1px solid #dbe7fb; border-radius: 14px; background: #f7faff; color: var(--navy); transition: border-color .18s ease, background .18s ease; }
+.unit-pager-link:hover { border-color: var(--blue); background: #eff6ff; }
+.unit-pager-link small { color: #4b6288; font-size: .72rem; font-weight: 700; }
+.unit-pager-link strong { font-size: .88rem; font-weight: 700; }
+.unit-pager-link.is-next { text-align: end; }
+
+/* ---------- lesson completion: previous / next lesson ---------- */
+.lp-done-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 6px; }
+.lp-done-link { display: grid; gap: 2px; padding: 11px 14px; border: 1px solid #dbe7fb; border-radius: 13px; background: #f7faff; color: var(--navy); }
+.lp-done-link:hover { border-color: var(--blue); background: #eff6ff; }
+.lp-done-link small { color: #4b6288; font-size: .7rem; font-weight: 700; }
+.lp-done-link strong { font-size: .85rem; font-weight: 700; }
+.lp-done-link.is-next { text-align: end; }
+
+@media (max-width: 640px) {
+  .unit-pager { grid-template-columns: 1fr; }
+  .unit-ring { margin-left: 0; }
+  .lp-done-nav { grid-template-columns: 1fr; }
+}
 .is-soon h2 { color: #66758d; font-weight: 600; }
 .unit-lesson-soon { font-size: .78rem; font-weight: 700; color: #66758d; padding: 6px 10px; border-radius: 999px; background: #f1f4f9; }
 .unit-lesson-done { grid-column: 2 / -1; font-size: .78rem; font-weight: 800; color: #15803d; margin-top: -6px; }

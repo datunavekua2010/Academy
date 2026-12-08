@@ -1,8 +1,9 @@
+import type { CSSProperties } from 'react';
 import { Link } from '../router';
-import { getUnit } from './catalog';
+import { getUnit, topicsForGrade } from './catalog';
 import { LESSON_CONTENT, showDevLabels } from './content';
 import { getLessonProgress, useLessonProgress } from './progress';
-import { lessonHref, LESSONS_HOME, ROMAN, gradeLibraryHref } from './routes';
+import { lessonHref, unitHref, LESSONS_HOME, ROMAN, gradeLibraryHref } from './routes';
 
 /** The five lessons of one unit. */
 export function UnitPage({ unitId, preview = false }: { unitId: string; preview?: boolean }) {
@@ -22,6 +23,17 @@ export function UnitPage({ unitId, preview = false }: { unitId: string; preview?
     );
   }
 
+  // Facts and the ring are derived from the catalog and this browser's progress,
+  // so nothing here is an estimate presented as measured data.
+  const readyLessons = unit.lessons.filter((lesson) => !lesson.planned && LESSON_CONTENT[lesson.id] && LESSON_CONTENT[lesson.id].status !== 'placeholder');
+  const doneCount = readyLessons.filter((lesson) => getLessonProgress(progress, lesson.id)?.status === 'completed').length;
+  const resumeLesson = readyLessons.find((lesson) => getLessonProgress(progress, lesson.id)?.status === 'started');
+  const donePct = readyLessons.length ? Math.round((doneCount / readyLessons.length) * 100) : 0;
+  const topicUnits = topicsForGrade(unit.grade).find((topic) => topic.number === unit.topicNumber)?.units ?? [];
+  const position = topicUnits.findIndex((item) => item.id === unit.id);
+  const previous = position > 0 ? topicUnits[position - 1] : undefined;
+  const next = position >= 0 ? topicUnits[position + 1] : undefined;
+
   return (
     <div className="student-page lib-unit-page">
       <div className="page-intro">
@@ -35,9 +47,33 @@ export function UnitPage({ unitId, preview = false }: { unitId: string; preview?
           {unit.code}. {unit.title}
         </h1>
         <p className="lead">{unit.topicTitle}</p>
+        <div className="unit-facts">
+          <span className="unit-fact"><strong>{unit.lessons.length}</strong> გაკვეთილი</span>
+          <span className="unit-fact"><strong>{readyLessons.length}</strong> მზადაა</span>
+          <span className="unit-fact"><strong>{doneCount}</strong> დასრულებული</span>
+          <span
+            className="unit-ring"
+            style={{ '--unit-done': `${donePct * 3.6}deg` } as CSSProperties}
+            role="img"
+            aria-label={`ბლოკის პროგრესი ${donePct}%`}
+          >
+            <span>{donePct}%</span>
+          </span>
+        </div>
       </div>
 
       {unit.grade === 8 && <div className="lib-plan-notice" role="note">გაკვეთილების ხელმისაწვდომობა ქვემოთაა მითითებული. მითითებული საშინაო ქვეთემები წინასწარია და ეროვნული სასწავლო გეგმის, თემებთან შესაბამისობისა და U14–U16 კითხვებისა და პასუხების შემოწმებას საჭიროებს; ისინი ავტომატურად არ ინიშნება.</div>}
+      {resumeLesson && (
+        <Link to={lessonHref(resumeLesson.id)} className="resume-card">
+          <span className="resume-text">
+            <span className="resume-kicker">გააგრძელე სადაც შეჩერდი</span>
+            <strong>{resumeLesson.title}</strong>
+            <small>{resumeLesson.code} · {ROMAN[unit.grade]} კლასი</small>
+          </span>
+          <span className="resume-go" aria-hidden="true">→</span>
+        </Link>
+      )}
+
       <ol className="unit-lessons">
         {unit.lessons.map((lesson) => {
           const content = lesson.planned ? undefined : LESSON_CONTENT[lesson.id];
@@ -65,6 +101,21 @@ export function UnitPage({ unitId, preview = false }: { unitId: string; preview?
           );
         })}
       </ol>
+
+      {(previous || next) && <nav className="unit-pager" aria-label="ბლოკების ნავიგაცია">
+        {previous ? (
+          <Link to={unitHref(previous.id)} className="unit-pager-link is-previous">
+            <small>← წინა ბლოკი</small>
+            <strong>{previous.code}. {previous.title}</strong>
+          </Link>
+        ) : <span />}
+        {next ? (
+          <Link to={unitHref(next.id)} className="unit-pager-link is-next">
+            <small>შემდეგი ბლოკი →</small>
+            <strong>{next.code}. {next.title}</strong>
+          </Link>
+        ) : <span />}
+      </nav>}
     </div>
   );
 }

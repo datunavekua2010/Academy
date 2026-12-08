@@ -54,6 +54,14 @@ export function Practice({onGradeChange}: {onGradeChange?: (grade: GradeId) => v
     .sort((a, b) => new Date(a.assignment.dueAt).getTime() - new Date(b.assignment.dueAt).getTime());
 
   const curriculum = getGrade(grade);
+  // "Continue where you left off": the most recent completed session on this
+  // device, resolved back to its catalog labels.
+  const lastAttempt = useMemo(() => {
+    const played = attempts.filter((attempt) => !attempt.purpose);
+    return played.length ? [...played].sort((a, b) => b.finishedAt.localeCompare(a.finishedAt))[0] : undefined;
+  }, [attempts]);
+  const resumeTopic = lastAttempt ? getGrade(lastAttempt.ref.grade).topics.find((topic) => topic.id === lastAttempt.ref.topicId) : undefined;
+  const resumeSubtopic = resumeTopic && lastAttempt ? topicSubtopics(resumeTopic).find((subtopic) => subtopic.id === lastAttempt.ref.subtopicId) : undefined;
   const visibleTopics = session ? [] : filterCatalog(curriculum.topics, grade, query, filter, progressFor, isPlayable, assignmentsForGrade);
   const topicNumbers = Object.fromEntries(curriculum.topics.map((topic, index) => [topic.id, index + 1]));
   const matchingSubtopics = visibleTopics.reduce((sum, topic) => sum + topicSubtopics(topic).length, 0);
@@ -102,6 +110,19 @@ export function Practice({onGradeChange}: {onGradeChange?: (grade: GradeId) => v
           </div>
         </div>}
       </PageIntro>
+
+      {!preview && lastAttempt && resumeSubtopic && (
+        <div className="resume-card practice-resume">
+          <span className="resume-text">
+            <span className="resume-kicker">გააგრძელე ვარჯიში</span>
+            <strong>{resumeSubtopic.title}</strong>
+            <small>{romanGrade(lastAttempt.ref.grade)} კლასი · ბოლო შედეგი {lastAttempt.score} ქულა</small>
+          </span>
+          <button type="button" className="btn btn-primary btn-small" onClick={() => startPractice(lastAttempt.ref)}>
+            გაგრძელება →
+          </button>
+        </div>
+      )}
 
       {grade === 1 && <p><Link className="btn btn-ghost" to="/student/diagnostic/grade-1">პირველი კლასის საწყისი შეფასება →</Link></p>}
       {grade === 2 && <p><Link className="btn btn-ghost" to="/student/diagnostic/grade-2">მეორე კლასის საწყისი შეფასება →</Link></p>}

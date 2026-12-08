@@ -166,172 +166,49 @@
 .today-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
 .dashboard-note { margin-top: 26px; }
 
-/* ---------- Axi navigation ---------- */
-.axi-nav {
-  /* 290 rather than 265: the fox is larger now, so the bubbles need to sit
-     further out or they start overlapping the ears and tail. */
-  --axi-radius: 290px;
-  margin-top: 6px;
+/* ---------- student navigation: tile grid ---------- */
+.nav-grid { margin: 4px auto 26px; }
+.nav-grid-head { display: grid; gap: 4px; margin-bottom: 18px; }
+.nav-grid-head h2 { margin: 0; font-size: 1.3rem; letter-spacing: -.02em; color: var(--navy); }
+.nav-grid-head p { margin: 0; color: var(--muted); font-size: .88rem; font-weight: 600; }
+.nav-tiles {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;
 }
-.axi-stage {
-  position: relative;
-  width: min(100%, 760px);
-  /* Grown from 610 to hold the larger fox and the wider bubble ring. */
-  height: 670px;
-  margin: 0 auto;
-}
-.axi-halo {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 450px;
-  height: 450px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(219, 234, 254, .95) 0%, rgba(239, 246, 255, .6) 52%, rgba(255, 255, 255, 0) 72%);
-  z-index: 0;
-  pointer-events: none;
-}
-.axi-halo-ring {
-  position: absolute;
-  inset: 38px;
-  border: 2px dashed rgba(37, 99, 235, .16);
-  border-radius: 50%;
-}
-.axi-halo-dot {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--yellow);
-  box-shadow: 0 0 0 5px rgba(251, 191, 36, .14);
-}
-.halo-dot-one { top: 42px; right: 74px; }
-.halo-dot-two { bottom: 62px; left: 46px; background: var(--teal); box-shadow: 0 0 0 5px rgba(15, 118, 110, .12); }
-.halo-dot-three { top: 128px; left: 22px; width: 7px; height: 7px; background: var(--pink); box-shadow: 0 0 0 4px rgba(244, 114, 182, .12); }
-
-/* More specific than the shared mascot styles even if the landing page's
-   stylesheet is loaded after the student stylesheet during navigation. */
-.mascot-root.axi-nav-mascot {
-  --mascot-scale: 1.25;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 2;
-  transform: translate(-50%, -50%);
-  transform-origin: center center;
-}
-
-.axi-bubbles {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-.axi-slot {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: max-content;
-  max-width: 220px;
-  transform: translate(-50%, -50%) rotate(var(--angle)) translate(var(--axi-radius)) rotate(calc(-1 * var(--angle)));
-  pointer-events: none;
-}
-
-.axi-bubble {
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: max-content;
-  max-width: 220px;
-  min-height: 58px;
-  padding: 10px 14px;
-  border: 1.5px solid var(--line);
-  border-radius: 16px;
-  background: #fff;
+.nav-tile {
+  display: flex; align-items: center; gap: 13px;
+  height: 100%; min-height: 92px; padding: 16px;
+  border: 1.5px solid var(--tone-border, #dbeafe);
+  border-radius: 18px;
+  background: linear-gradient(160deg, #fff 0%, var(--tone-soft, #eff6ff) 100%);
   color: var(--navy);
-  text-align: left;
-  box-shadow: 0 10px 26px rgba(23, 43, 77, .09);
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
-  animation: axi-bubble-in .4s cubic-bezier(.2, .8, .3, 1) backwards;
-  animation-delay: calc(var(--i) * 45ms);
-  touch-action: manipulation;
+  box-shadow: 0 6px 18px rgba(23, 43, 77, .06);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
-.axi-bubble-icon {
-  width: 38px;
-  height: 38px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  background: var(--tone-soft, #eff6ff);
+.nav-tile:hover { transform: translateY(-3px); border-color: var(--tone, var(--blue)); box-shadow: 0 14px 30px rgba(23, 43, 77, .13); }
+.nav-tile:active { transform: translateY(-1px); }
+.nav-tile:focus-visible { outline: 3px solid rgba(37, 99, 235, .4); outline-offset: 3px; }
+.nav-tile-icon {
+  width: 46px; height: 46px; flex-shrink: 0;
+  display: grid; place-items: center;
+  border-radius: 14px;
+  background: #fff;
   color: var(--tone, var(--blue));
   border: 1px solid var(--tone-border, #dbeafe);
+  box-shadow: 0 3px 8px rgba(23, 43, 77, .07);
 }
-.axi-bubble-text { display: grid; gap: 1px; min-width: 0; }
-.axi-bubble-label {
-  font-size: .93rem;
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -.01em;
-  white-space: normal;
-}
-.axi-bubble-desc {
-  font-size: .68rem;
-  font-weight: 600;
-  color: var(--muted);
-  line-height: 1.3;
-  white-space: normal;
-}
-.axi-bubble:hover {
-  transform: translateY(-3px);
-  border-color: var(--tone-border, #dbeafe);
-  background: linear-gradient(180deg, #fff 0%, var(--tone-soft, #eff6ff) 100%);
-  box-shadow: 0 16px 32px rgba(23, 43, 77, .14);
-}
-.axi-bubble:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, .4);
-  outline-offset: 3px;
-}
-.axi-bubble:active {
-  transform: translateY(-1px) scale(.975);
-  background: var(--tone-soft, #eff6ff);
-}
-
-@keyframes axi-bubble-in {
-  from { opacity: 0; transform: scale(.72) translateY(10px); }
-  to { opacity: 1; transform: none; }
-}
-
-.axi-hint {
-  margin: 8px 0 0;
-  min-height: 1.5em;
-  color: var(--muted);
-  font-size: .9rem;
-  font-weight: 600;
-  transition: color .2s ease;
-}
-.axi-hint.is-open { color: var(--blue-dark); }
-.axi-dismiss {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 14px;
-  padding: 9px 16px;
-  border: 1px solid var(--line);
+.nav-tile-text { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.nav-tile-text strong { font-size: .98rem; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
+.nav-tile-text small { color: var(--muted); font-size: .72rem; font-weight: 600; line-height: 1.3; }
+.nav-tile-go {
+  flex-shrink: 0; width: 26px; height: 26px;
+  display: grid; place-items: center;
   border-radius: 999px;
-  background: #fff;
-  color: var(--navy);
-  font-size: .84rem;
-  font-weight: 700;
-  box-shadow: 0 4px 14px rgba(23, 43, 77, .06);
-  transition: .18s ease;
+  background: var(--tone, var(--blue));
+  color: #fff; font-size: .8rem; font-weight: 800;
+  transition: transform .18s ease;
 }
-.axi-dismiss span { font-size: 1.05rem; line-height: 1; }
-.axi-dismiss:hover { border-color: #cbd8ec; background: #f8faff; }
-.axi-dismiss:active { transform: scale(.97); }
-.axi-dismiss:focus-visible { outline: 3px solid rgba(37, 99, 235, .4); outline-offset: 3px; }
+.nav-tile:hover .nav-tile-go { transform: translateX(3px); }
 
 /* tone palette — shared by bubbles, cards and chips */
 .tone-blue { --tone: #2563eb; --tone-soft: #eff6ff; --tone-border: #dbeafe; }
@@ -568,60 +445,11 @@
   .student-main { padding: 26px 0 56px; }
   .student-footer-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
 
-  .axi-nav { --axi-radius: 0px; }
-  .axi-stage {
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    padding-top: 4px;
-  }
-  .axi-halo {
-    top: 0;
-    left: 50%;
-    width: min(280px, 100%);
-    height: auto;
-    aspect-ratio: 1;
-    transform: translateX(-50%);
-  }
-  .axi-halo-ring { inset: 26px; }
-  .mascot-root.axi-nav-mascot {
-    --mascot-scale: .95;
-    position: relative;
-    left: auto;
-    top: auto;
-    transform: none;
-    transform-origin: center center;
-    margin-bottom: -4px;
-  }
-  .axi-bubbles {
-    position: static;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    width: 100%;
-    pointer-events: auto;
-  }
-  .axi-slot {
-    position: static;
-    width: auto;
-    max-width: none;
-    transform: none;
-  }
-  .axi-bubble {
-    width: 100%;
-    max-width: none;
-    min-height: 58px;
-    padding: 9px 10px;
-    gap: 8px;
-    border-radius: 14px;
-  }
-  .axi-bubble-label { font-size: .82rem; white-space: normal; line-height: 1.25; }
-  .axi-bubble-desc { display: none; }
-  .axi-bubble-icon { width: 30px; height: 30px; border-radius: 9px; }
-  .axi-bubble-icon svg { width: 18px; height: 18px; }
-  .axi-hint { font-size: .85rem; }
+  .nav-tiles { grid-template-columns: 1fr; gap: 10px; }
+  .nav-tile { min-height: 78px; padding: 13px; gap: 11px; }
+  .nav-tile-icon { width: 40px; height: 40px; border-radius: 12px; }
+  .nav-tile-text strong { font-size: .93rem; }
+  .dashboard-today { gap: 7px; margin-top: 20px; }
   .dashboard-today { gap: 7px; margin-top: 20px; }
   .today-pill { font-size: .74rem; padding: 7px 10px; }
 
@@ -634,24 +462,8 @@
   .info-row dd { text-align: left; }
 }
 
-@media (min-width: 600px) and (max-width: 900px) {
-  .axi-bubbles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-@media (max-width: 380px) {
-  .axi-bubble { padding: 8px; gap: 7px; }
-  .axi-bubble-label { font-size: .78rem; }
-  .axi-bubble-icon { width: 27px; height: 27px; }
-}
-
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .axi-bubble {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .axi-halo-dot { animation: none !important; }
   .student-shell *,
   .student-shell *::before,
   .student-shell *::after {
@@ -659,7 +471,6 @@
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
   }
-  .axi-bubble { transition: none !important; }
 }
 
 /* ==========================================================================

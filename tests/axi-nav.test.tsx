@@ -13,9 +13,7 @@ const BUBBLES = [
   'სწავლის სერია',
 ];
 
-function openAxi() {
-  if (!screen.queryByRole('button', { name: 'ნავიგაციის გახსნა' })) fireEvent.click(screen.getByRole('button', { name: 'ნავიგაციაზე გადასვლა' }));
-  fireEvent.click(screen.getByRole('button', { name: 'ნავიგაციის გახსნა' }));
+function navGrid() {
   return screen.getByRole('navigation', { name: 'მოსწავლის სექციები' });
 }
 
@@ -32,54 +30,37 @@ afterEach(() => {
 });
 
 describe('Axi student navigation', () => {
-  it('opens all five destinations and closes when Axi is clicked again', () => {
+  it('lists all five destinations as direct links', () => {
     render(<StudentApp />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'ნავიგაციაზე გადასვლა' }));
-    const trigger = screen.getByRole('button', { name: 'ნავიგაციის გახსნა' });
-    expect(trigger.getAttribute('aria-expanded')).toBe('false');
-    expect(trigger.querySelectorAll('.spiral-layer')).toHaveLength(2);
-    expect(trigger.querySelector('img')).toBeNull();
-    expect(screen.queryByRole('navigation', { name: 'მოსწავლის სექციები' })).toBeNull();
-    const panel = openAxi();
-    expect(trigger.getAttribute('aria-expanded')).toBe('true');
-    expect(trigger.getAttribute('aria-controls')).toBe(panel.id);
-    expect(within(panel).queryByRole('link', { name: /ჩემი პროგრესი/ })).toBeNull();
-    expect(within(panel).queryByRole('link', { name: /ჩემი პროფილი/ })).toBeNull();
+    const grid = navGrid();
+    expect(within(grid).queryByRole('link', { name: /ჩემი პროგრესი/ })).toBeNull();
+    expect(within(grid).queryByRole('link', { name: /ჩემი პროფილი/ })).toBeNull();
     for (const label of BUBBLES) {
-      expect(within(panel).getByRole('link', { name: new RegExp(label) })).toBeTruthy();
+      expect(within(grid).getByRole('link', { name: new RegExp(label) })).toBeTruthy();
     }
-
-    fireEvent.click(screen.getByRole('button', { name: 'ნავიგაციის დახურვა' }));
-    expect(screen.queryByRole('navigation', { name: 'მოსწავლის სექციები' })).toBeNull();
+    expect(within(grid).getAllByRole('link')).toHaveLength(5);
   });
 
-  it('closes on Escape', () => {
+  it('points every tile at its own section', () => {
     render(<StudentApp />);
-    openAxi();
-    const link = within(screen.getByRole('navigation', { name: 'მოსწავლის სექციები' })).getAllByRole('link')[0];
-    link.focus();
-    fireEvent.keyDown(link, { key: 'Escape' });
-    expect(screen.queryByRole('navigation', { name: 'მოსწავლის სექციები' })).toBeNull();
+    const grid = navGrid();
+    const hrefs: Record<string, string> = {
+      'ჩემი გაკვეთილები': '#/student/lessons',
+      'საშინაო დავალება': '#/student/homework',
+      'ვარჯიში': '#/student/practice',
+      'მიღწევები': '#/student/achievements',
+      'სწავლის სერია': '#/student/streaks',
+    };
+    for (const [label, href] of Object.entries(hrefs)) {
+      expect(within(grid).getByRole('link', { name: new RegExp(label) }).getAttribute('href')).toBe(href);
+    }
   });
 
-  it('supports keyboard navigation and closes on an outside tap', async () => {
+  it('navigates to a real student page', async () => {
     render(<StudentApp />);
-    const panel = openAxi();
-    const links = within(panel).getAllByRole('link');
-    await waitFor(() => expect(document.activeElement).toBe(links[0]));
-    fireEvent.keyDown(panel, { key: 'ArrowRight' });
-    expect(document.activeElement).toBe(links[1]);
-    fireEvent.pointerDown(document.body);
-    expect(screen.queryByRole('navigation', { name: 'მოსწავლის სექციები' })).toBeNull();
-    expect(screen.getByRole('button', { name: 'ნავიგაციის გახსნა' }).getAttribute('aria-expanded')).toBe('false');
-  });
 
-  it('navigates to a real student page and closes the menu', async () => {
-    render(<StudentApp />);
-    const panel = openAxi();
-
-    const practiceLink = within(panel).getByRole('link', { name: /ვარჯიში/ });
+    const practiceLink = within(navGrid()).getByRole('link', { name: /ვარჯიში/ });
     expect(practiceLink.getAttribute('href')).toBe('#/student/practice');
 
     fireEvent.click(practiceLink);
@@ -90,7 +71,6 @@ describe('Axi student navigation', () => {
     await waitFor(() => {
       expect(screen.getByRole('heading', { level: 1, name: 'ისწავლე და ივარჯიშე' })).toBeTruthy();
     });
-    expect(screen.queryByRole('navigation', { name: 'მოსწავლის სექციები' })).toBeNull();
     expect(screen.getByRole('link', { name: /მოსწავლის დაფაზე დაბრუნება/ }).getAttribute('href')).toBe('#/student');
   });
 
