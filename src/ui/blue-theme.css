@@ -16,7 +16,7 @@
 .student-shell .btn-primary:hover:not(:disabled) { background: #2947b5; border-color: #2947b5; }
 .student-shell :focus-visible { outline-color: #2947b5; }
 .student-shell .page-intro .eyebrow { color: #304fae; background: #edf1ff; }
-.student-shell .student-card, .student-shell .grade-panel, .student-shell .assignments-panel, .student-shell .lib-topic, .student-shell .unit-lesson { border-color: #dce4f1; box-shadow: 0 6px 22px rgba(20,33,61,.05); }
+.student-shell .student-card, .student-shell .grade-panel, .student-shell .assignments-panel, .student-shell .unit-lesson { border-color: #dce4f1; box-shadow: 0 6px 22px rgba(20,33,61,.05); }
 .student-shell .dash-welcome h1, .student-shell .dash-hero h2, .student-shell .dash-section-head h2, .student-shell .dash-card-header h2, .student-shell .dash-card h3, .student-shell .dash-milestone h2, .student-shell .dash-profile-card h2, .student-shell .dash-switcher-label, .student-shell .streak-dashboard-copy h2 { color: #14213d; }
 .student-shell .dash-welcome > div > p:last-child, .student-shell .dash-welcome-grade span, .student-shell .dash-card-label, .student-shell .dash-card p:not(.dash-overline), .student-shell .dash-progress-row, .student-shell .dash-activity-info small, .student-shell .dashboard-note, .student-shell .dash-switcher-hint, .student-shell .dash-switcher-label span { color: #465976; }
 .student-shell .dash-overline, .student-shell .dash-hero-kicker, .student-shell .dash-card-link, .student-shell .dash-section-head a, .student-shell .dash-card-header a, .student-shell .dash-profile-card > a, .student-shell .student-footer-back { color: #304fae; }

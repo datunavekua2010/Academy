@@ -90,7 +90,7 @@
 
 /* Existing lesson and practice components, without changing their mechanics. */
 .student-shell .page-intro .eyebrow { background: #edf7ed; color: #317954; }
-.student-shell .student-card, .student-shell .grade-panel, .student-shell .assignments-panel, .student-shell .lib-topic, .student-shell .unit-lesson { border-color: #e5ece3; box-shadow: 0 6px 22px rgba(38, 69, 46, .035); }
+.student-shell .student-card, .student-shell .grade-panel, .student-shell .assignments-panel, .student-shell .unit-lesson { border-color: #e5ece3; box-shadow: 0 6px 22px rgba(38, 69, 46, .035); }
 .student-shell .practice-stage { max-width: 760px; }
 .student-shell .question-card { padding: clamp(20px, 4vw, 32px); border-color: #e3eae0; border-radius: 20px; box-shadow: 0 8px 28px rgba(38, 69, 46, .05); }
 .student-shell .question-prompt { font-size: clamp(1.08rem, 2.3vw, 1.3rem); line-height: 1.65; }

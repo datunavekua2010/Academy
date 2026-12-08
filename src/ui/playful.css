@@ -18,7 +18,7 @@
 :is(.student-shell, .teacher-shell, .teacher-gate, .parent-review, .diagnostic-overlay) :is(button,a,input,select,textarea,summary):focus-visible,
 .student-shell .lp-choice:focus-within { outline: 3px solid var(--axi-focus); outline-offset: 3px; }
 
-.student-shell :is(.student-card,.grade-panel,.assignments-panel,.lib-topic,.unit-lesson,.question-card,.lp-stage,.session-complete,.learning-path) {
+.student-shell :is(.student-card,.grade-panel,.assignments-panel,.unit-lesson,.question-card,.lp-stage,.session-complete,.learning-path) {
   border-radius: var(--axi-radius-card); box-shadow: var(--axi-shadow-card);
 }
 .student-shell :is(.answer-option,.lp-choice,.diagnostic-option) {

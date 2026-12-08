@@ -767,22 +767,23 @@
   display: grid;
   gap: 1px;
   padding: 10px 6px;
-  border: 1px solid var(--line);
+  border: 1px solid #cfe0fb;
   border-radius: 13px;
-  background: #fff;
-  color: #52617b;
+  background: #f2f7ff;
+  color: #334e79;
   text-align: center;
   transition: .18s ease;
 }
-.grade-tab:hover { border-color: #bfd4f5; background: #f8fbff; }
+.grade-tab:hover { border-color: var(--blue); background: #e6f0ff; }
 .grade-tab-roman { font-size: 1rem; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
-.grade-tab-label { font-size: .66rem; font-weight: 600; color: var(--muted); }
+.grade-tab-label { font-size: .66rem; font-weight: 600; color: #4b6288; }
 .grade-tab.is-active {
-  border-color: var(--blue);
-  background: linear-gradient(180deg, #eff6ff, #fff);
-  box-shadow: 0 8px 20px rgba(37, 99, 235, .13);
+  border-color: var(--blue-dark);
+  background: linear-gradient(180deg, var(--blue), var(--blue-dark));
+  box-shadow: 0 8px 18px rgba(37, 99, 235, .28);
 }
-.grade-tab.is-active .grade-tab-roman { color: var(--blue-dark); }
+.grade-tab.is-active .grade-tab-roman { color: #fff; }
+.grade-tab.is-active .grade-tab-label { color: #dbeafe; }
 .grade-tab:focus-visible { outline: 3px solid rgba(37, 99, 235, .35); outline-offset: 2px; }
 
 /* ---------- curriculum accordion (Grade → Topic → Unit → Subtopic) ---------- */
