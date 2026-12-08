@@ -14,8 +14,8 @@ export function ConsentReview({childId,service=null}:{childId:string;service?:Co
     if(service)void service.list(childId).then(rows=>{if(generation.current===current){setItems(rows);setLoading(false);}},()=>{if(generation.current===current){setError('თანხმობის მონაცემები მიუწვდომელია.');setLoading(false);}});
     return()=>{generation.current++;};
   },[childId,service,revision]);
-  if(!service)return <section><h2>მშობლის თანხმობა</h2><p>თანხმობის მართვა ჯერ მიუწვდომელია. შეტყობინება და წესები ჯერ შესამოწმებელია.</p></section>;
-  return <section><h2>მშობლის თანხმობა</h2>{error&&<><p role="alert">{error}</p><button type="button" onClick={()=>setRevision(r=>r+1)}>ხელახლა ჩატვირთვა</button></>}{loading&&<p role="status">იტვირთება…</p>}{!loading&&!error&&items.length===0&&<p>დამტკიცებული თანხმობის შეტყობინება არ არის ხელმისაწვდომი.</p>}
+  if(!service)return <section className="dash-panel"><h2>მშობლის თანხმობა</h2><p>თანხმობის მართვა ჯერ მიუწვდომელია. შეტყობინება და წესები ჯერ შესამოწმებელია.</p></section>;
+  return <section className="dash-panel"><h2>მშობლის თანხმობა</h2>{error&&<><p role="alert">{error}</p><button type="button" onClick={()=>setRevision(r=>r+1)}>ხელახლა ჩატვირთვა</button></>}{loading&&<p role="status">იტვირთება…</p>}{!loading&&!error&&items.length===0&&<p>დამტკიცებული თანხმობის შეტყობინება არ არის ხელმისაწვდომი.</p>}
     {items.map(item=><ConsentPurposeForm key={`${childId}:${item.purpose}:${item.version}:${item.revision}`} item={item} childId={childId} service={service} onChanged={()=>setRevision(r=>r+1)}/>)}
   </section>;
 }

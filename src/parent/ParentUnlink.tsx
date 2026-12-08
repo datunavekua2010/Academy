@@ -23,10 +23,10 @@ export function ParentUnlink({client,parentId,child,onUnlinked}:{client:Supabase
   finally{pending.current=false;if(alive.current)setBusy(false);}
  };
  return <div className="parent-unlink">
-  {!confirming?<button type="button" onClick={()=>setConfirming(true)}>კავშირის გაუქმება</button>:
+  {!confirming?<button className="btn-secondary" type="button" onClick={()=>setConfirming(true)}>კავშირის გაუქმება</button>:
    <div><p>გაუქმდეს კავშირი მოსწავლესთან: {child.name}? ეს არ შლის მოსწავლის ანგარიშს ან მონაცემებს.</p>
-    <button type="button" disabled={busy} onClick={()=>void unlink()}>{busy?'მუშავდება…':uncertain?'იგივე მოთხოვნის გამეორება':'კავშირის გაუქმების დადასტურება'}</button>
-    {!uncertain&&<button type="button" disabled={busy} onClick={()=>setConfirming(false)}>დაბრუნება</button>}
+    <button className="btn-danger" type="button" disabled={busy} onClick={()=>void unlink()}>{busy?'მუშავდება…':uncertain?'იგივე მოთხოვნის გამეორება':'კავშირის გაუქმების დადასტურება'}</button>
+    {!uncertain&&<button className="btn-secondary" type="button" disabled={busy} onClick={()=>setConfirming(false)}>დაბრუნება</button>}
     {uncertain&&<p role="alert">შედეგი ვერ დადასტურდა. გაიმეორეთ იგივე მოთხოვნა ან განაახლეთ სია.</p>}
    </div>}
  </div>;

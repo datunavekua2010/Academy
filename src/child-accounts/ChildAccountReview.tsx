@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import '../styles/dashboard.css';
 
 /** Review UI contract only. A real server adapter must independently verify
  * identity, guardianship, current links, child-only roles and rate limits. */
@@ -81,7 +82,7 @@ export function ChildAccountManager({service=null}:{service?:ChildAccountService
   return()=>{request.current++;};
  },[service]);
 
- if(!service)return <section aria-labelledby="child-account-title"><h2 id="child-account-title">ბავშვის ანგარიში</h2>
+ if(!service)return <section className="dash-panel" aria-labelledby="child-account-title"><h2 id="child-account-title">ბავშვის ანგარიში</h2>
   <p>ბავშვის ანგარიშის შექმნა ამ გარემოში ჩართული არ არის.</p></section>;
 
  const otherRelationship=relationship==='other';
@@ -166,7 +167,7 @@ export function ChildAccountManager({service=null}:{service?:ChildAccountService
   finally {pending.current=false;setBusy(false);}
  };
 
- return <section aria-labelledby="child-account-title"><h2 id="child-account-title">ბავშვის ანგარიში</h2>
+ return <section className="dash-panel" aria-labelledby="child-account-title"><h2 id="child-account-title">ბავშვის ანგარიში</h2>
   <form onSubmit={event=>void create(event)} noValidate><fieldset disabled={busy}><legend>მოსწავლის ანგარიშის შექმნა</legend>
    <label>ბავშვის სახელი<input value={name} onChange={e=>{setName(e.target.value);setCreated(null);}} maxLength={100} required autoComplete="off" /></label>
    <label>მომხმარებლის სახელი (არა ელფოსტა)<input value={username} onChange={e=>{setUsername(e.target.value);setCreated(null);}} autoComplete="off" minLength={4} maxLength={24} pattern="[A-Za-z0-9_]{4,24}" required /></label>
@@ -198,7 +199,7 @@ export function ChildAccountManager({service=null}:{service?:ChildAccountService
     <label><input type="checkbox" checked={consented} onChange={e=>{setConsented(e.target.checked);setCreated(null);}} required /> ვარ ბავშვის მშობელი ან კანონიერი მეურვე და ვაძლევ თანხმობას</label>
    </> : noticeFailed ? <p role="alert">თანხმობის შეტყობინება ვერ ჩაიტვირთა. გვერდის განახლების გარეშე ანგარიშის შექმნა შესაძლებელი არ არის.</p> : <p role="status">თანხმობის შეტყობინება იტვირთება…</p>}
    {formError&&<p role="alert">{formError}</p>}
-   <button type="submit" disabled={!canSubmit}>ანგარიშის შექმნა</button>
+   <button className="btn-primary" type="submit" disabled={!canSubmit}>ანგარიშის შექმნა</button>
   </fieldset></form>
 
   {failure&&<div role="alert"><p>{FAILURE_TEXT[failure]}</p>

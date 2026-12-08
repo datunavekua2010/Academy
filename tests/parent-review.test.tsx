@@ -31,18 +31,18 @@ it('loads only linked children and reduced summaries, and rejects other or lost 
 });
 it('shows unverified results and published notes, and clears on signout',async()=>{
   render(<ParentReviewApp client={client}/>);act(()=>callback?.('INITIAL_SESSION',{user:{id:parent}}));
-  fireEvent.click(await screen.findByText('Child · 3 კლასი'));
+  fireEvent.click(await screen.findByRole('button',{name:/^Child/}));
   expect(await screen.findByText('Published')).toBeTruthy();expect(screen.getByText(/სერვერის მიერ დადასტურებული არ არის/)).toBeTruthy();
   fireEvent.click(screen.getByText('ანგარიშიდან გასვლა'));
-  await waitFor(()=>expect(screen.queryByText('Published')).toBeNull());expect(screen.queryByText('Child · 3 კლასი')).toBeNull();
+  await waitFor(()=>expect(screen.queryByText('Published')).toBeNull());expect(screen.queryByRole('button',{name:/^Child/})).toBeNull();
 });
 it('discards stale detail responses on signout and fails closed after role loss',async()=>{
   let release!:()=>void;attemptWait=new Promise<void>(resolve=>{release=resolve;});
   render(<ParentReviewApp client={client}/>);act(()=>callback?.('INITIAL_SESSION',{user:{id:parent}}));
-  fireEvent.click(await screen.findByText('Child · 3 კლასი'));
+  fireEvent.click(await screen.findByRole('button',{name:/^Child/}));
   await waitFor(()=>expect(rpc).toHaveBeenCalledWith('parent_review_recent_attempts',{p_student:student}));
   act(()=>{user=null;callback?.('SIGNED_OUT',null);});await act(async()=>{release();await Promise.resolve();});expect(screen.queryByText('Published')).toBeNull();
-  user=parent;role=false;act(()=>callback?.('TOKEN_REFRESHED',{user:{id:parent}}));await screen.findByRole('alert');expect(screen.queryByText('Child · 3 კლასი')).toBeNull();
+  user=parent;role=false;act(()=>callback?.('TOKEN_REFRESHED',{user:{id:parent}}));await screen.findByRole('alert');expect(screen.queryByRole('button',{name:/^Child/})).toBeNull();
 });
 it('directs signed-out parents to email sign-in',()=>{
   render(<ParentReviewApp client={client}/>);
@@ -52,11 +52,11 @@ it('directs signed-out parents to email sign-in',()=>{
 });
 it('refreshes linked children and clears previously displayed details after revocation',async()=>{
   render(<ParentReviewApp client={client}/>);act(()=>callback?.('INITIAL_SESSION',{user:{id:parent}}));
-  fireEvent.click(await screen.findByText('Child · 3 კლასი'));
+  fireEvent.click(await screen.findByRole('button',{name:/^Child/}));
   expect(await screen.findByText('Published')).toBeTruthy();
   linked=false;
   fireEvent.click(screen.getByRole('button',{name:'მონაცემების განახლება'}));
   expect(screen.queryByText('Published')).toBeNull();
   expect(await screen.findByText('დაკავშირებული მოსწავლე არ მოიძებნა.')).toBeTruthy();
-  expect(screen.queryByText('Child · 3 კლასი')).toBeNull();
+  expect(screen.queryByRole('button',{name:/^Child/})).toBeNull();
 });
