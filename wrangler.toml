@@ -7,6 +7,7 @@
 name = "axiomacademy9"
 main = "server/auth-captcha-review-worker.ts"
 compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
 # Preserve dashboard-managed runtime variables across builds.
 keep_vars = true
 
