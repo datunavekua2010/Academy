@@ -13,10 +13,10 @@ function mockClient() {
 it('is disabled in the public test account',()=>{expect(recoveryClient).toBeNull();});
 it('scrubs callback parameters and fragments before exchanging and rejects duplicate codes',()=>{
  const history={replaceState:vi.fn()};
- expect(consumeRecoveryCallback('https://example.test/recovery?code=secret&x=1#access_token=secret',history)).toEqual({code:'secret',errorCode:null});
+ expect(consumeRecoveryCallback('https://example.test/recovery?code=secret&x=1#access_token=secret',history)).toEqual({code:'secret',tokenHash:null,tokenType:null,errorCode:null});
  expect(history.replaceState).toHaveBeenCalledWith(null,'','/#/account/recovery');
  // Legacy links already in inboxes keep working.
- expect(consumeRecoveryCallback('https://example.test/?recovery=1&code=secret',history)).toEqual({code:'secret',errorCode:null});
+ expect(consumeRecoveryCallback('https://example.test/?recovery=1&code=secret',history)).toEqual({code:'secret',tokenHash:null,tokenType:null,errorCode:null});
  expect(consumeRecoveryCallback('https://example.test/?recovery=1&code=a&code=b#x',history)?.code).toBeNull();
  expect(consumeRecoveryCallback('https://example.test/#/teacher',history)).toBeNull();
 });

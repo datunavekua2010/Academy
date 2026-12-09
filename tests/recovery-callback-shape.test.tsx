@@ -57,7 +57,7 @@ describe('recovery callback URL shape', () => {
 
   it('scrubs callback parameters before any route renders', () => {
     const h = history();
-    expect(consumeRecoveryCallback('https://axiacad.uk/recovery?code=SECRET', h)).toEqual({ code: 'SECRET', errorCode: null });
+    expect(consumeRecoveryCallback('https://axiacad.uk/recovery?code=SECRET', h)).toEqual({ code: 'SECRET', tokenHash: null, tokenType: null, errorCode: null });
     expect((h.replaceState as ReturnType<typeof vi.fn>).mock.calls[0][2]).toBe('/#/account/recovery');
   });
 });

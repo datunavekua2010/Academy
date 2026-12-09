@@ -22,6 +22,10 @@ export const RECOVERY_ROUTE = '/account/recovery';
 export type RecoveryCallback = {
   /** The PKCE auth code, or null when the link carried none. */
   code: string | null;
+  /** Cross-device recovery token hash, or null when absent/invalid. */
+  tokenHash: string | null;
+  /** Cross-device recovery token type, or null unless it is 'recovery'. */
+  tokenType: string | null;
   /**
    * Server-supplied failure hints. Supabase returns these in the query string
    * or, depending on project configuration, the fragment. They are display
@@ -31,6 +35,17 @@ export type RecoveryCallback = {
 };
 
 const MAX_CODE_LENGTH = 2048;
+
+function readTokenHash(url: URL): string | null {
+  const value = url.searchParams.get('token_hash');
+  if (!value) return null;
+  return /^[A-Za-z0-9_-]{20,128}$/.test(value) ? value : null;
+}
+
+function readTokenType(url: URL): string | null {
+  const value = url.searchParams.get('type');
+  return value === 'recovery' ? 'recovery' : null;
+}
 
 function readErrorCode(url: URL, hash: URLSearchParams): string | null {
   const fromQuery = url.searchParams.get('error_code');
@@ -74,5 +89,10 @@ export function parseRecoveryCallback(href: string): RecoveryCallback | null {
   const url = new URL(href);
   const hash = new URLSearchParams(url.hash.replace(/^#/, ''));
   if (!isRecoveryCallback(url)) return null;
-  return { code: readCode(url), errorCode: readErrorCode(url, hash) };
+  return {
+    code: readCode(url),
+    tokenHash: readTokenHash(url),
+    tokenType: readTokenType(url),
+    errorCode: readErrorCode(url, hash),
+  };
 }

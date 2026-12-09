@@ -47,7 +47,7 @@ export { consumeRecoveryCallback } from './authCallbacks';
  *  - 'not-recovery'   the exchanged session was not a recovery session
  *  - 'unavailable'    the SDK is not configured, or the exchange failed
  */
-export type RecoveryFailure = 'missing-code' | 'expired' | 'not-recovery' | 'unavailable';
+export type RecoveryFailure = 'missing-code' | 'expired' | 'wrong-browser' | 'not-recovery' | 'unavailable';
 export class RecoveryError extends Error {
   readonly reason: RecoveryFailure;
   constructor(reason: RecoveryFailure) { super('Recovery unavailable'); this.name = 'RecoveryError'; this.reason = reason; }
@@ -65,21 +65,44 @@ export type RecoveryReady = { userId: string };
  * sign-in code or an existing session is never sufficient to enter this flow. */
 export async function exchangeRecovery(client: SupabaseClient | null, callback: RecoveryCallback): Promise<RecoveryReady> {
   if (!client) throw new RecoveryError('unavailable');
-  if (!callback.code) throw new RecoveryError(callback.errorCode ? 'expired' : 'missing-code');
   let recoveryUser: string | null = null;
   const { data: { subscription } } = client.auth.onAuthStateChange((event, session) => {
     if (event === 'PASSWORD_RECOVERY') recoveryUser = session?.user?.id ?? null;
   });
-  let result;
-  try { result = await client.auth.exchangeCodeForSession(callback.code); }
-  finally { subscription.unsubscribe(); }
+  let result: any;
+  try {
+    if (callback.tokenHash) {
+      // Cross-device path. No verifier, no PKCE. This must be the FIRST branch.
+      result = await client.auth.verifyOtp({ token_hash: callback.tokenHash, type: 'recovery' });
+    } else if (callback.code) {
+      // Legacy same-browser PKCE path. Keep it working.
+      result = await client.auth.exchangeCodeForSession(callback.code);
+    } else {
+      throw new RecoveryError(callback.errorCode ? 'expired' : 'missing-code');
+    }
+  } finally {
+    subscription.unsubscribe();
+  }
   if (result.error) {
+    if (callback.tokenHash) {
+      // genuinely expired/used
+      throw new RecoveryError('expired');
+    }
     // A rejected code is almost always expiry or reuse; the SDK still leaves a
     // local session behind on some paths, so tear it down before reporting.
     await client.auth.signOut({ scope: 'local' }).catch(() => {});
+    const errorText = [result.error?.message, result.error?.code, result.error?.name, result.error?.status]
+      .filter((value) => value !== undefined && value !== null)
+      .map((value) => String(value))
+      .join(' ')
+      .toLowerCase();
+    if (errorText.includes('code verifier') || errorText.includes('code_verifier') || errorText.includes('bad_code_verifier')) {
+      console.log(result.error?.message ?? result.error);
+      throw new RecoveryError('wrong-browser');
+    }
     throw new RecoveryError('expired');
   }
-  if (!result.data.user?.id || !result.data.session || recoveryUser !== result.data.user.id) {
+  if (!result.data?.user?.id || !result.data?.session || recoveryUser !== result.data.user.id) {
     await client.auth.signOut({ scope: 'local' }).catch(() => {});
     throw new RecoveryError('not-recovery');
   }
