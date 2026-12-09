@@ -58,9 +58,6 @@ export async function handleClassroomWorker(request:EdgeRequest, env:Environment
       if (!body || typeof body !== 'object' || Array.isArray(body) || typeof (body as { code?: unknown }).code !== 'string') return response(400,'Unable to join classroom');
       const code = (body as { code: string }).code.replace(/[ -]/g, '').toUpperCase();
       if (!/^[A-Z2-7]{26}$/.test(code)) return response(404,'Unable to join classroom');
-      // Avoid reporting a second success for an already-joined student.
-      const { count: priorCount, error: countErr } = await client.from('classroom_students').select('classroom_id', { count: 'exact', head: true }).eq('student_id', user.id);
-      if (!countErr && (priorCount ?? 0) > 0) return response(409,'Already joined');
       const digest=await codeDigest(code);
       let ok: boolean;
       try { ok = await call('classroom_code_redeem', { p_actor: user.id, p_code_digest: digest }); }
