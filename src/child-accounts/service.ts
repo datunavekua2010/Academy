@@ -49,7 +49,9 @@ export function createChildAccountService(client:SupabaseClient,parentId:string)
    return {version:data[0].version,notice:data[0].notice_ka};},
   async list(){const token=await parentToken(client,parentId),data=await post('/api/child/list',{},token);await stillParent(client,parentId);
    if(!record(data)||!Array.isArray(data.children)||data.children.length>100)throw new ChildAccountFailure('unavailable');
-   return data.children.map((value:unknown):ManagedChild=>{if(!record(value)||typeof value.id!=='string'||!uid(value.id)||typeof value.name!=='string'||!value.name.trim()||value.name.length>100||typeof value.username!=='string'||!/^[a-z0-9_]{4,24}$/.test(value.username))throw new ChildAccountFailure('unavailable');return {id:value.id,name:value.name,username:value.username};});},
+   const children=data.children.map((value:unknown):ManagedChild=>{if(!record(value)||typeof value.id!=='string'||!uid(value.id)||typeof value.name!=='string'||!value.name.trim()||value.name.length>100||typeof value.username!=='string'||!/^[a-z0-9_]{4,24}$/.test(value.username))throw new ChildAccountFailure('unavailable');return {id:value.id,name:value.name,username:value.username};});
+   try{const {data:gradeRows}=await client.rpc('parent_review_children');if(Array.isArray(gradeRows)){const grades=new Map(gradeRows.map((row:unknown)=>record(row)&&typeof row.student_id==='string'&&typeof row.grade==='number'?[row.student_id,row.grade]:null).filter(Boolean) as [string,number][]);for(const child of children)child.grade=grades.get(child.id)??null;}}catch{}
+   return children;},
   async create(input){const token=await parentToken(client,parentId);await post('/api/child/create',{...input},token);await stillParent(client,parentId);},
   async reset(input){const token=await parentToken(client,parentId);
    // The claim is not retried blindly: an uncertain reset is released first, so a
@@ -57,6 +59,15 @@ export function createChildAccountService(client:SupabaseClient,parentId:string)
    // reset did not finish, and the caller is told so.
    await post('/api/child/reset',{requestId:crypto.randomUUID(),...input},token);
    await stillParent(client,parentId);},
+  async setGrade(childId,grade){await parentToken(client,parentId);
+   const {error}=await client.rpc('set_child_grade',{p_child:childId,p_grade:grade});
+   await stillParent(client,parentId);
+   if(error)throw new ChildAccountFailure('unavailable');},
+  async delete(childId){await parentToken(client,parentId);
+   const requestId=typeof crypto.randomUUID==='function'?crypto.randomUUID():`${Date.now()}`;
+   const {error}=await client.rpc('child_account_delete',{p_request:requestId,p_parent:parentId,p_child:childId,p_reason:''});
+   await stillParent(client,parentId);
+   if(error)throw new ChildAccountFailure('unavailable');},
   async pendingReset(childId){await parentToken(client,parentId);
    const {data,error}=await client.rpc('child_account_pending_reset',{p_child:childId});await stillParent(client,parentId);
    if(error||!Array.isArray(data)||data.length>1)throw new Error('Unavailable');

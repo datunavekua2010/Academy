@@ -3,7 +3,7 @@ import '../styles/dashboard.css';
 
 /** Review UI contract only. A real server adapter must independently verify
  * identity, guardianship, current links, child-only roles and rate limits. */
-export type ManagedChild = { id:string; name:string; username:string };
+export type ManagedChild = { id:string; name:string; username:string; grade?:number | null };
 /** Distinguishes a lost connection from a rejected security attestation so the
  * gateway's opaque {"error":"unavailable"} body never reaches a parent. */
 export type ChildAccountFailureKind = 'network'|'recent-auth'|'unavailable'|'invalid'|'rate-limited';
@@ -18,7 +18,10 @@ export type ChildAccountService = {
  list():Promise<ManagedChild[]>;
  notice():Promise<{version:string;notice:string}>;
  create(input:ChildAccountCreateInput):Promise<void>;
- reset(input:{childId:string;password:string}):Promise<void>;
+   reset(input:{childId:string;password:string}):Promise<void>;
+  setGrade?(childId:string,grade:number):Promise<void>;
+  delete?(childId:string):Promise<void>;
+
  /** A reset that never finished leaves the child locked out until it is
   * released. Null means nothing is pending. */
  pendingReset(childId:string):Promise<{requestId:string;releasableAfter:string}|null>;
@@ -65,6 +68,7 @@ export function ChildAccountManager({service=null}:{service?:ChildAccountService
  const [reauthBusy,setReauthBusy]=useState(false), [reauthFailed,setReauthFailed]=useState(false);
  const [childId,setChildId]=useState(''), [resetPassword,setResetPassword]=useState(''), [stuck,setStuck]=useState<string|null>(null);
  const [busy,setBusy]=useState(false);
+ const [gradeSelection,setGradeSelection]=useState<Record<string,string>>({});
  const pending=useRef(false), alive=useRef(false), request=useRef(0);
  // One submission attempt keeps one UUID across transport failures, because the
  // reservation ledger deduplicates on it. Editing any field starts a new attempt.
@@ -167,6 +171,22 @@ export function ChildAccountManager({service=null}:{service?:ChildAccountService
   finally {pending.current=false;setBusy(false);}
  };
 
+ const changeGrade=async(childId:string)=>{
+  if(busy||!service?.setGrade)return;
+  const grade=Number(gradeSelection[childId]);
+  if(!grade)return;
+  setBusy(true);setMessage('');const generation=++request.current;
+  try{await service.setGrade(childId,grade);if(alive.current&&generation===request.current){const rows=await service.list();if(alive.current&&generation===request.current)setChildren(rows);setMessage('კლასი განახლდა.');}}
+  catch{if(alive.current&&generation===request.current)setMessage('კლასის შეცვლა ვერ დადასტურდა.');}
+  finally{if(alive.current&&generation===request.current)setBusy(false);}
+ };
+ const removeChild=async(childId:string)=>{
+  if(busy||!service?.delete)return;
+  setBusy(true);setMessage('');const generation=++request.current;
+  try{await service.delete(childId);if(alive.current&&generation===request.current){const rows=await service.list();if(alive.current&&generation===request.current)setChildren(rows);setMessage('ბავშვის ანგარიში წაიშალა.');}}
+  catch{if(alive.current&&generation===request.current)setMessage('წაშლა ვერ დადასტურდა.');}
+  finally{if(alive.current&&generation===request.current)setBusy(false);}
+ };
  return <section className="dash-panel" aria-labelledby="child-account-title"><h2 id="child-account-title">ბავშვის ანგარიში</h2>
   <form onSubmit={event=>void create(event)} noValidate><fieldset disabled={busy}><legend>მოსწავლის ანგარიშის შექმნა</legend>
    <label>ბავშვის სახელი<input value={name} onChange={e=>{setName(e.target.value);setCreated(null);}} maxLength={100} required autoComplete="off" /></label>
@@ -219,6 +239,23 @@ export function ChildAccountManager({service=null}:{service?:ChildAccountService
    <p>ბავშვი სისტემაში შევა მომხმარებლის სახელით: <strong>{created.username}</strong> — ელფოსტის გარეშე.</p>
    <p>პაროლი ახლა არ ჩანს. მშობელს შეუძლია ბავშვის პაროლი მოგვიანებით შეცვალოს ქვემოთ მოცემული ფორმით.</p>
   </div>}
+
+  {children.length>0&&<div className="child-grid">{children.map(child=><article className="child-card" key={child.id}>
+   <button type="button" className="child-open" onClick={()=>setChildId(child.id)}>
+    <span className="child-name">{child.name}</span>
+    {child.grade!=null&&<span className="grade-badge">{child.grade} კლასი</span>}
+    <span>{child.username}</span>
+   </button>
+   <div style={{display:'flex',gap:'8px',flexWrap:'wrap',alignItems:'center'}}>
+    <button type="button" disabled={busy} onClick={()=>setChildId(child.id)}>პაროლის აღდგენა</button>
+    <label>კლასი <select value={gradeSelection[child.id]??(child.grade!=null?String(child.grade):'')} onChange={e=>setGradeSelection(s=>({...s,[child.id]:e.target.value}))}>
+     <option value="">აირჩიეთ</option>
+     {[1,2,3,4,5,6,7,8].map(g=><option key={g} value={g}>{g} კლასი</option>)}
+    </select></label>
+    <button type="button" disabled={busy} onClick={()=>void changeGrade(child.id)}>კლასის შეცვლა</button>
+    <button type="button" disabled={busy} onClick={()=>void removeChild(child.id)}>წაშლა</button>
+   </div>
+  </article>)}</div>}
 
   {children.length>0&&<form onSubmit={event=>void reset(event)}><fieldset disabled={busy}><legend>ბავშვის პაროლის შეცვლა</legend>
    <label>მოსწავლე<select value={childId} onChange={e=>setChildId(e.target.value)} required><option value="">აირჩიეთ</option>{children.map(child=><option key={child.id} value={child.id}>{child.name} · {child.username}</option>)}</select></label>
