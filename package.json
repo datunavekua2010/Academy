@@ -16,6 +16,8 @@
   "dependencies": {
     "@marsidev/react-turnstile": "^1.6.3",
     "@pdf-lib/fontkit": "^1.1.1",
+    "@sentry/cloudflare": "^11.25.0",
+    "@sentry/react": "^11.25.0",
     "@supabase/supabase-js": "^2.119.2",
     "clsx": "2.1.1",
     "pdf-lib": "^1.17.1",

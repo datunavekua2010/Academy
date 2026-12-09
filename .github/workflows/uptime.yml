@@ -1,0 +1,15 @@
+name: Uptime
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check API health
+        run: curl -fsS -o /dev/null -w "%{http_code}\n" https://axiacad.uk/api/health
+      - name: Check site
+        run: curl -fsS -o /dev/null -w "%{http_code}\n" https://axiacad.uk/

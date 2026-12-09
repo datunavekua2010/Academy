@@ -1,8 +1,28 @@
+import * as Sentry from '@sentry/react';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Entry } from './Entry';
 import { LoadingScreen } from './components/LoadingScreen';
 import { consumeGoogleCallback, consumeGoogleProofCallback, consumeRecoveryCallback, consumeSignupCallback } from './lib/authCallbacks';
+
+const sentryDsn = (import.meta.env as unknown as Record<string, string | undefined>).VITE_SENTRY_DSN;
+if (sentryDsn) {
+  Sentry.init({
+    dsn: sentryDsn,
+    sendDefaultPii: false,
+    replaysSessionSampleRate: 0,
+    replaysOnErrorSampleRate: 0,
+  } as any);
+}
+
+function SentryFallback() {
+  return (
+    <main role="alert" style={{ padding: '2rem', textAlign: 'center' }}>
+      <p>რაღაც შეცდომა მოხდა. გვერდის განახლება დაგვეხმარება.</p>
+      <button type="button" onClick={() => window.location.reload()}>განახლება</button>
+    </main>
+  );
+}
 
 // Scrub Auth codes/errors before any dynamic import, rendering or Auth request.
 const google = consumeGoogleCallback(window.location.href, window.history);
@@ -20,5 +40,5 @@ if (callback) {
     root.render(<main role="alert">ანგარიშის შემოწმება ვერ მოხერხდა. სცადეთ ხელახლა.</main>);
   });
 } else {
-  root.render(<StrictMode><Entry /></StrictMode>);
+  root.render(<StrictMode><Sentry.ErrorBoundary fallback={<SentryFallback />}><Entry /></Sentry.ErrorBoundary></StrictMode>);
 }

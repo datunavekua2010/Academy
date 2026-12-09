@@ -1,7 +1,8 @@
 import {handleChildAccount} from './child-account-worker';
+import * as Sentry from '@sentry/cloudflare';
 /** Worker entry point for the app assets and CAPTCHA precheck.
  * Supabase must enforce CAPTCHA independently for direct Auth API requests. */
-type Env = { ASSETS: { fetch(request: Request): Promise<Response> }; TURNSTILE_REVIEW_ENABLED?: string; TURNSTILE_WORKER_SECRET?: string; TURNSTILE_ALLOWED_ORIGIN?: string; CHILD_ACCOUNTS_ENABLED?: string; CHILD_ACCOUNT_ALLOWED_ORIGIN?: string; CHILD_ACCOUNT_RATE_KEY?: string; SUPABASE_URL?: string; SUPABASE_SERVICE_ROLE_KEY?: string; SUPABASE_PUBLISHABLE_KEY?: string };
+type Env = { ASSETS: { fetch(request: Request): Promise<Response> }; TURNSTILE_REVIEW_ENABLED?: string; TURNSTILE_WORKER_SECRET?: string; TURNSTILE_ALLOWED_ORIGIN?: string; CHILD_ACCOUNTS_ENABLED?: string; CHILD_ACCOUNT_ALLOWED_ORIGIN?: string; CHILD_ACCOUNT_RATE_KEY?: string; SUPABASE_URL?: string; SUPABASE_SERVICE_ROLE_KEY?: string; SUPABASE_PUBLISHABLE_KEY?: string; SENTRY_DSN?: string; CF_VERSION_METADATA?: { id: string } };
 const reply = (status: number) => new Response(status === 204 ? null : 'Unavailable', { status, headers: { 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff' } });
 // Only Cloudflare's documented error codes are returned or logged. Never expose
 // the token, secret, hostname, IP, exception or arbitrary upstream response data.
@@ -81,13 +82,53 @@ export async function handleSignupVerify(request: Request, env: Env, fetcher: ty
   if (result.ok === false) return respond(403, { error: 'verification_failed', 'error-codes': result.codes }, true);
   return respond(200, { verified: true }, true);
 }
-export default { fetch(request: Request, env: Env) {
-  const path = new URL(request.url).pathname;
-  if (path === '/api/child/list' || path === '/api/child/create' || path === '/api/child/reset' || path === '/api/child/login') return handleChildAccount(request,env);
-  if (path === '/api/auth/signup-verify') return handleSignupVerify(request, env);
-  if (path === '/api/auth/google-proof/start' || path === '/api/auth/google-proof/callback') {
-    // Retired: do not fall through to the SPA or start a Google proof flow.
-    return new Response('Unavailable', { status: 410, headers: { 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff' } });
+function scrubSensitive(value: unknown): void {
+  if (!value || typeof value !== 'object') return;
+  const target = value as Record<string, unknown>;
+  for (const key of Object.keys(target)) {
+    if (['password','token','secret','service_role'].includes(key.toLowerCase())) delete target[key];
+    else scrubSensitive(target[key]);
   }
-  return handleAuthCaptcha(request, env);
-} };
+}
+const handler = {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+    const path = url.pathname;
+    Sentry.setTag('route', path);
+    Sentry.setTag('http.method', request.method);
+    Sentry.setTag('turnstile_review_enabled', String(env.TURNSTILE_REVIEW_ENABLED === 'true'));
+    Sentry.setTag('child_accounts_enabled', String(env.CHILD_ACCOUNTS_ENABLED === 'true'));
+    const finalize = (response: Response): Response => { Sentry.setTag('status', String(response.status)); return response; };
+    try {
+      if (path === '/api/health') {
+        return finalize(new Response(JSON.stringify({ ok: true, version: env.CF_VERSION_METADATA?.id ?? null, ts: new Date().toISOString() }), { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } }));
+      }
+      if (path === '/api/child/list' || path === '/api/child/create' || path === '/api/child/reset' || path === '/api/child/login') return finalize(await handleChildAccount(request, env));
+      if (path === '/api/auth/signup-verify') return finalize(await handleSignupVerify(request, env));
+      if (path === '/api/auth/google-proof/start' || path === '/api/auth/google-proof/callback') {
+        // Retired: do not fall through to the SPA or start a Google proof flow.
+        return finalize(new Response('Unavailable', { status: 410, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } }));
+      }
+      return finalize(await handleAuthCaptcha(request, env));
+    } catch (err) {
+      Sentry.setTag('status', '500');
+      throw err;
+    }
+  }
+};
+export default Sentry.withSentry((env: Env) => ({
+  dsn: env.SENTRY_DSN,
+  sampleRate: 1.0,
+  tracesSampleRate: 0.05,
+  sendDefaultPii: false,
+  beforeSend(event) {
+    if (event.request?.headers) {
+      const headers = event.request.headers as Record<string, string>;
+      for (const key of Object.keys(headers)) {
+        if (['authorization','cookie','x-api-key'].includes(key.toLowerCase())) delete headers[key];
+      }
+    }
+    scrubSensitive(event);
+    return event;
+  },
+}), handler);

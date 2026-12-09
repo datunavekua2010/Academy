@@ -6,6 +6,7 @@
  * atomically at the actual mutation; this HTTP layer is not the data boundary.
  */
 import {keyedId,readBody} from './classroom-code-gateway';
+import * as Sentry from '@sentry/cloudflare';
 
 export interface ChildGatewayService {
   /** Must verify the bearer token with the identity provider, not decode alone. */
@@ -76,6 +77,6 @@ export function createChildAccountGateway(config:ChildGatewayConfig) {
    }
    if(!exact(body,['requestId','childId','password'])||!uid(body.requestId)||!uid(body.childId)||!password(body.password))return fail(400);
    await config.service.reset(parent.id,{requestId:body.requestId,childId:body.childId,password:body.password});return response(200,{status:'completed'});
-  }catch{return fail(503);}
+  }catch(err){Sentry.captureException(err,{tags:{cause:(typeof err==='object'&&err&&(err as {cause?:unknown}).cause)||'unavailable'}});return fail(503);}
  };
 }
