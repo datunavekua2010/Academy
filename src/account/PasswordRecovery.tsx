@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { Link } from '../router';
 import { requestRecovery, updateRecoveryPassword, type RecoveryReady } from '../lib/passwordRecovery';
+import { AccountShell } from './AccountShell';
 import './passwordRecovery.css';
 import { useTurnstileReview } from './TurnstileReview';
 
@@ -53,7 +54,7 @@ export function PasswordRecovery({ client, result }: { client: SupabaseClient | 
     catch {setError('პაროლის შეცვლა ვერ დადასტურდა. შესაძლოა ის უკვე შეიცვალა. სცადეთ ახალი პაროლით შესვლა ან მოითხოვეთ ახალი ბმული.');}
     finally {pending.current=false;setBusy(false);setPassword('');setConfirm('');}
   };
-  return <main className="recovery-page"><section className="recovery-card"><h1>პაროლის აღდგენა</h1>
+  return <AccountShell title="პაროლის აღდგენა">
     {state === 'loading' && <p role="status">ბმული მოწმდება…</p>}
     {state === 'error' && <p role="alert">{FAILURE_COPY[failure]}</p>}
     {state === 'ready' && <form onSubmit={submit} className="recovery-form">
@@ -65,5 +66,5 @@ export function PasswordRecovery({ client, result }: { client: SupabaseClient | 
     {state === 'done' && <p role="status">პაროლი შეიცვალა. ახლა შეგიძლიათ შეხვიდეთ ახალი პაროლით.</p>}
     {state === 'signout-failed' && <p role="alert">პაროლი შეიცვალა, მაგრამ აღდგენის სესიიდან გამოსვლა ვერ დადასტურდა. დახურეთ ბრაუზერის ეს ჩანართი.</p>}
     <p><Link to="/student">მოსწავლის შესვლა</Link> · <Link to="/teacher">მასწავლებლის შესვლა</Link></p>
-  </section></main>;
+  </AccountShell>;
 }

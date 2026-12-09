@@ -121,4 +121,60 @@ a[href="#home"] {
   .child-card { flex-direction: column; align-items: stretch; }
   input, select { max-width: 100%; }
 }
+
+/* account screens */
+.account-shell {
+  min-height:100vh; display:grid; place-content:center;
+  gap:0; padding:32px 20px; background:var(--dash-bg);
+  color:var(--dash-ink); font-family:var(--dash-font);
+}
+.account-back {
+  display:inline-block; font-weight:800; text-decoration:none;
+  color:var(--dash-ink); margin-bottom:16px; font-size:16px;
+}
+.account-back:focus-visible { outline:3px solid var(--dash-blue); outline-offset:2px; }
+.account-card {
+  width:min(440px,100%); background:#fff;
+  border:2px solid var(--dash-ink); border-radius:var(--dash-radius);
+  box-shadow:var(--dash-shadow); padding:28px 24px;
+}
+.account-card h1 {
+  font-size:28px; font-weight:900; margin:0 0 6px;
+  border-bottom:4px solid var(--dash-yellow);
+  display:inline-block; padding-bottom:4px;
+}
+.account-sub { margin:0 0 20px; font-size:16px; opacity:.85; }
+.account-card form { display:grid; gap:14px; }
+.account-card label { font-weight:700; font-size:16px; display:block; margin-bottom:6px; }
+.account-card input {
+  width:100%; background:#fff; border:2px solid var(--dash-ink);
+  border-radius:var(--dash-radius-sm); padding:12px 14px;
+  font-family:inherit; font-size:17px;
+}
+.account-card input:focus-visible { outline:3px solid var(--dash-blue); outline-offset:2px; }
+.account-card button[type=submit], .account-card .btn-primary {
+  width:100%; min-height:52px; background:var(--dash-yellow);
+  color:var(--dash-ink); border:2px solid var(--dash-ink);
+  border-radius:var(--dash-radius-sm); box-shadow:0 4px 0 var(--dash-ink);
+  font-family:inherit; font-weight:800; font-size:17px; cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.account-card button[type=submit]:hover:not(:disabled) {
+  transform:translateY(-2px); box-shadow:0 6px 0 var(--dash-ink);
+}
+.account-card button[type=submit]:active:not(:disabled) {
+  transform:translateY(2px); box-shadow:0 2px 0 var(--dash-ink);
+}
+.account-card button[type=submit]:disabled { opacity:.55; cursor:not-allowed; }
+.account-card a { color:var(--dash-ink); font-weight:700; }
+.account-card [role=alert], .account-card .error {
+  background:#FFE9E3; border:2px solid var(--dash-ink);
+  border-radius:var(--dash-radius-sm); padding:12px 14px;
+  font-size:16px; margin:0;
+}
+.account-card .ok, .account-card [role=status] {
+  background:#E3F8EE; border:2px solid var(--dash-ink);
+  border-radius:var(--dash-radius-sm); padding:12px 14px;
+  font-size:16px; margin:0;
+}
  

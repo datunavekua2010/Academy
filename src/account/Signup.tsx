@@ -7,6 +7,7 @@ import './passwordRecovery.css';
 import './signupConfirmation.css';
 import type { ReactNode } from 'react';
 import {useTurnstileReview} from './TurnstileReview';
+import { AccountShell } from './AccountShell';
 import {POLICY_VERSION} from '../legal/policies';
 export type SignupResult={ok:true}|{error:true};
 const signupErrors:Record<string,string>={
@@ -61,7 +62,7 @@ export function SignupForm({client,appClient=supabaseConfiguration.client,initia
   <Link className="signup-confirm-primary" to="/account/login">ანგარიშში შესვლა <span aria-hidden="true">→</span></Link>
   <p className="signup-confirm-help">მისამართი არასწორია? <button type="button" onClick={()=>setDone(false)}>რეგისტრაციაზე დაბრუნება</button></p>
  </ConfirmationLayout>;
- return <main className="recovery-page"><section className="recovery-card"><h1>ანგარიშის შექმნა</h1>
+ return <AccountShell title="ანგარიშის შექმნა">
   {initialRole === 'parent' && <p role="status">ბავშვის ანგარიშის შექმნა და საწყისი ტესტის ანგარიშით გავლა ჯერ მიუწვდომელია.</p>}
   {!client?<p>რეგისტრაცია ამჟამად მიუწვდომელია.</p>:<>
   <p>შექმენით ანგარიში ელფოსტითა და პაროლით და აირჩიეთ თქვენი სივრცე.</p>
@@ -75,7 +76,7 @@ export function SignupForm({client,appClient=supabaseConfiguration.client,initia
    {error&&<p role="alert">{error}</p>}{captcha.widgets}<button disabled={busy||(captcha.enabled&&!captcha.ready)}>{busy?<><span className="signup-spinner" aria-hidden="true" /> იტვირთება…</>:'მოთხოვნის გაგზავნა'}</button>
   </form></>}
   <p><Link to="/account/login">ანგარიშში შესვლა</Link> · <Link to="/teacher">მასწავლებლის შესვლა</Link></p>
- </section></main>;
+ </AccountShell>;
 }
 export function SignupPage({initialRole='student'}:{initialRole?:SignupRole}={}){return <SignupForm client={signupClient} initialRole={initialRole}/>;}
 
