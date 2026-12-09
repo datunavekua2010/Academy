@@ -1,8 +1,9 @@
 import {handleChildAccount} from './child-account-worker';
+import {handleClassroomWorker} from './classroom-worker';
 import * as Sentry from '@sentry/cloudflare';
 /** Worker entry point for the app assets and CAPTCHA precheck.
  * Supabase must enforce CAPTCHA independently for direct Auth API requests. */
-type Env = { ASSETS: { fetch(request: Request): Promise<Response> }; TURNSTILE_REVIEW_ENABLED?: string; TURNSTILE_WORKER_SECRET?: string; TURNSTILE_ALLOWED_ORIGIN?: string; CHILD_ACCOUNTS_ENABLED?: string; CHILD_ACCOUNT_ALLOWED_ORIGIN?: string; CHILD_ACCOUNT_RATE_KEY?: string; SUPABASE_URL?: string; SUPABASE_SERVICE_ROLE_KEY?: string; SUPABASE_PUBLISHABLE_KEY?: string; SENTRY_DSN?: string; CF_VERSION_METADATA?: { id: string } };
+type Env = { ASSETS: { fetch(request: Request): Promise<Response> }; TURNSTILE_REVIEW_ENABLED?: string; TURNSTILE_WORKER_SECRET?: string; TURNSTILE_ALLOWED_ORIGIN?: string; CHILD_ACCOUNTS_ENABLED?: string; CHILD_ACCOUNT_ALLOWED_ORIGIN?: string; CHILD_ACCOUNT_RATE_KEY?: string; SUPABASE_URL?: string; SUPABASE_SERVICE_ROLE_KEY?: string; SUPABASE_PUBLISHABLE_KEY?: string; SENTRY_DSN?: string; CF_VERSION_METADATA?: { id: string }; CLASSROOM_CODES_ENABLED?: string; CLASSROOM_ALLOWED_ORIGIN?: string; CLASSROOM_RATE_KEY?: string };
 const reply = (status: number) => new Response(status === 204 ? null : 'Unavailable', { status, headers: { 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff' } });
 // Only Cloudflare's documented error codes are returned or logged. Never expose
 // the token, secret, hostname, IP, exception or arbitrary upstream response data.
@@ -104,6 +105,7 @@ const handler = {
         return finalize(new Response(JSON.stringify({ ok: true, version: env.CF_VERSION_METADATA?.id ?? null, ts: new Date().toISOString() }), { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } }));
       }
       if (path === '/api/child/list' || path === '/api/child/create' || path === '/api/child/reset' || path === '/api/child/login') return finalize(await handleChildAccount(request, env));
+      if (path.startsWith('/api/classroom-code/')) return finalize(await handleClassroomWorker(request, env as any));
       if (path === '/api/auth/signup-verify') return finalize(await handleSignupVerify(request, env));
       if (path === '/api/auth/google-proof/start' || path === '/api/auth/google-proof/callback') {
         // Retired: do not fall through to the SPA or start a Google proof flow.

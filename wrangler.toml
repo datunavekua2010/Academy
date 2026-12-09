@@ -20,11 +20,13 @@ head_sampling_rate = 1
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
-run_worker_first = ["/api/auth/signup-verify", "/api/auth/turnstile-verify", "/api/auth/google-proof/start", "/api/auth/google-proof/callback", "/api/child/list", "/api/child/create", "/api/child/reset", "/api/child/login", "/api/health"]
+run_worker_first = ["/api/auth/signup-verify", "/api/auth/turnstile-verify", "/api/auth/google-proof/start", "/api/auth/google-proof/callback", "/api/child/list", "/api/child/create", "/api/child/reset", "/api/child/login", "/api/health", "/api/classroom-code/issue", "/api/classroom-code/revoke", "/api/classroom-code/join", "/api/classroom-code/redeem"]
 
 [vars]
 TURNSTILE_REVIEW_ENABLED = "true"
 TURNSTILE_ALLOWED_ORIGIN = "https://axiacad.uk"
+CLASSROOM_CODES_ENABLED = "true"
+CLASSROOM_ALLOWED_ORIGIN = "https://axiacad.uk"
 # TURNSTILE_WORKER_SECRET must be provisioned as a Cloudflare Worker secret,
 # never as a [vars] entry or VITE_ build variable.
 
