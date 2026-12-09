@@ -1,11 +1,11 @@
 import { Link } from '../router';
-import { getLesson } from './content';
-import { LessonPlayer } from './LessonPlayer';
+import { grade3FractionsLesson as g3frac } from './content/grade3';
+import { SectionPlayer } from './SectionPlayer';
 import { HomeworkPlayer } from './HomeworkPlayer';
 import { useState } from 'react';
 
 export function NewLessonScreen({ id }: { id: string }) {
-  const lesson = getLesson(id);
+  const lesson = id === g3frac.id ? g3frac : undefined;
   const [showHomework, setShowHomework] = useState(false);
   const [result, setResult] = useState<{ correct: number; total: number } | null>(null);
 
@@ -37,7 +37,7 @@ export function NewLessonScreen({ id }: { id: string }) {
   }
 
   return (
-    <LessonPlayer
+    <SectionPlayer
       lesson={lesson}
       onComplete={() => {
         if (lesson.homework.items.length > 0) setShowHomework(true);

@@ -94,17 +94,3 @@ export const getLessonContent = (lessonId: string): Lesson | undefined => LESSON
 /** Internal status markers are shown only in development. */
 export const showDevLabels = (): boolean => import.meta.env.DEV;
 
-// ── New lesson content machinery (exemplar) ─────────────────────────────
-
-import { grade3FractionsLesson as __g3frac } from './grade3';
-import type { Lesson as __Lesson } from './types';
-
-export const ALL_LESSONS: __Lesson[] = [__g3frac];
-
-export function getLesson(id: string): __Lesson | undefined {
-  return ALL_LESSONS.find((lesson) => lesson.id === id);
-}
-
-export function lessonsForGrade(grade: number): __Lesson[] {
-  return ALL_LESSONS.filter((lesson) => lesson.grade === grade);
-}

@@ -1,5 +1,5 @@
 import { Link } from '../router';
-import { lessonsForGrade } from './content';
+import { grade3FractionsLesson as g3frac } from './content/grade3';
 
 const grades = [1, 2, 3, 4, 5, 6, 7, 8];
 
@@ -8,7 +8,7 @@ export function LessonsIndex() {
     <div style={{ padding: 24, maxWidth: 900, margin: '0 auto' }}>
       <h1>გაკვეთილები</h1>
       {grades.map((grade) => {
-        const lessons = lessonsForGrade(grade);
+        const lessons = grade === g3frac.grade ? [g3frac] : [];
         if (lessons.length === 0) return null;
         return (
           <section key={grade} style={{ marginTop: 24 }}>
@@ -25,7 +25,7 @@ export function LessonsIndex() {
           </section>
         );
       })}
-      {grades.every((g) => lessonsForGrade(g).length === 0) && <p>გაკვეთილები ჯერ არ არის.</p>}
+      {grades.every((g) => (g === g3frac.grade ? 1 : 0) === 0) && <p>გაკვეთილები ჯერ არ არის.</p>}
     </div>
   );
 }

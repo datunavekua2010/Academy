@@ -15,7 +15,7 @@ export type Homework = {
   items: HomeworkItem[];
 };
 
-export type Lesson = {
+export type SectionLesson = {
   id: string;
   grade: number;
   topicId: string;
@@ -27,6 +27,6 @@ export type Lesson = {
   homework: Homework;
 };
 
-export function defineLesson(l: Lesson): Lesson {
+export function defineLesson(l: SectionLesson): SectionLesson {
   return l;
 }
