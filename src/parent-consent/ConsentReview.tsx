@@ -15,7 +15,7 @@ export function ConsentReview({childId,service=null}:{childId:string;service?:Co
     return()=>{generation.current++;};
   },[childId,service,revision]);
   if(!service)return <section className="dash-panel"><h2>მშობლის თანხმობა</h2><p>თანხმობის მართვა ჯერ მიუწვდომელია. შეტყობინება და წესები ჯერ შესამოწმებელია.</p></section>;
-  return <section className="dash-panel"><h2>მშობლის თანხმობა</h2>{error&&<><p role="alert">{error}</p><button type="button" onClick={()=>setRevision(r=>r+1)}>ხელახლა ჩატვირთვა</button></>}{loading&&<p role="status">იტვირთება…</p>}{!loading&&!error&&items.length===0&&<p>დამტკიცებული თანხმობის შეტყობინება არ არის ხელმისაწვდომი.</p>}
+  return <section className="dash-panel"><h2>მშობლის თანხმობა</h2>{error&&<><p role="alert" className="dash-empty">{error}</p><button type="button" onClick={()=>setRevision(r=>r+1)}>ხელახლა ჩატვირთვა</button></>}{loading&&<p role="status">იტვირთება…</p>}{!loading&&!error&&items.length===0&&<p>დამტკიცებული თანხმობის შეტყობინება არ არის ხელმისაწვდომი.</p>}
     {items.map(item=><ConsentPurposeForm key={`${childId}:${item.purpose}:${item.version}:${item.revision}`} item={item} childId={childId} service={service} onChanged={()=>setRevision(r=>r+1)}/>)}
   </section>;
 }
@@ -35,6 +35,6 @@ function ConsentPurposeForm({item,childId,service,onChanged}:{item:ConsentPurpos
   <label><input type="checkbox" checked={checked} onChange={e=>setChecked(e.target.checked)} disabled={busy||uncertain}/> ვადასტურებ ჩემს არჩევანს ამ მიზნისთვის.</label>
   <button type="button" disabled={!checked||busy||uncertain} onClick={()=>void send('grant')}>თანხმობის დადასტურება</button>
   {item.state==='granted'&&<button type="button" disabled={!checked||busy||uncertain} onClick={()=>void send('withdraw')}>თანხმობის გამოთხოვა</button>}
-  {message&&<><p role="alert">{message}</p><button type="button" onClick={onChanged}>ხელახლა ჩატვირთვა</button></>}
+  {message&&<><p role="alert" className="dash-empty">{message}</p><button type="button" onClick={onChanged}>ხელახლა ჩატვირთვა</button></>}
  </div>;
 }

@@ -174,7 +174,7 @@ export function ChildAccountManager({service=null}:{service?:ChildAccountService
    <small>ბავშვი ამ სახელით შევა სისტემაში. ეს ელფოსტის მისამართი არ არის და ელფოსტა საჭირო არ არის. გამოიყენეთ 4–24 ლათინური ასო, ციფრი ან ქვედა ტირე.</small>
    <label>პაროლი<input type="password" value={password} onChange={e=>{setPassword(e.target.value);setCreated(null);}} minLength={10} maxLength={128} autoComplete="new-password" required /></label>
    <label>პაროლის დადასტურება<input type="password" value={confirmation} onChange={e=>{setConfirmation(e.target.value);setCreated(null);}} minLength={10} maxLength={128} autoComplete="new-password" required /></label>
-   {confirmation.length>0&&confirmation!==password&&<p role="alert">პაროლები არ ემთხვევა.</p>}
+   {confirmation.length>0&&confirmation!==password&&<p role="alert" className="dash-empty">პაროლები არ ემთხვევა.</p>}
    <label>ბავშვის კლასი<select value={grade} onChange={e=>{setGrade(e.target.value);setCreated(null);}} required>
     <option value="">აირჩიეთ</option>
     <option value="1">I კლასი</option>
@@ -190,15 +190,15 @@ export function ChildAccountManager({service=null}:{service?:ChildAccountService
     <option value="legal_guardian">კანონიერი მეურვე</option>
     <option value="other">სხვა</option>
    </select></label>
-   {otherRelationship&&<p role="alert">ამ გვერდზე ანგარიშის შექმნა შესაძლებელია მხოლოდ მშობლის ან კანონიერი მეურვის მიერ. თუ სხვა კავშირი გაქვთ, დაუკავშირდით აკადემიას.</p>}
+   {otherRelationship&&<p role="alert" className="dash-empty">ამ გვერდზე ანგარიშის შექმნა შესაძლებელია მხოლოდ მშობლის ან კანონიერი მეურვის მიერ. თუ სხვა კავშირი გაქვთ, დაუკავშირდით აკადემიას.</p>}
    {notice ? <>
     <p id="child-account-notice-heading"><strong>თანხმობის შეტყობინება</strong> <small>(ვერსია: {notice.version})</small></p>
     <div role="region" aria-labelledby="child-account-notice-heading" tabIndex={0}
       style={{maxHeight:'14rem',overflowY:'auto',whiteSpace:'pre-wrap',border:'1px solid #c8dcd2',borderRadius:'9px',padding:'12px 14px',background:'#fff'}}>{notice.notice}</div>
     <label><input type="checkbox" checked={declared} onChange={e=>{setDeclared(e.target.checked);setCreated(null);}} required /> წავიკითხე და გავიგე თანხმობის შეტყობინება</label>
     <label><input type="checkbox" checked={consented} onChange={e=>{setConsented(e.target.checked);setCreated(null);}} required /> ვარ ბავშვის მშობელი ან კანონიერი მეურვე და ვაძლევ თანხმობას</label>
-   </> : noticeFailed ? <p role="alert">თანხმობის შეტყობინება ვერ ჩაიტვირთა. გვერდის განახლების გარეშე ანგარიშის შექმნა შესაძლებელი არ არის.</p> : <p role="status">თანხმობის შეტყობინება იტვირთება…</p>}
-   {formError&&<p role="alert">{formError}</p>}
+   </> : noticeFailed ? <p role="alert" className="dash-empty">თანხმობის შეტყობინება ვერ ჩაიტვირთა. გვერდის განახლების გარეშე ანგარიშის შექმნა შესაძლებელი არ არის.</p> : <p role="status">თანხმობის შეტყობინება იტვირთება…</p>}
+   {formError&&<p role="alert" className="dash-empty">{formError}</p>}
    <button className="btn-primary" type="submit" disabled={!canSubmit}>ანგარიშის შექმნა</button>
   </fieldset></form>
 
@@ -208,7 +208,7 @@ export function ChildAccountManager({service=null}:{service?:ChildAccountService
     {reauthOpen&&<form className="child-account-reauth" onSubmit={event=>void signInAgain(event)} noValidate><fieldset disabled={reauthBusy}>
      <label>ელფოსტა<input type="email" value={reauthEmail} onChange={e=>setReauthEmail(e.target.value)} autoComplete="username" required /></label>
      <label>პაროლი<input type="password" value={reauthPassword} onChange={e=>setReauthPassword(e.target.value)} autoComplete="current-password" required /></label>
-     {reauthFailed&&<p role="alert">შესვლა ვერ დადასტურდა. გადაამოწმეთ ელფოსტა და პაროლი.</p>}
+     {reauthFailed&&<p role="alert" className="dash-empty">შესვლა ვერ დადასტურდა. გადაამოწმეთ ელფოსტა და პაროლი.</p>}
      <button type="submit" disabled={reauthBusy}>შესვლა და გაგრძელება</button>
     </fieldset></form>}
    </>}
@@ -246,6 +246,6 @@ export function ChildSignIn({service=null}:{service?:ChildSignInService|null}) {
  return <form className="recovery-form" onSubmit={event=>void submit(event)}><fieldset disabled={busy}><legend>მოსწავლის შესვლა</legend>
   <label>მომხმარებლის სახელი<input autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} minLength={4} maxLength={24} pattern="[A-Za-z0-9_]{4,24}" required /></label>
   <label>მოსწავლის პაროლი<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} minLength={10} maxLength={128} required /></label>
-  {error&&<p role="alert">{error}</p>}<button type="submit">მოსწავლის შესვლა</button>
+  {error&&<p role="alert" className="dash-empty">{error}</p>}<button type="submit">მოსწავლის შესვლა</button>
  </fieldset></form>;
 }
