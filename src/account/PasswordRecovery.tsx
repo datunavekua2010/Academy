@@ -35,6 +35,7 @@ export function RecoveryRequest({ client }: { client: SupabaseClient | null }) {
       <button type="submit" disabled={busy || (captcha.enabled && !captcha.ready)}>{busy ? 'იტვირთება…' : 'აღდგენის მოთხოვნა'}</button>
       {message && <p role="status">{message}</p>}{error && <p role="alert">{error}</p>}
     </form>}
+    <p className="recovery-hint">Google-ით რეგისტრირებული ანგარიშისთვის გამოიყენეთ Google ღილაკი.</p>
   </div>;
 }
 
