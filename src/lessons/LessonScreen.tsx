@@ -38,6 +38,13 @@ export function LessonScreen({ lessonId, preview = false }: { lessonId: string; 
     };
   }, [lessonId, preview, client]);
 
+  // Record lesson completion for authenticated students so the learning path advances.
+  useEffect(() => {
+    if (preview || !client || typeof client.rpc !== 'function' || accessAllowed !== true || !lessonId) return undefined;
+    void (async () => { try { await client.rpc('record_lesson_completion', { p_lesson_id: lessonId }); } catch {} })();
+    return undefined;
+  }, [preview, client, accessAllowed, lessonId]);
+
   // The player is a full-screen focus view: stop the page behind from scrolling.
   useEffect(() => {
     if (!entry || !lesson || accessAllowed !== true) return undefined;
