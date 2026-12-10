@@ -17,6 +17,14 @@ type PathItem = {
   status: 'done' | 'current' | 'locked';
   prerequisite: string | null;
   lessons: number;
+  completed: number;
+};
+
+type PathAccess = {
+  hasGrade: boolean;
+  hasPath: boolean;
+  hasTest: boolean;
+  allowed: boolean;
 };
 
 export function Lessons({ sub = '' }: { sub?: string }) {
@@ -41,9 +49,32 @@ export function Lessons({ sub = '' }: { sub?: string }) {
   const client = supabaseConfiguration.client;
   const [path, setPath] = useState<PathItem[]>([]);
   const [loading, setLoading] = useState(false);
+  const [access, setAccess] = useState<PathAccess | null>(null);
+  const [accessLoading, setAccessLoading] = useState(false);
 
   useEffect(() => {
     if (preview || !client || typeof client.rpc !== 'function') return undefined;
+    let cancelled = false;
+    setAccessLoading(true);
+    void (async () => {
+      try {
+        const { data, error } = await client.rpc('student_path_access');
+        if (cancelled) return;
+        if (!error && data) setAccess(data as PathAccess);
+      } catch {
+        if (!cancelled) setAccess(null);
+      } finally {
+        if (!cancelled) setAccessLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [preview, client]);
+
+  useEffect(() => {
+    if (preview || !client || typeof client.rpc !== 'function') return undefined;
+    if (!access || !access.allowed) return undefined;
     let cancelled = false;
     setLoading(true);
     void (async () => {
@@ -60,7 +91,7 @@ export function Lessons({ sub = '' }: { sub?: string }) {
     return () => {
       cancelled = true;
     };
-  }, [preview, client]);
+  }, [preview, client, access]);
 
   const grade = gradeFromLabel(student?.grade);
   const catalogTopics = topicsForGrade(grade);
@@ -80,6 +111,41 @@ export function Lessons({ sub = '' }: { sub?: string }) {
     );
   }
 
+  if (accessLoading || access === null) {
+    return (
+      <div className="student-page">
+        <PageIntro
+          eyebrow="ჩემი გაკვეთილები"
+          title="გაკვეთილები და თემები"
+          description="აქ ნახავ ინტერაქტიულ გაკვეთილებს და შენს მიმდინარე გაკვეთილებს. თითოეული თემა ეყრდნობა წინა ცოდნას, ამიტომ თანმიმდევრობა მნიშვნელოვანია."
+        />
+        <p>იტვირთება...</p>
+      </div>
+    );
+  }
+
+  if (!access.allowed) {
+    const diagnosticHref = access.hasGrade ? `/student/diagnostic/grade-${grade}` : '/student/homework';
+    return (
+      <div className="student-page">
+        <PageIntro
+          eyebrow="ჩემი გაკვეთილები"
+          title="გაკვეთილები და თემები"
+          description="აქ ნახავ ინტერაქტიულ გაკვეთილებს და შენს მიმდინარე გაკვეთილებს. თითოეული თემა ეყრდნობა წინა ცოდნას, ამიტომ თანმიმდევრობა მნიშვნელოვანია."
+        />
+        <div className="student-path-gate-card">
+          <h2 className="student-path-gate-title">ჯერ ტესტი უნდა ჩაწერო</h2>
+          <p className="student-path-gate-body">
+            სასწავლო გზა გაიხსნება მას შემდეგ, რაც საწყის ტესტს ჩაწერ და შენი გზა შეიქმნება.
+          </p>
+          <Link to={diagnosticHref} className="btn btn-primary student-path-gate-btn">
+            ტესტის დაწყება
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="student-page">
       <PageIntro
@@ -87,54 +153,56 @@ export function Lessons({ sub = '' }: { sub?: string }) {
         title="გაკვეთილები და თემები"
         description="აქ ნახავ ინტერაქტიულ გაკვეთილებს და შენს მიმდინარე გაკვეთილებს. თითოეული თემა ეყრდნობა წინა ცოდნას, ამიტომ თანმიმდევრობა მნიშვნელოვანია."
       />
-      <section className="student-page" aria-labelledby="path-title">
+      <section className="student-path-card" aria-labelledby="path-title">
         <h2 id="path-title">შენი გზა</h2>
         {loading && <p>იტვირთება...</p>}
         {!loading && path.length === 0 && <p>გზა ჯერ არ არის ხელმისაწვდომი.</p>}
-        <ol className="path-list" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-          {path.map((item) => {
+        <ol className="student-path-timeline">
+          {path.map((item, index) => {
             const catalogTopic = catalogTopics[item.position];
-            const prevTitle = item.prerequisite ? path.find((p) => p.topicId === item.prerequisite)?.title ?? null : null;
-            const buttonStyle = {
-              minHeight: 56,
-              border: '1px solid var(--line, #cfd3da)',
-              boxShadow: '0 2px 6px rgba(0,0,0,0.08)',
-              width: '100%',
-              textAlign: 'left' as const,
-              padding: '10px 14px',
-              borderRadius: 10,
-              background: item.status === 'locked' ? '#f2f2f2' : item.status === 'current' ? '#eef4ff' : '#f6fff6',
-              color: item.status === 'locked' ? '#888' : '#111',
-            };
+            const isLast = index === path.length - 1;
+            const solidLine = item.status !== 'locked';
+            const dotClass =
+              item.status === 'done'
+                ? 'student-path-dot student-path-dot--done'
+                : item.status === 'current'
+                ? 'student-path-dot student-path-dot--current'
+                : 'student-path-dot student-path-dot--locked';
             const statusLabel =
               item.status === 'done' ? 'დასრულებული' : item.status === 'current' ? 'მიმდინარე' : 'ჩაკეტილი';
 
-            const header = (
-              <span style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <span style={{ fontWeight: 700 }}>{statusLabel}</span>
-                <span>{item.title}</span>
-                {item.status === 'current' && <span style={{ fontSize: 13, opacity: 0.8 }}>გააგრძელე</span>}
-                {item.status === 'locked' && prevTitle && <span style={{ fontSize: 13, opacity: 0.8 }}>ჯერ გაიარე: {prevTitle}</span>}
-              </span>
-            );
-
             return (
-              <li key={item.topicId} style={{ marginBottom: 12 }}>
-                {item.status === 'locked' ? (
-                  <div className="path-topic-btn" style={buttonStyle} aria-disabled="true">
-                    {header}
+              <li key={item.topicId} className={`student-path-row student-path-row--${item.status}`}>
+                <div className="student-path-rail">
+                  <span className={dotClass} aria-hidden="true">
+                    {item.status === 'done' ? '✓' : item.status === 'locked' ? '🔒' : ''}
+                  </span>
+                  {!isLast && (
+                    <span
+                      className={`student-path-line ${solidLine ? 'student-path-line--solid' : 'student-path-line--dashed'}`}
+                      aria-hidden="true"
+                    />
+                  )}
+                </div>
+                <div className="student-path-content">
+                  <div className="student-path-header">
+                    <span className="student-path-status">{statusLabel}</span>
+                    <span className="student-path-title">{item.title}</span>
                   </div>
-                ) : catalogTopic && catalogTopic.units.length > 0 ? (
-                  <Link to={unitHref(catalogTopic.units[0].id)} className="path-topic-btn" style={buttonStyle}>
-                    {header}
-                  </Link>
-                ) : (
-                  <div className="path-topic-btn" style={buttonStyle}>{header}</div>
-                )}
-                {item.status === 'current' && catalogTopic && (
-                  <ul className="lib-units" style={{ marginTop: 8 }}>
-                    {catalogTopic.units.map((unit) => {
-                      return (
+                  <span className="student-path-progress">
+                    {item.completed} / {item.lessons} გაკვეთილი
+                  </span>
+                  {item.status === 'current' && (
+                    <Link
+                      to={catalogTopic && catalogTopic.units.length > 0 ? unitHref(catalogTopic.units[0].id) : '/student/lessons'}
+                      className="btn btn-primary student-path-continue"
+                    >
+                      გაგრძელება
+                    </Link>
+                  )}
+                  {item.status === 'current' && catalogTopic && catalogTopic.units.length > 0 && (
+                    <ul className="lib-units" style={{ marginTop: 8 }}>
+                      {catalogTopic.units.map((unit) => (
                         <li key={unit.id}>
                           <Link to={unitHref(unit.id)} className="lib-unit">
                             <span className="lib-unit-code">{unit.code}</span>
@@ -142,10 +210,10 @@ export function Lessons({ sub = '' }: { sub?: string }) {
                             <span className="lib-unit-go" aria-hidden="true">→</span>
                           </Link>
                         </li>
-                      );
-                    })}
-                  </ul>
-                )}
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </li>
             );
           })}

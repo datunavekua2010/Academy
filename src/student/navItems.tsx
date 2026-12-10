@@ -42,34 +42,6 @@ export const STUDENT_NAV: StudentNavItem[] = [
     ),
   },
   {
-    key: 'homework',
-    to: '/student/homework',
-    label: 'საშინაო დავალება',
-    description: 'მინიჭებული ქვეთემები',
-    tone: 'yellow',
-    icon: (
-      <svg {...iconProps}>
-        <path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z" />
-        <path d="M8 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2" />
-        <path d="m8.5 14 2 2 4.5-4.5" />
-      </svg>
-    ),
-  },
-  {
-    key: 'practice',
-    to: '/student/practice',
-    label: 'ვარჯიში',
-    description: '100-ქულიანი სისტემა',
-    tone: 'teal',
-    icon: (
-      <svg {...iconProps}>
-        <circle cx="12" cy="12" r="8.5" />
-        <circle cx="12" cy="12" r="4.5" />
-        <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
-      </svg>
-    ),
-  },
-  {
     key: 'progress',
     to: '/student/progress',
     label: 'ჩემი პროგრესი',
