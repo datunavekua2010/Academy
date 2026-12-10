@@ -12,6 +12,7 @@ import { Streaks } from './pages/Streaks';
 import { StudentLayout } from './StudentLayout';
 import { StudentSignIn } from './StudentSignIn';
 import { StudentSessionProvider, useStudentSession } from './session';
+import { supabaseConfiguration } from '../lib/supabase';
 import { LoadingScreen } from '../components/LoadingScreen';
 import { Grade1Diagnostic } from '../learning-path/Grade1Diagnostic';
 import { Grade2Diagnostic } from '../learning-path/Grade2Diagnostic';
@@ -34,8 +35,12 @@ const TITLES: Record<string, string> = {
 
 /** Public material has an isolated, non-persistent guest preview. */
 export function RequireStudent({ children, publicPreview }: { children: ReactNode; publicPreview: boolean }) {
-  const { student, mode, status, signedIn, practiceMemory, practiceRevision } = useStudentSession();
+  const { student, mode, status, signedIn, practiceMemory, practiceRevision, retryStudentAccess } = useStudentSession();
+  const client = supabaseConfiguration.client;
   const [learningGrade, setLearningGrade] = useState<{ owner: string; grade: GradeId } | null>(null);
+  const [savingGrade, setSavingGrade] = useState(false);
+  const [gradeError, setGradeError] = useState<string | null>(null);
+  const [gradeLocked, setGradeLocked] = useState(false);
   if (!student) {
     if (publicPreview && status === 'ready' && !signedIn && mode !== 'invalid') {
       return <PracticeProvider key="guest" studentId="" mode="guest" initialGrade={1}>{children}</PracticeProvider>;
@@ -43,7 +48,53 @@ export function RequireStudent({ children, publicPreview }: { children: ReactNod
     return <StudentSignIn />;
   }
   const initialGrade = parseStudentGrade(student.grade) ?? (learningGrade?.owner === student.id ? learningGrade.grade : null);
-  if (!initialGrade) return <section className="student-page"><h1>აირჩიე სასწავლო კლასი</h1><p>ეს არჩევანი მხოლოდ სასწავლო მასალის საწყის დონეს განსაზღვრავს; პროფილში კლასი არ ინახება.</p><div>{([1,2,3,4,5,6,7,8] as GradeId[]).map(grade => <button type="button" className="btn btn-ghost" key={grade} onClick={() => setLearningGrade({owner:student.id,grade})}>{grade} კლასი</button>)}</div><Link to="/">მთავარ გვერდზე დაბრუნება</Link></section>;
+
+  const persistGrade = async (grade: GradeId) => {
+    setSavingGrade(true);
+    setGradeError(null);
+    setGradeLocked(false);
+    try {
+      if (client && mode === 'connected') {
+        const { error } = await client.rpc('set_own_grade', { p_grade: grade });
+        if (error) {
+          const message = String((error as { message?: unknown })?.message ?? error);
+          if (message.toLowerCase().includes('locked')) {
+            setGradeLocked(true);
+            setGradeError('კლასი უკვე შენახულია და ვერ შეიცვლება');
+          } else {
+            setGradeError('კლასის შენახვა ვერ მოხერხდა. სცადე ხელახლა.');
+          }
+          return;
+        }
+        retryStudentAccess();
+      } else {
+        setLearningGrade({ owner: student.id, grade });
+      }
+    } catch {
+      setGradeError('კლასის შენახვა ვერ მოხერხდა. სცადე ხელახლა.');
+    } finally {
+      setSavingGrade(false);
+    }
+  };
+
+  if (!initialGrade) {
+    return (
+      <section className="student-page">
+        <h1>აირჩიე შენი კლასი</h1>
+        <p>ეს არის შენი სასწავლო გზის საწყისი წერტილი. კლასი შეინახება და განსაზღვრავს რომელი გაკვეთილები გექნება.</p>
+        <p>კლასის შეცვლა შესაძლებელია მანამ, სანამ სწავლას დაიწყებ.</p>
+        {gradeError && <p role="alert">{gradeError}</p>}
+        <div>
+          {([1, 2, 3, 4, 5, 6, 7, 8] as GradeId[]).map((grade) => (
+            <button type="button" className="btn btn-ghost" key={grade} disabled={savingGrade || gradeLocked} onClick={() => void persistGrade(grade)}>
+              {grade} კლასი
+            </button>
+          ))}
+        </div>
+        <Link to="/">მთავარ გვერდზე დაბრუნება</Link>
+      </section>
+    );
+  }
   return <PracticeProvider key={`${mode}:${student.id}`} studentId={student.id} practiceMemory={practiceMemory} practiceRevision={practiceRevision} mode={mode === 'connected' ? 'connected' : 'demo'} initialGrade={initialGrade}>{children}</PracticeProvider>;
 }
 
