@@ -23,3 +23,37 @@
 .diagnostic-progress { height: 8px; border-radius: 999px; background: #e1ece0; overflow: hidden; }.diagnostic-progress span { display: block; height: 100%; background: #48a36d; border-radius: inherit; }
 .diagnostic-question { display: grid; gap: 9px; padding: 0; border: 0; margin: 0; min-width: 0; }.diagnostic-question legend { margin-bottom: 12px; color: #16a34a; font-weight: 800; line-height: 1.6; }.diagnostic-option { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 12px; border: 1px solid #d6e5d8; border-radius: 11px; background: white; color: #264b35; cursor: pointer; }.diagnostic-option.is-selected { border-color: #248352; background: #fffaf2; }.diagnostic-option input { width: 18px; height: 18px; accent-color: #16a34a; }
 .lesson-followups h2 { margin: 0 0 8px; color: #16a34a; font-size: 1rem; }.lesson-followups ul { list-style: none; margin: 14px 0 0; padding: 0; }.lesson-followups li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 0; border-top: 1px solid #edf1e9; }.lesson-followups li > span { display: grid; gap: 4px; color: #294b39; font-size: .8rem; }.lesson-followups small { color: #586f60; font-size: .7rem; }.lesson-followups button { flex-shrink: 0; }
+
+.learning-path-timeline { position: relative; list-style: none; margin: 12px 0 0; padding: 8px 0 8px 0; background: transparent; border: 0; }
+.learning-path-timeline-item { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 14px; }
+.learning-path-timeline-rail { position: relative; display: flex; flex-direction: column; align-items: center; width: 24px; flex: 0 0 24px; }
+.learning-path-timeline-dot { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; border: 2px solid #8cbea0; background: #fff; color: #285f41; font-size: .72rem; font-weight: 800; }
+.learning-path-timeline-dot--complete { background: #16a34a; border-color: #16a34a; color: #fff; }
+.learning-path-timeline-dot--current { width: 30px; height: 30px; background: #16a34a; border-color: #16a34a; color: #fff; box-shadow: 0 0 0 4px rgba(22,163,74,.18); }
+.learning-path-timeline-dot--locked { opacity: .4; border-style: dashed; }
+.learning-path-timeline-line { width: 2px; flex: 1 1 auto; min-height: 24px; margin-top: 4px; }
+.learning-path-timeline-line--solid { background: #16a34a; }
+.learning-path-timeline-line--dashed { background: repeating-linear-gradient(to bottom, #8cbea0 0 4px, transparent 4px 8px); }
+.learning-path-timeline-card { flex: 1 1 auto; min-width: 0; padding: 12px 14px; border: 1px solid #dceade; border-radius: 12px; background: #fff; }
+.learning-path-timeline-card--complete { background: #f3f7f2; opacity: .85; }
+.learning-path-timeline-card--current { background: #fff; box-shadow: 0 6px 16px rgba(38,69,46,.08); border-color: #16a34a; }
+.learning-path-timeline-card--locked { opacity: .55; }
+.learning-path-timeline-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.learning-path-timeline-title { color: #294b39; font-size: .9rem; }
+.learning-path-timeline-card--current .learning-path-timeline-title { font-weight: 800; }
+.learning-path-timeline-chip { font-size: .7rem; font-weight: 700; color: #295c3e; background: #e8f2e9; border-radius: 999px; padding: 2px 8px; }
+.learning-path-timeline-sub { display: block; margin-top: 4px; color: #5c7163; font-size: .72rem; }
+.learning-path-timeline-progress { margin-top: 6px; font-size: .78rem; font-weight: 700; color: #295c3e; }
+.learning-path-timeline-link { display: inline-block; margin-top: 6px; font-size: .78rem; color: #16a34a; text-decoration: none; }
+.learning-path-timeline-continue { margin-top: 8px; min-height: 56px; border: 1px solid #16a34a; box-shadow: 0 4px 10px rgba(22,163,74,.18); }
+.learning-path-timeline-lock { font-size: .8rem; }
+@media (max-width: 360px) {
+  .learning-path-timeline-rail { width: 14px; flex: 0 0 14px; }
+  .learning-path-timeline-dot { width: 14px; height: 14px; font-size: .6rem; }
+  .learning-path-timeline-dot--current { width: 18px; height: 18px; box-shadow: 0 0 0 3px rgba(22,163,74,.18); }
+  .learning-path-timeline-line { width: 2px; }
+  .learning-path-timeline-card { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learning-path-timeline, .learning-path-timeline * { transition: none !important; animation: none !important; }
+}

@@ -47,7 +47,7 @@ describe('provisional path', () => {
 
   it('creates and restores the same preview snapshot without replacing its order', async () => {
     const { unmount } = render(<LearningPath grade={2} studentId="preview" preview />);
-    fireEvent.click(await screen.findByRole('button', { name: 'დროებითი გზის შექმნა' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'გზის შექმნა' }));
     expect(await screen.findByText('დროებითი გზა · შეფასება არასრულია')).toBeTruthy();
     const first = await readPath(null, true);
     const order = within(screen.getByRole('list', { name: 'შენახული თემების რიგი' })).getAllByRole('listitem').map((item) => item.textContent);
