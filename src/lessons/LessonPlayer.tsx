@@ -78,6 +78,7 @@ import { ExpandedLine, PlaceCards } from './exercises/PlaceValueBoard';
 import { ClockFace } from './exercises/ClockBoard';
 import { Shape2DRow } from './exercises/Shape2DBoard';
 import { getLessonProgress, markCompleted, markStarted, recordLessonReview, useLessonProgress } from './progress';
+import { supabaseConfiguration } from '../lib/supabase';
 import { LessonFollowup } from './LessonFollowup';
 import { FoundationPractice } from './FoundationPractice';
 import { geometryReviewActivities } from './geometryReview';
@@ -364,6 +365,21 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, term2 }: Pro
   }, [lesson, initialActivities, adaptiveSecond]);
   const [index, setIndex] = useState(0);
   const [finished, setFinished] = useState(false);
+  const completionRecordedRef = useRef(false);
+  useEffect(() => { completionRecordedRef.current = false; }, [lesson.id]);
+  useEffect(() => {
+    if (!finished || preview || completionRecordedRef.current) return;
+    completionRecordedRef.current = true;
+    const client = supabaseConfiguration.client;
+    if (!client || typeof client.rpc !== 'function') return;
+    void (async () => {
+      try {
+        await client.rpc('record_lesson_completion', { p_lesson_id: lesson.id });
+      } catch (err) {
+        console.warn(err);
+      }
+    })();
+  }, [finished, preview, lesson.id]);
   const [reviewPanel, setReviewPanel] = useState<0 | 1 | 2>(0);
   const [attempts, setAttempts] = useState<Record<string, AttemptState>>({});
   const [inputs, setInputs] = useState<Record<string, AnswerInput>>({});
