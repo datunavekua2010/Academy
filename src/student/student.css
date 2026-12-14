@@ -1383,3 +1383,25 @@
 .student-page .class-code-panel fieldset { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; border: 0; padding: 0; margin: 0; min-width: 0; }
 .student-page .class-code-panel label { display: grid; gap: 6px; }
 .student-page .class-code-panel input { max-width: 100%; }
+
+/* ---------- redesigned student shell with sidebar ---------- */
+.student-app-layout { display: flex; min-height: 100vh; }
+.student-sidebar {
+  width: 180px; flex-shrink: 0; padding: 20px 14px;
+  border-right: 1px solid var(--line); background: rgba(255,255,255,.7);
+  display: flex; flex-direction: column; gap: 18px;
+}
+.student-sidebar .student-brand { display: flex; align-items: center; gap: 10px; }
+.student-sidebar-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.student-sidebar-link {
+  display: block; padding: 9px 12px; border-radius: 10px;
+  color: var(--muted); font-weight: 700; font-size: .86rem;
+}
+.student-sidebar-link:hover { background: #ea580c; color: var(--navy); }
+.student-sidebar-link.is-active { background: var(--blue); color: #fff; }
+.student-sidebar-logout { margin-top: auto; }
+.student-main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.student-topbar { padding: 16px 24px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.85); }
+@media (max-width: 900px) {
+  .student-sidebar { display: none; }
+}

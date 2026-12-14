@@ -31,7 +31,7 @@ export function accuracy(correct: number, incorrect: number): string {
   return correct + incorrect ? `${(100 * correct / (correct + incorrect)).toFixed(1)}%` : 'მონაცემები არასაკმარისია';
 }
 function topicName(row: ReportRow): { name: string; missing: boolean } {
-  if (!Number.isInteger(row.grade) || row.grade < 1 || row.grade > 8) return { name: 'თემა მიუწვდომელია', missing: true };
+  if (!Number.isInteger(row.grade) || row.grade < 1 || row.grade > 9) return { name: 'თემა მიუწვდომელია', missing: true };
   const topic = getGrade(row.grade as GradeId).topics.find((t) => t.id === row.topic_id);
   if (!topic || !topicSubtopics(topic).some((sub) => sub.id === row.subunit_id)) return { name: 'თემა მიუწვდომელია', missing: true };
   return { name: `${row.grade} კლასი · ${topic.title}`, missing: false };

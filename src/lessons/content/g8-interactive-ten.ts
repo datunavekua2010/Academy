@@ -1,0 +1,98 @@
+import { welcome, lesson, choice } from './g1-foundation-helpers';
+import type { Lesson } from '../types';
+
+const L = (id: string, objective: string, acts: any[]) =>
+  ({ ...lesson(id, objective, acts, 2, []), minutes: 15, screenCount: 7 });
+
+export const g8InteractiveTenLessons: Lesson[] = [
+  L('g8-u21-l1', 'Laws of Exponents', [
+    welcome('Exponents', 'Apply exponent laws to simplify expressions.'),
+    choice('s1','practice','Write 2×2×2×2×2 using exponent notation.',['2^5 = 32','2^4 = 16','2^6 = 64'],0,'The exponent counts factors.',['Count factors.']),
+    choice('s2','practice','Simplify: 3^4 × 3^2.',['3^6 = 729','3^8 = 6561','3^2 = 9'],0,'Add exponents for same base.',['Add.']),
+    choice('s3','practice','Simplify: 5^7 / 5^3.',['5^4 = 625','5^10 = 9765625','5^3 = 125'],0,'Subtract exponents.',['Subtract.']),
+    choice('s4','check','Simplify: (2^3)^4.',['2^12 = 4096','2^7 = 128','2^3 = 8'],0,'Multiply exponents.',['Multiply.']),
+    choice('s5','check','Evaluate: 7^0.',['1','0','7'],0,'Nonzero to zero power is 1.',['Zero exponent.']),
+    choice('s6','check','Rewrite with positive exponent: 2^-3.',['1/8','1/4','1/16'],0,'Negative exponent means reciprocal.',['Reciprocal.']),
+  ]),
+  L('g8-u21-l2', 'Scientific Notation and Very Large Numbers', [
+    welcome('Scientific Notation', 'Express numbers in scientific notation.'),
+    choice('s1','practice','Write 4,500,000 in scientific notation.',['4.5×10^6','4.5×10^5','45×10^5'],0,'Move decimal 6 places.',['Decimal.']),
+    choice('s2','practice','Write 0.00072 in scientific notation.',['7.2×10^-4','7.2×10^-3','0.72×10^-3'],0,'Move decimal 4 places.',['Negative exponent.']),
+    choice('s3','practice','Convert 3.08×10^5 to an ordinary number.',['308,000','30,800','3,080,000'],0,'Move decimal 5 places right.',['Expand.']),
+    choice('s4','check','Which is greater: 6.1×10^4 or 5.9×10^5?',['6.1×10^4','5.9×10^5'],1,'Compare powers of ten.',['Larger exponent.']),
+    choice('s5','check','Calculate: (2×10^3)(4×10^2).',['8×10^5','8×10^6','6×10^5'],0,'Multiply coefficients and add exponents.',['Multiply.']),
+    choice('s6','check','Calculate: (9×10^7)/(3×10^2).',['3×10^5','3×10^4','3×10^6'],0,'Divide coefficients and subtract exponents.',['Divide.']),
+  ]),
+  L('g8-u21-l3', 'Algebraic Identities and Expansion', [
+    welcome('Expansion', 'Expand and simplify expressions.'),
+    choice('s1','practice','Expand: 5(x+4).',['5x+20','5x+4','x+20'],0,'Distribute 5.',['Distribute.']),
+    choice('s2','practice','Expand: -3(2x-5).',['-6x+15','-6x-15','6x-15'],0,'Multiply by -3.',['Negative.']),
+    choice('s3','practice','Expand: (x+2)(x+5).',['x^2+7x+10','x^2+10x+7','x^2+7x+7'],0,'FOIL.',['Multiply.']),
+    choice('s4','check','Expand: (x+4)^2.',['x^2+8x+16','x^2+16','x^2+4x+16'],0,'Square binomial.',['Identity.']),
+    choice('s5','check','Simplify: (x+7)(x-7).',['x^2-49','x^2-14x+49','x^2+49'],0,'Difference of squares.',['Pattern.']),
+    choice('s6','check','Expand and simplify: 2(x+3)+3(x-1).',['5x+3','5x-3','2x+3'],0,'Distribute and combine.',['Combine.']),
+  ]),
+  L('g8-u21-l4', 'Factorisation — Reversing Expansion', [
+    welcome('Factorisation', 'Factorise expressions.'),
+    choice('s1','practice','Factorise: 6x+18.',['6(x+3)','3(2x+6)','6x(1+3)'],0,'Common factor 6.',['GCF.']),
+    choice('s2','practice','Factorise: x^2+7x+12.',['(x+3)(x+4)','(x+2)(x+5)','(x+1)(x+11)'],0,'Two numbers multiply to 12, add to 7.',['Numbers.']),
+    choice('s3','practice','Factorise: x^2-x-12.',['(x-4)(x+3)','(x+4)(x-3)','(x-2)(x+6)'],0,'Factors of -12.',['Signs.']),
+    choice('s4','check','Factorise: x^2-64.',['(x-8)(x+8)','(x-4)(x+4)','(x-16)(x+4)'],0,'Difference of squares.',['Pattern.']),
+    choice('s5','check','Factorise: 3x^2+12x.',['3x(x+4)','3(x^2+4x)','x(3x+12)'],0,'Common factor 3x.',['GCF.']),
+    choice('s6','check','Which is correct factorisation of 2x^2+7x+3?',['(2x+1)(x+3)','(2x+3)(x+1)','(2x-1)(x-3)'],0,'Expand to check.',['Try.']),
+  ]),
+  L('g8-u21-l5', 'Linear Inequalities', [
+    welcome('Inequalities', 'Solve one-variable linear inequalities.'),
+    choice('s1','practice','Interpret: x > 4.',['All numbers greater than 4, excluding 4','All numbers greater than or equal to 4','All numbers less than 4'],0,'Strict inequality.',['Exclude 4.']),
+    choice('s2','practice','Solve: x+7 < 15.',['x < 8','x > 8','x <= 8'],0,'Subtract 7.',['Undo.']),
+    choice('s3','practice','Solve: 3x <= 21.',['x <= 7','x >= 7','x < 7'],0,'Divide by 3.',['Undo.']),
+    choice('s4','check','Solve: -2x > 10.',['x < -5','x > -5','x <= -5'],0,'Divide by negative reverses sign.',['Reverse.']),
+    choice('s5','check','Solve: 4x-3 >= 13.',['x >= 4','x <= 4','x > 4'],0,'Add 3, divide by 4.',['Two steps.']),
+    choice('s6','check','A student has ₾30; notebooks cost ₾4 each. Greatest whole n with 4n <= 30?',['7','8','6'],0,'30/4 = 7.5.',['Floor.']),
+  ]),
+  L('g8-u21-l6', 'Functions and Input-Output Rules', [
+    welcome('Functions', 'Evaluate simple functions.'),
+    choice('s1','practice','Machine doubles input and adds 3. Output for input 4?',['11','8','14'],0,'2*4+3=11.',['Apply rule.']),
+    choice('s2','practice','Machine multiplies by 5 and subtracts 2. Function?',['f(x)=5x-2','f(x)=5x+2','f(x)=2x-5'],0,'Translate rule.',['Rule.']),
+    choice('s3','practice','Given f(x)=2x+7, calculate f(6).',['19','17','20'],0,'2*6+7=19.',['Substitute.']),
+    choice('s4','check','Given f(x)=3x, output is 27. Find x.',['9','27','3'],0,'27/3=9.',['Divide.']),
+    choice('s5','check','For y=x^2-1, outputs for x=-2,-1,0,1,2?',['3, 0, -1, 0, 3','3, 0, 1, 0, 3','-3, 0, -1, 0, -3'],0,'Evaluate each.',['Table.']),
+    choice('s6','check','Function A f(x)=2x+4, B g(x)=3x+1. Where equal?',['x=3','x=1','x=4'],0,'Solve 2x+4=3x+1.',['Set equal.']),
+  ]),
+  L('g8-u21-l7', 'Systems of Linear Equations', [
+    welcome('Systems', 'Solve pairs of linear equations.'),
+    choice('s1','practice','Two numbers sum to 12; first is 4 greater. Values?',['8 and 4','7 and 5','9 and 3'],0,'Solve x+y=12, x-y=4.',['System.']),
+    choice('s2','practice','Solve: x+y=15, x-y=3.',['x=9, y=6','x=6, y=9','x=12, y=3'],0,'Add equations.',['Eliminate.']),
+    choice('s3','practice','Solve: y=2x, x+y=12.',['x=4, y=8','x=8, y=4','x=6, y=6'],0,'Substitute.',['Substitute.']),
+    choice('s4','check','Solve: 2x+y=11, 2x-y=5.',['x=4, y=3','x=3, y=4','x=5, y=1'],0,'Add equations.',['Eliminate.']),
+    choice('s5','check','Two lines cross at (2,5). Interpretation?',['Both equations satisfied by x=2, y=5','Only first equation','Only second'],0,'Intersection solves both.',['Point.']),
+    choice('s6','check','Tickets: 2a+c=35, a+c=20. Adult/child?',['Adult=15, child=5','Adult=10, child=10','Adult=20, child=5'],0,'Subtract.',['Solve.']),
+  ]),
+  L('g8-u21-l8', 'Pythagoras and Right-Triangle Problems', [
+    welcome('Pythagoras', 'Apply the Pythagorean theorem.'),
+    choice('s1','practice','In a right triangle, which side is hypotenuse?',['Side opposite right angle; longest','Shortest side','Either leg'],0,'Opposite right angle.',['Longest.']),
+    choice('s2','practice','Right triangle legs 3 and 4. Hypotenuse?',['5 cm','7 cm','25 cm'],0,'3^2+4^2=25.',['Calculate.']),
+    choice('s3','practice','Hypotenuse 13, leg 5. Other leg?',['12 cm','8 cm','18 cm'],0,'13^2-5^2=144.',['Subtract.']),
+    choice('s4','check','Rectangle 8 by 15. Diagonal?',['17 cm','23 cm','120 cm'],0,'8^2+15^2=289.',['Diagonal.']),
+    choice('s5','check','Ladder 10 m reaches 8 m. Base distance?',['6 m','18 m','2 m'],0,'10^2-8^2=36.',['Pythagoras.']),
+    choice('s6','check','Triangle sides 7,24,25. Right-angled?',['Yes','No'],0,'7^2+24^2=25^2.',['Check.']),
+  ]),
+  L('g8-u21-l9', 'Similarity, Scale Factors, and Maps', [
+    welcome('Similarity', 'Use scale factors and similarity.'),
+    choice('s1','practice','Equal corresponding angles but one larger. Relationship?',['Similar, not necessarily congruent','Congruent','Neither'],0,'Same shape, different size.',['Similar.']),
+    choice('s2','practice','Small side 4, corresponding 10. Scale factor?',['2.5','0.4','4'],0,'10/4=2.5.',['Divide.']),
+    choice('s3','practice','Corresponding sides 3 and 9; small side 5. Larger side?',['15 cm','27 cm','12 cm'],0,'Scale 3, 5*3=15.',['Scale.']),
+    choice('s4','check','Map scale 1:50,000; 4 cm apart. Actual?',['2 km','200 m','20 km'],0,'4*50000=200000 cm=2 km.',['Convert.']),
+    choice('s5','check','Similar shapes scale factor 3; smaller perimeter 12. Larger?',['36 cm','15 cm','24 cm'],0,'12*3=36.',['Perimeter.']),
+    choice('s6','check','Linear scale factor 2. Area factor?',['4','2','8'],0,'Area scales by square.',['Area.']),
+  ]),
+  L('g8-u21-l10', 'Probability with Two Events', [
+    welcome('Two-Event Probability', 'Analyse two-stage experiments.'),
+    choice('s1','practice','Coin tossed twice. Sample space?',['HH, HT, TH, TT','HH, HT, TT','HH, TT'],0,'Four outcomes.',['List.']),
+    choice('s2','practice','Probability of two heads?',['1/4','1/2','1/3'],0,'One of four.',['Fraction.']),
+    choice('s3','practice','Probability of at least one head?',['3/4','1/4','1/2'],0,'Only TT has no head.',['Complement.']),
+    choice('s4','check','Die and coin used once. Equally likely outcomes?',['12','6','8'],0,'6*2=12.',['Multiply.']),
+    choice('s5','check','Probability of heads and 6?',['1/12','1/2','1/6'],0,'1/2 * 1/6.',['Independent.']),
+    choice('s6','check','Bag 3 red, 2 blue; draw two without replacement. Both red?',['3/10','3/5','1/5'],0,'3/5 * 2/4 = 3/10.',['Without replacement.']),
+  ]),
+];

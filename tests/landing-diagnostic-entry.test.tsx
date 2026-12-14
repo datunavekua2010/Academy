@@ -10,7 +10,7 @@ it('offers grade selection, parent registration, and states what is not availabl
  const button=screen.getByRole('button',{name:'სადიაგნოსტიკო ტესტი'});fireEvent.click(button);
  expect(button.getAttribute('aria-expanded')).toBe('true');
  const group=screen.getByRole('group',{name:'ბავშვის კლასი'});
- expect(within(group).getAllByRole('radio')).toHaveLength(8);
+ expect(within(group).getAllByRole('radio')).toHaveLength(9);
  fireEvent.click(within(group).getByRole('radio',{name:'V კლასი'}));
  expect(screen.getByText('ამ კლასის საწყისი შეფასება ჯერ არ არის ხელმისაწვდომი.')).toBeTruthy();
  expect(screen.queryByRole('link',{name:/მშობლის რეგისტრაცია/})).toBeNull();

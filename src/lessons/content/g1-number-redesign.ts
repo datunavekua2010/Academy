@@ -57,14 +57,6 @@ const reuse: Record<string, Array<[string,number]>> = {
  'g1-u07-l1': Array.from({length:6},(_,i)=>['g1-u22-l1',i]),
  'g1-u08-l1': [['g1-u21-l1',0],['g1-u21-l1',1],['g1-u21-l1',2],['g1-u21-l2',0],['g1-u21-l2',1],['g1-u21-l2',5]],
  'g1-u09-l1': [['g1-u24-l2',0],['g1-u24-l2',1],['g1-u24-l2',2],['g1-u18-l3',0],['g1-u18-l3',1],['g1-u18-l3',2]],
- 'g1-u26-l1': [['g1-u14-l1',0],['g1-u14-l2',3],['g1-u14-l4',0],['g1-u14-l4',3],['g1-u14-l4',4],['g1-u14-l5',3]],
- 'g1-u26-l2': [['g1-u16-l1',0],['g1-u16-l1',1],['g1-u16-l2',3],['g1-u17-l3',2],['g1-u16-l3',4],['g1-u16-l1',5]],
- 'g1-u26-l3': [['g1-u17-l1',0],['g1-u17-l1',1],['g1-u17-l1',2],['g1-u11-l2',1],['g1-u11-l2',2],['g1-u15-l2',2]],
- 'g1-u26-l4': Array.from({length:6},(_,i)=>['g1-u20-l2',i]),
- 'g1-u26-l5': Array.from({length:6},(_,i)=>['g1-u22-l1',i]),
- 'g1-u26-l6': Array.from({length:6},(_,i)=>['g1-u23-l1',i]),
- 'g1-u26-l7': Array.from({length:6},(_,i)=>['g1-u05-l1',i]),
- 'g1-u26-l8': [['g1-u21-l1',0],['g1-u21-l1',1],['g1-u21-l2',0],['g1-u21-l2',1],['g1-u21-l2',2],['g1-u21-l2',5]],
  'g1-u02-l6': [['g1-u02-l1',0],['g1-u02-l2',2],['g1-u02-l3',1],['g1-u02-l3',4],['g1-u02-l4',0],['g1-u02-l5',1]],
  'g1-u12-l5': [['g1-u11-l1',0],['g1-u11-l2',2],['g1-u12-l1',2],['g1-u12-l1',4],['g1-u12-l3',3],['g1-u12-l4',4]],
  'g1-u13-l5': [['g1-u13-l1',0],['g1-u13-l1',3],['g1-u13-l2',1],['g1-u13-l3',0],['g1-u13-l3',2],['g1-u13-l4',1]],
@@ -78,8 +70,6 @@ const selection: Record<string, [string, string, string]> = {
  ...expandedGrade1Questions,
  ...nextGrade1Questions,
  'g1-u03-l1':['warm','c1','c3'], 'g1-u07-l1':['guided','c1','c2'], 'g1-u08-l1':['guided','c1','c3'], 'g1-u09-l1':['guided','c1','c4'],
- 'g1-u26-l1':['task-0','task-3','task-4'], 'g1-u26-l2':['task-0','task-3','task-4'], 'g1-u26-l3':['task-0','task-3','task-5'], 'g1-u26-l4':['task-0','task-3','task-4'],
- 'g1-u26-l5':['task-0','task-3','task-4'], 'g1-u26-l6':['task-0','task-3','task-4'], 'g1-u26-l7':['task-0','task-3','task-5'], 'g1-u26-l8':['task-0','task-3','task-4'],
  'g1-u02-l6':['count-1','tens-1','parity-1'], 'g1-u12-l5':['obj1','chart1','place1'], 'g1-u13-l5':['eq','cmp','ord1'], 'g1-u15-l4':['meaning1','missing1','sum1'],
  'g1-u02-l1':['p1','c1','c3'], 'g1-u02-l2':['p1','c1','c2'],
  'g1-u02-l3':['p1','c1','c3'], 'g1-u02-l4':['discover','c1','c3'],
@@ -88,7 +78,7 @@ const selection: Record<string, [string, string, string]> = {
 
 export function redesignGrade1NumberLesson(lesson: Lesson): Lesson {
  const authored = pages[lesson.id];
- if (!authored) return lesson;
+ if (!authored || !selection[lesson.id]) return lesson;
  const find = (id: string): QuestionActivity => {
   const activity = lesson.activities.find(a => a.id === id);
   if (!activity || activity.kind !== 'question') throw new Error(`Missing question ${lesson.id}/${id}`);

@@ -20,6 +20,8 @@ describe('homework grade selection', () => {
     expect(parseStudentGrade('3')).toBe(3);
     expect(parseStudentGrade('VIII კლასი')).toBe(8);
     expect(parseStudentGrade('8')).toBe(8);
+    expect(parseStudentGrade('IX კლასი')).toBe(9);
+    expect(parseStudentGrade('9')).toBe(9);
     expect(parseStudentGrade(undefined)).toBeNull();
   });
 
@@ -32,7 +34,7 @@ describe('homework grade selection', () => {
     window.location.hash = '#/student/homework';
     await screen.findByRole('heading', { name: 'Choose your grade' });
     const cards = document.querySelectorAll('.grade-choice');
-    expect(cards).toHaveLength(8);
+    expect(cards).toHaveLength(9);
     cards.forEach((card, index) => {
       expect(card.querySelector('.grade-choice-bottom')?.textContent).toContain(`კლასი ${index + 1}`);
       expect(card.getAttribute('aria-label')).toContain(`კლასი ${index + 1}`);
@@ -63,6 +65,20 @@ describe('homework grade selection', () => {
   });
 
 
+  it('offers grade 9 and opens its practice path', async () => {
+    window.location.hash = '#/student/homework';
+    render(<StudentApp />);
+    await screen.findByRole('heading', { name: 'Choose your grade' });
+    expect(screen.getByText('01 — 09')).toBeTruthy();
+    const ninth = screen.getByRole('button', { name: /კლასი 9/ });
+    fireEvent.click(ninth);
+    expect(ninth.getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    await waitFor(() => expect(window.location.hash).toBe('#/student/homework/grade/9'));
+    expect(await screen.findByRole('heading', { name: 'ისწავლე და ივარჯიშე' })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'IXკლასი' }).getAttribute('aria-selected')).toBe('true');
+  });
+
   it('moves the desktop window without changing selection and clamps on resize', () => {
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1280 });
     let width = 1120;
@@ -83,6 +99,9 @@ describe('homework grade selection', () => {
     width = 900;
     act(() => window.dispatchEvent(new Event('resize')));
     expect(screen.getByRole('button', { name: /კლასი 8/ }).getAttribute('aria-pressed')).toBe('true');
+    while (!next.disabled) fireEvent.click(next);
+    fireEvent.click(screen.getByRole('button', { name: /კლასი 9/ }));
+    expect(screen.getByRole('button', { name: /კლასი 9/ }).getAttribute('aria-pressed')).toBe('true');
     expect(next.disabled).toBe(true);
   });
 

@@ -47,7 +47,7 @@ export function validateSections(sections: ExerciseSection[], requireSelected: b
   if (!Array.isArray(sections) || sections.length > MAX_SECTIONS || (requireSelected && sections.length === 0)) throw new Error('Invalid sections');
   const seen = new Set<string>(); let total = 0;
   for (const section of sections) {
-    if (!section || typeof section.id !== 'string' || !section.id || section.id.length > 100 || seen.has(section.id) || !Number.isInteger(section.grade) || section.grade < 1 || section.grade > 8 || !Number.isInteger(section.quantity) || section.quantity === null || section.quantity < 1 || section.quantity > MAX_TEST_QUESTIONS || !['topicId','unitId','subtopicId','templateId'].every((key) => typeof section[key as keyof ExerciseSection] === 'string' && (section[key as keyof ExerciseSection] as string).length <= 200)) throw new Error('Invalid sections');
+    if (!section || typeof section.id !== 'string' || !section.id || section.id.length > 100 || seen.has(section.id) || !Number.isInteger(section.grade) || section.grade < 1 || section.grade > 9 || !Number.isInteger(section.quantity) || section.quantity === null || section.quantity < 1 || section.quantity > MAX_TEST_QUESTIONS || !['topicId','unitId','subtopicId','templateId'].every((key) => typeof section[key as keyof ExerciseSection] === 'string' && (section[key as keyof ExerciseSection] as string).length <= 200)) throw new Error('Invalid sections');
     seen.add(section.id); total += section.quantity;
     const topic = section.topicId ? getTopic(section.grade as 1|2|3|4|5|6|7|8, section.topicId) : undefined;
     if (section.topicId && !topic) throw new Error('Invalid sections');

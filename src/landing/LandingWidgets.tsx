@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './landing-widgets.css';
 
 /**
@@ -27,28 +27,34 @@ function QuickQuestion() {
       <header className="alw-card-head">
         <span className="alw-badge alw-badge-violet">სცადე ახლავე</span>
         <h3 id="alw-quiz-title">ერთი კითხვა, ერთი წუთი</h3>
+        <small className="alw-step-count">კითხვა {index + 1} / {QUESTIONS.length}</small>
       </header>
-      <p className="alw-question">{question.prompt}</p>
-      <div className="alw-answers" role="group" aria-label="პასუხების ვარიანტები">
-        {question.answers.map((answer) => {
-          const state = picked === answer ? (solved ? 'is-correct' : 'is-wrong') : '';
-          return (
-            <button
-              key={answer}
-              type="button"
-              className={`alw-answer ${state}`}
-              aria-pressed={picked === answer}
-              onClick={() => setPicked(answer)}
-            >
-              {answer}
-            </button>
-          );
-        })}
+      <div className="alw-step" key={index}>
+        <p className="alw-question">{question.prompt}</p>
+        <div className="alw-answers" role="group" aria-label="პასუხების ვარიანტები">
+          {question.answers.map((answer) => {
+            const state = picked === answer ? (solved ? 'is-correct' : 'is-wrong') : '';
+            return (
+              <button
+                key={answer}
+                type="button"
+                className={`alw-answer ${state}`}
+                aria-pressed={picked === answer}
+                onClick={() => setPicked(answer)}
+              >
+                {answer}
+              </button>
+            );
+          })}
+        </div>
       </div>
       <p className="alw-feedback" aria-live="polite">
         {!picked ? 'აირჩიე პასუხი და მიიღე მყისიერი უკუკავშირი.' : solved ? '✓ სწორია! აი, როგორ მუშაობს უკუკავშირი სავარჯიშოში.' : question.hint}
       </p>
-      <button type="button" className="alw-button alw-button-ghost" onClick={next}>შემდეგი კითხვა →</button>
+      <div className="alw-quiz-actions">
+        <button type="button" className="alw-button alw-button-ghost" onClick={next}>შემდეგი კითხვა →</button>
+        {solved && <a className="alw-text-cta" href="#/preview/student/practice">სრული სავარჯიშო ↗</a>}
+      </div>
     </article>
   );
 }
@@ -70,12 +76,17 @@ function StreakCard() {
         <h3 id="alw-streak-title">მონიშნე, როცა ივარჯიშე</h3>
       </header>
       <div className="alw-streak-body">
-        <div
-          className="alw-ring"
-          role="img"
-          aria-label={`კვირის პროგრესი ${percent}%`}
-          style={{ ['--alw-pct' as string]: `${percent * 3.6}deg` }}
-        >
+        <div className="alw-ring" role="img" aria-label={`კვირის პროგრესი ${percent}%`}>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle className="alw-ring-track" cx="50" cy="50" r="44" />
+            <circle
+              className="alw-ring-fill"
+              cx="50"
+              cy="50"
+              r="44"
+              style={{ strokeDashoffset: 276.46 - (276.46 * percent) / 100 }}
+            />
+          </svg>
           <span><strong>{count}</strong><small>/7</small></span>
         </div>
         <div className="alw-days" role="group" aria-label="კვირის დღეები">
@@ -132,7 +143,7 @@ function MasteryCard() {
           </button>
         ))}
       </div>
-      <div className="alw-meter" aria-hidden="true"><span className={complete ? 'is-complete' : undefined} style={{ width: `${topic.mastery}%` }} /></div>
+      <div className="alw-meter" aria-hidden="true"><span key={topic.id} className={complete ? 'is-complete' : undefined} style={{ width: `${topic.mastery}%` }} /></div>
       <div className="alw-meter-meta">
         <strong>{topic.mastery}%</strong>
         <span>
@@ -332,87 +343,41 @@ function FractionLab() {
   );
 }
 
-/* ------------------------------------------------------------------ test builder */
-
-const EXERCISES = [
-  { id: 'add', label: 'შეკრება' },
-  { id: 'mul', label: 'გამრავლება' },
-  { id: 'frac', label: 'წილადები' },
-] as const;
-type ExerciseId = (typeof EXERCISES)[number]['id'];
-
-function TestBuilder() {
-  const [counts, setCounts] = useState<Record<ExerciseId, number>>({ add: 4, mul: 2, frac: 0 });
-  const [made, setMade] = useState(false);
-  const total = counts.add + counts.mul + counts.frac;
-  const minutes = Math.max(1, Math.round(total * 1.5));
-
-  const step = (id: ExerciseId, delta: number) => {
-    setCounts((current) => ({ ...current, [id]: Math.min(10, Math.max(0, current[id] + delta)) }));
-    setMade(false);
-  };
-
-  return (
-    <article className="alw-card alw-builder" aria-labelledby="alw-builder-title">
-      <div className="alw-builder-copy">
-        <header className="alw-card-head">
-          <span className="alw-badge alw-badge-orange">მასწავლებლის ხელსაწყო</span>
-          <h3 id="alw-builder-title">ააწყვე ტესტი</h3>
-        </header>
-        <p>დაამატე დავალებების ტიპები და ნახე, როგორ იკრიბება ტესტი.</p>
-        <div className="alw-builder-rows">
-          {EXERCISES.map((exercise) => (
-            <div key={exercise.id} className="alw-builder-row">
-              <span>{exercise.label}</span>
-              <div role="group" aria-label={exercise.label}>
-                <button type="button" aria-label={`${exercise.label}: ნაკლები`} disabled={counts[exercise.id] === 0} onClick={() => step(exercise.id, -1)}>−</button>
-                <b aria-live="polite">{counts[exercise.id]}</b>
-                <button type="button" aria-label={`${exercise.label}: მეტი`} disabled={counts[exercise.id] === 10} onClick={() => step(exercise.id, 1)}>+</button>
-              </div>
-            </div>
-          ))}
-        </div>
-        <p className="alw-builder-total" aria-live="polite">
-          <strong>{total}</strong> დავალება · ~{minutes} წთ
-        </p>
-        <button type="button" className={`alw-button${made ? ' is-made' : ''}`} disabled={total === 0 || made} onClick={() => setMade(true)}>
-          {made ? '✓ ტესტი მზადაა' : 'ტესტის შექმნა'}
-        </button>
-      </div>
-      <div className={`alw-paper${made ? ' is-made' : ''}`} aria-live="polite">
-        {made ? (
-          <>
-            <span className="alw-paper-head">სავარჯიშო ფურცელი <b>{total}</b></span>
-            <ol>
-              <li><span>24 + 17 =</span><i /></li>
-              <li><span>7 × 8 =</span><i /></li>
-              <li><span>3/4 + 1/4 =</span><i /></li>
-            </ol>
-            <small>✓ პასუხების ფურცელი მიმაგრებულია</small>
-          </>
-        ) : (
-          <span className="alw-paper-empty"><span className="alw-paper-lines" aria-hidden="true"><i /><i /><i /></span>ტესტის ფურცელი აქ გამოჩნდება.</span>
-        )}
-      </div>
-    </article>
-  );
-}
-
 export function LandingWidgets() {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [live, setLive] = useState(false);
+
+  // The widgets act out their states once the grid is on screen. Without
+  // observer support or with reduced motion everything starts in place.
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid || typeof IntersectionObserver === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      setLive(true);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setLive(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.15 });
+    observer.observe(grid);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section className="al-widgets al-section" id="try" aria-labelledby="al-widgets-title">
       <div className="al-container">
         <div className="al-widgets-head al-reveal">
           <p className="al-eyebrow">სცადე ადგილზევე</p>
-          <h2 id="al-widgets-title">ექვსი პატარა ინტერაქცია, რომლებიც ნამდვილად მუშაობს<span className="al-period">.</span></h2>
-          <p>მოკლე მაგალითები იმისა, რას აკეთებს მოსწავლე და მასწავლებელი პლატფორმაზე — დაჭირე და ნახე.</p>
+          <h2 id="al-widgets-title">ხუთი პატარა ინტერაქცია, რომლებიც ნამდვილად მუშაობს<span className="al-period">.</span></h2>
+          <p>მოკლე მაგალითები იმისა, რას აკეთებს მოსწავლე პლატფორმაზე — დაჭირე და ნახე.</p>
         </div>
-        <div className="alw-grid al-reveal">
+        <div className={`alw-grid al-reveal${live ? ' is-live' : ''}`} ref={gridRef}>
           <ProductDemo />
           <QuickQuestion />
           <FractionLab />
           <StreakCard />
-          <TestBuilder />
           <MasteryCard />
         </div>
       </div>

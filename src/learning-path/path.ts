@@ -18,7 +18,7 @@ export function parseSnapshot(value: unknown): PathSnapshot | null {
   if (!value || typeof value !== 'object') return null;
   const x = value as Record<string, unknown>;
   const baseline = x.baseline as Record<string, unknown> | null;
-  if (typeof x.id !== 'string' || !x.id || !Number.isInteger(x.grade) || Number(x.grade) < 1 || Number(x.grade) > 8 ||
+  if (typeof x.id !== 'string' || !x.id || !Number.isInteger(x.grade) || Number(x.grade) < 1 || Number(x.grade) > 9 ||
       typeof x.curriculumVersion !== 'string' || !x.curriculumVersion || typeof x.createdAt !== 'string' ||
       !Number.isFinite(Date.parse(x.createdAt)) || x.status !== 'active' || !baseline || !baseline.scores ||
       typeof baseline.scores !== 'object' || Array.isArray(baseline.scores) || !Array.isArray(x.topics) || !x.topics.length) return null;

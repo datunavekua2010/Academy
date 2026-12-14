@@ -3,101 +3,122 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { Shell } from '../src/Shell';
 import { CURRICULUM } from '../src/practice/curriculum';
+import { FAMILY_PLANS } from '../src/legal/plans';
 
-beforeEach(() => { window.location.hash='#home'; window.scrollTo=vi.fn(); });
-afterEach(() => { cleanup(); window.location.hash=''; });
-function navigate(hash:string) { window.location.hash=hash; fireEvent(window,new HashChangeEvent('hashchange')); }
-it('presents the digital platform, genuine product illustrations and curriculum, not a booking service', () => {
-  const { container }=render(<Shell />);
-  expect(screen.getByRole('heading',{level:1,name:/მათემატიკა, რომელიც აზროვნებას ავითარებს/})).toBeTruthy();
-  expect(screen.getByRole('heading',{name:/მათემატიკა იწყება ცნობისმოყვარეობით/})).toBeTruthy();
-  expect(screen.getByText(/ყველაფერი, რაც მათემატიკის პრაქტიკისთვის გჭირდება/)).toBeTruthy();
-  expect(screen.getByRole('heading',{name:/ნაკლები დრო სავარჯიშოების მომზადებაზე/})).toBeTruthy();
-  expect(screen.getByRole('heading',{name:/მეტი, ვიდრე უბრალოდ სავარჯიშოები/})).toBeTruthy();
-  expect(screen.getByText(/საილუსტრაციო მაგალითი/)).toBeTruthy();
-  expect(screen.queryByText(/დაჯავშნე/)).toBeNull(); expect(screen.queryByText(/სატესტო რეჟიმი/)).toBeNull();
-  for(const img of [screen.getByAltText(/მათემატიკის სავარჯიშოს ინტერფეისი/),screen.getByAltText(/ტესტის შემქმნელში/)] as HTMLImageElement[]) expect(img.getAttribute('src')).toBeTruthy();
-  for(const topic of CURRICULUM.find(g=>g.grade===3)!.topics.filter(t=>['g3-gamravleba','g3-gazomva-geometria'].includes(t.id))) expect(within(container.querySelector('.al-topic-grid') as HTMLElement).getByText(topic.title)).toBeTruthy();
+beforeEach(() => { window.location.hash = '#home'; window.scrollTo = vi.fn(); });
+afterEach(() => { cleanup(); window.location.hash = ''; });
+
+it('presents the platform with real sections, product images and curriculum breadth', () => {
+  const { container } = render(<Shell />);
+  expect(screen.getByRole('banner')).toBeTruthy();
+  expect(screen.getByRole('main')).toBeTruthy();
+  expect(screen.getByRole('contentinfo')).toBeTruthy();
+  expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  expect(screen.getByRole('heading', { level: 1, name: /მათემატიკაში საკუთარი გზის აღმოჩენა/ })).toBeTruthy();
+  for (const heading of [
+    /როგორ გამოიყურება\s*ერთი სავარჯიშო/,
+    /არა მხოლოდ სავარჯიშოები/,
+    /სამი რამ, რაც ყოველდღიურ ვარჯიშს ცვლის/,
+    /დაეხმარე შვილს მათემატიკაში/,
+    /ინსტრუმენტები, რომლებიც რეპეტიტორს საქმეს უმარტივებს/,
+    /იპოვე სწორი\s*საწყისი წერტილი/,
+    /ოთხი ნაბიჯი\s*დასაწყისისთვის/,
+    /ერთი მარტივი პაკეტი/,
+    /შენი შვილის შემდეგი ნაბიჯი აქ იწყება/,
+  ]) expect(screen.getByRole('heading', { name: heading })).toBeTruthy();
+  for (const img of [screen.getByAltText(/მათემატიკის სავარჯიშოს ინტერფეისი/), ...screen.getAllByAltText(/ტესტის შემქმნელში/), screen.getByAltText(/ბავშვი სახლში/)] as HTMLImageElement[]) {
+    expect(img.getAttribute('src')).toBeTruthy();
+  }
+  expect(screen.queryByText(/დაჯავშნე/)).toBeNull();
+  expect(screen.queryByText(/სატესტო რეჟიმი/)).toBeNull();
+  expect(container.querySelector('.al-diagnostic-panel')).toBeNull();
 });
-it('links every navigation item and plan action to a real destination without implying checkout', async () => {
-  const {container}=render(<Shell />);
-  const nav=screen.getByRole('navigation',{name:'მთავარი ნავიგაცია'});
-  for(const label of ['პლატფორმა','მოსწავლეებისთვის','მასწავლებლებისთვის','რატომ Axiom?','ფასები']) {
-    const href=within(nav).getByRole('link',{name:label}).getAttribute('href')!;
+
+it('links navigation, previews and signup to real destinations only', async () => {
+  const { container } = render(<Shell />);
+  const nav = screen.getByRole('navigation', { name: 'მთავარი ნავიგაცია' });
+  const items = within(nav).getAllByRole('link');
+  expect(items.map(link => link.textContent)).toEqual(['როგორ მუშაობს', 'სასწავლო გზა', 'მშობლებისთვის', 'მასწავლებლებისთვის', 'ფასები']);
+  for (const link of items) {
+    const href = link.getAttribute('href')!;
+    expect(href.startsWith('#')).toBe(true);
     expect(container.querySelector(href)).toBeTruthy();
   }
-  expect(screen.getByText(/რეგისტრაცია და ონლაინ შეძენა ამჟამად მიუწვდომელია/)).toBeTruthy();
-  expect(screen.queryByText(/დაიწყე უფასოდ/)).toBeNull();
+  expect(screen.getAllByRole('link', { name: 'შესვლა' })).toHaveLength(1);
+  expect(screen.getByRole('link', { name: 'შესვლა' }).getAttribute('href')).toBe('#/account/login');
+  expect(screen.getAllByRole('link', { name: /დაიწყე სწავლა/ })[0].getAttribute('href')).toBe('#/account/register/parent');
+  expect(container.querySelector('a[href="#/account/register/parent"]')).toBeTruthy();
+  expect(container.querySelector('a[href="#/preview/student"]')).toBeTruthy();
+  expect(container.querySelector('a[href="#/preview/student/practice"]')).toBeTruthy();
+  expect(container.querySelector('a[href="#/preview/teacher/interventions"]')).toBeTruthy();
+  for (const link of Array.from(container.querySelectorAll('a'))) {
+    const href = link.getAttribute('href');
+    expect(href, 'every link needs a destination').toBeTruthy();
+    expect(href).not.toBe('#');
+  }
+});
+
+it('shows only the verified family plan and keeps tutor tools free without a price', () => {
+  const { container } = render(<Shell />);
+  const plan = FAMILY_PLANS[0];
   const studentPlan = within(container.querySelector('#student-plan') as HTMLElement);
   const tutorPlan = within(container.querySelector('#tutor-plan') as HTMLElement);
-  expect(studentPlan.getByText(/14\.99 ₾/).closest('div')?.textContent).toContain('1 ბავშვი');
-  expect(studentPlan.getByText(/14\.99 ₾/).textContent).toContain('/ თვე');
-  expect(studentPlan.getByText(/22\.99 ₾/)).toBeTruthy();
-  expect(studentPlan.getByText(/32\.99 ₾/)).toBeTruthy();
+  const price = studentPlan.getByText(`${plan.price} ₾`).closest('.alx-plan-price')!;
+  expect(price.textContent).toContain('30 დღე');
+  expect(price.textContent).toContain(`${plan.students} ბავშვი`);
+  expect(screen.getByText(/ბეტას პირობები/).textContent).toContain('გადახდა ინვოისით');
+  expect(studentPlan.getByText(/35,000-ზე მეტი გენერირებული/)).toBeTruthy();
+  expect(studentPlan.getByText(/ონლაინ გადახდა — ჯერ არ მუშაობს/)).toBeTruthy();
+  expect(studentPlan.getByRole('link', { name: /მოსწავლის სივრცის ნახვა/ }).getAttribute('href')).toBe('#/preview/student');
+  expect(studentPlan.getByRole('link', { name: /გამოწერისა და გაუქმების პირობები/ }).getAttribute('href')).toBe('#/policies/refund-cancellation');
   expect(tutorPlan.getByText('უფასო')).toBeTruthy();
   expect(tutorPlan.queryByText(/₾/)).toBeNull();
-  expect(screen.queryByText(/13\.99 ₾|19\.99 ₾|39\.99 ₾|79\.99 ₾/)).toBeNull();
-  expect(within(container.querySelector('#student-plan') as HTMLElement).getByRole('link').getAttribute('href')).toBe('#/preview/student');
-  expect(within(container.querySelector('#tutor-plan') as HTMLElement).getByRole('link').getAttribute('href')).toBe('#/preview/teacher/interventions');
-  navigate('#/preview/student'); expect(await screen.findByRole('button',{name:'Axi-ს ნავიგაციაზე გადასვლა'})).toBeTruthy();
-  navigate('#/preview/teacher/interventions'); expect(await screen.findByRole('heading',{name:'ტესტის შემქმნელი'})).toBeTruthy();
+  expect(tutorPlan.getByRole('link').getAttribute('href')).toBe('#/preview/teacher/interventions');
+  expect(screen.queryByText(/14\.99 ₾|22\.99 ₾|32\.99 ₾|39\.99 ₾/)).toBeNull();
+  expect(screen.queryByText(/უფასო საცდელი პერიოდი|გარანტირებული შეფასება|უკვე 10 000 მოსწავლე/)).toBeNull();
 });
+
 it('opens the responsive menu and preserves meaningful FAQ answers', () => {
   render(<Shell />);
-  const menu=screen.getByRole('button',{name:'მენიუს გახსნა'}); fireEvent.click(menu);
-  expect(menu.getAttribute('aria-expanded')).toBe('true'); fireEvent.keyDown(document,{key:'Escape'});
+  const menu = screen.getByRole('button', { name: 'მენიუს გახსნა' });
+  fireEvent.click(menu);
+  expect(menu.getAttribute('aria-expanded')).toBe('true');
+  expect(screen.getByRole('navigation', { name: 'მთავარი ნავიგაცია' }).className).toContain('is-open');
+  fireEvent.keyDown(document, { key: 'Escape' });
   expect(menu.getAttribute('aria-expanded')).toBe('false');
-  const faq=screen.getByText('არსებობს უფასო პაკეტი?').closest('details')!;
+  const faq = screen.getByText('არსებობს უფასო პაკეტი?').closest('details')!;
   fireEvent.click(within(faq).getByText('არსებობს უფასო პაკეტი?'));
-  expect(faq.open).toBe(true); expect(within(faq).getByText(/მასწავლებლებისთვის პროგრამა უფასოა/)).toBeTruthy(); expect(within(faq).getByText(/მშობლებისთვის განკუთვნილია ფასიანი საოჯახო პაკეტები/)).toBeTruthy();
-  fireEvent.click(within(faq).getByText('არსებობს უფასო პაკეტი?')); expect(faq.open).toBe(false);
-  const tutorFaq=screen.getByText('რას მოიცავს მასწავლებლის სივრცე?').closest('details')!;
-  expect(within(tutorFaq).getByText(/მასწავლებლებისთვის პროგრამა უფასოა/)).toBeTruthy();
-  expect(within(tutorFaq).getByText(/რეგისტრაცია ჯერ არ არის ხელმისაწვდომი/)).toBeTruthy();
-});
-
-it('describes package benefits and separates unavailable capabilities from current previews', () => {
-  const {container} = render(<Shell />);
-  const student = within(container.querySelector('#student-plan') as HTMLElement);
-  const teacher = within(container.querySelector('#tutor-plan') as HTMLElement);
-  const studentBenefits = [
-    '35,000-ზე მეტი გენერირებული მათემატიკის სავარჯიშოს ვარიანტი',
-    '500-ზე მეტი ინტერაქტიული გაკვეთილი — სამომავლო მიზანი',
-    'შესაბამისი დონის სავარჯიშოები',
-    'პროგრესის ნახვა მოსწავლის სივრცეში',
-    'სწავლა ნებისმიერ დროსა და ადგილას, ინტერნეტით',
-    'მყისიერი უკუკავშირი პასუხებზე',
-    'კლასებისა და თემების მიხედვით დალაგებული სასწავლო გზა',
-    'თავდაჯერებულობის გაძლიერება პრაქტიკით',
-    'დამოუკიდებლად სწავლა',
-    'ყველაფერი ერთ პლატფორმაზე',
-  ];
-  expect(Array.from(container.querySelectorAll('#student-plan .al-check-list li'), (item) => item.textContent)).toEqual(studentBenefits);
-  for (const text of studentBenefits) expect(student.getByText(text)).toBeTruthy();
-  for (const text of [/წვდომა 35,000-ზე მეტ გენერირებულ სავარჯიშოზე/, /ტესტის ავტომატური შედგენა და პასუხების PDF/, /საკლასო ოთახების ნიმუში/, /პროგრესის ანგარიშის ავტომატური მომზადება ბრაუზერში შენახული მონაცემებით/, /ტესტის ავტომატური შეფასება — სამომავლო მიზანი/]) expect(teacher.getByText(text)).toBeTruthy();
-  for (const text of ['მოსწავლეების შედეგების ერთ სივრცეში ნახვა.', 'სავარჯიშოებისა და საშინაო დავალებების მართვა.', 'ტესტების შედგენა არსებული სავარჯიშოებიდან.', 'მშობლისთვის გასაზიარებელი პროგრესის ანგარიშების მომზადება.', 'გაკვეთილის ჩანაწერებისა და უკუკავშირის ორგანიზება.']) expect(teacher.getByText(text)).toBeTruthy();
-  expect(teacher.getByText(/ამ ბრაუზერის ერთ სანიმუშო პროფილს უკავშირდება/)).toBeTruthy();
-  expect(teacher.getByText(/ჩანაწერები დროებითია და პირადი არ არის/)).toBeTruthy();
-  expect(teacher.getByText(/გაზიარებას მასწავლებელი თავად იწყებს/)).toBeTruthy();
-  expect(student.getByText(/500-ზე მეტი ინტერაქტიული გაკვეთილი/).classList.contains('al-benefit-unavailable')).toBe(true);
-  expect(teacher.getByText(/ტესტის ავტომატური შეფასება/).classList.contains('al-benefit-unavailable')).toBe(true);
-});
-
-it('switches the displayed curriculum grade without leaving the landing page', () => {
-  const {container}=render(<Shell />);
-  const tabs=screen.getByRole('group',{name:'კლასის არჩევა'});
-  expect(within(tabs).getByRole('button',{name:'III კლასი'}).getAttribute('aria-pressed')).toBe('true');
-  fireEvent.click(within(tabs).getByRole('button',{name:'VII კლასი'}));
-  expect(within(tabs).getByRole('button',{name:'VII კლასი'}).getAttribute('aria-pressed')).toBe('true');
-  expect(within(container.querySelector('.al-topic-grid') as HTMLElement).getByText(CURRICULUM.find(g=>g.grade===7)!.topics[0].title)).toBeTruthy();
+  expect(faq.open).toBe(true);
+  expect(within(faq).getByText(/მასწავლებლებისთვის პროგრამა უფასოა/)).toBeTruthy();
+  expect(within(faq).getByText(/მშობლებისთვის განკუთვნილია ფასიანი საოჯახო პაკეტი/)).toBeTruthy();
+  fireEvent.click(within(faq).getByText('არსებობს უფასო პაკეტი?'));
+  expect(faq.open).toBe(false);
+  const payment = screen.getByText('რას მოიცავს საოჯახო პაკეტი?').closest('details')!;
+  expect(within(payment).getByText(/ონლაინ შეძენა ჯერ არ არის ხელმისაწვდომი/)).toBeTruthy();
+  expect(within(payment).getByText(/ინტერაქტიულ ვარჯიშს/)).toBeTruthy();
+  expect(within(payment).getByText(/ინვოისი ეგზავნებათ/)).toBeTruthy();
 });
 
 it('lets visitors try the sample question and get feedback', () => {
   render(<Shell />);
-  const answers=screen.getByRole('group',{name:'მაგალითის პასუხები'});
-  fireEvent.click(within(answers).getByRole('button',{name:'1/2'}));
-  expect(screen.getByText(/კიდევ სცადე/)).toBeTruthy();
-  fireEvent.click(within(answers).getByRole('button',{name:'1'}));
-  expect(screen.getByText(/სწორია! 3\/4/)).toBeTruthy();
-  expect(within(answers).getByRole('button',{name:'1'}).getAttribute('aria-pressed')).toBe('true');
+  const answers = screen.getByRole('group', { name: 'სანიმუშო სავარჯიშო' });
+  fireEvent.click(within(answers).getByRole('button', { name: '20' }));
+  expect(within(answers).getByText(/სცადე ისევ/)).toBeTruthy();
+  fireEvent.click(within(answers).getByRole('button', { name: '24' }));
+  expect(within(answers).getByText(/სწორია! 6 × 4 = 24/)).toBeTruthy();
+  expect(within(answers).getByRole('button', { name: '24' }).getAttribute('aria-pressed')).toBe('true');
+});
+
+it('offers grade entry points for the supported grades only', () => {
+  const { container } = render(<Shell />);
+  const cards = Array.from(container.querySelectorAll('.alx-grade'));
+  expect(cards).toHaveLength(7);
+  expect(cards.map(card => card.querySelector('.alx-grade-roman')?.textContent)).toEqual(
+    CURRICULUM.filter(grade => grade.grade <= 7).map(grade => grade.roman),
+  );
+  for (const card of cards) {
+    expect(card.getAttribute('href')).toBe('#/preview/student/practice');
+    expect(card.textContent).toContain('თემა');
+  }
+  expect(screen.queryByText(/VIII კლასი/)).toBeNull();
 });

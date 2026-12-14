@@ -20,7 +20,7 @@ it('links all six policies in the public footer and loads every route and direct
   expect(document.title).toContain(policy.title);
   expect(screen.getByText(POLICY_VERSION,{exact:false})).toBeTruthy();
   expect(screen.getByText('Draft — confirmation required')).toBeTruthy();
-  expect(screen.getAllByText('Not confirmed')).toHaveLength(4);
+  expect(screen.queryByText('Not confirmed')).toBeNull();
  }
  cleanup();window.location.hash='#/policies/privacy';render(<Entry/>);
  expect(await screen.findByRole('heading',{level:1,name:'Privacy Policy'})).toBeTruthy();

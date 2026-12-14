@@ -1,101 +1,84 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { Dashboard } from '../src/student/Dashboard';
+import { topicsForGrade } from '../src/lessons/catalog';
 
-vi.mock('../src/practice/PracticeProvider', async () => ({ getGrade: (await import('../src/practice/curriculum')).getGrade, usePractice: () => ({ grade: 1, attempts: [], assignments: [] }) }));
-vi.mock('../src/student/session', () => ({ useStudentSession: () => ({ mode: 'test', student: { id: 'preview', firstName: 'ნინო', name: 'ნინო ბერიძე', initials: 'ნბ', grade: 'I კლასი' } }) }));
+vi.mock('../src/practice/PracticeProvider', async () => ({
+  getGrade: (await import('../src/practice/curriculum')).getGrade,
+  usePractice: () => ({ grade: 1, attempts: [], assignments: [], session: null }),
+}));
+vi.mock('../src/student/session', () => ({
+  useStudentSession: () => ({
+    mode: 'test',
+    student: { id: 'preview', firstName: 'ნინო', name: 'ნინო ბერიძე', initials: 'ნბ', grade: 'I კლასი' },
+  }),
+}));
 
 beforeEach(() => { localStorage.clear(); window.location.hash = '#/student'; });
 afterEach(() => { cleanup(); localStorage.clear(); window.location.hash = ''; });
 
-function swipe(element: Element, x: number, y: number, endX: number, endY: number) {
-  fireEvent.touchStart(element, { touches: [{ clientX: x, clientY: y }] });
-  fireEvent.touchEnd(element, { changedTouches: [{ clientX: endX, clientY: endY }] });
-}
-
-describe('student dashboard views', () => {
-  it('starts with Axi and switches to a visual path and back using arrows', async () => {
+describe('student dashboard workspace', () => {
+  it('greets the student and offers a working continue action', () => {
     render(<Dashboard />);
-    expect(screen.getByRole('heading', { name: /გამარჯობა, ნინო/ })).toBeTruthy();
-    expect(screen.queryByRole('heading', { name: 'შენი სასწავლო გზა' })).toBeNull();
-    expect(screen.getByRole('button', { name: 'Axi-ს ნავიგაციაზე გადასვლა' }).getAttribute('aria-disabled')).toBe('true');
-    fireEvent.click(screen.getByRole('button', { name: 'Axi-ს ნავიგაციის გახსნა' }));
-    const nav = screen.getByRole('navigation', { name: 'მოსწავლის სექციები' });
-    expect(within(nav).getAllByRole('link')).toHaveLength(5);
-    expect(within(nav).getByRole('link', { name: /ვარჯიში/ }).getAttribute('href')).toBe('#/student/practice');
-    fireEvent.click(screen.getByRole('button', { name: 'სასწავლო გზაზე გადასვლა' }));
-    expect(screen.getByRole('heading', { name: 'შენი სასწავლო გზა' })).toBeTruthy();
-    expect((await screen.findByRole('list', { name: 'პროგრამის სანახავი რიგი' })).querySelectorAll('.learning-path-node').length).toBeGreaterThan(0);
-    expect(screen.getByRole('button', { name: 'პროგრესზე გადასვლა' }).getAttribute('aria-disabled')).toBe('false');
-    fireEvent.click(screen.getByRole('button', { name: 'Axi-ს ნავიგაციაზე გადასვლა' }));
-    expect(screen.getByRole('button', { name: 'Axi-ს ნავიგაციის გახსნა' })).toBeTruthy();
-    expect(screen.queryByRole('navigation', { name: 'მოსწავლის სექციები' })).toBeNull();
+
+    expect(screen.getByRole('heading', { level: 1, name: /გამარჯობა, ნინო/ })).toBeTruthy();
+    expect(screen.getByText('შენი კლასი')).toBeTruthy();
+    expect(screen.getAllByText('I კლასი').length).toBeGreaterThan(0);
+
+    const cont = screen.getByRole('link', { name: /ნახე სასწავლო გეგმა/ });
+    expect(cont.getAttribute('href')).toBe('#/student/lessons/grade/1');
   });
 
-  it('swipes left to the path and right to Axi without mistaking vertical scrolling, pinches or controls for a swipe', async () => {
+  it('builds the My Learning cards from the real catalog topics of the student grade', () => {
     const { container } = render(<Dashboard />);
-    const views = container.querySelector('.dash-views')!;
-    swipe(views, 200, 40, 180, 42);
-    swipe(views, 200, 40, 130, 180);
-    fireEvent.touchStart(views, { touches: [{ clientX: 200, clientY: 40 }] });
-    fireEvent.touchMove(views, { touches: [{ clientX: 190, clientY: 40 }, { clientX: 220, clientY: 40 }] });
-    fireEvent.touchEnd(views, { changedTouches: [{ clientX: 70, clientY: 40 }] });
-    expect(screen.getByRole('button', { name: 'Axi-ს ნავიგაციის გახსნა' })).toBeTruthy();
-    swipe(screen.getByRole('button', { name: 'Axi-ს ნავიგაციის გახსნა' }), 200, 40, 80, 40);
-    expect(screen.getByRole('button', { name: 'Axi-ს ნავიგაციის გახსნა' })).toBeTruthy();
-    swipe(screen.getByRole('heading', { name: /გამარჯობა, ნინო/ }), 200, 40, 70, 45);
-    expect(await screen.findByRole('list', { name: 'პროგრამის სანახავი რიგი' })).toBeTruthy();
-    swipe(views, 70, 40, 200, 45);
-    expect(screen.getByRole('button', { name: 'Axi-ს ნავიგაციის გახსნა' })).toBeTruthy();
+
+    const topics = topicsForGrade(1)
+      .filter((topic) => topic.units.some((unit) => unit.lessons.some((lesson) => !lesson.planned)))
+      .slice(0, 3);
+    const cards = [...container.querySelectorAll('.dash-learning-card')];
+    expect(cards).toHaveLength(topics.length);
+    expect(topics.length).toBeGreaterThan(0);
+
+    for (const [index, card] of cards.entries()) {
+      expect(card.textContent).toContain(topics[index].title);
+      expect(card.querySelector('a')?.getAttribute('href')).toMatch(/^#\/student\/lessons/);
+      // No progress is claimed before any lesson has been touched.
+      expect(card.querySelector('.dash-progress-track')).toBeNull();
+    }
+    expect(screen.getByRole('heading', { level: 2, name: 'ჩემი სწავლა' })).toBeTruthy();
   });
 
-  it('provides four bottom icons and opens the real progress and profile views', () => {
-    render(<Dashboard />);
-    const pages = screen.getByRole('navigation', { name: 'დაფის გვერდები' });
-    expect(within(pages).getAllByRole('button')).toHaveLength(4);
-    expect(within(pages).getByRole('button', { name: 'Axi-ს ნავიგაცია', current: 'page' })).toBeTruthy();
-    for (const button of within(pages).getAllByRole('button')) expect(button.querySelector('svg, img')).toBeTruthy();
-    fireEvent.click(within(pages).getByRole('button', { name: 'ჩემი პროგრესი' }));
-    expect(within(pages).getByRole('button', { name: 'ჩემი პროგრესი', current: 'page' })).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'შედეგები და შემდეგი ნაბიჯი' })).toBeTruthy();
-    expect(screen.getByText(/ჯერ არ გაქვს დასრულებული სესია/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'პროფილზე გადასვლა' }));
-    expect(within(pages).getByRole('button', { name: 'ჩემი პროფილი', current: 'page' })).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'პირადი ინფორმაცია' })).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'ნინო ბერიძე' })).toBeTruthy();
-    const reminder = screen.getByRole('checkbox', { name: 'გაკვეთილის შეხსენება' }) as HTMLInputElement;
-    fireEvent.click(reminder);
-    expect(reminder.checked).toBe(false);
-    fireEvent.click(within(pages).getByRole('button', { name: 'სასწავლო გზა' }));
-    fireEvent.click(within(pages).getByRole('button', { name: 'ჩემი პროფილი' }));
-    expect((screen.getByRole('checkbox', { name: 'გაკვეთილის შეხსენება' }) as HTMLInputElement).checked).toBe(false);
-  });
-
-  it('swipes through all four views in order and back without wrapping', () => {
+  it('marks only the days with recorded sessions in the weekly activity card', () => {
     const { container } = render(<Dashboard />);
-    const surface = container.querySelector('.dash-views')!;
-    const pages = screen.getByRole('navigation', { name: 'დაფის გვერდები' });
-    for (const label of ['სასწავლო გზა', 'ჩემი პროგრესი', 'ჩემი პროფილი']) {
-      swipe(surface, 200, 40, 70, 40);
-      expect(within(pages).getByRole('button', { name: label, current: 'page' })).toBeTruthy();
+
+    const days = [...container.querySelectorAll('.dash-week-day')];
+    expect(days).toHaveLength(7);
+    for (const day of days) {
+      expect(day.classList.contains('has-activity')).toBe(false);
     }
-    swipe(surface, 200, 40, 70, 40);
-    expect(within(pages).getByRole('button', { name: 'ჩემი პროფილი', current: 'page' })).toBeTruthy();
-    for (const label of ['ჩემი პროგრესი', 'სასწავლო გზა', 'Axi-ს ნავიგაცია']) {
-      swipe(surface, 70, 40, 200, 40);
-      expect(within(pages).getByRole('button', { name: label, current: 'page' })).toBeTruthy();
-    }
+    expect(screen.getByRole('heading', { level: 2, name: 'აქტივობა' })).toBeTruthy();
   });
 
-  it('keeps the existing path snapshot when switching views', async () => {
+  it('states the real assignment and activity totals instead of placeholder progress', () => {
     render(<Dashboard />);
-    fireEvent.click(screen.getByRole('button', { name: 'სასწავლო გზაზე გადასვლა' }));
-    fireEvent.click(await screen.findByRole('button', { name: 'დროებითი გზის შექმნა' }));
-    const list = await screen.findByRole('list', { name: 'შენახული თემების რიგი' });
-    const before = within(list).getAllByRole('listitem').map(item => item.textContent);
-    fireEvent.click(screen.getByRole('button', { name: 'Axi-ს ნავიგაციაზე გადასვლა' }));
-    fireEvent.click(screen.getByRole('button', { name: 'სასწავლო გზაზე გადასვლა' }));
-    expect(within(screen.getByRole('list', { name: 'შენახული თემების რიგი' })).getAllByRole('listitem').map(item => item.textContent)).toEqual(before);
+
+    expect(screen.getByText('ჯერ დავალებები არ არის მინიჭებული.')).toBeTruthy();
+    const summary = screen.getByRole('heading', { name: 'აქტივობის შეჯამება' }).closest('section')!;
+    expect(within(summary).getByText('სესიები')).toBeTruthy();
+    expect(within(summary).getAllByText('0').length).toBeGreaterThanOrEqual(2);
+    expect(within(summary).queryByText(/დასრულებული დავალებები/)).toBeNull();
+    expect(screen.getByRole('link', { name: /დეტალური პროგრესი/ }).getAttribute('href')).toBe(
+      '#/student/progress',
+    );
+  });
+
+  it('links the learning resources card to the grade curriculum', () => {
+    render(<Dashboard />);
+
+    const card = screen.getByRole('heading', { name: 'სასწავლო რესურსები' }).closest('section')!;
+    expect(within(card).getByRole('link', { name: 'სასწავლო გზის ნახვა' }).getAttribute('href')).toBe(
+      '#/student/lessons/grade/1',
+    );
   });
 });

@@ -25,14 +25,22 @@ export function LessonLibrary({ selectedGrade }: { selectedGrade?: GradeNumber }
   const topics = topicsForGrade(grade);
   // Only unfinished lessons from this grade belong in its shortcuts. The full
   // catalog stays grouped under the authored topic and unit below.
-  const started = topics.flatMap(topic => topic.units.flatMap(unit => unit.lessons))
-    .filter(entry => !entry.planned && getLessonProgress(progress, entry.id)?.status === 'started');
+  const gradeLessons = topics.flatMap(topic => topic.units.flatMap(unit => unit.lessons)).filter(entry => !entry.planned && LESSON_CONTENT[entry.id] && LESSON_CONTENT[entry.id].status !== 'placeholder');
+  const completedLessons = gradeLessons.filter(entry => getLessonProgress(progress, entry.id)?.status === 'completed');
+  const started = gradeLessons.filter(entry => getLessonProgress(progress, entry.id)?.status === 'started');
 
   return (
     <section className="lib" aria-labelledby="lib-title">
       <div className="section-label">
         <h2 id="lib-title">ინტერაქტიული გაკვეთილები</h2>
         <span>კლასი → თემა → ბლოკი → გაკვეთილი</span>
+      </div>
+
+      <div className="lib-overview" aria-label={`${ROMAN[grade]} კლასის პროგრესი`}>
+        <div className="lib-overview-stat"><strong>{topics.length}</strong><span>თემა</span></div>
+        <div className="lib-overview-stat"><strong>{gradeLessons.length}</strong><span>ხელმისაწვდომი გაკვეთილი</span></div>
+        <div className="lib-overview-stat"><strong>{completedLessons.length} / {gradeLessons.length}</strong><span>დასრულებული გაკვეთილი</span></div>
+        {started[0] && <Link className="lib-overview-current" to={lessonHref(started[0].id)}><span><small>გააგრძელე სადაც შეჩერდი</small><strong>{started[0].title}</strong></span><span aria-hidden="true">→</span></Link>}
       </div>
 
       <div className="grade-tabs" role="group" aria-label="კლასის არჩევა">
@@ -84,7 +92,7 @@ export function LessonLibrary({ selectedGrade }: { selectedGrade?: GradeNumber }
                         <span className="lib-unit-code">{unit.code}</span>
                         <span className="lib-unit-title">{unit.title}</span>
                         <span className="lib-unit-meta">
-                          {unit.lessons.every(lesson => lesson.planned) ? `${unit.lessons.length} დაგეგმილი გაკვეთილი` : r > 0 ? `${done} / ${unit.lessons.length} დასრულებული` : `${unit.lessons.length} გაკვეთილი`}
+                          {unit.lessons.every(lesson => lesson.planned) ? `${unit.lessons.length} დაგეგმილი გაკვეთილი` : r > 0 ? `${done} / ${r} დასრულებული` : `${unit.lessons.length} გაკვეთილი`}
                         </span>
                         <span className="lib-unit-go" aria-hidden="true">→</span>
                       </Link>

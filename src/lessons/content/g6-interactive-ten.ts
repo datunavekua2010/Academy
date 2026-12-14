@@ -1,0 +1,98 @@
+import { welcome, lesson, choice } from './g1-foundation-helpers';
+import type { Lesson } from '../types';
+
+const L = (id: string, objective: string, acts: any[], concepts: string[]) =>
+  ({ ...lesson(id, objective, acts, 2, concepts), minutes: 15, screenCount: 10 });
+
+export const g6InteractiveTenLessons: Lesson[] = [
+  L('g6-u21-l1', 'Ratios and Unit Rates', [
+    welcome('The Juice Recipe', 'Learn to simplify ratios, find equivalent ratios, and use unit rates.'),
+    choice('s1','practice','A drink uses 6 cups of water and 2 cups of juice. What is the ratio of water to juice in simplest form?',['2:1','3:1','1:3'],1,'Divide both parts of 6:2 by 2.',['Divide both parts by 2.'],'g6U08_2' as any),
+    choice('s2','practice','Complete the ratio: 4:7 = 12:?',['20','21','28'],1,'Since 4 is multiplied by 3, multiply 7 by 3 as well.',['Multiply 7 by 3.'],'g6U08_2' as any),
+    choice('s3','practice','A recipe for 4 people needs 300 g of rice. How much rice is needed for 8 people?',['300 g','600 g','1200 g'],1,'The number of people doubles, so the rice quantity doubles.',['Double the rice.'],'g6U08_2' as any),
+    choice('s4','check','Six notebooks cost ₾18. What is the cost of one notebook?',['₾2','₾3','₾6'],1,'Divide the total cost by the number of notebooks.',['Divide 18 by 6.'],'g6U08_2' as any),
+    choice('s5','check','Pack A: 4 pens for ₾8. Pack B: 6 pens for ₾9. Which pack has the lower price per pen?',['Pack A','Pack B','They are equal'],1,'Pack A costs ₾2 per pen; Pack B costs ₾1.50 per pen.',['Find each unit price.'],'g6U08_2' as any),
+    choice('s6','practice','A cyclist travels 45 km in 3 hours at a constant speed. What is the average speed?',['15 km/h','12 km/h','18 km/h'],0,'45 ÷ 3 = 15.',['Divide distance by time.'],'g6U08_2' as any),
+  ], ['g6U08_2']),
+  L('g6-u21-l2', 'Integer Operations Lab', [
+    welcome('Integer Operations Lab', 'Add, subtract, multiply, and divide positive and negative integers.'),
+    choice('s1','practice','Start at −4 and move 7 steps to the right.',['3','-3','4'],0,'Moving right increases the number.',['Move right increases.'],'g6U03_1' as any),
+    choice('s2','practice','Calculate: −6 + (−5).',['−11','-1','11'],0,'Start at −6 and move 5 units left.',['Add the magnitudes.'],'g6U03_1' as any),
+    choice('s3','practice','Calculate: 8 − (−3).',['5','11','8'],1,'Subtracting a negative is equivalent to adding the positive: 8 + 3 = 11.',['Subtracting negative adds.'],'g6U03_1' as any),
+    choice('s4','check','Which is greater: −12 or −7?',['−12','-7','They are equal'],1,'−7 is farther to the right on the number line.',['Farther right is greater.'],'g6U03_1' as any),
+    choice('s5','check','Calculate: (−4) × 6.',['−24','24','-10'],0,'A negative number multiplied by a positive number gives a negative result.',['Negative times positive.'],'g6U03_1' as any),
+    choice('s6','practice','Calculate: (−35) ÷ (−5).',['7','-7','5'],0,'Dividing two negative numbers gives a positive result.',['Negative divided by negative.'],'g6U03_1' as any),
+  ], ['g6U03_1']),
+  L('g6-u21-l3', 'Algebraic Expressions and Simplification', [
+    welcome('Algebraic Expressions', 'Translate words into algebra, combine like terms, and evaluate expressions.'),
+    choice('s1','practice','A number is represented by x. Write an expression for 7 more than that number.',['x + 7','7x','x − 7'],0,'7 more than x is x + 7.',['Add 7.'],'g6U10_2' as any),
+    choice('s2','practice','“Five times a number, decreased by 3.”',['5x − 3','5(x − 3)','x + 5 − 3'],0,'Five times a number is 5x; decreased by 3 gives 5x − 3.',['×5 then −3.'],'g6U10_2' as any),
+    choice('s3','practice','Simplify: 4x + 3x.',['7x','12x','x²'],0,'Combine the coefficients because both terms contain x.',['Add coefficients.'],'g6U10_2' as any),
+    choice('s4','check','Simplify: 6a + 4 − 2a + 7.',['4a + 11','8a + 11','4a + 3'],0,'Combine 6a − 2a = 4a and 4 + 7 = 11.',['Combine like terms.'],'g6U10_2' as any),
+    choice('s5','check','Find 3x + 5 when x = 4.',['17','12','15'],0,'Substitute 4 for x: 3(4) + 5 = 17.',['3×4+5.'],'g6U10_2' as any),
+    choice('s6','practice','Expand: 4(x + 3).',['4x + 12','4x + 3','x + 12'],0,'Multiply 4 by each term inside the parentheses.',['Distribute 4.'],'g6U10_2' as any),
+  ], ['g6U10_2']),
+  L('g6-u21-l4', 'Equations and Mathematical Balance', [
+    welcome('Equations and Balance', 'Solve one-step and two-step equations and verify solutions.'),
+    choice('s1','practice','Solve: x + 9 = 22.',['x = 13','x = 31','x = 11'],0,'Subtract 9 from both sides.',['Subtract 9.'],'g6U10_8' as any),
+    choice('s2','practice','Solve: 6x = 42.',['x = 6','x = 7','x = 8'],1,'Divide both sides by 6.',['Divide by 6.'],'g6U10_8' as any),
+    choice('s3','practice','Solve: 3x + 4 = 25.',['x = 6','x = 7','x = 8'],1,'Subtract 4 to get 3x = 21, then divide by 3.',['Subtract 4, divide by 3.'],'g6U10_8' as any),
+    choice('s4','check','Solve: 5x + 2 = 3x + 14.',['x = 5','x = 6','x = 7'],1,'Subtract 3x from both sides, then subtract 2.',['Subtract 3x and 2.'],'g6U10_8' as any),
+    choice('s5','check','Is x = 4 a solution to 2x + 7 = 15?',['Yes','No'],0,'2(4) + 7 = 15.',['Substitute 4.'],'g6U10_8' as any),
+    choice('s6','practice','A parent is 4 times as old as a child. The child is 9 years old. How old is the parent?',['36 years old','13 years old','45 years old'],0,'p = 4 × 9 = 36.',['Multiply by 4.'],'g6U10_8' as any),
+  ], ['g6U10_8']),
+  L('g6-u21-l5', 'Angles and Parallel Lines', [
+    welcome('Angles and Parallel Lines', 'Use angle relationships to find missing angles.'),
+    choice('s1','practice','Two adjacent angles form a straight line. One angle is 128°. Find the other.',['52°','62°','128°'],0,'Angles on a straight line add to 180°.',['180 − 128.'],'g6U16_1' as any),
+    choice('s2','practice','Three angles around a point are 90°, 135°, and x. Find x.',['135°','125°','180°'],0,'360° − 90° − 135° = 135°.',['Subtract from 360.'],'g6U16_1' as any),
+    choice('s3','practice','Two straight lines intersect. One angle is 67°. What is the vertically opposite angle?',['67°','113°','180°'],0,'Vertically opposite angles are equal.',['Vertically opposite are equal.'],'g6U16_1' as any),
+    choice('s4','check','An angle is 74°. Find the angle adjacent to it on a straight line.',['106°','180°','74°'],0,'180° − 74° = 106°.',['Subtract from 180.'],'g6U16_1' as any),
+    choice('s5','check','A transversal crosses two parallel lines. One corresponding angle is 112°. What is the corresponding angle at the other intersection?',['112°','68°','180°'],0,'Corresponding angles are equal when the lines are parallel.',['Corresponding are equal.'],'g6U16_1' as any),
+    choice('s6','practice','Two angles on a straight line are 3x degrees and 2x degrees. Find x.',['18','36','45'],1,'5x = 180, so x = 36.',['Solve 5x = 180.'],'g6U16_1' as any),
+  ], ['g6U16_1']),
+  L('g6-u21-l6', 'Triangles, Polygons, and Missing Angles', [
+    welcome('Triangles and Polygons', 'Use angle sums to find missing angles.'),
+    choice('s1','practice','A triangle has angles 45° and 65°. Find the third angle.',['70°','80°','90°'],0,'180° − 45° − 65° = 70°.',['Subtract from 180.'],'g6U17_1' as any),
+    choice('s2','practice','A triangle has one angle of 90°.',['Right-angled triangle','Isosceles triangle','Equilateral triangle'],0,'A triangle with a 90° angle is right-angled.',['90° means right angle.'],'g6U17_1' as any),
+    choice('s3','practice','An isosceles triangle has a vertex angle of 40°. Each base angle is equal.',['70° each','40° each','140° each'],0,'(180° − 40°) ÷ 2 = 70°.',['Subtract and divide by 2.'],'g6U17_1' as any),
+    choice('s4','check','A triangle has two opposite interior angles of 35° and 68°. Find the exterior angle at the third vertex.',['103°','103?','?'],0,'The exterior angle equals the sum of the two opposite interior angles.',['Add 35 and 68.'],'g6U17_1' as any),
+    choice('s5','check','Three angles of a quadrilateral are 80°, 95°, and 105°. Find the fourth angle.',['80°','100°','90°'],0,'The interior angles of a quadrilateral total 360°.',['Subtract from 360.'],'g6U17_1' as any),
+    choice('s6','practice','A hexagon is divided into four triangles from one vertex. What is the sum of its interior angles?',['540°','720°','900°'],1,'4 × 180° = 720°.',['Multiply 4 by 180.'],'g6U17_1' as any),
+  ], ['g6U17_1']),
+  L('g6-u21-l7', 'Circles and Circumference', [
+    welcome('Circles and Circumference', 'Identify radius and diameter and calculate circumference.'),
+    choice('s1','practice','The distance around a circle is called the:',['Radius','Diameter','Circumference'],2,'Circumference is the distance around the circle.',['Distance around.'],'g6U16_6' as any),
+    choice('s2','practice','A circle has a radius of 6 cm. Find its diameter.',['12 cm','6 cm','3 cm'],0,'d = 2r.',['Double the radius.'],'g6U16_6' as any),
+    choice('s3','practice','A circle has a diameter of 18 cm. Find its radius.',['9 cm','36 cm','18 cm'],0,'r = d ÷ 2.',['Divide by 2.'],'g6U16_6' as any),
+    choice('s4','check','Choose the correct formula for circumference.',['C = πr²','C = 2πr','C = r²'],1,'C = 2πr, which is also C = πd.',['Circumference formula.'],'g6U16_6' as any),
+    choice('s5','check','A circle has diameter 10 cm. Find its circumference in terms of π.',['10π cm','5π cm','20π cm'],0,'C = πd = 10π cm.',['π times diameter.'],'g6U16_6' as any),
+    choice('s6','practice','A circular wheel has radius 7 cm. What is its circumference in terms of π?',['7π cm','14π cm','49π cm'],1,'C = 2πr = 14π cm.',['2πr.'],'g6U16_6' as any),
+  ], ['g6U16_6']),
+  L('g6-u21-l8', 'The Coordinate Plane', [
+    welcome('The Coordinate Plane', 'Plot ordered pairs and identify quadrants.'),
+    choice('s1','practice','A point is 3 units right and 2 units up from the origin.',['(3, 2)','(2, 3)','(3, −2)'],0,'Write the horizontal coordinate first, then the vertical coordinate.',['x first, then y.'],'g6U12_1' as any),
+    choice('s2','practice','Start at (2, 1). Move 4 units right and 3 units up.',['(6, 4)','(4, 6)','(5, 4)'],0,'Add 4 to x and 3 to y.',['(2+4, 1+3).'],'g6U12_1' as any),
+    choice('s3','practice','Where is the point (−3, 2)?',['3 units left and 2 units up','3 units right and 2 units down','2 units left and 3 units up'],0,'Negative x is left; positive y is up.',['Left and up.'],'g6U12_1' as any),
+    choice('s4','check','In which quadrant is (4, −5)?',['Quadrant I','Quadrant III','Quadrant IV'],2,'Positive x is right; negative y is down.',['Right and down.'],'g6U12_1' as any),
+    choice('s5','check','Reflect the point (5, 3) across the y-axis.',['(−5, 3)','(5, −3)','(−5, −3)'],0,'The x-coordinate changes sign; the y-coordinate stays the same.',['Change x sign.'],'g6U12_1' as any),
+    choice('s6','practice','Which point is in Quadrant II?',['(3, 4)','(−3, 4)','(−3, −4)'],1,'Quadrant II has negative x and positive y.',['Negative x, positive y.'],'g6U12_1' as any),
+  ], ['g6U12_1']),
+  L('g6-u21-l9', 'Data, Averages, and Variation', [
+    welcome('Data and Averages', 'Calculate mean, median, mode, and range.'),
+    choice('s1','practice','Find the mean of 4, 6, 8, and 10.',['7','8','6'],0,'(4 + 6 + 8 + 10) ÷ 4 = 7.',['Add and divide by 4.'],'g6U15_1' as any),
+    choice('s2','practice','Find the median of 3, 9, 5, 7, and 11.',['7','5','9'],0,'Arrange the numbers in order: 3, 5, 7, 9, 11. The middle value is 7.',['Order then middle.'],'g6U15_1' as any),
+    choice('s3','practice','Find the mode of 2, 4, 4, 6, 7, 4, and 8.',['4','6','7'],0,'The mode is the value that occurs most often.',['Most frequent.'],'g6U15_1' as any),
+    choice('s4','check','Find the range of 12, 5, 18, 9, and 14.',['13','18','5'],0,'18 − 5 = 13.',['Max minus min.'],'g6U15_1' as any),
+    choice('s5','check','The mean of four numbers is 8. Three numbers are 5, 7, and 10. Find the fourth number.',['10','8','12'],0,'Total = 4 × 8 = 32; missing number = 32 − (5 + 7 + 10) = 10.',['Total minus known.'],'g6U15_1' as any),
+    choice('s6','practice','For the data set 6, 8, 8, 10, 13, find the range.',['5','7','8'],1,'13 − 6 = 7.',['Max minus min.'],'g6U15_1' as any),
+  ], ['g6U15_1']),
+  L('g6-u21-l10', 'Probability and Fair Experiments', [
+    welcome('Probability', 'Describe probability and calculate simple probabilities.'),
+    choice('s1','practice','Rolling a 7 on a standard six-sided die is:',['Impossible','Certain','Equally likely'],0,'A standard die only has numbers 1 to 6.',['No 7 on die.'],'g6U14_1' as any),
+    choice('s2','practice','A bag contains 3 red, 2 blue, and 5 green counters. What is the probability of choosing a blue counter?',['1/5','2/5','1/2'],0,'2 / 10 = 1/5.',['Blue out of total.'],'g6U14_1' as any),
+    choice('s3','practice','What is the probability of rolling a number greater than 4 on a fair six-sided die?',['1/3','1/2','2/3'],0,'2 / 6 = 1/3.',['Numbers 5 and 6.'],'g6U14_1' as any),
+    choice('s4','check','The probability of rain tomorrow is 3/10. What is the probability of no rain?',['7/10','3/10','1'],0,'1 − 3/10 = 7/10.',['Complement.'],'g6U14_1' as any),
+    choice('s5','check','A fair coin is tossed. Are heads and tails equally likely?',['Yes','No'],0,'Each has probability 1/2.',['Fair coin.'],'g6U14_1' as any),
+    choice('s6','practice','A bag contains 4 yellow and 6 purple counters. What is the probability of selecting a counter that is not purple?',['2/5','3/5','4/5'],0,'4 / 10 = 2/5.',['Yellow out of total.'],'g6U14_1' as any),
+  ], ['g6U14_1']),
+];

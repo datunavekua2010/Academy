@@ -85,7 +85,7 @@ export function RequireStudent({ children, publicPreview }: { children: ReactNod
         <p>კლასის შეცვლა შესაძლებელია მანამ, სანამ სწავლას დაიწყებ.</p>
         {gradeError && <p role="alert">{gradeError}</p>}
         <div>
-          {([1, 2, 3, 4, 5, 6, 7, 8] as GradeId[]).map((grade) => (
+          {([1, 2, 3, 4, 5, 6, 7, 8, 9] as GradeId[]).map((grade) => (
             <button type="button" className="btn btn-ghost" key={grade} disabled={savingGrade || gradeLocked} onClick={() => void persistGrade(grade)}>
               {grade} კლასი
             </button>
@@ -120,7 +120,7 @@ function GradeHomework({ grade }: { grade: GradeId }) {
   const { grade: currentGrade, setGrade, preview } = usePractice();
   useLayoutEffect(() => { setGrade(grade); }, [grade, setGrade]);
   if (currentGrade !== grade) return null;
-  return preview || grade === 8 ? <Practice onGradeChange={() => navigate('/student/practice')} /> : <Homework />;
+  return preview || grade >= 8 ? <Practice onGradeChange={() => navigate('/student/practice')} /> : <Homework />;
 }
 
 function PlacementDiagnosticPage({ grade }: { grade: 1 | 2 | 3 | 4 }) {
@@ -151,7 +151,7 @@ function StudentRoutes({ Dashboard, Lessons, GradeSelection }: StudentPages) {
       page = <Lessons sub={rest} />;
       break;
     case 'homework': {
-      const match = rest.match(/^grade\/([1-8])$/);
+      const match = rest.match(/^grade\/([1-9])$/);
       page = !rest ? <GradeSelection /> : match ? <GradeHomework grade={Number(match[1]) as GradeId} /> : <NotFound />;
       break;
     }

@@ -2,15 +2,15 @@
 -- Additive only: no DROP, no RENAME, no type changes, no row updates.
 begin;
 
--- lesson_id is a soft reference to the code catalog (src/lessons/catalog.ts).
--- Lessons are not stored in a table, so there is intentionally no FK.
-comment on column public.homework_assignments.lesson_id is
-  'Soft reference to a lesson id in src/lessons/catalog.ts (e.g. g3-u01-l1). Not an FK because lessons live in code, not in a table.';
-
 -- Progress columns. All nullable except the two that already carry NOT NULL
 -- defaults in the live schema.
 alter table public.homework_assignments
   add column if not exists lesson_id text;
+
+-- lesson_id is a soft reference to the code catalog (src/lessons/catalog.ts).
+-- Lessons are not stored in a table, so there is intentionally no FK.
+comment on column public.homework_assignments.lesson_id is
+  'Soft reference to a lesson id in src/lessons/catalog.ts (e.g. g3-u01-l1). Not an FK because lessons live in code, not in a table.';
 
 alter table public.homework_assignments
   add column if not exists assigned_at timestamptz not null default now();

@@ -1,0 +1,98 @@
+import { welcome, lesson, choice } from './g1-foundation-helpers';
+import type { Lesson } from '../types';
+
+const L = (id: string, objective: string, acts: any[], concepts: string[]) =>
+  ({ ...lesson(id, objective, acts, 2, concepts), minutes: 15, screenCount: 7 });
+
+export const g7InteractiveTenLessons: Lesson[] = [
+  L('g7-u21-l1', 'Integers — The Rules Behind the Signs', [
+    welcome('Integers', 'Perform operations with positive and negative integers.'),
+    choice('s1','practice','An elevator starts at floor 2 and descends 7 floors. On which floor does it stop?',['−5','−4','5'],0,'Moving down 7 floors means 2 − 7 = −5.',['Subtract 7.'],'g7U01_1' as any),
+    choice('s2','practice','Calculate: −6 + 10.',['4','−16','16'],0,'Start at −6 and move 10 steps to the right.',['Move right.'],'g7U01_1' as any),
+    choice('s3','practice','Calculate: 8 − (−5).',['3','13','−3'],1,'Subtracting a negative is equivalent to adding its opposite: 8 + 5 = 13.',['Add 5.'],'g7U01_1' as any),
+    choice('s4','check','Calculate: (−7)(−4).',['28','−28','−11'],0,'A negative multiplied by a negative gives a positive product.',['Negative × negative.'],'g7U01_1' as any),
+    choice('s5','check','A student writes (−3)(5)=15. What is the correct answer?',['−15','15','−8'],0,'A negative multiplied by a positive gives a negative product.',['Negative × positive.'],'g7U01_1' as any),
+    choice('s6','check','Calculate: −12 + 3(−4) − (−5).',['−19','−1','−29'],0,'−12 − 12 + 5 = −19.',['Multiply first.'],'g7U01_1' as any),
+  ], ['g7U01_1']),
+  L('g7-u21-l2', 'Rational Numbers on the Number Line', [
+    welcome('Rational Numbers', 'Compare rational numbers and calculate distances.'),
+    choice('s1','practice','Which number lies between −2 and −1?',['−2.5','−1.5','−0.5'],1,'−1.5 is between −2 and −1.',['Check the interval.'],'g7U10_1' as any),
+    choice('s2','practice','Arrange from least to greatest: −3/4, 0.2, −0.5, 2/3.',['−3/4 < −0.5 < 0.2 < 2/3','−0.5 < −3/4 < 0.2 < 2/3','−3/4 < 0.2 < −0.5 < 2/3'],0,'Convert fractions to decimals to compare.',['Use decimals.'],'g7U10_1' as any),
+    choice('s3','practice','Find the distance between −4 and 3 on the number line.',['7','−7','1'],0,'|3 − (−4)| = 7.',['Use absolute value.'],'g7U10_1' as any),
+    choice('s4','check','Evaluate: |−9| + |4|.',['13','5','−5'],0,'Absolute value measures distance from zero.',['9 + 4.'],'g7U10_1' as any),
+    choice('s5','check','Point A is at −6. Point B is 10 units to the right of A. What is B?',['4','16','−16'],0,'−6 + 10 = 4.',['Add 10.'],'g7U10_1' as any),
+    choice('s6','check','Which is the greatest number: −1/3, −0.2, −1/2?',['−1/3','−0.2','−1/2'],1,'−0.2 is closest to zero.',['Compare decimals.'],'g7U10_1' as any),
+  ], ['g7U10_1']),
+  L('g7-u21-l3', 'Algebraic Expressions and Like Terms', [
+    welcome('Expressions', 'Simplify algebraic expressions and evaluate them.'),
+    choice('s1','practice','If x = 5, calculate 3x + 2.',['17','15','25'],0,'3(5) + 2 = 17.',['Substitute 5.'],'g7U06_1' as any),
+    choice('s2','practice','Simplify: 4x + 3x.',['7x','12x','x^2'],0,'Four groups plus three groups make seven groups.',['Combine like terms.'],'g7U06_1' as any),
+    choice('s3','practice','Simplify: 5a + 2b + 3a − b.',['8a + b','8a − b','5a + b'],0,'Combine a-terms and b-terms separately.',['Like terms.'],'g7U06_1' as any),
+    choice('s4','check','Expand: 4(x + 3).',['4x + 12','4x + 3','x + 12'],0,'Multiply 4 by each term.',['Distribute.'],'g7U06_1' as any),
+    choice('s5','check','Simplify: 3(2x − 5) + 4.',['6x − 11','6x − 15','6x − 1'],0,'6x − 15 + 4 = 6x − 11.',['Expand first.'],'g7U06_1' as any),
+    choice('s6','check','If a = 3 and b = −2, evaluate 2a − 3b.',['12','0','6'],0,'2(3) − 3(−2) = 6 + 6 = 12.',['Substitute.'],'g7U06_1' as any),
+  ], ['g7U06_1']),
+  L('g7-u21-l4', 'Equations — Balance Both Sides', [
+    welcome('Equations', 'Solve linear equations using inverse operations.'),
+    choice('s1','practice','Solve: x + 9 = 23.',['x = 14','x = 32','x = 12'],0,'Subtract 9 from both sides.',['Subtract 9.'],'g7U07_1' as any),
+    choice('s2','practice','Solve: 5x = 45.',['x = 9','x = 40','x = 50'],0,'Divide both sides by 5.',['Divide by 5.'],'g7U07_1' as any),
+    choice('s3','practice','Solve: 3x + 7 = 25.',['x = 6','x = 10','x = 8'],0,'Subtract 7, then divide by 3.',['Two steps.'],'g7U07_1' as any),
+    choice('s4','check','Solve: 7x + 2 = 4x + 20.',['x = 6','x = 5','x = 7'],0,'Subtract 4x and 2, then divide by 3.',['Collect x terms.'],'g7U07_1' as any),
+    choice('s5','check','Solve: x/4 + 3 = 8.',['x = 20','x = 11','x = 44'],0,'Subtract 3, then multiply by 4.',['Undo division.'],'g7U07_1' as any),
+    choice('s6','check','Three notebooks and a ₾4 pen cost ₾25. Let x be one notebook price. Solve 3x + 4 = 25.',['x = 7','x = 9','x = 21'],0,'3x = 21, so x = 7.',['Subtract 4.'],'g7U07_1' as any),
+  ], ['g7U07_1']),
+  L('g7-u21-l5', 'Ratios, Rates, and Proportional Reasoning', [
+    welcome('Ratios', 'Simplify ratios and solve proportional problems.'),
+    choice('s1','practice','A bag has 12 red and 8 blue counters. Ratio red to blue in simplest form?',['3:2','4:3','2:3'],0,'Divide both parts by 4.',['Simplify.'],'g7U08_1' as any),
+    choice('s2','practice','Complete: 4:7 = 12:?.',['21','12','28'],0,'Multiply both parts by 3.',['Equivalent ratio.'],'g7U08_1' as any),
+    choice('s3','practice','A car travels 180 km in 3 hours. Average speed?',['60 km/h','90 km/h','540 km/h'],0,'180 ÷ 3 = 60.',['Divide.'],'g7U08_1' as any),
+    choice('s4','check','A recipe for 4 people uses 300 g rice. How much for 10 people?',['750 g','600 g','1200 g'],0,'300 ÷ 4 × 10 = 750.',['Unit rate.'],'g7U08_1' as any),
+    choice('s5','check','Compare 6:9 and 10:15. Are they equivalent?',['Yes','No'],0,'Both simplify to 2:3.',['Simplify both.'],'g7U08_1' as any),
+    choice('s6','check','Cyclist speed 12 km/h for 2.5 hours. Distance?',['30 km','24 km','15 km'],0,'12 × 2.5 = 30.',['Multiply.'],'g7U08_1' as any),
+  ], ['g7U08_1']),
+  L('g7-u21-l6', 'Percentages — Reverse and Successive Changes', [
+    welcome('Percentages', 'Calculate percentages and find original amounts.'),
+    choice('s1','practice','Calculate 15% of 200.',['30','20','35'],0,'10% + 5% = 20 + 10 = 30.',['10% and 5%.'],'g7U08_7' as any),
+    choice('s2','practice','Express 35% as a fraction in simplest form.',['7/20','35/100','7/10'],0,'35/100 = 7/20.',['Simplify.'],'g7U08_7' as any),
+    choice('s3','practice','18 is 30% of which number?',['60','54','6'],0,'18 ÷ 0.30 = 60.',['Divide.'],'g7U08_7' as any),
+    choice('s4','check','A bicycle costs ₾240 and increases by 10%. New price?',['₾264','₾24','₾260'],0,'240 + 24 = 264.',['10%.'],'g7U08_7' as any),
+    choice('s5','check','A jacket costs ₾150 with 20% discount. Sale price?',['₾120','₾30','₾180'],0,'150 − 30 = 120.',['20%.'],'g7U08_7' as any),
+    choice('s6','check','Price ₾100 increases by 10%, then decreases by 10%. Final?',['₾99','₾100','₾90'],0,'110 − 11 = 99.',['Successive.'],'g7U08_7' as any),
+  ], ['g7U08_7']),
+  L('g7-u21-l7', 'Angles, Parallel Lines, and Triangle Reasoning', [
+    welcome('Angles', 'Use angle relationships and triangle properties.'),
+    choice('s1','practice','One angle is 127°. Adjacent angle on straight line?',['53°','63°','127°'],0,'180 − 127 = 53.',['Straight line.'],'g7U14_1' as any),
+    choice('s2','practice','Three angles around a point: 90°, 110°, x. Find x.',['160°','180°','200°'],0,'360 − 90 − 110 = 160.',['Around point.'],'g7U14_1' as any),
+    choice('s3','practice','Two lines cross. One angle is 68°. Vertically opposite?',['68°','112°','180°'],0,'Vertically opposite angles are equal.',['Opposite.'],'g7U14_1' as any),
+    choice('s4','check','Triangle angles 48° and 67°. Third?',['65°','75°','85°'],0,'180 − 48 − 67 = 65.',['Triangle sum.'],'g7U14_1' as any),
+    choice('s5','check','Isosceles triangle vertex angle 40°. Base angles?',['70°','40°','140°'],0,'(180 − 40) ÷ 2 = 70.',['Base angles.'],'g7U14_1' as any),
+    choice('s6','check','Parallel lines transversal. One angle 115°. Corresponding?',['115°','65°','180°'],0,'Corresponding angles are equal.',['Parallel.'],'g7U14_1' as any),
+  ], ['g7U14_1']),
+  L('g7-u21-l8', 'Circles, Circumference, and Area', [
+    welcome('Circles', 'Calculate circumference and area using π.'),
+    choice('s1','practice','Circle diameter 14 cm. Radius?',['7 cm','14 cm','28 cm'],0,'r = d ÷ 2.',['Halve.'],'g7U14_1' as any),
+    choice('s2','practice','Circle radius 5 cm. Circumference?',['10π cm','5π cm','25π cm'],0,'C = 2πr.',['Formula.'],'g7U14_1' as any),
+    choice('s3','practice','Circle circumference 18π cm. Diameter?',['18 cm','9 cm','36 cm'],0,'C = πd.',['Divide by π.'],'g7U14_1' as any),
+    choice('s4','check','Circle radius 4 cm. Area?',['16π cm²','8π cm²','4π cm²'],0,'A = πr².',['Square radius.'],'g7U14_1' as any),
+    choice('s5','check','Radius doubles from 3 to 6 cm. Area changes by factor?',['4','2','8'],0,'Area depends on square of radius.',['Square.'],'g7U14_1' as any),
+    choice('s6','check','Circular garden diameter 10 m. Area?',['25π m²','10π m²','100π m²'],0,'r = 5; A = 25π.',['Area.'],'g7U14_1' as any),
+  ], ['g7U14_1']),
+  L('g7-u21-l9', 'Data, Averages, and Misleading Graphs', [
+    welcome('Data', 'Calculate mean, median, mode, and range.'),
+    choice('s1','practice','Mean of 6, 8, 10, 12.',['9','8','10'],0,'(6+8+10+12)/4 = 9.',['Add and divide.'],'g7U11_1' as any),
+    choice('s2','practice','Median of 3, 7, 8, 11, 15.',['8','7','11'],0,'Middle value is 8.',['Order.'],'g7U11_1' as any),
+    choice('s3','practice','Mode of 4, 6, 6, 7, 8, 6, 9.',['6','7','4'],0,'Most frequent value.',['Mode.'],'g7U11_1' as any),
+    choice('s4','check','Range of 14, 9, 21, 17, 12.',['12','21','9'],0,'21 − 9 = 12.',['Max-min.'],'g7U11_1' as any),
+    choice('s5','check','Five scores mean 16. Four are 12,14,17,19. Fifth?',['18','16','20'],0,'Total 80; known 62; missing 18.',['Total.'],'g7U11_1' as any),
+    choice('s6','check','Bar chart axis starts at 90 instead of 0. Why misleading?',['Exaggerates differences','No effect','Hides data'],0,'Starting at 90 exaggerates apparent differences.',['Axis.'],'g7U11_1' as any),
+  ], ['g7U11_1']),
+  L('g7-u21-l10', 'Probability and Sample Spaces', [
+    welcome('Probability', 'Calculate simple probabilities and sample spaces.'),
+    choice('s1','practice','Die rolled. Rolling 1–6 is:',['Certain','Impossible','Possible'],0,'All outcomes are 1 to 6.',['Certain.'],'g7U12_2' as any),
+    choice('s2','practice','Bag has 3 red, 5 blue, 2 green. Probability red?',['3/10','5/10','2/10'],0,'3 out of 10.',['Fraction.'],'g7U12_2' as any),
+    choice('s3','practice','Probability of not blue?',['5/10','3/10','7/10'],0,'Red + green = 5 out of 10.',['Complement.'],'g7U12_2' as any),
+    choice('s4','check','Probability of rolling >4 on die?',['2/6','4/6','1/6'],0,'2 and 6? Actually 5,6 => 2/6.',['Count.'],'g7U12_2' as any),
+    choice('s5','check','Coin tossed twice. Probability two heads?',['1/4','1/2','1/3'],0,'Outcomes HH,HT,TH,TT.',['Sample space.'],'g7U12_2' as any),
+    choice('s6','check','Spinner 40 times, green 14 times. Experimental probability?',['14/40','40/14','26/40'],0,'Observed 14 out of 40.',['Experimental.'],'g7U12_2' as any),
+  ], ['g7U12_2']),
+];

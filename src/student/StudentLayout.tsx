@@ -2,6 +2,7 @@ import { PolicyLinks } from '../legal/PolicyLinks';
 import { useEffect, type ReactNode } from 'react';
 import { Link } from '../router';
 import { useStudentSession } from './session';
+import { Icon } from '../practice/components/icons';
 
 const BrandMark = () => (
   <span className="brand-mark" aria-hidden="true">
@@ -22,6 +23,19 @@ const BrandMark = () => (
   </span>
 );
 
+const SIDEBAR_ITEMS = [
+  { key: '', to: '/student', label: 'დაფა', icon: 'list' as const },
+  { key: 'lessons', to: '/student/lessons', label: 'ჩემი სწავლა', icon: 'list' as const },
+  { key: 'homework', to: '/student/homework', label: 'საშინაო', icon: 'pin' as const },
+  { key: 'practice', to: '/student/practice', label: 'ვარჯიში', icon: 'puzzle' as const },
+  { key: 'progress', to: '/student/progress', label: 'პროგრესი', icon: 'chart' as const },
+  { key: 'achievements', to: '/student/achievements', label: 'მიღწევები', icon: 'star' as const },
+  { key: 'profile', to: '/student/profile', label: 'პარამეტრები', icon: 'logic' as const },
+];
+
+const MOBILE_ITEMS = SIDEBAR_ITEMS.filter((item) => item.key !== 'achievements' && item.key !== 'profile');
+const ACTIVE_ALIASES: Record<string, string> = { streaks: 'achievements', diagnostic: 'lessons' };
+
 export function StudentLayout({ children, activeSection }: { children: ReactNode; activeSection?: string }) {
   const { student, signOut, error, mode } = useStudentSession();
 
@@ -32,7 +46,7 @@ export function StudentLayout({ children, activeSection }: { children: ReactNode
   }, []);
 
   return (
-    <div className="student-shell">
+    <div className="student-shell student-app-layout">
       <button
         type="button"
         className="skip-link"
@@ -41,72 +55,52 @@ export function StudentLayout({ children, activeSection }: { children: ReactNode
         მთავარ შიგთავსზე გადასვლა
       </button>
 
-      <header className="student-header">
-        <div className="student-container student-header-inner">
-          <Link to="/student" className="brand student-brand" aria-label="მოსწავლის დაფა">
-            <BrandMark />
-            <span>
-              <span className="brand-name">Axiom Academy</span>
-              <span className="brand-sub">მოსწავლის გარემო</span>
-            </span>
-          </Link>
+      <aside className="student-sidebar" aria-label="მოსწავლის ნავიგაცია">
+        <Link to="/student" className="brand student-brand" aria-label="მოსწავლის დაფა">
+          <BrandMark />
+          <span><span className="brand-name">Axiom Academy</span><span className="brand-sub">მოსწავლის გარემო</span></span>
+        </Link>
+        <nav className="student-sidebar-nav" aria-label="მოსწავლის გვერდები">
+          <ul>{SIDEBAR_ITEMS.map((item) => {
+            const selected = (ACTIVE_ALIASES[activeSection ?? ''] ?? activeSection) === item.key;
+            return <li key={item.key}><Link to={item.to} className={`student-sidebar-link ${selected ? 'is-active' : ''}`} aria-current={selected ? 'page' : undefined}><Icon name={item.icon} /><span>{item.label}</span></Link></li>;
+          })}</ul>
+        </nav>
+        <div className="student-sidebar-bottom">
+          {student && mode !== 'test' && <button type="button" className="student-signout student-sidebar-logout" onClick={signOut} aria-label="მოსწავლის ანგარიშიდან გასვლა"><span aria-hidden="true">↪</span> გასვლა</button>}
+        </div>
+      </aside>
 
+      <div className="student-main-area">
+        <header className="student-topbar">
+          <Link to="/student" className="student-mobile-brand" aria-label="Axiom Academy — მოსწავლის დაფა"><BrandMark /><span>Axiom Academy</span></Link>
           <div className="student-header-actions">
-            <Link to="/" className="student-site-link">
-              მთავარი გვერდი
-            </Link>
-
+            <Link to="/" className="student-site-link">მთავარი გვერდი</Link>
             {mode !== 'test' && !student && <Link to="/student" className="student-signout">შესვლა</Link>}
-
-            {student && (
-              <div className="student-chip" aria-label={`მოსწავლე: ${student.name}, ${student.grade}`}>
-                <span className="student-avatar" aria-hidden="true">
-                  {student.initials}
-                </span>
-                <span className="student-chip-text">
-                  <span className="student-chip-name">{student.name}</span>
-                  <span className="student-chip-grade">{student.grade}</span>
-                </span>
-              </div>
-            )}
-
-            {student && mode !== 'test' && (
-              <button
-                type="button"
-                className="student-signout"
-                onClick={signOut}
-                aria-label="მოსწავლის ანგარიშიდან გასვლა"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                  <path d="m16 17 5-5-5-5M21 12H9" />
-                </svg>
-                <span className="signout-label">გასვლა</span>
-              </button>
-            )}
+            {student && <Link to="/student/profile" className="student-chip" aria-label={`მოსწავლე: ${student.name}, ${student.grade}`}>
+              <span className="student-avatar" aria-hidden="true">{student.initials}</span>
+              <span className="student-chip-text"><span className="student-chip-name">{student.name}</span><span className="student-chip-grade">{student.grade}</span></span>
+            </Link>}
+            {student && mode !== 'test' && <button type="button" className="student-mobile-logout" aria-label="მოსწავლის ანგარიშიდან გასვლა" onClick={signOut}>გასვლა</button>}
           </div>
-        </div>
-      </header>
+        </header>
 
-      {mode === 'test' && <div className="test-account-banner" role="status">ადგილობრივი სივრცე · დავალებები სანიმუშოა. შედეგები ინახება მხოლოდ ამ მოწყობილობაზე და არ იგზავნება აკადემიაში.</div>}
-      {student && error && <div className="student-container" role="alert">{error}</div>}
-      <main id="student-main" className="student-main" tabIndex={-1}>
-        {children}
-      </main>
-      <footer className="student-footer">
-        <div className="student-container student-footer-inner">
-          <span>© {new Date().getFullYear()} Axiom Academy</span><PolicyLinks className="student-footer-nav" />
-          {activeSection && <Link to="/student" className="student-footer-back">← მოსწავლის დაფაზე დაბრუნება</Link>}
-        </div>
-      </footer>
+        {mode === 'test' && <div className="test-account-banner" role="status">ადგილობრივი სივრცე · დავალებები სანიმუშოა. შედეგები ინახება მხოლოდ ამ მოწყობილობაზე და არ იგზავნება აკადემიაში.</div>}
+        {student && error && <div className="student-container" role="alert">{error}</div>}
+        <main id="student-main" className="student-main" tabIndex={-1}>
+          {children}
+        </main>
+        <nav className="student-mobile-nav" aria-label="მობილური მოსწავლის ნავიგაცია"><ul>{MOBILE_ITEMS.map((item) => {
+          const selected = (ACTIVE_ALIASES[activeSection ?? ''] ?? activeSection) === item.key;
+          return <li key={item.key}><Link to={item.to} aria-current={selected ? 'page' : undefined} className={selected ? 'is-active' : ''}><Icon name={item.icon} /><span>{item.label}</span></Link></li>;
+        })}</ul></nav>
+        <footer className="student-footer">
+          <div className="student-container student-footer-inner">
+            <span>© {new Date().getFullYear()} Axiom Academy</span><PolicyLinks className="student-footer-nav" />
+            {activeSection && <Link to="/student" className="student-footer-back">← მოსწავლის დაფაზე დაბრუნება</Link>}
+          </div>
+        </footer>
+      </div>
     </div>
   );
 }

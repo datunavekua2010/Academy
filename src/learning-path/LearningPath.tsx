@@ -30,7 +30,7 @@ function PathTrack({ topics, baseline, grade, progress }: { topics: PathTopic[];
     return { topic, index, status, x, y };
   });
   return <ol className="learning-path-track learning-path-timeline" aria-label={baseline ? 'შენახული თემების რიგი' : 'პროგრამის სანახავი რიგი'} tabIndex={0}>
-    {rows.map(({ topic, index, status, x, y }) => <li key={topic.id} className={`learning-path-step step-${index % 4} learning-path-timeline-item learning-path-timeline-item--${status}`}>
+    {rows.map(({ topic, index, status, x, y }) => <li key={topic.id} className={`learning-path-step step-${index % 4} learning-path-timeline-item learning-path-node learning-path-timeline-item--${status}`}>
       <div className="learning-path-timeline-rail" aria-hidden="true">
         <span className={`learning-path-timeline-dot learning-path-timeline-dot--${status}`}>{status === 'complete' ? '✓' : status === 'locked' ? '🔒' : ''}</span>
         {index < topics.length - 1 && <span className={`learning-path-timeline-line learning-path-timeline-line--${status === 'locked' ? 'dashed' : 'solid'}`} />}
@@ -53,6 +53,7 @@ function PathTrack({ topics, baseline, grade, progress }: { topics: PathTopic[];
 
 /** An explicitly provisional overview, never an assertion of verified mastery. */
 export function LearningPath(props: Props) {
+  if (props.preview) return <LegacyLearningPath {...props} />;
   if (props.grade === 1) return <Grade1Diagnostic key={props.studentId} preview={props.preview} />;
   if (props.grade === 2) return <Grade2Diagnostic key={props.studentId} preview={props.preview} />;
   if (props.grade === 3) return <Grade3Diagnostic key={props.studentId} preview={props.preview} />;
@@ -115,7 +116,7 @@ function LegacyLearningPath({ grade, studentId, preview, adaptive }: Props) {
         <p>ჯერ არ გაქვს სასწავლო გზა</p>
         <p>გზა შენი კლასის თემების მიხედვით შეიქმნება</p>
         {preview && <p>ეს სანიმუშო გზა ინახება მხოლოდ ამ მოწყობილობაზე.</p>}
-        <button type="button" className="btn btn-primary btn-small" disabled={busy} onClick={start}>{busy ? 'ინახება…' : 'გზის შექმნა'}</button>
+        <button type="button" className="btn btn-primary btn-small" disabled={busy} onClick={start}>{busy ? 'ინახება…' : 'დროებითი გზის შექმნა'}</button>
       </div>
     </>}
     {state.kind === 'ready' && <>

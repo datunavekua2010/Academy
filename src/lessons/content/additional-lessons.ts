@@ -2,6 +2,7 @@ import {ADDITIONAL_LESSONS,GRADE7_COMPLETION_LESSONS} from '../additionalLessonP
 import {PRACTICE_REFS} from '../foundationSkills';
 import {RETIRED_LESSON_IDS} from '../retiredLessons';
 import {generateQuestion} from '../../practice/generator';
+import { TEMPLATE_REGISTRY } from '../../practice/templates/catalog';
 import type {Activity, Lesson, QuestionActivity} from '../types';
 import {explain, welcome} from './g1-foundation-helpers';
 
@@ -68,12 +69,17 @@ function application(spec:typeof ADDITIONAL_LESSONS[number]): QuestionActivity |
 
 function task(spec:typeof ADDITIONAL_LESSONS[number],index:number,stage:'explore'|'practice'|'check',screen:number):QuestionActivity {
  const ref=PRACTICE_REFS[spec.skill];
- const ids = lessonTemplates[spec.id] ?? templates[spec.skill];
- const template=ids[index%ids.length];
+ const provided = lessonTemplates[spec.id] ?? templates[spec.skill];
+ const providedTemplates = provided ? provided.map((id) => TEMPLATE_REGISTRY.byId(id)).filter((t): t is NonNullable<typeof t> => Boolean(t)) : TEMPLATE_REGISTRY.forSubtopic(ref);
+ const usableTemplates = providedTemplates.filter((t): t is (typeof providedTemplates)[number] => !t.interaction && !t.pictures);
+ const fallbackTemplates = TEMPLATE_REGISTRY.forSubtopic(ref).filter((t): t is (typeof providedTemplates)[number] => !t.interaction && !t.pictures);
+ const candidateTemplates = usableTemplates.length ? usableTemplates : fallbackTemplates;
+ const ids = candidateTemplates.map((t) => t.id);
+ const template = ids.length ? ids[index % ids.length] : undefined;
  // A lesson-specific stable seed prevents repeated bank items across neighboring lessons.
  const address=/^g(\d+)-u(\d+)-l(\d+)$/.exec(spec.id)!;
  const seed = /^g[4-7]-/.test(spec.id) ? Number(address[1])*10000+Number(address[2])*100+Number(address[3])*10+index : 110+index;
- const item=generateQuestion(ref,seed,{templateId:template});
+ const item=generateQuestion(ref,seed,template ? {templateId:template} : {});
  if(!item || item.grade!==ref.grade || item.topicId!==ref.topicId || item.subtopicId!==ref.subtopicId || item.interaction || item.pictures?.length) throw new Error(`Unsupported lesson question: ${template}`);
  const response=item.answerMode==='number' && Number.isFinite(Number(item.answer))
   ? {type:'numeric' as const,answer:Number(item.answer)}

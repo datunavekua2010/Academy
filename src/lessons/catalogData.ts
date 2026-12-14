@@ -1428,7 +1428,7 @@ export const LESSON_CATALOG: GradeCatalog[] = [
 ];
 
 // New supplementary units are appended; all existing lesson identifiers stay unchanged.
-for (const [grade, unit, topic] of [[1,26,24],[2,16,12],[3,17,11]] as const) {
+for (const [grade, unit, topic] of [[1,26,24],[2,16,12],[3,17,11],[4,32,18],[5,33,19],[6,21,21],[7,21,21]] as const) {
   const lessons=ADDITIONAL_LESSONS.filter(item=>item.id.startsWith(`g${grade}-u${unit}-`));
   LESSON_CATALOG.find(item=>item.grade===grade)!.topics.push({number:topic,title:'დამატებითი პრაქტიკა',units:[{number:unit,title:'მათემატიკის დამატებითი გაკვეთილები',lessons:lessons.map(item=>item.title)}]});
 }

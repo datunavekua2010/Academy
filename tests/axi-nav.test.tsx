@@ -5,16 +5,18 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import App from '../src/App';
 import { StudentApp } from '../src/student/StudentApp';
 
-const BUBBLES = [
-  'ჩემი გაკვეთილები',
-  'საშინაო დავალება',
-  'ვარჯიში',
-  'მიღწევები',
-  'სწავლის სერია',
-];
+const SIDEBAR_LINKS: Record<string, string> = {
+  'დაფა': '#/student',
+  'ჩემი სწავლა': '#/student/lessons',
+  'საშინაო': '#/student/homework',
+  'ვარჯიში': '#/student/practice',
+  'პროგრესი': '#/student/progress',
+  'მიღწევები': '#/student/achievements',
+  'პარამეტრები': '#/student/profile',
+};
 
 function navGrid() {
-  return screen.getByRole('navigation', { name: 'მოსწავლის სექციები' });
+  return screen.getByRole('navigation', { name: 'მოსწავლის გვერდები' });
 }
 
 beforeEach(() => {
@@ -30,37 +32,39 @@ afterEach(() => {
 });
 
 describe('Axi student navigation', () => {
-  it('lists all five destinations as direct links', () => {
+  it('lists every student destination in the sidebar with an icon and label', () => {
     render(<StudentApp />);
 
     const grid = navGrid();
-    expect(within(grid).queryByRole('link', { name: /ჩემი პროგრესი/ })).toBeNull();
-    expect(within(grid).queryByRole('link', { name: /ჩემი პროფილი/ })).toBeNull();
-    for (const label of BUBBLES) {
-      expect(within(grid).getByRole('link', { name: new RegExp(label) })).toBeTruthy();
+    for (const label of Object.keys(SIDEBAR_LINKS)) {
+      const link = within(grid).getByRole('link', { name: label });
+      expect(link.querySelector('svg')).toBeTruthy();
+      expect(link.textContent).toContain(label);
     }
-    expect(within(grid).getAllByRole('link')).toHaveLength(5);
+    expect(within(grid).getAllByRole('link')).toHaveLength(Object.keys(SIDEBAR_LINKS).length);
+    expect(within(grid).getByRole('link', { name: 'დაფა' }).getAttribute('aria-current')).toBe('page');
   });
 
-  it('points every tile at its own section', () => {
+  it('points every navigation item at its own section', () => {
     render(<StudentApp />);
     const grid = navGrid();
-    const hrefs: Record<string, string> = {
-      'ჩემი გაკვეთილები': '#/student/lessons',
-      'საშინაო დავალება': '#/student/homework',
-      'ვარჯიში': '#/student/practice',
-      'მიღწევები': '#/student/achievements',
-      'სწავლის სერია': '#/student/streaks',
-    };
-    for (const [label, href] of Object.entries(hrefs)) {
-      expect(within(grid).getByRole('link', { name: new RegExp(label) }).getAttribute('href')).toBe(href);
+    for (const [label, href] of Object.entries(SIDEBAR_LINKS)) {
+      expect(within(grid).getByRole('link', { name: label }).getAttribute('href')).toBe(href);
     }
+  });
+
+  it('keeps a compact mobile navigation for the main sections', () => {
+    render(<StudentApp />);
+    const mobile = screen.getByRole('navigation', { name: 'მობილური მოსწავლის ნავიგაცია' });
+    expect(within(mobile).getAllByRole('link')).toHaveLength(5);
+    expect(within(mobile).getByRole('link', { name: 'დაფა' }).getAttribute('aria-current')).toBe('page');
+    expect(within(mobile).getByRole('link', { name: 'ვარჯიში' }).getAttribute('href')).toBe('#/student/practice');
   });
 
   it('navigates to a real student page', async () => {
     render(<StudentApp />);
 
-    const practiceLink = within(navGrid()).getByRole('link', { name: /ვარჯიში/ });
+    const practiceLink = within(navGrid()).getByRole('link', { name: 'ვარჯიში' });
     expect(practiceLink.getAttribute('href')).toBe('#/student/practice');
 
     fireEvent.click(practiceLink);
@@ -77,7 +81,7 @@ describe('Axi student navigation', () => {
   it('keeps the student area behind the session gate', () => {
     render(<StudentApp />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'მოსწავლის ანგარიშიდან გასვლა' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'მოსწავლის ანგარიშიდან გასვლა' })[0]);
     expect(screen.getByText(/შედი ელფოსტითა და პაროლით/)).toBeTruthy();
     expect(screen.queryByLabelText('პაროლი')).toBeNull();
     expect(screen.queryByRole('heading', { level: 1, name: /გამარჯობა, ნინო/ })).toBeNull();

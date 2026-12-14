@@ -19,7 +19,7 @@ export function buildSkillEvidence(attempts: readonly Attempt[], now = Date.now(
   const groups = new Map<string, {ref: SubtopicRef; observations: Observation[]}>();
   const seenSessions = new Set<string>();
   for (const attempt of attempts) {
-    if (!attempt || typeof attempt.id !== 'string' || !attempt.id || seenSessions.has(attempt.id) || !attempt.ref || !Number.isInteger(attempt.ref.grade) || attempt.ref.grade < 1 || attempt.ref.grade > 8 || typeof attempt.ref.topicId !== 'string' || typeof attempt.ref.subtopicId !== 'string' || !Array.isArray(attempt.answers)) continue;
+    if (!attempt || typeof attempt.id !== 'string' || !attempt.id || seenSessions.has(attempt.id) || !attempt.ref || !Number.isInteger(attempt.ref.grade) || attempt.ref.grade < 1 || attempt.ref.grade > 9 || typeof attempt.ref.topicId !== 'string' || typeof attempt.ref.subtopicId !== 'string' || !Array.isArray(attempt.answers)) continue;
     const ref = attempt.ref;
     if (!getTopic(ref.grade, ref.topicId) || !getSubtopic(ref.grade, ref.topicId, ref.subtopicId)) continue;
     seenSessions.add(attempt.id);
@@ -63,6 +63,6 @@ export function buildSkillEvidence(attempts: readonly Attempt[], now = Date.now(
 }
 
 export function skillRef(grade: number, topicId: string, subtopicId: string): SubtopicRef | null {
-  if (!Number.isInteger(grade) || grade<1 || grade>8 || !getSubtopic(grade as GradeId,topicId,subtopicId)) return null;
+  if (!Number.isInteger(grade) || grade<1 || grade>9 || !getSubtopic(grade as GradeId,topicId,subtopicId)) return null;
   return {grade:grade as GradeId,topicId,subtopicId};
 }
