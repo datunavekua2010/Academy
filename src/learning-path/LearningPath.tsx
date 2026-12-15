@@ -29,10 +29,12 @@ function PathTrack({ topics, baseline, grade }: { topics: PathTopic[]; baseline?
 
 /** An explicitly provisional overview, never an assertion of verified mastery. */
 export function LearningPath(props: Props) {
-  if (props.grade === 1) return <Grade1Diagnostic key={props.studentId} preview={props.preview} />;
-  if (props.grade === 2) return <Grade2Diagnostic key={props.studentId} preview={props.preview} />;
-  if (props.grade === 3) return <Grade3Diagnostic key={props.studentId} preview={props.preview} />;
-  if (props.grade === 4) return <Grade4Diagnostic key={props.studentId} preview={props.preview} />;
+  // The fixed Grade 1–4 assessments are preview-only. Signed-in students use
+  // the account-connected diagnostic RPC, like Grades 5–8, so results persist.
+  if (props.preview && props.grade === 1) return <Grade1Diagnostic key={props.studentId} preview />;
+  if (props.preview && props.grade === 2) return <Grade2Diagnostic key={props.studentId} preview />;
+  if (props.preview && props.grade === 3) return <Grade3Diagnostic key={props.studentId} preview />;
+  if (props.preview && props.grade === 4) return <Grade4Diagnostic key={props.studentId} preview />;
   return <LegacyLearningPath {...props} />;
 }
 
