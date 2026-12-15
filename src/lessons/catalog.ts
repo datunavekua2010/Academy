@@ -1,4 +1,5 @@
 import { GRADE8_LESSON_TOPICS } from './grade8Schedule';
+import { GRADE9_LESSON_TOPICS } from './grade9Schedule';
 import { LESSON_CATALOG } from './catalogData';
 import { LESSON_CONTENT } from './content';
 import { RETIRED_LESSON_IDS } from './retiredLessons';
@@ -43,10 +44,11 @@ export const CATALOG_TOPICS: Record<GradeNumber, TopicEntry[]> = (() => {
     }).filter((topic) => topic.units.length > 0);
   }
   out[8] = GRADE8_LESSON_TOPICS.map(topic => ({...topic, units:topic.units.map(unit => ({...unit, lessons:unit.lessons.map(lesson => ({...lesson, planned:!LESSON_CONTENT[lesson.id] || LESSON_CONTENT[lesson.id].status === 'placeholder'}))}))}));
+  out[9] = GRADE9_LESSON_TOPICS;
   return out;
 })();
 
-export const GRADE_LABELS: Record<GradeNumber, string> = {...Object.fromEntries(LESSON_CATALOG.map((g) => [g.grade, g.label])), 8:'GRADE 8 — MATHEMATICS'} as Record<GradeNumber, string>;
+export const GRADE_LABELS: Record<GradeNumber, string> = {...Object.fromEntries(LESSON_CATALOG.map((g) => [g.grade, g.label])), 8:'GRADE 8 — MATHEMATICS',9:'GRADE 9 — MATHEMATICS'} as Record<GradeNumber, string>;
 
 const UNITS = new Map<string, UnitEntry>();
 const LESSONS = new Map<string, LessonEntry>();

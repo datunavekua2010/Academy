@@ -53,10 +53,10 @@ it('supports keyboard grade selection without changing curriculum routing', () =
   const selected = screen.getAllByRole('tab').find(tab => tab.getAttribute('aria-selected') === 'true')!;
   selected.focus();
   fireEvent.keyDown(selected, {key:'End'});
-  const eighth = screen.getByRole('tab', {name:'VIIIკლასი'});
-  expect(eighth.getAttribute('aria-selected')).toBe('true');
-  expect(document.activeElement).toBe(eighth);
-  fireEvent.keyDown(eighth, {key:'Home'});
+  const ninth = screen.getByRole('tab', {name:'IXკლასი'});
+  expect(ninth.getAttribute('aria-selected')).toBe('true');
+  expect(document.activeElement).toBe(ninth);
+  fireEvent.keyDown(ninth, {key:'Home'});
   expect(screen.getByRole('tab', {name:'Iკლასი'}).getAttribute('aria-selected')).toBe('true');
   expect(document.querySelector('.practice-page')?.getAttribute('data-grade-band')).toBe('young');
 });

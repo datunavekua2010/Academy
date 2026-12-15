@@ -19,20 +19,22 @@ describe('homework grade selection', () => {
     expect(parseStudentGrade('VI კლასი')).toBe(6);
     expect(parseStudentGrade('3')).toBe(3);
     expect(parseStudentGrade('VIII კლასი')).toBe(8);
+    expect(parseStudentGrade('IX კლასი')).toBe(9);
+    expect(parseStudentGrade('9')).toBe(9);
     expect(parseStudentGrade('8')).toBe(8);
     expect(parseStudentGrade(undefined)).toBeNull();
   });
 
   it('opens from Axi and keeps profile and chosen grade separate through homework and return', async () => {
     render(<StudentApp />);
-    fireEvent.click(screen.getByRole('button', { name: 'Axi-ს ნავიგაციაზე გადასვლა' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Axi-ს ნავიგაციის გახსნა' }));
-    const panel = screen.getByRole('navigation', { name: 'მოსწავლის სექციები' });
-    expect(within(panel).getByRole('link', { name: /საშინაო დავალება/ }).getAttribute('href')).toBe('#/student/homework');
+    const panel = screen.getByRole('navigation', { name: 'მოსწავლის ნავიგაცია' });
+    const homeworkLink = within(panel).getByRole('link', { name: /საშინაო დავალება/ });
+    expect(homeworkLink.getAttribute('href')).toBe('#/student/homework');
+    fireEvent.click(homeworkLink);
     window.location.hash = '#/student/homework';
     await screen.findByRole('heading', { name: 'Choose your grade' });
     const cards = document.querySelectorAll('.grade-choice');
-    expect(cards).toHaveLength(8);
+    expect(cards).toHaveLength(9);
     cards.forEach((card, index) => {
       expect(card.querySelector('.grade-choice-bottom')?.textContent).toContain(`კლასი ${index + 1}`);
       expect(card.getAttribute('aria-label')).toContain(`კლასი ${index + 1}`);
@@ -48,17 +50,17 @@ describe('homework grade selection', () => {
     expect(screen.getByText('V კლასი')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await screen.findByRole('heading', { name: 'ისწავლე და ივარჯიშე' });
-    expect(window.location.hash).toBe('#/student/homework/grade/8');
-    expect(screen.getByRole('tab', {name:'VIIIკლასი'}).getAttribute('aria-selected')).toBe('true');
+    expect(window.location.hash).toBe('#/student/homework/grade/9');
+    expect(screen.getByRole('tab', {name:'IXკლასი'}).getAttribute('aria-selected')).toBe('true');
     expect(screen.getAllByRole('button', {name:/წრფივი განტოლებები.*10 ქვეთემა/}).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole('tab', {name:'VIIკლასი'}));
     await waitFor(() => expect(window.location.hash).toBe('#/student/practice'));
     expect(screen.getByRole('tab', {name:'VIIკლასი'}).getAttribute('aria-selected')).toBe('true');
-    expect(localStorage.getItem('axiom:homework-grade:demo-student')).toBe('8');
+    expect(localStorage.getItem('axiom:homework-grade:demo-student')).toBe('9');
     expect(screen.getByText('V კლასი')).toBeTruthy();
     window.location.hash = '#/student/homework';
     await screen.findByRole('heading', { name: 'Choose your grade' });
-    expect(document.querySelectorAll('.grade-choice')[7].getAttribute('aria-pressed')).toBe('true');
+    expect(document.querySelectorAll('.grade-choice')[8].getAttribute('aria-pressed')).toBe('true');
     expect(document.querySelectorAll('.grade-choice')[4].textContent).toContain('YOUR GRADE');
   });
 
@@ -83,6 +85,8 @@ describe('homework grade selection', () => {
     width = 900;
     act(() => window.dispatchEvent(new Event('resize')));
     expect(screen.getByRole('button', { name: /კლასი 8/ }).getAttribute('aria-pressed')).toBe('true');
+    expect(next.disabled).toBe(false);
+    fireEvent.click(next);
     expect(next.disabled).toBe(true);
   });
 

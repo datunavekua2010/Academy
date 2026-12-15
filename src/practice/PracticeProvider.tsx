@@ -98,8 +98,8 @@ function demoAssignments(grade: GradeId): Assignment[] {
       hasTemplates({ grade, topicId: item.topicId, subtopicId: item.subtopicId }),
   );
 
-  // Do not fabricate Grade 8 homework in the demo; assignments are teacher-created.
-  if (grade === 8) return [];
+  // Do not fabricate upper-grade homework in the demo; assignments are teacher-created.
+  if (grade >= 8) return [];
   return buildDemoAssignments(grade, playable.length > 0 ? playable : all);
 }
 

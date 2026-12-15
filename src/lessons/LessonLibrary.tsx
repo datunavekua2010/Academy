@@ -7,7 +7,10 @@ import { getLessonProgress, useLessonProgress, type ProgressMap } from './progre
 import { gradeFromLabel, gradeLibraryHref, lessonHref, ROMAN, unitHref } from './routes';
 import type { GradeNumber, UnitEntry } from './types';
 
-const GRADES: GradeNumber[] = [1, 2, 3, 4, 5, 6, 7, 8];
+const GRADES: GradeNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const GRADE9_TOPICS = topicsForGrade(9);
+const GRADE9_TOPIC_COUNT = GRADE9_TOPICS.length;
+const GRADE9_LESSON_COUNT = GRADE9_TOPICS.flatMap(topic => topic.units).reduce((count, unit) => count + unit.lessons.length, 0);
 
 function unitCounts(unit: UnitEntry, progress: ProgressMap): { done: number; ready: number } {
   return {
@@ -45,6 +48,7 @@ export function LessonLibrary({ selectedGrade }: { selectedGrade?: GradeNumber }
       </div>
 
       {grade === 8 && <div className="lib-plan-notice" role="note"><strong>VIII კლასის გაკვეთილები.</strong> ხელმისაწვდომია 80 გაკვეთილი. საშინაო ქვეთემების განაწილება საჭიროებს ეროვნული სასწავლო გეგმისა და ქვეთემებთან შესაბამისობის შემოწმებას; U14–U16 კითხვები და პასუხები შეფასებისთვის გამოყენებამდე შესამოწმებელია. დავალებები ავტომატურად არ ინიშნება.</div>}
+      {grade === 9 && <div className="lib-plan-notice" role="note"><strong>IX კლასის სრული სასწავლო გეგმა.</strong> ხელმისაწვდომია {GRADE9_TOPIC_COUNT} თემა და {GRADE9_LESSON_COUNT} დაგეგმილი გაკვეთილი, რომლებიც პრაქტიკის ქვეთემებს შეესაბამება. გაკვეთილების ინტერაქტიული შინაარსი ჯერ მზადდება; დავალებები ავტომატურად არ ინიშნება.</div>}
 
       {started.length > 0 && (
         <section className="lib-ready" aria-label={`${ROMAN[grade]} კლასის დაწყებული გაკვეთილები`}>
@@ -69,7 +73,7 @@ export function LessonLibrary({ selectedGrade }: { selectedGrade?: GradeNumber }
         {topics.map((topic) => {
           const readyInTopic = topic.units.reduce((n, u) => n + unitCounts(u, progress).ready, 0);
           return (
-            <details className="lib-topic" key={topic.id} open={grade === 8 || readyInTopic > 0}>
+            <details className="lib-topic" key={topic.id} open={grade >= 8 || readyInTopic > 0}>
               <summary>
                 <span className="lib-topic-num">თემა {topic.number}</span>
                 <span className="lib-topic-title">{topic.title}</span>

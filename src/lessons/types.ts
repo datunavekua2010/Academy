@@ -25,7 +25,7 @@ import type { Place } from './exercises/PlaceValueGeometry';
  * mathematics, e.g. `"გაამარტივე $3x + 2x$"`. See `RichText.tsx`.
  */
 
-export type GradeNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+export type GradeNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 
 // ───────────────────────────── hierarchy ─────────────────────────────
 

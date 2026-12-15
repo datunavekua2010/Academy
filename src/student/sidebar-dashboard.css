@@ -601,7 +601,7 @@
 .student-dashboard .dashboard-note { margin: 0; font-size: .62rem; }
 @media(max-width:1050px) { .dashboard-columns { grid-template-columns: minmax(0,1fr) 260px; gap: 12px; } .student-shell .student-main { padding-inline: 16px; } }
 @media(max-width:800px) { .dashboard-columns { grid-template-columns: 1fr; } .dashboard-right-column { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; } .dash-activity { grid-column: 1/-1; } }
-@media(max-width:560px) { .student-shell .student-main { padding-inline: 12px; } .student-shell .student-dashboard { padding-top: 12px; } .student-shell .dash-welcome { min-height: 136px; padding: 20px; } .dash-rocket { width: 70px; height: 70px; flex-basis: 70px; font-size: 2.6rem; } .student-shell .dash-welcome p { font-size: .76rem; } .dash-course-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .dash-course-card:last-of-type { display: none; } .dash-add-course { min-height: 145px; } .dash-resource-grid { grid-template-columns: 1fr; } .dash-resource-card { min-height: 90px; grid-template-columns: 58px 1fr; align-content: center; align-items: center; } .dash-resource-card > span { grid-row: span 2; margin: 0; } .dashboard-right-column { grid-template-columns: 1fr; } .dash-activity { grid-column: auto; } }
+@media(max-width:560px) { .student-shell .student-main { padding-inline: 12px; } .student-shell .student-dashboard { padding-top: 12px; } .student-shell .dash-welcome { min-height: 136px; padding: 20px; } .dash-rocket { width: 70px; height: 70px; flex-basis: 70px; font-size: 2.6rem; } .student-shell .dash-welcome p { font-size: .76rem; } .dash-course-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .dash-add-course { min-height: 145px; } .dash-resource-grid { grid-template-columns: 1fr; } .dash-resource-card { min-height: 90px; grid-template-columns: 58px 1fr; align-content: center; align-items: center; } .dash-resource-card > span { grid-row: span 2; margin: 0; } .dashboard-right-column { grid-template-columns: 1fr; } .dash-activity { grid-column: auto; } }
 
 /* Keep the content column below the horizontal mobile nav, not offset beside it. */
 @media (max-width: 900px) {
@@ -621,3 +621,14 @@
   .student-shell .student-content-column,
   .student-shell .student-main { width: 100%; min-width: 0; }
 }
+.dashboard-grade-picker { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 5px; scrollbar-width: thin; }
+.dashboard-grade-picker button { flex: 0 0 auto; min-width: 37px; height: 34px; border: 1px solid #e8e1da; border-radius: 9px; background: #fff; color: #61564e; font: inherit; font-size: .68rem; font-weight: 750; cursor: pointer; }
+.dashboard-grade-picker button[aria-pressed="true"] { border-color: #f17643; background: #fff0e6; color: #a84616; box-shadow: inset 0 -2px #f17643; }
+.dashboard-grade-caption { margin: -4px 0 8px; color: #82776e; font-size: .66rem; }
+.dash-course-card { overflow: hidden; }
+.dash-course-link { display: flex; min-width: 0; flex: 1; flex-direction: column; color: inherit; text-decoration: none; }
+.dash-course-subtopics { margin: 8px 1px 2px; border-top: 1px solid #f0ede9; color: #655b53; }
+.dash-course-subtopics summary { padding: 8px 1px 3px; color: #b7542d; font-size: .6rem; font-weight: 750; cursor: pointer; }
+.dash-course-subtopics ul { display: grid; gap: 6px; margin: 5px 0 4px; padding-left: 17px; }
+.dash-course-subtopics li { color: #655b53; font-size: .59rem; line-height: 1.5; }
+.dashboard-empty { grid-column: 1/-1; padding: 20px; color: #776e68; font-size: .8rem; }
