@@ -2,6 +2,10 @@ import { PolicyLinks } from '../legal/PolicyLinks';
 import { useEffect, type ReactNode } from 'react';
 import { Link } from '../router';
 import { useStudentSession } from './session';
+import { STUDENT_NAV } from './navItems';
+
+const HIDDEN_SIDEBAR_TABS = new Set(['streaks', 'practice']);
+const SIDEBAR_NAV = STUDENT_NAV.filter((item) => !HIDDEN_SIDEBAR_TABS.has(item.key));
 
 const BrandMark = () => (
   <span className="brand-mark" aria-hidden="true">
@@ -98,15 +102,31 @@ export function StudentLayout({ children, activeSection }: { children: ReactNode
 
       {mode === 'test' && <div className="test-account-banner" role="status">ადგილობრივი სივრცე · დავალებები სანიმუშოა. შედეგები ინახება მხოლოდ ამ მოწყობილობაზე და არ იგზავნება აკადემიაში.</div>}
       {student && error && <div className="student-container" role="alert">{error}</div>}
-      <main id="student-main" className="student-main" tabIndex={-1}>
-        {children}
-      </main>
-      <footer className="student-footer">
-        <div className="student-container student-footer-inner">
-          <span>© {new Date().getFullYear()} Axiom Academy</span><PolicyLinks className="student-footer-nav" />
-          {activeSection && <Link to="/student" className="student-footer-back">← მოსწავლის დაფაზე დაბრუნება</Link>}
+      <div className="student-workspace">
+        <aside className="student-sidebar">
+          <p className="student-sidebar-label">მოსწავლის სივრცე</p>
+          <nav aria-label="მოსწავლის ნავიგაცია">
+            <Link to="/student" className={`student-sidebar-link ${!activeSection ? 'active' : ''}`} aria-current={!activeSection ? 'page' : undefined}>
+              <span className="student-sidebar-icon" aria-hidden="true">⌂</span><span>მთავარი დაფა</span>
+            </Link>
+            {SIDEBAR_NAV.map((item) => <Link key={item.key} to={item.to} className={`student-sidebar-link ${activeSection === item.key ? 'active' : ''}`} aria-current={activeSection === item.key ? 'page' : undefined}>
+              <span className="student-sidebar-icon" aria-hidden="true">{item.icon}</span><span>{item.label}</span>
+            </Link>)}
+          </nav>
+          <div className="student-sidebar-note"><span aria-hidden="true">✦</span><strong>სწავლა შენს ტემპში</strong><small>პატარა ნაბიჯებიც წინსვლაა.</small></div>
+        </aside>
+        <div className="student-content-column">
+          <main id="student-main" className="student-main" tabIndex={-1}>
+            {children}
+          </main>
+          <footer className="student-footer">
+            <div className="student-container student-footer-inner">
+              <span>© {new Date().getFullYear()} Axiom Academy</span><PolicyLinks className="student-footer-nav" />
+              {activeSection && <Link to="/student" className="student-footer-back">← მოსწავლის დაფაზე დაბრუნება</Link>}
+            </div>
+          </footer>
         </div>
-      </footer>
+      </div>
     </div>
   );
 }
