@@ -14,6 +14,10 @@ import { G8_U05_TEMPLATES } from './g8-u05-identities';
 import { G8_U03_TEMPLATES } from './g8-u03-roots-scientific';
 import { G8_U02_TEMPLATES } from './g8-u02-exponents';
 import { G8_U01_TEMPLATES } from './g8-u01-real-numbers';
+import { G9_U01_U03_TEMPLATES } from './g9-u01-u03';
+import { G9_U04_U08_TEMPLATES } from './g9-u04-u08';
+import { G9_U09_U13_TEMPLATES } from './g9-u09-u13';
+import { G9_U14_U18_TEMPLATES } from './g9-u14-u18';
 import {G5_AUTHORED_U01} from './g5-u01-authored';
 import { G2_HUNDREDS_EXTRA } from './g2-hundreds-extra';
 import { G1_LENGTH_EXTRA } from './g1-length-extra';
@@ -331,6 +335,10 @@ export const TEMPLATE_REGISTRY = createTemplateRegistry(
     ...G6_U17_TEMPLATES,
     ...G6_U18_TEMPLATES,
     ...G8_U01_TEMPLATES,
+    ...G9_U01_U03_TEMPLATES,
+    ...G9_U04_U08_TEMPLATES,
+    ...G9_U09_U13_TEMPLATES,
+    ...G9_U14_U18_TEMPLATES,
     ...G8_U02_TEMPLATES,
     ...G8_U03_TEMPLATES,
     ...G8_U04_TEMPLATES,
