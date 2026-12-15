@@ -7,7 +7,7 @@ import type { Picture } from './pictures/types';
  * Content is always addressed Grade → Topic → Unit → Subtopic → Questions.
  */
 
-export type GradeId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+export type GradeId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 
 export type Answer = string;
 
@@ -117,7 +117,7 @@ export interface Topic {
 
 export interface GradeCurriculum {
   grade: GradeId;
-  /** Roman numeral used in the UI (I–VIII). */
+  /** Roman numeral used in the UI (I–IX). */
   roman: string;
   label: string;
   ageHint: string;

@@ -20,6 +20,10 @@ describe('catalog without placeholder lessons', () => {
     for (const unit of allUnits()) expect(unit.lessons.length, unit.id).toBeGreaterThan(0);
     for (const grade of [1,2,3,4,5,6,7] as GradeNumber[]) for (const topic of topicsForGrade(grade)) expect(topic.units.length, topic.id).toBeGreaterThan(0);
     expect([1,2,3,4,5,6,7,8].map(grade => entries.filter(e => e.grade === grade).length)).toEqual([80,80,80,80,80,80,80,80]);
+    const grade9 = allLessonEntries().filter(entry => entry.grade === 9);
+    expect(grade9).toHaveLength(topicsForGrade(9).flatMap(topic => topic.units).reduce((count, unit) => count + unit.lessons.length, 0));
+    expect(grade9.every(entry => entry.planned && entry.homeworkRefs?.length === 1)).toBe(true);
+    expect(topicsForGrade(9)).toHaveLength(18);
   });
 
   it('preserves stable ids and skips removed entries in partially populated units', () => {

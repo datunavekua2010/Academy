@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useLayoutEffect, useState, type ComponentType, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useState, type ComponentType, type ReactNode } from 'react';
 import { PracticeProvider, usePractice } from '../practice/PracticeProvider';
 import type { GradeId } from '../practice/types';
 import { Link, navigate, useHashRoute } from '../router';
@@ -19,6 +19,7 @@ import { Grade3Diagnostic } from '../learning-path/Grade3Diagnostic';
 import { Grade4Diagnostic } from '../learning-path/Grade4Diagnostic';
 
 type StudentPages = { Dashboard: ComponentType; Lessons: ComponentType<{sub?: string}>; GradeSelection: ComponentType };
+const StudentLearningPathPage = lazy(() => import('./pages/StudentLearningPathPage').then(module => ({ default: module.StudentLearningPathPage })));
 
 const TITLES: Record<string, string> = {
   '': 'მოსწავლის დაფა',
@@ -30,6 +31,7 @@ const TITLES: Record<string, string> = {
   streaks: 'სწავლის სერია',
   profile: 'ჩემი პროფილი',
   diagnostic: 'საწყისი შეფასება',
+  path: 'სასწავლო გზა',
 };
 
 /** Public material has an isolated, non-persistent guest preview. */
@@ -43,7 +45,7 @@ export function RequireStudent({ children, publicPreview }: { children: ReactNod
     return <StudentSignIn />;
   }
   const initialGrade = parseStudentGrade(student.grade) ?? (learningGrade?.owner === student.id ? learningGrade.grade : null);
-  if (!initialGrade) return <section className="student-page"><h1>აირჩიე სასწავლო კლასი</h1><p>ეს არჩევანი მხოლოდ სასწავლო მასალის საწყის დონეს განსაზღვრავს; პროფილში კლასი არ ინახება.</p><div>{([1,2,3,4,5,6,7,8] as GradeId[]).map(grade => <button type="button" className="btn btn-ghost" key={grade} onClick={() => setLearningGrade({owner:student.id,grade})}>{grade} კლასი</button>)}</div><Link to="/">მთავარ გვერდზე დაბრუნება</Link></section>;
+  if (!initialGrade) return <section className="student-page"><h1>აირჩიე სასწავლო კლასი</h1><p>ეს არჩევანი მხოლოდ სასწავლო მასალის საწყის დონეს განსაზღვრავს; პროფილში კლასი არ ინახება.</p><div>{([1,2,3,4,5,6,7,8,9] as GradeId[]).map(grade => <button type="button" className="btn btn-ghost" key={grade} onClick={() => setLearningGrade({owner:student.id,grade})}>{grade} კლასი</button>)}</div><Link to="/">მთავარ გვერდზე დაბრუნება</Link></section>;
   return <PracticeProvider key={`${mode}:${student.id}`} studentId={student.id} practiceMemory={practiceMemory} practiceRevision={practiceRevision} mode={mode === 'connected' ? 'connected' : 'demo'} initialGrade={initialGrade}>{children}</PracticeProvider>;
 }
 
@@ -69,7 +71,7 @@ function GradeHomework({ grade }: { grade: GradeId }) {
   const { grade: currentGrade, setGrade, preview } = usePractice();
   useLayoutEffect(() => { setGrade(grade); }, [grade, setGrade]);
   if (currentGrade !== grade) return null;
-  return preview || grade === 8 ? <Practice onGradeChange={() => navigate('/student/practice')} /> : <Homework />;
+  return preview || grade >= 8 ? <Practice onGradeChange={() => navigate('/student/practice')} /> : <Homework />;
 }
 
 function PlacementDiagnosticPage({ grade }: { grade: 1 | 2 | 3 | 4 }) {
@@ -100,7 +102,7 @@ function StudentRoutes({ Dashboard, Lessons, GradeSelection }: StudentPages) {
       page = <Lessons sub={rest} />;
       break;
     case 'homework': {
-      const match = rest.match(/^grade\/([1-8])$/);
+      const match = rest.match(/^grade\/([1-9])$/);
       page = !rest ? <GradeSelection /> : match ? <GradeHomework grade={Number(match[1]) as GradeId} /> : <NotFound />;
       break;
     }
@@ -109,6 +111,9 @@ function StudentRoutes({ Dashboard, Lessons, GradeSelection }: StudentPages) {
       break;
     case 'practice':
       page = <Practice />;
+      break;
+    case 'path':
+      page = <StudentLearningPathPage />;
       break;
     case 'progress':
       page = <Progress />;
@@ -129,7 +134,7 @@ function StudentRoutes({ Dashboard, Lessons, GradeSelection }: StudentPages) {
 
   return (
     <StudentLayout activeSection={head}>
-      <RequireStudent publicPreview={head === 'practice' || head === 'lessons' || head === 'homework' || head === 'diagnostic'}><Suspense fallback={<LoadingScreen compact />}>{page}</Suspense></RequireStudent>
+      <RequireStudent publicPreview={head === 'practice' || head === 'lessons' || head === 'homework' || head === 'diagnostic' || head === 'path'}><Suspense fallback={<LoadingScreen compact />}>{page}</Suspense></RequireStudent>
     </StudentLayout>
   );
 }

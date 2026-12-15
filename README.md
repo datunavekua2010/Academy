@@ -1,6 +1,6 @@
 # Academy
 
-Axiom Academy — online mathematics and logic for Grades I–VII.
+Axiom Academy — online mathematics and logic for Grades I–IX.
 
 ## Student area
 

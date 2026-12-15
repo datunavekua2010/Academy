@@ -8,14 +8,15 @@ import { SavedLessonFollowups } from '../../lessons/LessonFollowup';
 import './grade-selection.css';
 
 const GRADES: { id: GradeId; color: string; pale: string; symbol: string }[] = [
-  { id: 1, color: '#f38a65', pale: '#fff0e8', symbol: '1 + 2' },
-  { id: 2, color: '#25a99b', pale: '#e5f8f3', symbol: '2 · 3' },
-  { id: 3, color: '#6c7ce6', pale: '#edf0ff', symbol: '3 × 4' },
-  { id: 4, color: '#eea638', pale: '#fff5df', symbol: '½ + ¼' },
-  { id: 5, color: '#e47c9a', pale: '#fff0f5', symbol: '45°' },
-  { id: 6, color: '#449ac8', pale: '#e6f5fc', symbol: '2 : 3' },
-  { id: 7, color: '#9580d5', pale: '#f2eeff', symbol: 'x + 7' },
-  { id: 8, color: '#488e9c', pale: '#e5f6f5', symbol: 'x² + 8' },
+  { id: 1, color: '#f17643', pale: '#fce9dc', symbol: '1 + 2' },
+  { id: 2, color: '#d99825', pale: '#fbf1d6', symbol: '2 · 3' },
+  { id: 3, color: '#c95d35', pale: '#f6ddcf', symbol: '3 × 4' },
+  { id: 4, color: '#a87318', pale: '#fbf0db', symbol: '½ + ¼' },
+  { id: 5, color: '#d66b6f', pale: '#f8e2df', symbol: '45°' },
+  { id: 6, color: '#bc653b', pale: '#f4e4d7', symbol: '2 : 3' },
+  { id: 7, color: '#e2a52f', pale: '#fcf3d9', symbol: 'x + 7' },
+  { id: 8, color: '#9b4c2d', pale: '#f1ddd0', symbol: 'x² + 8' },
+  { id: 9, color: '#d85e31', pale: '#fce5d8', symbol: 'x² + 9' },
 ];
 const CARD_WIDTH = 208;
 const GAP = 16;
@@ -26,7 +27,7 @@ function storedGrade(studentId: string | undefined): GradeId | null {
   if (!studentId) return null;
   try {
     const value = localStorage.getItem(`axiom:homework-grade:${studentId}`);
-    return value && /^[1-8]$/.test(value) ? Number(value) as GradeId : null;
+    return value && /^[1-9]$/.test(value) ? Number(value) as GradeId : null;
   } catch { return null; }
 }
 
@@ -37,14 +38,14 @@ function Illustration({ grade }: { grade: typeof GRADES[number] }) {
       <circle cx="90" cy="68" r="61" fill={pale} />
       <circle cx="35" cy="36" r="5" fill={color} opacity=".65" />
       <path d="M145 28v14m-7-7h14" stroke={color} strokeWidth="3" strokeLinecap="round" opacity=".7" />
-      {id === 1 && <><circle cx="48" cy="95" r="13" fill="#f5bb49" /><circle cx="78" cy="99" r="13" fill="#59bcae" /><circle cx="108" cy="95" r="13" fill="#f38a65" /></>}
-      {id === 2 && <><rect x="33" y="79" width="29" height="29" rx="8" fill="#f6bb4d" /><rect x="74" y="71" width="29" height="37" rx="8" fill="#25a99b" /><rect x="115" y="60" width="29" height="48" rx="8" fill="#7185e5" /></>}
-      {id === 3 && <><circle cx="49" cy="92" r="19" fill="#f6bc4c" /><path d="M70 111 92 69l23 42Z" fill="#ed9277" /><rect x="111" y="80" width="34" height="34" rx="7" fill="#6c7ce6" /></>}
-      {id === 4 && <><circle cx="55" cy="91" r="23" fill="#f5c358" /><path d="M55 68v23h23A23 23 0 0 0 55 68" fill="#ec8669" /><path d="M91 85h49v21H91z" fill="#76c7b4" /><path d="M100 85v8m9-8v5m9-5v8m9-8v5" stroke="#fff" strokeWidth="2" /></>}
-      {id === 5 && <><path d="M38 111h100M42 111l66-51" stroke="#e47c9a" strokeWidth="5" strokeLinecap="round" /><path d="M66 111a24 24 0 0 0-5-15" fill="none" stroke="#e9b23e" strokeWidth="4" /><circle cx="125" cy="86" r="15" fill="#77c8b8" /></>}
-      {id === 6 && <><path d="M43 110V63m0 47h95M43 91h88M43 73h88M65 63v47m23-47v47m23-47v47" stroke="#9ecfe0" strokeWidth="2" /><path d="M49 102 73 88l22 5 29-26" fill="none" stroke="#449ac8" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><circle cx="124" cy="67" r="6" fill="#f4b34d" /></>}
-      {id === 8 && <><path d="M38 108h104M48 108V62m18 46V74m18 34V55m18 53V84m18 24V67" stroke={color} strokeWidth="4" strokeLinecap="round" /><circle cx="120" cy="67" r="6" fill="#f4b34d" /></>}
-      {id === 7 && <><path d="m46 108 30-51 30 51Z" fill="#9a84d8" /><circle cx="119" cy="91" r="22" fill="#64bdae" /><path d="M111 91h16m-8-8v16" stroke="#fff" strokeWidth="3" strokeLinecap="round" /></>}
+      {id === 1 && <><circle cx="48" cy="95" r="13" fill="#f5bb49" /><circle cx="78" cy="99" r="13" fill="#e2a52f" /><circle cx="108" cy="95" r="13" fill="#f38a65" /></>}
+      {id === 2 && <><rect x="33" y="79" width="29" height="29" rx="8" fill="#f6bb4d" /><rect x="74" y="71" width="29" height="37" rx="8" fill="#d85e31" /><rect x="115" y="60" width="29" height="48" rx="8" fill="#f2c83f" /></>}
+      {id === 3 && <><circle cx="49" cy="92" r="19" fill="#f6bc4c" /><path d="M70 111 92 69l23 42Z" fill="#ed9277" /><rect x="111" y="80" width="34" height="34" rx="7" fill="#c95d35" /></>}
+      {id === 4 && <><circle cx="55" cy="91" r="23" fill="#f5c358" /><path d="M55 68v23h23A23 23 0 0 0 55 68" fill="#ec8669" /><path d="M91 85h49v21H91z" fill="#d99825" /><path d="M100 85v8m9-8v5m9-5v8m9-8v5" stroke="#fff" strokeWidth="2" /></>}
+      {id === 5 && <><path d="M38 111h100M42 111l66-51" stroke="#e47c9a" strokeWidth="5" strokeLinecap="round" /><path d="M66 111a24 24 0 0 0-5-15" fill="none" stroke="#e9b23e" strokeWidth="4" /><circle cx="125" cy="86" r="15" fill="#d99825" /></>}
+      {id === 6 && <><path d="M43 110V63m0 47h95M43 91h88M43 73h88M65 63v47m23-47v47m23-47v47" stroke="#e4b67c" strokeWidth="2" /><path d="M49 102 73 88l22 5 29-26" fill="none" stroke="#d96525" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><circle cx="124" cy="67" r="6" fill="#f4b34d" /></>}
+      {(id === 8 || id === 9) && <><path d="M38 108h104M48 108V62m18 46V74m18 34V55m18 53V84m18 24V67" stroke={color} strokeWidth="4" strokeLinecap="round" /><circle cx="120" cy="67" r="6" fill="#f4b34d" /></>}
+      {id === 7 && <><path d="m46 108 30-51 30 51Z" fill="#d66b6f" /><circle cx="119" cy="91" r="22" fill="#e2a52f" /><path d="M111 91h16m-8-8v16" stroke="#fff" strokeWidth="3" strokeLinecap="round" /></>}
       <rect x="48" y="15" width="84" height="35" rx="12" fill="#fff" stroke={color} strokeWidth="2" />
       <text x="90" y="39" textAnchor="middle" fill={color} fontSize="17" fontWeight="800" fontFamily="sans-serif">{symbol}</text>
     </svg>
@@ -67,7 +68,8 @@ export function GradeSelection() {
     const area = areaRef.current;
     if (!area) return;
     const recalculate = () => {
-      const isDesktop = window.innerWidth >= DESKTOP;
+      const coarsePointer = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+      const isDesktop = window.innerWidth >= DESKTOP && !coarsePointer;
       // The two arrow buttons and their gaps take 128px of the available area.
       const count = Math.max(1, Math.min(GRADES.length, Math.floor((area.clientWidth - 128 + GAP) / (CARD_WIDTH + GAP))));
       setDesktop(isDesktop);
@@ -109,7 +111,7 @@ export function GradeSelection() {
           <h1>Choose your grade<span aria-hidden="true">.</span></h1>
           <p>Pick a grade to explore its learning path</p>
         </header>
-        <div className="grade-selection-caption"><span>EXPLORE BY GRADE</span><span>01 — 08</span></div>
+        <div className="grade-selection-caption"><span>EXPLORE BY GRADE</span><span>01 — 09</span></div>
         <div className="grade-carousel" ref={areaRef}>
           <button type="button" className="grade-arrow" aria-label="Previous grades" disabled={position === 0} onClick={() => setPosition((p) => Math.max(0, p - 1))}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>

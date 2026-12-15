@@ -1,9 +1,10 @@
 import { GRADE8_TOPICS } from './grade8-curriculum';
+import { GRADE9_TOPICS } from './grade9-curriculum';
 import type { GradeCurriculum, GradeId, Subtopic, Topic, Unit } from './types';
 import { topicSubtopics } from './types';
 
 /**
- * Practice curriculum (Grades I–VIII).
+ * Practice curriculum (Grades I–IX).
  *
  * Structure is final: Grade → Topic → Unit → Subtopic → Questions. The actual
  * placeholder material is replaced as the academy sends real questions;
@@ -2193,6 +2194,7 @@ export const CURRICULUM: GradeCurriculum[] = [
   { grade: 6, roman: 'VI', label: 'VI კლასი', ageHint: '11–12 წელი', topics: g6 },
   { grade: 7, roman: 'VII', label: 'VII კლასი', ageHint: '12–13 წელი', topics: g7 },
   { grade: 8, roman: 'VIII', label: 'VIII კლასი', ageHint: '13–14 წელი', topics: GRADE8_TOPICS },
+  { grade: 9, roman: 'IX', label: 'IX კლასი', ageHint: '14–15 წელი', topics: GRADE9_TOPICS },
 ];
 
 export function getGrade(grade: GradeId): GradeCurriculum {

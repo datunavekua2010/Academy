@@ -38,6 +38,7 @@ export function UnitPage({ unitId, preview = false }: { unitId: string; preview?
       </div>
 
       {unit.grade === 8 && <div className="lib-plan-notice" role="note">გაკვეთილების ხელმისაწვდომობა ქვემოთაა მითითებული. მითითებული საშინაო ქვეთემები წინასწარია და ეროვნული სასწავლო გეგმის, თემებთან შესაბამისობისა და U14–U16 კითხვებისა და პასუხების შემოწმებას საჭიროებს; ისინი ავტომატურად არ ინიშნება.</div>}
+      {unit.grade === 9 && <div className="lib-plan-notice" role="note">IX კლასის სასწავლო გეგმის ყველა ქვეთემა წარმოდგენილია. გაკვეთილების ინტერაქტიული შინაარსი ჯერ მზადდება; საშინაო დავალებები ავტომატურად არ ინიშნება.</div>}
       <ol className="unit-lessons">
         {unit.lessons.map((lesson) => {
           const content = lesson.planned ? undefined : LESSON_CONTENT[lesson.id];
