@@ -602,3 +602,22 @@
 @media(max-width:1050px) { .dashboard-columns { grid-template-columns: minmax(0,1fr) 260px; gap: 12px; } .student-shell .student-main { padding-inline: 16px; } }
 @media(max-width:800px) { .dashboard-columns { grid-template-columns: 1fr; } .dashboard-right-column { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; } .dash-activity { grid-column: 1/-1; } }
 @media(max-width:560px) { .student-shell .student-main { padding-inline: 12px; } .student-shell .student-dashboard { padding-top: 12px; } .student-shell .dash-welcome { min-height: 136px; padding: 20px; } .dash-rocket { width: 70px; height: 70px; flex-basis: 70px; font-size: 2.6rem; } .student-shell .dash-welcome p { font-size: .76rem; } .dash-course-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .dash-course-card:last-of-type { display: none; } .dash-add-course { min-height: 145px; } .dash-resource-grid { grid-template-columns: 1fr; } .dash-resource-card { min-height: 90px; grid-template-columns: 58px 1fr; align-content: center; align-items: center; } .dash-resource-card > span { grid-row: span 2; margin: 0; } .dashboard-right-column { grid-template-columns: 1fr; } .dash-activity { grid-column: auto; } }
+
+/* Keep the content column below the horizontal mobile nav, not offset beside it. */
+@media (max-width: 900px) {
+  .student-shell .student-workspace { grid-template-columns: minmax(0, 1fr); }
+  .student-shell .student-sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 8px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--student-line, #e5dac9);
+  }
+  .student-shell .student-sidebar-label,
+  .student-shell .student-sidebar-note { display: none; }
+  .student-shell .student-sidebar nav { display: flex; gap: 6px; overflow-x: auto; }
+  .student-shell .student-content-column,
+  .student-shell .student-main { width: 100%; min-width: 0; }
+}
