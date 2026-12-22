@@ -242,14 +242,14 @@ describe('public landing page', () => {
     render(<App />);
 
     expect(
-      screen.getByRole('heading', { level: 1, name: /მათემატიკა, რომელიც/ }),
+      screen.getByRole('heading', { level: 1, name: /შენი პირადი დამრიგებელი მათემატიკასა და ლოგიკაში/ }),
     ).toBeTruthy();
     expect(screen.getByRole('navigation', { name: 'მთავარი ნავიგაცია' })).toBeTruthy();
 
-    const studentLinks = screen.getAllByRole('link', { name: 'მოსწავლის გვერდი' });
+    const studentLinks = screen.getAllByRole('link', { name: 'მოსწავლის სივრცე' });
     expect(studentLinks.length).toBeGreaterThan(0);
     for (const link of studentLinks) {
-      expect(link.getAttribute('href')).toBe('#/student');
+      expect(link.getAttribute('href')).toBe('#/preview/student');
     }
   });
 });

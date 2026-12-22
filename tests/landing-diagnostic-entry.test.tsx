@@ -7,7 +7,7 @@ beforeEach(()=>{window.location.hash='';window.scrollTo=vi.fn();});
 afterEach(()=>{cleanup();window.location.hash='';});
 it('offers grade selection, links account diagnostics for Grades I–VIII, and marks Grade IX unavailable',()=>{
  render(<App/>);
- const button=screen.getByRole('button',{name:'აირჩიე შენი კლასი'});fireEvent.click(button);
+ const button=screen.getByRole('button',{name:'მე მოსწავლე ვარ'});fireEvent.click(button);
  expect(button.getAttribute('aria-expanded')).toBe('true');
  const group=screen.getByRole('group',{name:'ბავშვის კლასი'});
  expect(within(group).getAllByRole('radio')).toHaveLength(9);

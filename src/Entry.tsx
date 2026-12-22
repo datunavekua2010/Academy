@@ -17,8 +17,9 @@ export function Entry() {
   const student = isStudentPath(path) || /^\/preview\/student(\/|$)/.test(path);
   const app = isLocalPreviewPath(path) || student || /^\/(teacher|parent|admin|account)(\/|$)/.test(path);
   useEffect(() => {
-    if (!app && !policy) document.title = 'Axiom Academy — მათემატიკა და ლოგიკა';
-  }, [app, policy]);
+    // Placeholder landing pages (see PLACEHOLDER_PAGES in App.tsx) set their own title.
+    if (!app && !policy && path !== '/mastery-assessments' && path !== '/try-it-out') document.title = 'Axiom Academy — მათემატიკა და ლოგიკა';
+  }, [app, policy, path]);
   if (preview) return <PreviewChoice />;
   return <Suspense fallback={<LoadingScreen />}>
     {policy ? <PolicyPage path={path} /> : student ? <StudentEntry /> : app ? <Shell /> : <Landing />}

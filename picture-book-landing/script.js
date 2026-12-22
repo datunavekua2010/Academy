@@ -5,7 +5,7 @@ const CONFIG = {
   // Works when this folder is served beside the Axiom app; edit for other hosts.
   PRACTICE_URL: '../index.html#/preview/student/practice',
   EXERCISE_COUNT: '35,000+',
-  PRICES: { solo: '19.99', duo: '34.99', trio: '53.99' },
+  PRICES: { solo: '19.99', duo: '37.99', trio: '53.99' },
   BILLING_PERIOD: { ka: '[ბილინგის პერიოდი?]', en: '[billing period?]' }
 };
 
