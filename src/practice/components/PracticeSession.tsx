@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePractice } from '../PracticeProvider';
-import { PreviewAnswerGuard } from '../../components/PreviewAnswerGuard';
 import { getSubtopic, getTopic } from '../curriculum';
 import { signed } from '../format';
 import { MAX_SCORE } from '../scoring';
@@ -98,7 +97,7 @@ const visualClass = (visual: string): string => {
  * practice both land here — there is no second activity component.
  */
 export function PracticeSession({ onExit }: { onExit: () => void }) {
-  const { session, answer, next, stop, activeAssignment, preview, saveDiagnosticFinding, practiseDiagnosticSkill, diagnosticStorage, saveGrade1Finding } = usePractice();
+  const { session, answer, next, stop, activeAssignment, saveDiagnosticFinding, practiseDiagnosticSkill, diagnosticStorage, saveGrade1Finding } = usePractice();
   const [choice, setChoice] = useState<string | null>(null);
   const [typed, setTyped] = useState('');
   /** Positions (1-based) the student has tapped so far, in order. */
@@ -106,7 +105,6 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
   const [feedback, setFeedback] = useState<Submission | null>(null);
   const [confirmStop, setConfirmStop] = useState(false);
   const [hintUsed, setHintUsed] = useState(false);
-  const [previewIndex, setPreviewIndex] = useState(1);
   const feedbackRef = useRef<HTMLDivElement>(null);
 
   // Reset only when the question itself changes — NOT when it is answered,
@@ -158,7 +156,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
   const attemptMode = activeAssignment ? 'საშინაო დავალება' : session.diagnostic ? 'მოკლე შემოწმება' : 'ვარჯიში';
 
   const submit = (value: string) => {
-    if (preview || answered || value.trim() === '') return;
+    if (answered || value.trim() === '') return;
     const submission = answer(value, hintUsed);
     if (!submission) return;
     setChoice(value);
@@ -283,7 +281,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
           <span aria-hidden="true">←</span> სესიიდან გასვლა
         </button>
         <span className={`session-mode ${activeAssignment ? 'is-homework' : ''}`}>
-          {preview ? 'სტუმრის რეჟიმი' : <>{activeAssignment ? '📌 ' : '✦ '}{attemptMode}</>}
+          {activeAssignment ? '📌 ' : '✦ '}{attemptMode}
         </span>
       </div>
 
@@ -295,7 +293,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
           <h1 className="session-title" tabIndex={-1}>
             {activeAssignment ? 'საშინაო დავალება' : subtopic.title}
           </h1>
-          {!preview && <p className="session-meta">
+          <p className="session-meta">
             {session.correct + session.incorrect}{' '}
             {session.correct + session.incorrect === 1 ? 'პასუხი' : 'პასუხი'} · სწორი{' '}
             <strong>{session.correct}</strong> · არასწორი <strong>{session.incorrect}</strong>
@@ -305,9 +303,9 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
                 · დონე <strong>{level}</strong> — {bandForLevel(level).label}
               </>
             )}
-          </p>}
+          </p>
         </div>
-        {!preview && <ScoreMeter score={session.score} label="სესიის ქულა" />}
+        <ScoreMeter score={session.score} label="სესიის ქულა" />
       </div>
 
       {diagnosticDone ? (
@@ -318,11 +316,11 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
             ✅
           </div>
           <h2>ამ თემის კითხვები ამოიწურა.</h2>
-          {preview ? <p>შენ ნახე ამ თემის ხელმისაწვდომი სავარჯიშოები.</p> : <p>
+          <p>
             ქულა: <strong>{session.score}</strong> / {MAX_SCORE} · {session.correct} სწორი და{' '}
             {session.incorrect} არასწორი პასუხი. ეს თემა ჯერ ამ რაოდენობის კითხვას გვაძლევს,
-            ამიტომ სესია აქ სრულდება — შედეგი პროგრესში შენახულია.
-          </p>}
+            ამიტომ სესია აქ სრულდება.
+          </p>
           <div className="page-actions">
             <button type="button" className="btn btn-primary" onClick={onExit}>
               გაგრძელება
@@ -337,7 +335,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
           <h2>{MAX_SCORE} ქულა! სესია დასრულებულია.</h2>
           {feedback && <Encouragement correct={feedback.result.correct} />}
           <p>
-            {session.correct} სწორი და {session.incorrect} არასწორი პასუხი. შედეგი შენს პროგრესში შენახულია.
+            {session.correct} სწორი და {session.incorrect} არასწორი პასუხი.
           </p>
           <div className="page-actions">
             <button type="button" className="btn btn-primary" onClick={onExit}>
@@ -348,12 +346,10 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
       ) : question ? (
         <div className="question-card">
           <div className="question-count">
-            კითხვა #{preview ? previewIndex : session.correct + session.incorrect + 1}
+            კითხვა #{session.correct + session.incorrect + 1}
             <span className="question-bank-hint">ავტომატურად გენერირებული</span>
           </div>
-          {preview && <p className="guest-preview-note">შეგიძლია დაათვალიერო კითხვა. პასუხისთვის საჭიროა აკადემიის ანგარიში.</p>}
-          {!preview && <AxiHelp key={`help:${question.id}`} question={question} sessionId={session.id} originalChoice={session.answers.find(item=>item.questionId===question.id)?.choice} subtopic={subtopic} answered={answered} correct={feedback?.result.correct ?? session.answers.find(item=>item.questionId===question.id)?.correct} repeatedMistakes={session.answers.slice(-3).filter(item=>!item.correct).length >= 2} onHint={()=>setHintUsed(true)} diagnosticStorage={diagnosticStorage} onSaveGrade1={saveGrade1Finding} onSaveDiagnostic={saveDiagnosticFinding} onPractiseDiagnostic={practiseDiagnosticSkill} />}
-          <PreviewAnswerGuard preview={preview} key={question.id}>
+          <AxiHelp key={`help:${question.id}`} question={question} sessionId={session.id} originalChoice={session.answers.find(item=>item.questionId===question.id)?.choice} subtopic={subtopic} answered={answered} correct={feedback?.result.correct ?? session.answers.find(item=>item.questionId===question.id)?.correct} repeatedMistakes={session.answers.slice(-3).filter(item=>!item.correct).length >= 2} onHint={()=>setHintUsed(true)} diagnosticStorage={diagnosticStorage} onSaveGrade1={saveGrade1Finding} onSaveDiagnostic={saveDiagnosticFinding} onPractiseDiagnostic={practiseDiagnosticSkill} />
           {(question.pictures ?? []).map((picture, index) => (
             <PictureView key={`t${index}`} picture={picture} />
           ))}
@@ -379,7 +375,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
           ) : (
             <p className="question-prompt">{question.prompt}</p>
           )}
-          {!preview && pick?.enabled && (
+          {pick?.enabled && (
             <p className="pic-pick-hint">შეგიძლია პასუხი სურათზეც მონიშნო — შეეხე სწორ ადგილს.</p>
           )}
 
@@ -462,7 +458,6 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
                   value={typed}
                   onChange={(event) => setTyped(event.target.value)}
                   disabled={answered}
-                  readOnly={preview}
                   aria-describedby="answer-entry-hint"
                 />
                 <button type="submit" className="btn btn-primary" disabled={answered || typed.trim() === ''}>
@@ -470,7 +465,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
                 </button>
               </div>
               <p id="answer-entry-hint" className="answer-entry-hint">
-                {preview ? '' : answered ? '' : timeMode ? 'ჩაწერე დრო ასე: 07:30.' : inequalityMode ? (question?.intervalOnly ? 'ჩაწერე ინტერვალის სახით, მაგალითად [4,inf). უსასრულობისთვის გამოიყენე inf ან ∞.' : `ჩაწერე, მაგალითად ${question?.inequalityVariable ?? 'x'}>=4 ან 2<${question?.inequalityVariable ?? 'x'}<=7; გამოიყენე <, >, <= ან >=.`) : ratioMode ? (question?.ratioSimplified ? 'ჩაწერე გამარტივებული შეფარდება, მაგალითად 2:3.' : 'ჩაწერე შეფარდება, მაგალითად 2:3.') : polynomialMode ? (question?.answerMode === 'factored' ? 'ჩაწერე ნამრავლის სახით, მაგალითად (x+2)(x+3); გამოიყენე ^ ხარისხისთვის.' : 'გამოიყენე ფრჩხილები, +, −, * და ^; მაგალითად 2x^2+3x+1.') : scientificMode ? 'ჩაწერე, მაგალითად, 4.5*10^5 ან 4.5e5; პირველი მამრავლის მოდული უნდა იყოს არანაკლებ 1-ისა და 10-ზე ნაკლები.' : symbolicMode ? (question?.unit === 'U16' ? 'შეიყვანე წილადი ან ტოლფასი ათწილადი, მაგალითად 1/2 ან 0.5.' : question?.unit === 'U15' ? 'გამოიყენე π ან pi, მაგალითად 14π ან 14*pi.' : 'გამოიყენე ^ ხარისხისთვის, * გამრავლებისთვის და / გაყოფისთვის; მაგალითად x^3 ან 1/x^2.') : question?.numericFraction ? 'შეიყვანე რიცხვი ან წილადი, მაგალითად 3/2.' : 'შეიყვანე რიცხვი კლავიატურით.'}
+                {answered ? '' : timeMode ? 'ჩაწერე დრო ასე: 07:30.' : inequalityMode ? (question?.intervalOnly ? 'ჩაწერე ინტერვალის სახით, მაგალითად [4,inf). უსასრულობისთვის გამოიყენე inf ან ∞.' : `ჩაწერე, მაგალითად ${question?.inequalityVariable ?? 'x'}>=4 ან 2<${question?.inequalityVariable ?? 'x'}<=7; გამოიყენე <, >, <= ან >=.`) : ratioMode ? (question?.ratioSimplified ? 'ჩაწერე გამარტივებული შეფარდება, მაგალითად 2:3.' : 'ჩაწერე შეფარდება, მაგალითად 2:3.') : polynomialMode ? (question?.answerMode === 'factored' ? 'ჩაწერე ნამრავლის სახით, მაგალითად (x+2)(x+3); გამოიყენე ^ ხარისხისთვის.' : 'გამოიყენე ფრჩხილები, +, −, * და ^; მაგალითად 2x^2+3x+1.') : scientificMode ? 'ჩაწერე, მაგალითად, 4.5*10^5 ან 4.5e5; პირველი მამრავლის მოდული უნდა იყოს არანაკლებ 1-ისა და 10-ზე ნაკლები.' : symbolicMode ? (question?.unit === 'U16' ? 'შეიყვანე წილადი ან ტოლფასი ათწილადი, მაგალითად 1/2 ან 0.5.' : question?.unit === 'U15' ? 'გამოიყენე π ან pi, მაგალითად 14π ან 14*pi.' : 'გამოიყენე ^ ხარისხისთვის, * გამრავლებისთვის და / გაყოფისთვის; მაგალითად x^3 ან 1/x^2.') : question?.numericFraction ? 'შეიყვანე რიცხვი ან წილადი, მაგალითად 3/2.' : 'შეიყვანე რიცხვი კლავიატურით.'}
               </p>
               {answered && (
                 <p className={`answer-entry-result ${feedback?.result.correct ? 'is-correct' : 'is-wrong'}`}>
@@ -575,7 +570,6 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
           </div>
           )}
 
-          </PreviewAnswerGuard>
 
           <div aria-live="polite" ref={feedbackRef} tabIndex={-1} className="feedback-region">
             {answered && feedback && (
@@ -595,11 +589,6 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
             )}
           </div>
 
-          {preview && !complete && (
-            <div className="session-actions">
-              <button type="button" className="btn btn-primary" onClick={() => { next(); setPreviewIndex((i) => i + 1); }}>შემდეგი სავარჯიშო <span aria-hidden="true">→</span></button>
-            </div>
-          )}
           {answered && !complete && (
             <div className="session-actions">
               <button type="button" className="btn btn-primary" onClick={next}>
@@ -608,7 +597,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
             </div>
           )}
 
-          {!preview && <div className="session-footer-actions">
+          <div className="session-footer-actions">
             {!answered && (
               <span className="score-hint">
                 შესაძლო ქულა: <strong>{potential(session.score)}</strong>
@@ -629,7 +618,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
                 </button>
               </span>
             )}
-          </div>}
+          </div>
         </div>
       ) : null}
     </div>

@@ -21,16 +21,16 @@ const topics = CURRICULUM.find((grade) => grade.grade === 3)!.topics.filter((top
 ].includes(topic.id));
 const familyPlans = FAMILY_PLANS.map(plan => [plan.name, plan.price, `${plan.students} მოსწავლე`]);
 const faq = [
-  ['რა არის Axiom Academy?', 'Axiom Academy მათემატიკის ციფრული პლატფორმაა: აქ ერთიანდება თემების მიხედვით დალაგებული მასალა, სავარჯიშოები და ტესტის შექმნის ხელსაწყო.'],
-  ['ვის შეუძლია პლატფორმის გამოყენება?', 'პლატფორმა განკუთვნილია მოსწავლეებისთვის, ოჯახებისთვის და მასწავლებლებისთვის, რომლებსაც მათემატიკის პრაქტიკა და სასწავლო რესურსები სჭირდებათ.'],
-  ['რას მოიცავს მოსწავლის პაკეტი?', 'მოსწავლის მიმართულება აერთიანებს არსებულ სასწავლო მასალას, ინტერაქტიულ ვარჯიშს და მოსწავლის სივრცეში პროგრესის ნახვას. პაკეტის საბოლოო პირობები და შეძენა ჯერ არ არის ხელმისაწვდომი.'],
-  ['რას მოიცავს მასწავლებლის სივრცე?', 'მასწავლებლებისთვის პროგრამა უფასოა. შეგიძლიათ დაათვალიეროთ სავარჯიშოების შაბლონები და შექმნათ ტესტი პასუხების ფურცლით. ანგარიშის რეგისტრაცია ჯერ არ არის ხელმისაწვდომი.'],
-  ['როგორ მუშაობს სავარჯიშოების ბიბლიოთეკა?', 'აირჩიეთ კლასი, თემა და ქვეთემა. არსებულ შაბლონებს შეუძლიათ სხვადასხვა ვარიანტის შექმნა; ხელმისაწვდომობა ქვეთემის მიხედვით განსხვავდება.'],
-  ['როგორ შევქმნა ტესტი?', 'მასწავლებლის სივრცეში დაამატეთ სავარჯიშოს ტიპები, აირჩიეთ შაბლონები და რაოდენობები, შემდეგ შექმენით ერთი გაერთიანებული ტესტი. ქაღალდის ფორმატს ყველა შაბლონი არ უჭერს მხარს.'],
+  ['რა არის Axiom Academy?', 'Axiom Academy მათემატიკის სასწავლო პლატფორმაა: ერთ ადგილასაა თავმოყრილი თემები, სავარჯიშოები და მასწავლებლებისთვის ტესტების შემქმნელი.'],
+  ['ვის შეუძლია პლატფორმის გამოყენება?', 'მოსწავლეებს, მშობლებსა და მასწავლებლებს — ყველას, ვისაც მათემატიკის პრაქტიკა ან სასწავლო მასალა სჭირდება.'],
+  ['რას მოიცავს მოსწავლის პაკეტი?', 'მოსწავლის პაკეტში შედის არსებული სასწავლო მასალა, სავარჯიშოები და პროგრესის ნახვა მოსწავლის სივრცეში. პაკეტის საბოლოო პირობები ჯერ უცნობია და ყიდვა ჯერ არ არის შესაძლებელი.'],
+  ['რას მოიცავს მასწავლებლის სივრცე?', 'მასწავლებლებისთვის პროგრამა უფასოა. შეგიძლია სავარჯიშოების შაბლონები დაათვალიერო და ტესტი პასუხების ფურცლით შექმნა. ანგარიშის რეგისტრაცია ჯერ არ არის ხელმისაწვდომი.'],
+  ['როგორ მუშაობს სავარჯიშოების ბიბლიოთეკა?', 'აირჩიე კლასი, თემა და ქვეთემა. თითოეულ შაბლონს ბევრი ვარიანტის გენერირება შეუძლია; ხელმისაწვდომობა ქვეთემაზეა დამოკიდებული.'],
+  ['როგორ შევქმნა ტესტი?', 'მასწავლებლის სივრცეში დაამატე სასურველი სავარჯიშოები, აირჩიე შაბლონები და რაოდენობები — ერთი ტესტი მზადაა. ქაღალდის ვერსიას ყველა შაბლონი არ უჭერს მხარს.'],
   ['აქვს თუ არა ტესტს პასუხების ფურცელი?', 'დიახ. შექმნილი დავალებების მიხედვით შეგიძლიათ ცალ-ცალკე ჩამოტვირთოთ მოსწავლის ტესტისა და პასუხების PDF ფაილები.'],
-  ['რომელი კლასები და თემებია ხელმისაწვდომი?', 'სასწავლო გეგმა მოიცავს I–IX კლასებს, მათ შორის რიცხვებს, მოქმედებებს, გეომეტრიასა და ლოგიკას. ყველა დაგეგმილი გაკვეთილი ჯერ გამოქვეყნებული არ არის.'],
-  ['არსებობს უფასო პაკეტი?', 'მასწავლებლებისთვის პროგრამა უფასოა. მშობლებისთვის განკუთვნილია ფასიანი საოჯახო პაკეტები; მათი ონლაინ შეძენა ჯერ არ არის ხელმისაწვდომი.'],
-  ['როგორ მივიღო წვდომა პლატფორმაზე?', 'გამოიყენეთ მოსწავლის ან მასწავლებლის სივრცის ბმული. ანგარიშის რეგისტრაცია და პაკეტის ონლაინ შეძენა ამჟამად ხელმისაწვდომი არ არის.'],
+  ['რომელი კლასები და თემებია ხელმისაწვდომი?', 'სასწავლო გეგმა I–IX კლასებს მოიცავს — რიცხვებს, მოქმედებებს, გეომეტრიასა და ლოგიკას. ყველა დაგეგმილი გაკვეთილი ჯერ გამოქვეყნებული არ არის.'],
+  ['არსებობს უფასო პაკეტი?', 'მასწავლებლებისთვის პროგრამა უფასოა. მშობლებისთვის განკუთვნილია ფასიანი საოჯახო პაკეტები, რომელთა ონლაინ ყიდვა ჯერ არ არის შესაძლებელი.'],
+  ['როგორ მივიღო წვდომა პლატფორმაზე?', 'გამოიყენე მოსწავლის ან მასწავლებლის სივრცის ბმული. ანგარიშის შექმნა და პაკეტის ონლაინ ყიდვა ჯერ არ არის შესაძლებელი.'],
 ];
 
 type IconName = 'spark' | 'file';
@@ -68,7 +68,7 @@ function LandingFooter() {
   return <footer className="al-footer"><div className="al-container">
     <div className="al-footer-grid">
       <div><strong>პლატფორმა</strong><a href="#platform">როგორ მუშაობს</a><a href="#program">სასწავლო გეგმა</a><a href="#pricing">პაკეტები</a><a href="#faq">ხშირი კითხვები</a></div>
-      <div><strong>სივრცეები</strong><a href="#/preview/student">მოსწავლეებისთვის</a><a href="#/preview/teacher">მასწავლებლებისთვის</a><a href="#/spaces">სივრცის არჩევა</a><a href="#/account/login">შესვლა</a></div>
+      <div><strong>სივრცეები</strong><a href="#/preview/student">მოსწავლეებისთვის</a><a href="#/preview/teacher">მასწავლებლებისთვის</a><a href="#/preview/student/lessons">გაკვეთილების კატალოგი</a><a href="#/preview/student/practice">სავარჯიშოები</a><a href="#/spaces">სივრცის არჩევა</a><a href="#/account/login">შესვლა</a></div>
       <div><strong>ჩვენი მიდგომა</strong><a href="#approach">რატომ Axiom?</a><a href="#students">სწავლა შენს ტემპში</a><a href="#tutors">მასწავლებლის ხელსაწყოები</a></div>
       <div><strong>პოლიტიკები</strong><PolicyLinks className="al-policy-links" /></div>
     </div>
@@ -87,12 +87,12 @@ const PLACEHOLDER_PAGES: Record<string, { eyebrow: string; title: string; intro:
   '/mastery-assessments': {
     eyebrow: 'Axiom Academy',
     title: 'ათვისების შეფასებები',
-    intro: 'აქ მალე გამოქვეყნდება ინფორმაცია იმაზე, თუ როგორ მუშაობს ათვისების შეფასებები Axiom Academy-ში.',
+    intro: 'მალე აქ ნახავ, როგორ მუშაობს ათვისების შეფასებები Axiom Academy-ში.',
   },
   '/try-it-out': {
     eyebrow: 'Axiom Academy',
     title: 'სცადე',
-    intro: 'აქ მალე გამოქვეყნდება ინფორმაცია იმაზე, თუ როგორ შეგიძლია Axi-სთან ერთად სცადო.',
+    intro: 'მალე აქ შეძლებ Axi-სთან ერთად სცადო.',
   },
 };
 
@@ -215,25 +215,29 @@ export default function App() {
           </div>
         </div>
         <div className="al-hero-copy">
-          <h1>შენი პირადი დამრიგებელი <em>მათემატიკასა და ლოგიკაში</em></h1>
-          <p className="al-hero-intro">დაიწყე ნულიდან, იმუშავე საშინაო დავალებებზე და მოემზადე გამოცდებისთვის Axi-სთან ერთად — შენს ვიზუალურ, ინტერაქციულ დამრიგებელთან.</p>
+          <h1>შენი პირადი მასწავლებელი <em>მათემატიკასა და ლოგიკაში</em></h1>
+          <p className="al-hero-intro">დაიწყე ნულიდან, გააკეთე საშინაო დავალებები და მოემზადე გამოცდებისთვის Axi-სთან ერთად — შენს ვიზუალურ, ინტერაქციულ მასწავლებელთან.</p>
           <div className="al-actions">
             <button type="button" ref={diagnosticButton} className="al-button al-button-green" aria-expanded={diagnosticOpen} aria-controls="landing-diagnostic" onClick={() => setDiagnosticOpen(open => !open)}>მე მოსწავლე ვარ</button>
             <a className="al-button al-button-white" href="#pricing">მე მშობელი ან მასწავლებელი ვარ</a>
           </div>
           <div className="al-diagnostic-entry">
             {diagnosticOpen && <div id="landing-diagnostic" className="al-diagnostic-panel" ref={diagnosticPanel} tabIndex={-1} onKeyDown={event => { if (event.key === 'Escape') { setDiagnosticOpen(false); diagnosticButton.current?.focus(); } }}>
-              <h2>აირჩიეთ კლასი</h2><p>ეს არჩევანი ეხება მოსწავლის საწყის შეფასებას და არა მასწავლებლის ტესტის შემქმნელს. მასწავლებლის სივრცეში ტესტის შექმნა და პასუხების PDF ჩამოტვირთვა ხელმისაწვდომია.</p>
+              <h2>აირჩიე კლასი</h2><p>ეს არჩევანი მოსწავლის საწყისი ტესტისთვისაა. მასწავლებლის ტესტის შემქმნელს ის არ ეხება — იქ ტესტის შექმნა და პასუხების PDF-ის ჩამოტვირთვა უკვე შეგიძლია.</p>
               <fieldset className="al-diagnostic-grades"><legend>ბავშვის კლასი</legend>{CURRICULUM.map(grade => <label key={grade.grade}><input type="radio" name="diagnostic-grade" value={grade.grade} checked={diagnosticGrade === grade.grade} onChange={() => setDiagnosticGrade(grade.grade)} /><span>{grade.roman} კლასი</span></label>)}</fieldset>
-              {diagnosticGrade !== null && <div className="al-diagnostic-status" role="status">{diagnosticGrade <= 8 ? <p>{PLACEMENT_PREVIEW_GRADES.includes(diagnosticGrade as 1 | 2 | 3 | 4) ? `${['', 'პირველი', 'მეორე', 'მესამე', 'მეოთხე'][diagnosticGrade]} კლასის სანიმუშო ტესტი შეგიძლიათ დაათვალიეროთ;` : ''} ანგარიშზე მიბმული საწყისი შეფასება ხელმისაწვდომია I–VIII კლასის მოსწავლეებისთვის შესვლის შემდეგ. შედეგები ანგარიშზე ინახება.</p> : <p>IX კლასის ანგარიშზე მიბმული საწყისი შეფასება ჯერ ხელმისაწვდომი არ არის; ეს არ ეხება მასწავლებლის ტესტის შექმნას.</p>}</div>}
+              {diagnosticGrade !== null && <div className="al-diagnostic-status" role="status">{diagnosticGrade <= 8 ? <p>{PLACEMENT_PREVIEW_GRADES.includes(diagnosticGrade as 1 | 2 | 3 | 4) ? `${['', 'პირველი', 'მეორე', 'მესამე', 'მეოთხე'][diagnosticGrade]} კლასის საწყისი ტესტის ნახვა წინასწარ ხედვაში შეგიძლია; ` : ''} ანგარიშით შესვლის შემდეგ I–VIII კლასების მოსწავლეებისთვის საწყისი ტესტი ხელმისაწვდომია — შედეგი ანგარიშზე ინახება.</p> : <p>IX კლასის საწყისი ტესტი ანგარიშით ჯერ არ არის ხელმისაწვდომი — მაგრამ მასწავლებლის ტესტის შექმნას ეს არ ეხება.</p>}</div>}
               {diagnosticGrade !== null && diagnosticGrade <= 8 && <a className="al-button al-button-green" href="#/account/login">შესვლა</a>}
               <button type="button" className="al-diagnostic-close" onClick={() => { setDiagnosticOpen(false); diagnosticButton.current?.focus(); }}>დახურვა</button>
             </div>}
           </div>
-          <p className="al-hero-caption">სანიმუშო სივრცეების დათვალიერება ანგარიშის გარეშე</p>
+          <p className="al-hero-caption">გაკვეთილებისა და სავარჯიშოების ნახვა შეგიძლია ანგარიშის გარეშეც:</p>
+          <div className="al-hero-links">
+            <a href="#/preview/student/lessons">გაკვეთილების კატალოგი <span aria-hidden="true">→</span></a>
+            <a href="#/preview/student/practice">სავარჯიშოები <span aria-hidden="true">→</span></a>
+          </div>
         </div>
         <div className="al-proof" aria-label="პლატფორმის შესაძლებლობები">
-          <div><span className="al-proof-icon">I–IX</span><strong>კლასების მიხედვით</strong><small>თემები დალაგებულია სასწავლო გზად</small></div>
+          <div><span className="al-proof-icon">I–IX</span><strong>კლასების მიხედვით</strong><small>თემები ნაბიჯ-ნაბიჯაა დალაგებული</small></div>
           <div><span className="al-proof-icon">500+</span><strong>ინტერაქტიული შაბლონი</strong><small>სხვადასხვა ტიპის მათემატიკური სავარჯიშო</small></div>
           <div><span className="al-proof-icon">PDF</span><strong>ტესტი და პასუხები</strong><small>მასწავლებლის ტესტის შემქმნელიდან</small></div>
         </div>
@@ -242,7 +246,7 @@ export default function App() {
       <section className="al-section" id="platform"><div className="al-container al-narrow">
         <div className="al-meet al-reveal">
           <TutorBadge />
-          <h2>გაიცანი Axi, შენი პირადი დამრიგებელი</h2>
+          <h2>გაიცანი Axi — შენი პირადი მასწავლებელი</h2>
           <div className="al-tab-toggle" role="group" aria-label="საგნის არჩევა">
             <button type="button" aria-pressed={tutorTab === 'math'} className={tutorTab === 'math' ? 'is-active' : undefined} onClick={() => setTutorTab('math')}>მათემატიკა</button>
             <button type="button" aria-pressed={tutorTab === 'logic'} className={tutorTab === 'logic' ? 'is-active' : undefined} onClick={() => setTutorTab('logic')}>ლოგიკა</button>
@@ -252,7 +256,7 @@ export default function App() {
               <p className="al-exercise-question">(x + 4)(x + 2) = ?</p>
               <p className="al-exercise-line">(x + 4)(x + 2) = x² + {[0, 1, 2].map(slot => <span key={slot} className={`al-blank${expansionPicks[slot] ? ' is-filled' : ''}`}>{expansionPicks[slot] ?? ''}{slot < 2 ? ' +' : ''}</span>)}</p>
               <div className="al-chip-row" role="group" aria-label="გაფართოების ნაწილები">{EXPANSION_CHIPS.map(chip => <button key={chip} type="button" disabled={expansionPicks.includes(chip)} aria-pressed={expansionPicks.includes(chip)} onClick={() => setExpansionPicks(picks => [...picks, chip])}>{chip}</button>)}</div>
-              <p className="al-exercise-feedback" role="status">{expansionDone ? 'სწორია! (x + 4)(x + 2) = x² + 6x + 8' : expansionPicks.length === 3 ? 'ჯერ არა — სცადე თავიდან და თითოეული ნაწილი ერთად შეიკრიბე.' : 'დააწკაპუნე ნაწილებზე და შევსებული ადგილები ამოავსე.'}</p>
+              <p className="al-exercise-feedback" role="status">{expansionDone ? 'სწორია! (x + 4)(x + 2) = x² + 6x + 8' : expansionPicks.length === 3 ? 'ჯერ არ გამოდის — სცადე თავიდან და ნაწილები ერთმანეთს დაუკავშირე.' : 'დააჭირე ნაწილებს და ცარიელი ადგილები შეავსე.'}</p>
               {expansionPicks.length > 0 && <button type="button" className="al-chip-reset" onClick={() => setExpansionPicks([])}>თავიდან</button>}
             </> : <>
               <p className="al-exercise-question">რა რიცხვია შემდეგ? 3, 7, 11, 15, □</p>
@@ -263,8 +267,8 @@ export default function App() {
           </div>
         </div>
         <div className="al-copy-block al-reveal">
-          <h3>ვიზუალური, ინტერაქციული დამრიგებელი და არა მოტყუების მანქანა</h3>
-          <p>ისწავლე Axi-სთან ერთად ერთობლივ ინტერაქციულ კანვასზე. ის გისვამს დამხმარე კითხვებს, ხატავს შენს ეკრანზე და გეხმარება თითოეული ნაბიჯის გავლაში. ის გიყვანს პასუხამდე ისე, რომ პასუხს არ გაძლევს.</p>
+          <h3>მასწავლებელი, რომელიც პასუხს არ გაძლევს</h3>
+          <p>ახალ თემას Axi-სთან ერთად ნაბიჯ-ნაბიჯ გადიხარ: ის კითხვებს გისვამს, ეკრანზე ხატავს და გეხმარება. პასუხს მზას არ მოგცემს — დაგეხმარება, თავად იპოვო.</p>
         </div>
       </div></section>
 
@@ -281,8 +285,8 @@ export default function App() {
           </div>
         </div>
         <div className="al-copy-block al-reveal">
-          <h3>დაიწყე სწორი დონით, გეგმით, რომელიც ერგება</h3>
-          <p>Axi ამოწმებს, რა იცი და სად გჭირდება დახმარება. ის აგებს სასწავლო გეგმას შენი ამჟამინდელი დონის გარშემო. სწავლისას რეგულარული შეფასებები არეგულირებს გეგმას ხარვეზების დასაფარად და იმისთვის, რომ წინსვლა გააგრძელო.</p>
+          <h3>დაიწყე იქ, სადაც ახლა ხარ</h3>
+          <p>Axi ჯერ ამოწმებს, რა იცი და სად გჭირდება დახმარება, მერე კი გეგმას შენს დონეზე გიგებს. სწავლისას გეგმა განახლდება ხარვეზების შესავსებად და წინსვლისთვის.</p>
           <a className="al-blue-link" href="#/mastery-assessments">იხილე, როგორ მუშაობს ათვისების შეფასებები <span aria-hidden="true">→</span></a>
         </div>
       </div></section>
@@ -300,7 +304,7 @@ export default function App() {
               <div className="al-bubble-row"><TutorBadge /><p className="al-bubble al-bubble-tutor">რა თქმა უნდა! უმეტესობა სწორია, მაგრამ გრაფიკებთან დაკავშირებულ ამოცანებში ხარვეზებს ვხედავ.</p></div>
               <div className="al-bubble-row"><TutorBadge /><p className="al-bubble al-bubble-tutor">რისი გაკეთება გინდა?</p></div>
               <div className="al-homework-actions">
-                <button type="button" onClick={() => setHomeworkReply('კარგი, დავიწყოთ გრაფიკულად უტოლობების აგებით.')}>გადახედე, როგორ ავაგოთ გრაფიკულად უტოლობები</button>
+                <button type="button" onClick={() => setHomeworkReply('კარგი, ნაბიჯ-ნაბიჯ ავაგოთ გრაფიკულად უტოლობები.')}>გადახედე, როგორ ავაგოთ გრაფიკულად უტოლობები</button>
                 <button type="button" onClick={() => setHomeworkReply('კარგი, ვიმუშაოთ ამოცანაზე, რომელიც გამოვტოვე — ნაბიჯ-ნაბიჯ.')}>ვიმუშაოთ ამოცანაზე, რომელიც გამოვტოვე</button>
               </div>
               {homeworkReply && <p className="al-homework-reply" role="status">{homeworkReply}</p>}
@@ -309,16 +313,16 @@ export default function App() {
           <p className="al-illustrative-note">საილუსტრაციო მაგალითი</p>
         </div>
         <div className="al-copy-block al-reveal">
-          <h3>მიიღე დახმარება მოთხოვნისთანავე</h3>
-          <p>ატვირთე შენი საშინაო დავალება, თქვი, რა იქნება ტესტზე, ან უბრალოდ ჰკითხე კონცეფციაზე. Axi ყველაფერს გადაამოწმებს, იმუშავებს შენთან ერთად ნებისმიერ ამოცანაზე და გაგამზადებს.</p>
+          <h3>დახმარება მაშინვე, როცა გჭირდება</h3>
+          <p>ატვირთე საშინაო დავალება, გვითხარი, რა იქნება ტესტზე, ან უბრალოდ მკითხე რამეზე Axi-ს — ის ყველაფერს გადაამოწმებს და ნებისმიერ ამოცანაზე დაგეხმარება.</p>
           <a className="al-blue-link" href="#/try-it-out">სცადე <span aria-hidden="true">→</span></a>
         </div>
       </div></section>
 
       <section className="al-section"><div className="al-container al-narrow">
         <div className="al-copy-block al-reveal">
-          <h3>დააკვირდი შენს პროგრესს და იცოდე, შემდეგ რა ივარჯიშო</h3>
-          <p>ნახე, რა აითვისე და რა საჭიროებს მუშაობას. Axi მიზანმიმართულად არჩევს პრაქტიკას იმის მიხედვით, სადაც დახმარება დაგჭირდა, და პერსონალიზებს განმეორებით სესიებს შენი სწავლის ოპტიმიზაციისთვის.</p>
+          <h3>ნახე, რა უკვე იცი — და რა ჯერ გასაძლიერებელია</h3>
+          <p>ხედავ, რა აითვისე და სად გიჭირს. Axi შემდეგ სავარჯიშოებსაც ამის მიხედვით გირჩევს, რომ დრო სწორ ადგილას დახარჯო.</p>
         </div>
         <div className="al-dashboard-card al-reveal">
           <div className="al-profile-tabs" role="group" aria-label="მოსწავლის პროფილი">{PROFILES.map((item, index) => <button key={item.name} type="button" aria-pressed={profileIndex === index} className={profileIndex === index ? 'is-active' : undefined} onClick={() => setProfileIndex(index)}>{item.name}</button>)}</div>
@@ -334,7 +338,7 @@ export default function App() {
       <section className="al-section al-grades-section" id="program"><div className="al-container al-narrow">
         <div className="al-copy-block al-copy-center al-reveal">
           <h2>I კლასიდან IX კლასამდე და შემდეგ</h2>
-          <p>ააგე მყარი კონცეპტუალური საფუძვლები ხელმძღვანელობით სწავლით, წილადებიდან განტოლებებსა და ფუნქციებამდე. შემდეგ განივითარე სითხე მიზანმიმართული პრაქტიკით, შეფასებებითა და განმეორებებით.</p>
+          <p>წილადებიდან განტოლებებსა და ფუნქციებამდე — ცნებებს საფუძვლიანად გაივლი, მერე კი პრაქტიკით, ტესტებითა და გამეორებით განამტკიცებ.</p>
         </div>
         <div className="al-grade-tabs al-reveal" role="group" aria-label="კლასის არჩევა">{CURRICULUM.map(grade => <button key={grade.grade} type="button" aria-pressed={selectedGrade === grade.grade} className={selectedGrade === grade.grade ? 'is-active' : undefined} onClick={() => setSelectedGrade(grade.grade)}>{grade.roman} კლასი</button>)}</div>
         <div className="al-grade-visual-card al-reveal">
@@ -345,7 +349,8 @@ export default function App() {
           <h3>დაფარული თემები</h3>
           <div className="al-topic-grid">{selectedTopics.map(topic => <article key={topic.id}><h4>{topic.title}</h4></article>)}</div>
           {additionalTopics > 0 && <p className="al-covered-more">კიდევ {additionalTopics} თემა</p>}
-          <a className="al-text-link" href="#/preview/student/practice">ყველა თემის ნახვა <span aria-hidden="true">↗</span></a>
+          <a className="al-text-link" href="#/preview/student/practice">ყველა თემის ნახვა <span aria-hidden="true">↗</span></a>{' '}
+          <a className="al-text-link" href="#/preview/student/lessons">გაკვეთილების კატალოგი <span aria-hidden="true">↗</span></a>
         </div>
       </div></section>
 
@@ -353,16 +358,16 @@ export default function App() {
         <div className="al-benefits-head al-reveal">
           <p className="al-eyebrow">მოსწავლეებისთვის</p>
           <h2>პატარა ნაბიჯები.<br />მეტი აღმოჩენა.</h2>
-          <p>მათემატიკის სწავლას თავისი რიტმი აქვს. აირჩიე, რას დაუთმობ დროს დღეს, და დაუბრუნდი თემას მაშინ, როცა დაგჭირდება.</p>
+          <p>მათემატიკა ნელ-ნელა ისწავლება. დღეს ერთი თემა აირჩიე, ხვალ — მეორე, და ნებისმიერ დროს დაუბრუნდი იქ, სადაც გაჩერდი.</p>
         </div>
         <div className="al-student-benefit-grid al-reveal">
-          <article className="al-student-benefit al-benefit-lilac"><span className="al-benefit-mark" aria-hidden="true">✳</span><h3>დაიწყე ნაცნობი თემით</h3><p>დაათვალიერე კლასები და თემები, შემდეგ აირჩიე, რისი შესწავლა ან გამეორება გინდა.</p><a href="#/preview/student/practice">თემების დათვალიერება <span aria-hidden="true">↗</span></a></article>
+          <article className="al-student-benefit al-benefit-lilac"><span className="al-benefit-mark" aria-hidden="true">✳</span><h3>დაიწყე ნაცნობი თემით</h3><p>კლასები და თემები დაათვალიერე და აირჩიე, რისი სწავლა ან გამეორება გინდა.</p><a href="#/preview/student/practice">თემების დათვალიერება <span aria-hidden="true">↗</span></a></article>
           <article className="al-student-benefit al-benefit-peach"><span className="al-benefit-mark" aria-hidden="true">+</span><h3>იფიქრე სხვადასხვა გზით</h3><p>სურათები, მაგალითები და სხვადასხვა ტიპის კითხვები იდეის დანახვაში დაგეხმარება.</p><a href="#/preview/student/lessons">გაკვეთილების დათვალიერება <span aria-hidden="true">↗</span></a></article>
-          <article className="al-student-benefit al-benefit-green"><span className="al-benefit-mark" aria-hidden="true">↗</span><h3>გააგრძელე შენს ტემპში</h3><p>დაუთმე დრო რთულ საკითხს, სცადე კიდევ ერთხელ და ნაბიჯ-ნაბიჯ განამტკიცე ნასწავლი.</p><a href="#/preview/student">მოსწავლის სივრცის ნახვა <span aria-hidden="true">↗</span></a></article>
+          <article className="al-student-benefit al-benefit-green"><span className="al-benefit-mark" aria-hidden="true">↗</span><h3>გააგრძელე შენს ტემპში</h3><p>რთულ საკითხს დრო დაუთმე, სცადე კიდევ ერთხელ და ნასწავლი ნაბიჯ-ნაბიჯ გაიმაგრე.</p><a href="#/preview/student">მოსწავლის სივრცის ნახვა <span aria-hidden="true">↗</span></a></article>
         </div>
         <div className="al-journey-strip al-reveal">
           <h3>გაიგე, სცადე და ისევ აღმოაჩინე</h3>
-          <p>ახალი იდეის გაგებას დრო სჭირდება. შეგიძლია ჯერ მაგალითს დააკვირდე, შემდეგ სავარჯიშოები დაათვალიერო და ნასწავლს ისევ დაუბრუნდე.</p>
+          <p>ახალი იდეის გაგებას დრო სჭირდება: ჯერ მაგალითს უყურებ, მერე სავარჯიშოებს აკეთებ და ბოლოს ისევ უკან ბრუნდები, რომ ყველაფერი თავის ადგილზე დადგეს.</p>
           <a className="al-blue-link" href="#/preview/student/practice">ნახე სავარჯიშოები <span aria-hidden="true">→</span></a>
         </div>
         <p className="al-student-benefits-note">სანიმუშო სივრცეში ხელმისაწვდომობა თემისა და ანგარიშის რეჟიმის მიხედვით განსხვავდება.</p>
@@ -372,7 +377,7 @@ export default function App() {
         <span id="benefits" className="al-anchor" /><span id="testimonials" className="al-anchor" />
         <article className="al-real-row al-reveal">
           <img src={studentStudyImage} alt="მოსწავლე მათემატიკას სწავლობს სამუშაო მაგიდასთან" loading="lazy" />
-          <div><p className="al-eyebrow">სწავლა შენს რიტმში</p><h2>მეტი, ვიდრე უბრალოდ სავარჯიშოები.</h2><p>შეისწავლე ახალი ცნებები და იმუშავე დამოუკიდებლად, მაშინ, როცა შენთვის მოსახერხებელია. შენ ირჩევ, საიდან დაიწყო.</p><a className="al-blue-link" href="#/preview/student">გაიცანი მოსწავლის სივრცე <span aria-hidden="true">↗</span></a></div>
+          <div><p className="al-eyebrow">სწავლა შენს რიტმში</p><h2>მეტი, ვიდრე უბრალოდ სავარჯიშოები.</h2><p>ახალ ცნებებს თავად სწავლობ, როცა გინდა და სადაც ხარ. საიდან დაიწყებ — შენ ირჩევ.</p><a className="al-blue-link" href="#/preview/student">გაიცანი მოსწავლის სივრცე <span aria-hidden="true">↗</span></a></div>
         </article>
         <article className="al-real-row al-real-reverse al-reveal" id="tutors">
           <img src={teacherImage} alt="მასწავლებელი და მოსწავლე ერთად მუშაობენ სავარჯიშოზე" loading="lazy" />
@@ -386,12 +391,12 @@ export default function App() {
 
       <section className="al-section al-pricing" id="pricing"><div className="al-container">
         <div className="al-section-head al-center al-reveal"><p className="al-eyebrow">პაკეტები</p><h2>შეარჩიე შენთვის შესაფერისი პაკეტი</h2><p>აირჩიე, როგორ გსურს Axiom Academy-ის გამოყენება.</p></div>
-        <p className="al-pricing-notice">მასწავლებლებისთვის პროგრამა უფასოა; მშობლებისთვის განკუთვნილია ქვემოთ მოცემული ფასიანი საოჯახო პაკეტები. რეგისტრაცია და ონლაინ შეძენა ამჟამად მიუწვდომელია; ბილინგის პერიოდი, საგადასახადო რეჟიმი და საბოლოო პირობები დასაზუსტებელია. ბმულები პლატფორმის დათვალიერებაზე გადადის.</p>
+        <p className="al-pricing-notice">მასწავლებლებისთვის პროგრამა უფასოა. მშობლებისთვის განკუთვნილია ქვემოთ მოცემული საოჯახო პაკეტები. ანგარიშის შექმნა და ონლაინ ყიდვა ჯერ არ მუშაობს — გადახდის პერიოდი, გადასახადები და საბოლოო პირობები ჯერ დასაზუსტებელია. ბმულები წინასწარ ხედვაში გადადის.</p>
         <div className="al-pricing-grid al-reveal">
           <article className="al-price-card" id="student-plan">
-            <span className="al-price-eyebrow"><Icon name="spark" /> მშობლებისა და ოჯახებისთვის</span><h3>საოჯახო პაკეტები</h3><p>ფასიანი პაკეტები ბავშვების მათემატიკის პრაქტიკისა და არსებული სასწავლო მასალისთვის.</p>
+            <span className="al-price-eyebrow"><Icon name="spark" /> მშობლებისა და ოჯახებისთვის</span><h3>საოჯახო პაკეტები</h3><p>ფასიანი პაკეტები მათემატიკის სავარჯიშოსა და სასწავლო მასალისთვის — ოჯახებისთვის.</p>
             <PriceRows items={familyPlans} />
-            <p>პაკეტების პირობები და ბილინგის პერიოდი დასადასტურებელია. გამოწერა და ონლაინ გადახდა ჯერ არ მუშაობს.</p>
+            <p>პაკეტების პირობები და გადახდის პერიოდი ჯერ დასადასტურებელია. გამოწერა და ონლაინ გადახდა ჯერ არ მუშაობს.</p>
             <p>გეგმური პირობები: წვდომა 30 დღით და ავტომატური განახლება ყოველ 30 დღეში — საბოლოო პირობები დასაზუსტებელია.</p>
             <p className="al-benefits-note">ქვემოთ მოცემულია პლატფორმის შესაძლებლობები; ფასიან პაკეტებში მათი ზუსტი შემადგენლობა ჯერ დადასტურებული არ არის.</p>
             <ul className="al-check-list">
@@ -435,7 +440,7 @@ export default function App() {
       </div></section>
 
       <section className="al-container"><div className="al-final al-reveal" style={{ backgroundImage: `linear-gradient(90deg, rgba(12,14,12,.72), rgba(12,14,12,.35)), url(${studentStudyImage})` }}>
-        <h2>საუკეთესო დამრიგებელი, რომელიც ოდესმე გყოლია, უკვე აქ არის</h2>
+        <h2>საუკეთესო მასწავლებელი, რომელიც შეიძლება გყავდეს, უკვე აქ არის</h2>
         <a className="al-button al-button-white al-final-button" href="#/preview/student">დაიწყე</a>
         <div className="al-final-links">
           <a href="#/preview/student">მოსწავლის სივრცე</a>

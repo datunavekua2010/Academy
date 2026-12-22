@@ -12,6 +12,12 @@ it('links the two widget calls to action to their separate placeholder pages', (
   expect(screen.getByRole('link', { name: 'სცადე' }).getAttribute('href')).toBe('#/try-it-out');
 });
 
+it('links the lesson catalog and exercises directly from the hero', () => {
+  render(<App />);
+  for (const link of screen.getAllByRole('link', { name: 'გაკვეთილების კატალოგი' })) expect(link.getAttribute('href')).toBe('#/preview/student/lessons');
+  for (const link of screen.getAllByRole('link', { name: 'სავარჯიშოები' })) expect(link.getAttribute('href')).toBe('#/preview/student/practice');
+});
+
 it('renders the mastery assessments placeholder page', async () => {
   window.location.hash = '#/mastery-assessments';
   render(<App />);

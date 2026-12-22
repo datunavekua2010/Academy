@@ -242,7 +242,7 @@ describe('public landing page', () => {
     render(<App />);
 
     expect(
-      screen.getByRole('heading', { level: 1, name: /შენი პირადი დამრიგებელი მათემატიკასა და ლოგიკაში/ }),
+      screen.getByRole('heading', { level: 1, name: /შენი პირადი მასწავლებელი მათემატიკასა და ლოგიკაში/ }),
     ).toBeTruthy();
     expect(screen.getByRole('navigation', { name: 'მთავარი ნავიგაცია' })).toBeTruthy();
 

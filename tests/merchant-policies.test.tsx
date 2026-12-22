@@ -29,7 +29,7 @@ it('links all six policies in the public footer and loads every route and direct
 },30000);
 it('does not misrepresent a checkout or ask for card details',async()=>{
  render(<Entry/>);await screen.findByRole('navigation',{name:'მთავარი ნავიგაცია'},{timeout:15000});
- expect(screen.getByText(/რეგისტრაცია და ონლაინ შეძენა ამჟამად მიუწვდომელია/)).toBeTruthy();
+ expect(screen.getByText(/ანგარიშის შექმნა და ონლაინ ყიდვა ჯერ არ მუშაობს/)).toBeTruthy();
  expect(document.querySelector('input[autocomplete="cc-number"],input[autocomplete="cc-csc"]')).toBeNull();
  go('#/policies/payment');expect(await screen.findByText(/No automatic charges, access activation or recurring billing currently occur/)).toBeTruthy();
 });

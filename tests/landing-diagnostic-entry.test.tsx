@@ -12,16 +12,16 @@ it('offers grade selection, links account diagnostics for Grades I–VIII, and m
  const group=screen.getByRole('group',{name:'ბავშვის კლასი'});
  expect(within(group).getAllByRole('radio')).toHaveLength(9);
  expect(within(group).getByRole('radio',{name:'IX კლასი'})).toBeTruthy();
- expect(screen.getByText(/მასწავლებლის ტესტის შემქმნელს/)).toBeTruthy();
+ expect(screen.getByText(/მასწავლებლის ტესტის შემქმნელს ის არ ეხება/)).toBeTruthy();
  fireEvent.click(within(group).getByRole('radio',{name:'V კლასი'}));
- expect(screen.getByText(/ანგარიშზე მიბმული საწყისი შეფასება ხელმისაწვდომია I–VIII კლასის მოსწავლეებისთვის/)).toBeTruthy();
+ expect(screen.getByText(/I–VIII კლასების მოსწავლეებისთვის საწყისი ტესტი ხელმისაწვდომია/)).toBeTruthy();
  expect(screen.getAllByRole('link',{name:'შესვლა'}).some(link => link.getAttribute('href') === '#/account/login')).toBe(true);
  fireEvent.click(within(group).getByRole('radio',{name:'IX კლასი'}));
- expect(screen.getByText('IX კლასის ანგარიშზე მიბმული საწყისი შეფასება ჯერ ხელმისაწვდომი არ არის; ეს არ ეხება მასწავლებლის ტესტის შექმნას.')).toBeTruthy();
+ expect(screen.getByText('IX კლასის საწყისი ტესტი ანგარიშით ჯერ არ არის ხელმისაწვდომი — მაგრამ მასწავლებლის ტესტის შექმნას ეს არ ეხება.')).toBeTruthy();
  expect(screen.queryByRole('link',{name:/მშობლის რეგისტრაცია/})).toBeNull();
  fireEvent.click(within(group).getByRole('radio',{name:'I კლასი'}));
  expect(screen.getAllByRole('link',{name:'შესვლა'}).some(link => link.getAttribute('href') === '#/account/login')).toBe(true);
- expect(screen.getByText(/სანიმუშო ტესტი შეგიძლიათ დაათვალიეროთ/)).toBeTruthy();
+ expect(screen.getByText(/საწყისი ტესტის ნახვა წინასწარ ხედვაში შეგიძლია/)).toBeTruthy();
  fireEvent.keyDown(group,{key:'Escape'});expect(button.getAttribute('aria-expanded')).toBe('false');expect(document.activeElement).toBe(button);
 });
 it('preselects the parent role without claiming that child setup is enabled',()=>{

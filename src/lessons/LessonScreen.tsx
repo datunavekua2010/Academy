@@ -7,7 +7,7 @@ import { Grade8FirstLesson } from './Grade8FirstLesson';
 import { LESSONS_HOME, unitHref } from './routes';
 
 /** Resolves a lesson id to catalog entry + content and renders the player. */
-export function LessonScreen({ lessonId, preview = false }: { lessonId: string; preview?: boolean }) {
+export function LessonScreen({ lessonId, preview = false, guest = false }: { lessonId: string; preview?: boolean; guest?: boolean }) {
   const entry = getLessonEntry(lessonId);
   const lesson = entry?.planned ? undefined : getLessonContent(lessonId);
 
@@ -51,5 +51,5 @@ export function LessonScreen({ lessonId, preview = false }: { lessonId: string; 
     );
   }
   if (/^g8-u(?:0[1-9]|1[0-6])-l[1-5]$/.test(lesson.id)) return <Grade8FirstLesson key={lesson.id} entry={entry} backTo={unitHref(entry.unitId)} preview={preview} />;
-  return <LessonPlayer key={lesson.id} entry={entry} lesson={lesson} backTo={unitHref(entry.unitId)} preview={preview} />;
+  return <LessonPlayer key={lesson.id} entry={entry} lesson={lesson} backTo={unitHref(entry.unitId)} preview={preview} guest={guest} />;
 }

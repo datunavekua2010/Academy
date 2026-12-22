@@ -117,6 +117,10 @@
 .al-actions { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 34px; }
 .al-actions .al-button { width: min(540px, 100%); min-height: 64px; font-size: 1.15rem; }
 .al-hero-caption { margin-top: 16px !important; color: var(--al-muted); font-size: .92rem; }
+.al-hero-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 10px; }
+.al-hero-links a { color: var(--al-teal); font-weight: 600; }
+.al-hero-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.al-covered .al-text-link + .al-text-link { margin-left: 22px; }
 .al-diagnostic-entry { width: min(720px, 100%); margin: 18px auto 0; text-align: left; }
 .al-diagnostic-panel { background: #fff; border: 1px solid var(--al-line); border-radius: 24px; box-shadow: var(--al-shadow-soft); padding: 24px; }
 .al-diagnostic-panel h2 { font-size: 1.5rem; margin-bottom: 8px; }

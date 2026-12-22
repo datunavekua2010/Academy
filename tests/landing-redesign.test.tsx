@@ -9,9 +9,9 @@ afterEach(() => { cleanup(); window.location.hash=''; });
 function navigate(hash:string) { window.location.hash=hash; fireEvent(window,new HashChangeEvent('hashchange')); }
 it('presents the digital platform, genuine product illustrations and curriculum, not a booking service', () => {
   const { container }=render(<Shell />);
-  expect(screen.getByRole('heading',{level:1,name:/შენი პირადი დამრიგებელი მათემატიკასა და ლოგიკაში/})).toBeTruthy();
-  expect(screen.getByRole('heading',{name:/გაიცანი Axi, შენი პირადი დამრიგებელი/})).toBeTruthy();
-  expect(screen.getByText(/დაიწყე სწორი დონით, გეგმით, რომელიც ერგება/)).toBeTruthy();
+  expect(screen.getByRole('heading',{level:1,name:/შენი პირადი მასწავლებელი მათემატიკასა და ლოგიკაში/})).toBeTruthy();
+  expect(screen.getByRole('heading',{name:/გაიცანი Axi — შენი პირადი მასწავლებელი/})).toBeTruthy();
+  expect(screen.getByText(/დაიწყე იქ, სადაც ახლა ხარ/)).toBeTruthy();
   expect(screen.getByRole('heading',{name:/ნაკლები დრო სავარჯიშოების მომზადებაზე/})).toBeTruthy();
   expect(screen.getByRole('heading',{name:/მეტი, ვიდრე უბრალოდ სავარჯიშოები/})).toBeTruthy();
   expect(screen.getAllByText(/საილუსტრაციო მაგალითი/).length).toBeGreaterThan(0);
@@ -26,7 +26,7 @@ it('links every navigation item and plan action to a real destination without im
     const href=within(nav).getByRole('link',{name:label}).getAttribute('href')!;
     expect(container.querySelector(href)).toBeTruthy();
   }
-  expect(screen.getByText(/რეგისტრაცია და ონლაინ შეძენა ამჟამად მიუწვდომელია/)).toBeTruthy();
+  expect(screen.getByText(/ანგარიშის შექმნა და ონლაინ ყიდვა ჯერ არ მუშაობს/)).toBeTruthy();
   expect(screen.queryByText(/დაიწყე უფასოდ/)).toBeNull();
   const studentPlan = within(container.querySelector('#student-plan') as HTMLElement);
   const tutorPlan = within(container.querySelector('#tutor-plan') as HTMLElement);

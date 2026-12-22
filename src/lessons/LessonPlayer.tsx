@@ -106,6 +106,7 @@ interface Props {
   /** Where "back" goes: the unit's lesson list. */
   backTo: string;
   preview?: boolean;
+  guest?: boolean;
   term2?: { snapshot:Grade7Snapshot; focus?:Grade7Skill; onFocus:(s:Grade7Skill)=>void };
 }
 
@@ -325,7 +326,7 @@ function AdaptiveGrade6Player(props: Props) {
   });
   return <LessonPlayerCore {...props} lesson={selectedLesson}/>;
 }
-function LessonPlayerCore({ entry, lesson, backTo, preview = false, term2 }: Props) {
+function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = false, term2 }: Props) {
   const progress = useLessonProgress();
   // Freeze the selection at the beginning of this run, even as progress changes.
   const [frozenActivities] = useState(() => lesson.id === 'g1-u21-l4' ? geometryReviewActivities(lesson.activities, preview ? {} : progress) : lesson.activities);
@@ -661,7 +662,7 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, term2 }: Pro
 
       <div className="lp-body">
         <div className="lp-inner">
-        {preview && <p className="guest-preview-note">სტუმრის რეჟიმი: შეგიძლია დაათვალიერო გაკვეთილი. პასუხისთვის საჭიროა აკადემიის ანგარიში.</p>}
+        {guest && <p className="guest-preview-note">სტუმრად ხარ: გაკვეთილის გაკეთება შეგიძლია — პროგრესი ანგარიშზე არ შეინახება.</p>}
         {showHelp && (
           <aside className="lp-coach" aria-label="გაკვეთილის დახმარება">
             <button type="button" className="lp-help-trigger" onClick={requestHelp}>მინიშნების თხოვნა</button>

@@ -24,7 +24,7 @@ export function LessonLibrary({ selectedGrade }: { selectedGrade?: GradeNumber }
   const { student } = useStudentSession();
   const [grade, setGrade] = useState<GradeNumber>(() => selectedGrade ?? gradeFromLabel(student?.grade));
   useEffect(() => { setGrade(selectedGrade ?? gradeFromLabel(student?.grade)); }, [selectedGrade, student?.grade]);
-  const progress = useLessonProgress(!student);
+  const progress = useLessonProgress(false);
   const topics = topicsForGrade(grade);
   // Only unfinished lessons from this grade belong in its shortcuts. The full
   // catalog stays grouped under the authored topic and unit below.
