@@ -2,6 +2,10 @@
 
 This is **not** the complete weakness-first learning path. Do not deploy, apply migrations or enable a production feature without separate authorization and the checks below. The repository and hosted projects have differing migration histories; do not blindly replay, repair, reset or push the migration chain. No migration in this document has been applied remotely.
 
+## Update 2026-12-22 — diagnostic results without learning paths
+
+Migration `202703040001_diagnostic_without_learning_path.sql` supersedes the path behaviour described below: finishing `student_diagnostic` stores the per-topic scores and evidence in `diagnostic_runs.diagnostic_result` and returns them; it creates no `learning_path_cycles` row and does not reorder topics. `student_learning_path` no longer creates a cycle (its `p_create` argument is ignored for compatibility; legacy active cycles are still returned for reading). A published test may start when it has at least one question, every question maps to a curriculum topic of the grade, and every declared skill has a question; topics without questions are simply not scored. The client (`src/learning-path/`) shows saved percentages in curriculum order and no longer offers provisional-path creation. Existing cycles and finished runs are preserved — legacy results were backfilled from their linked cycle baseline.
+
 ## Implemented locally
 
 - `202612120001_learning_path_provisional.sql` creates own-student, private provisional cycle snapshots. The snapshot records curriculum-order topic IDs/titles, a fingerprint, cycle ID, incomplete baseline and creation time. The preview uses separate device-local storage.

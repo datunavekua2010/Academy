@@ -10,7 +10,7 @@ import { getGrade } from '../src/practice/curriculum';
 beforeEach(() => { sessionStorage.clear(); window.location.hash = ''; window.scrollTo = vi.fn(); });
 afterEach(() => { cleanup(); sessionStorage.clear(); window.location.hash = ''; });
 
-const KEY = 'axiom.preview.grade2.path.v1';
+const KEY = 'axiom.preview.grade2.diagnostic.v1';
 
 it('has 25 fixed items with four unique choices and verified keys', () => {
   expect(GRADE2_ITEMS).toHaveLength(25);
@@ -78,17 +78,18 @@ it('asks 25 questions, then the two preference questions, and never displays res
   fireEvent.click(screen.getByRole('radio', { name: 'ახალი თემების აღმოჩენა' }));
   fireEvent.click(screen.getByRole('button', { name: 'შემდეგი' }));
   fireEvent.click(screen.getByRole('radio', { name: 'მათემატიკა' }));
-  fireEvent.click(screen.getByRole('button', { name: 'სასწავლო გზის შექმნა' }));
-  expect(screen.getByText(/შენი სასწავლო გზა შექმნილია, მაგრამ ჯერ ხელმისაწვდომი არ არის/)).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'ტესტის დასრულება' }));
+  expect(screen.getByText(/შეფასება დასრულებულია/)).toBeTruthy();
+  expect(screen.queryByText(/შენი სასწავლო გზა შექმნილია/)).toBeNull();
   expect(screen.queryByRole('list')).toBeNull();
   const stored = sessionStorage.getItem(KEY)!;
-  expect(JSON.parse(stored)).toHaveLength(getGrade(2).topics.length);
+  expect(stored).toBe('done');
   expect(stored).not.toContain('არ ვიცი');
 });
 
 it('keeps Grade 1 and Grade 2 preview storage separate', () => {
-  expect(KEY).not.toBe('axiom.preview.grade1.path.v1');
-  sessionStorage.setItem('axiom.preview.grade1.path.v1', JSON.stringify(['x']));
+  expect(KEY).not.toBe('axiom.preview.grade1.diagnostic.v1');
+  sessionStorage.setItem('axiom.preview.grade1.diagnostic.v1', JSON.stringify(['x']));
   render(<Grade2Diagnostic preview />);
   expect(screen.getByRole('button', { name: 'დაწყება' })).toBeTruthy();
 });
@@ -101,10 +102,10 @@ it('does not pretend account purchase or server persistence exists', () => {
 
 it('uses the same shared preview UI for both grades without sharing state', () => {
   const { unmount } = render(<Grade1Diagnostic preview />);
-  expect(screen.getByRole('heading', { name: 'პირველი კლასის სასწავლო გზა' })).toBeTruthy();
+  expect(screen.getByRole('heading', { name: 'პირველი კლასის საწყისი შეფასება' })).toBeTruthy();
   unmount();
   render(<Grade2Diagnostic preview />);
-  expect(screen.getByRole('heading', { name: 'მეორე კლასის სასწავლო გზა' })).toBeTruthy();
+  expect(screen.getByRole('heading', { name: 'მეორე კლასის საწყისი შეფასება' })).toBeTruthy();
 });
 
 it('offers the Grade 2 preview and parent registration from the landing page', () => {

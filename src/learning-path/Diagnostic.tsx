@@ -3,7 +3,20 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 type Question = { id: string; prompt: string; options: string[] };
 type Run = { status: 'in_progress'; runId: string; answered: number; total: number; question: Question | null };
-type DiagnosticState = { kind: 'loading' | 'idle' | 'error' } | { kind: 'run'; run: Run };
+export type TopicScore = { earned?: number; possible?: number; percent?: number; questionCount?: number };
+/** A saved diagnostic result. Finishing stores the result on the student's
+ * account; it never creates a learning path or reorders topics. */
+export type DiagnosticResult = {
+  status: 'finished';
+  runId: string;
+  testId?: string;
+  grade?: number;
+  finishedAt?: string;
+  scores: Record<string, TopicScore>;
+  evidence?: unknown[];
+  topics?: { id: string; title: string; position: number }[];
+};
+type DiagnosticState = { kind: 'loading' | 'idle' | 'error' } | { kind: 'run'; run: Run } | { kind: 'finished'; result: DiagnosticResult };
 
 function parseRun(value: unknown): Run {
   if (!value || typeof value !== 'object') throw new Error('Invalid diagnostic');
@@ -14,12 +27,24 @@ function parseRun(value: unknown): Run {
   return run;
 }
 
-export function Diagnostic({ client, onFinished }: { client: SupabaseClient; onFinished: () => void }) {
+function parseFinished(value: unknown): DiagnosticResult {
+  if (!value || typeof value !== 'object') throw new Error('Invalid diagnostic');
+  const result = value as DiagnosticResult;
+  // Older deployments returned a cycleId instead of runId; either identifies
+  // the saved finish. No cycleId is required by the current RPC.
+  const legacy = value as { cycleId?: unknown };
+  if (result.status !== 'finished' || (typeof result.runId !== 'string' && typeof legacy.cycleId !== 'string') ||
+      (result.scores !== undefined && (result.scores === null || typeof result.scores !== 'object' || Array.isArray(result.scores)))) throw new Error('Invalid diagnostic');
+  return { ...result, runId: typeof result.runId === 'string' ? result.runId : String(legacy.cycleId), scores: result.scores ?? {} };
+}
+
+export function Diagnostic({ client, onFinished }: { client: SupabaseClient; onFinished: (result: DiagnosticResult) => void }) {
   const [state, setState] = useState<DiagnosticState>({ kind: 'loading' });
   const [choice, setChoice] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const generation = useRef(0);
+  const notified = useRef<string | null>(null);
 
   useEffect(() => {
     const current = ++generation.current;
@@ -27,10 +52,18 @@ export function Diagnostic({ client, onFinished }: { client: SupabaseClient; onF
       try {
         const { data, error } = await client.rpc('student_diagnostic', { p_op: 'read' });
         if (error) throw error;
-        if (generation.current === current) setState(data === null ? { kind: 'idle' } : { kind: 'run', run: parseRun(data) });
+        if (generation.current !== current) return;
+        if (data === null) setState({ kind: 'idle' });
+        else if ((data as { status?: unknown }).status === 'finished') {
+          const result = parseFinished(data);
+          setState({ kind: 'finished', result });
+          if (notified.current !== result.runId) { notified.current = result.runId; onFinished(result); }
+        } else setState({ kind: 'run', run: parseRun(data) });
       } catch { if (generation.current === current) setState({ kind: 'error' }); }
     })();
     return () => { generation.current++; };
+    // onFinished is a parent state setter in practice; refetch on client change only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [client]);
 
   const call = async (op: 'start' | 'answer' | 'finish') => {
@@ -43,8 +76,10 @@ export function Diagnostic({ client, onFinished }: { client: SupabaseClient; onF
       if (error) throw error;
       if (generation.current !== current) return;
       if (op === 'finish') {
-        if (!data || data.status !== 'finished' || typeof data.cycleId !== 'string') throw new Error('Invalid diagnostic');
-        onFinished();
+        const result = parseFinished(data);
+        setState({ kind: 'finished', result });
+        notified.current = result.runId;
+        onFinished(result);
       } else { setState({ kind: 'run', run: parseRun(data) }); setChoice(''); }
     } catch {
       if (generation.current === current) setMessage(op === 'start' ? 'საწყისი ტესტი ჯერ მიუწვდომელია ან არასრულია. მოგვიანებით სცადე.' : 'პასუხის შენახვა ვერ მოხერხდა. სცადე ხელახლა.');
@@ -55,11 +90,12 @@ export function Diagnostic({ client, onFinished }: { client: SupabaseClient; onF
     <h3 id="diagnostic-title">საწყისი შეფასება</h3>
     {state.kind === 'loading' && <p role="status">ტესტი იტვირთება…</p>}
     {state.kind === 'error' && <p role="alert">საწყისი შეფასება ამჟამად მიუწვდომელია.</p>}
-    {state.kind === 'idle' && <><p>ტესტის დასრულების შემდეგ თემები დალაგდება შედეგის პროცენტით — ყველაზე დაბალი შედეგი პირველი იქნება. დროებითი გზა ჩანაცვლდება მხოლოდ დასრულებული ტესტის შემდეგ.</p><button type="button" className="btn btn-primary btn-small" disabled={busy} onClick={() => void call('start')}>შეფასების დაწყება</button></>}
+    {state.kind === 'finished' && <p role="status">შეფასება დასრულებულია და შედეგები შენახულია შენს ანგარიშზე. თემების რიგი არ შეცვლილა.</p>}
+    {state.kind === 'idle' && <><p>ტესტის ყველა კითხვაზე პასუხის შემდეგ შედეგი შენახება შენს ანგარიშზე. შეფასება არ ქმნის სასწავლო გეგმას და არ ცვლის თემების რიგს.</p><button type="button" className="btn btn-primary btn-small" disabled={busy} onClick={() => void call('start')}>შეფასების დაწყება</button></>}
     {state.kind === 'run' && <>
       <p>შეკითხვა {Math.min(state.run.answered + 1, state.run.total)} / {state.run.total} · შედეგები ინახება ანგარიშზე</p>
       <div className="diagnostic-progress" role="progressbar" aria-label="შეფასების პროგრესი" aria-valuemin={0} aria-valuemax={state.run.total} aria-valuenow={state.run.answered}><span style={{ width: `${100 * state.run.answered / state.run.total}%` }} /></div>
-      {state.run.question ? <fieldset disabled={busy} className="diagnostic-question"><legend>{state.run.question.prompt}</legend>{state.run.question.options.map((option) => <label key={option} className={`diagnostic-option ${choice === option ? 'is-selected' : ''}`}><input type="radio" name="diagnostic-answer" value={option} checked={choice === option} onChange={() => setChoice(option)} /><span>{option}</span></label>)}<button type="button" className="btn btn-primary btn-small" disabled={!choice || busy} onClick={() => void call('answer')}>პასუხის შენახვა</button></fieldset> : <><p>ყველა პასუხი შენახულია. შექმენი შენი სასწავლო გზა.</p><button type="button" className="btn btn-primary btn-small" disabled={busy} onClick={() => void call('finish')}>გზის შექმნა</button></>}
+      {state.run.question ? <fieldset disabled={busy} className="diagnostic-question"><legend>{state.run.question.prompt}</legend>{state.run.question.options.map((option) => <label key={option} className={`diagnostic-option ${choice === option ? 'is-selected' : ''}`}><input type="radio" name="diagnostic-answer" value={option} checked={choice === option} onChange={() => setChoice(option)} /><span>{option}</span></label>)}<button type="button" className="btn btn-primary btn-small" disabled={!choice || busy} onClick={() => void call('answer')}>პასუხის შენახვა</button></fieldset> : <><p>ყველა პასუხი შენახულია. დაასრულე ტესტი შედეგის შესანახად.</p><button type="button" className="btn btn-primary btn-small" disabled={busy} onClick={() => void call('finish')}>შედეგის შენახვა</button></>}
     </>}
     {message && <p role="alert">{message}</p>}
   </div>;
