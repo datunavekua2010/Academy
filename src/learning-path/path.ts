@@ -1,7 +1,10 @@
 import { getGrade } from '../practice/curriculum';
 import type { GradeId } from '../practice/types';
 
-/** No practice score or client lesson state is promoted to diagnostic evidence. */
+/** Legacy path-snapshot shape, retained only so previously stored snapshots
+ * can still be parsed/read. The client no longer creates snapshots: the
+ * diagnostic saves its result on the diagnostic run (see Diagnostic.tsx),
+ * and no practice score or client lesson state is promoted to evidence. */
 export interface PathTopic { id: string; title: string; position: number }
 export interface PathSnapshot {
   id: string;
@@ -41,16 +44,6 @@ export function parseSnapshot(value: unknown): PathSnapshot | null {
     seen.add(item.id);
   }
   return x as unknown as PathSnapshot;
-}
-
-/** Preview-only snapshot: explicitly local and never sent to a real account. */
-export function createPreviewSnapshot(grade: GradeId): PathSnapshot {
-  return {
-    id: `preview-${grade}`, grade, curriculumVersion: 'preview-curriculum', status: 'active',
-    createdAt: new Date().toISOString(),
-    baseline: { status: 'incomplete', reason: 'trusted diagnostic unavailable', scores: {} },
-    topics: getGrade(grade).topics.map((topic, position) => ({ id: topic.id, title: topic.title, position })),
-  };
 }
 
 /** Fixed snapshot and current curriculum are compared, never silently rewritten. */

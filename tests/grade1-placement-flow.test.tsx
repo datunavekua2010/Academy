@@ -31,10 +31,10 @@ it('asks 25 questions, then the two preference questions, and never displays the
   expect(screen.queryByText(/სწორია|არასწორია|100 ქულა/)).toBeNull();fireEvent.click(screen.getByRole('button',{name:'შემდეგი'}));
  }
  fireEvent.click(screen.getByRole('radio',{name:'ახალი თემების აღმოჩენა'}));fireEvent.click(screen.getByRole('button',{name:'შემდეგი'}));
- fireEvent.click(screen.getByRole('radio',{name:'მათემატიკა'}));fireEvent.click(screen.getByRole('button',{name:'სასწავლო გზის შექმნა'}));
- expect(screen.getByText(/შენი სასწავლო გზა შექმნილია, მაგრამ ჯერ ხელმისაწვდომი არ არის/)).toBeTruthy();
+ fireEvent.click(screen.getByRole('radio',{name:'მათემატიკა'}));fireEvent.click(screen.getByRole('button',{name:'ტესტის დასრულება'}));
+ expect(screen.getByText(/შეფასება დასრულებულია/)).toBeTruthy();expect(screen.queryByText(/სასწავლო გზა შეიქმნა|შენი სასწავლო გზა შექმნილია/)).toBeNull();
  expect(screen.queryByRole('list')).toBeNull();expect(screen.queryByText(/სწორია|არასწორია|100 ქულა/)).toBeNull();
- const saved=sessionStorage.getItem('axiom.preview.grade1.path.v1')!;expect(JSON.parse(saved)).toHaveLength(getGrade(1).topics.length);expect(saved).not.toContain('არ ვიცი');expect(saved).not.toContain('მათემატიკა');
+ const saved=sessionStorage.getItem('axiom.preview.grade1.diagnostic.v1')!;expect(saved).toBe('done');expect(saved).not.toContain('არ ვიცი');expect(saved).not.toContain('მათემატიკა');expect(sessionStorage.getItem('axiom.preview.grade1.path.v1')).toBeNull();
 });
 it('does not pretend account purchase or server persistence exists',()=>{
  render(<Grade1Diagnostic preview={false}/>);expect(screen.getByText(/ანგარიშით საწყისი შეფასება ამჟამად მიუწვდომელია/)).toBeTruthy();expect(screen.queryByRole('button',{name:'დაწყება'})).toBeNull();
