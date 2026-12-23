@@ -2,8 +2,8 @@
    Correct/incorrect feedback retains its distinct semantic colours. */
 .student-shell {
   --navy: #14213d; --ink: #14213d; --muted: #465976; --line: #dce4f1;
-  --page: #f5f7fc; --blue: #3b5bdb; --blue-dark: #2947b5; --teal: #3b5bdb;
-  background: #f5f7fc; color: #14213d;
+  --page: #f9efdb; --blue: #3b5bdb; --blue-dark: #2947b5; --teal: #3b5bdb;
+  background: #f9efdb; color: #14213d;
 }
 .student-shell .student-header { background: rgba(255,255,255,.97); border-color: #dce4f1; }
 .student-shell .student-brand .brand-mark { background: #3b5bdb; }
@@ -34,7 +34,7 @@
 .student-shell .dash-page-nav { border-color: #dce4f1; }
 .student-shell .dash-page-button { color: #465976; }
 .student-shell .dash-page-button.is-current { background: #e4ebff; color: #2947a5; }
-.student-shell .lp-root { background: #f5f7fc; }
+.student-shell .lp-root { background: #f9efdb; }
 .student-shell .lp-bar { background: #e4ebf8; }
 .student-shell .lp-bar-fill { background: #3b5bdb; }
 .student-shell .lp-stage-label { color: #304fae; }
