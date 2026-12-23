@@ -6,10 +6,9 @@ import App from '../src/App';
 beforeEach(() => { window.location.hash = ''; window.scrollTo = vi.fn(); });
 afterEach(() => { cleanup(); window.location.hash = ''; });
 
-it('links the two widget calls to action to their separate placeholder pages', () => {
+it('links the widget call to action to its placeholder page', () => {
   render(<App />);
   expect(screen.getByRole('link', { name: /ათვისების შეფასებები/ }).getAttribute('href')).toBe('#/mastery-assessments');
-  expect(screen.getByRole('link', { name: 'სცადე' }).getAttribute('href')).toBe('#/try-it-out');
 });
 
 it('links the lesson catalog and exercises directly from the hero', () => {

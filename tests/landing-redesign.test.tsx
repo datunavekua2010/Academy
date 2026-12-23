@@ -16,7 +16,8 @@ it('presents the digital platform, genuine product illustrations and curriculum,
   expect(screen.getByRole('heading',{name:/მეტი, ვიდრე უბრალოდ სავარჯიშოები/})).toBeTruthy();
   expect(screen.getAllByText(/საილუსტრაციო მაგალითი/).length).toBeGreaterThan(0);
   expect(screen.queryByText(/დაჯავშნე/)).toBeNull(); expect(screen.queryByText(/სატესტო რეჟიმი/)).toBeNull();
-  for(const img of [screen.getByAltText(/მათემატიკის სავარჯიშოს ინტერფეისი/),screen.getByAltText(/ტესტის შემქმნელში/)] as HTMLImageElement[]) expect(img.getAttribute('src')).toBeTruthy();
+  for(const img of [screen.getByAltText(/ტესტის შემქმნელში/)] as HTMLImageElement[]) expect(img.getAttribute('src')).toBeTruthy();
+  expect(screen.getByRole('button',{name:/გაგზავნა მასწავლებლისთვის/})).toBeTruthy();
   for(const topic of CURRICULUM.find(g=>g.grade===3)!.topics.filter(t=>['g3-gamravleba','g3-gazomva-geometria'].includes(t.id))) expect(within(container.querySelector('.al-topic-grid') as HTMLElement).getByText(topic.title)).toBeTruthy();
 });
 it('links every navigation item and plan action to a real destination without implying checkout', async () => {

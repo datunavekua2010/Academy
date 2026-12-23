@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { CURRICULUM } from './practice/curriculum';
-import practiceImage from './assets/landing/practice.png';
 import testMakerImage from './assets/landing/test-maker.png';
 import studentStudyImage from './assets/landing/student-study.webp';
 import teacherImage from './assets/landing/teacher-session.webp';
 import './academy-landing.css';
 import { PolicyLinks } from './legal/PolicyLinks';
+import { supabaseConfiguration } from './lib/supabase';
 import { FAMILY_PLANS } from './legal/plans';
 import { useRawHashRoute } from './router';
 
@@ -170,7 +170,31 @@ export default function App() {
   const [expansionPicks, setExpansionPicks] = useState<string[]>([]);
   const [logicPick, setLogicPick] = useState<string | null>(null);
   const [days, setDays] = useState(3);
-  const [homeworkReply, setHomeworkReply] = useState<string | null>(null);
+  const [supportState, setSupportState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+
+  async function submitSupportRequest(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const client = supabaseConfiguration.client;
+    if (!client) {
+      setSupportState('error');
+      return;
+    }
+    const data = new FormData(form);
+    setSupportState('sending');
+    const { error } = await client.from('support_requests').insert({
+      name: String(data.get('name') ?? '').trim(),
+      grade: String(data.get('grade') ?? '') || null,
+      contact: String(data.get('contact') ?? '').trim(),
+      question: String(data.get('question') ?? '').trim(),
+    });
+    if (error) {
+      setSupportState('error');
+      return;
+    }
+    form.reset();
+    setSupportState('sent');
+  }
   const [profileIndex, setProfileIndex] = useState(0);
   const selectedTopics = selectedGrade === 3 ? topics : CURRICULUM.find(grade => grade.grade === selectedGrade)!.topics.slice(0, 6);
   const selectedGradeData = CURRICULUM.find(grade => grade.grade === selectedGrade)!;
@@ -278,10 +302,6 @@ export default function App() {
             <svg viewBox="0 0 320 190" className="al-widget-graph" aria-hidden="true"><path d="M36 160h268M52 160V16" stroke="#111" strokeWidth="2" /><path d="M40 160V12M40 160H308" stroke="#111" strokeWidth="2" /><path d="M52 34 300 138" stroke="#e8a33d" strokeWidth="3" /><g fill="#8c8578"><circle cx="92" cy="58" r="4" /><circle cx="140" cy="82" r="4" /><circle cx="188" cy="104" r="4" /></g><text x="282" y="172" fontSize="13" fill="#555">დღეები</text></svg>
             <div className="al-formula-box"><span>B =</span><strong>{100 - days * 10}</strong><span>− 10D</span></div>
             <label className="al-slider-row"><span>დღეები: {days}</span><input type="range" min={0} max={10} step={1} value={days} aria-label="დღეების რაოდენობა" onChange={event => setDays(Number(event.target.value))} /></label>
-            <div className="al-chat">
-              <p className="al-bubble al-bubble-student">ეს ძალიან რთულია</p>
-              <div className="al-bubble-row"><TutorBadge /><p className="al-bubble al-bubble-tutor">სანამ ხელახლა სცადო, გავიმაგროთ რამდენიმე უნარი!</p></div>
-            </div>
           </div>
         </div>
         <div className="al-copy-block al-reveal">
@@ -291,34 +311,48 @@ export default function App() {
         </div>
       </div></section>
 
-      <section className="al-section al-widget-section"><div className="al-container al-narrow">
+      <section className="al-section al-widget-section" id="teacher-support"><div className="al-container al-narrow">
         <div className="al-widget-card al-widget-card-blue al-reveal">
           <div className="al-widget-inner">
-            <div className="al-homework-thumbs">
-              <img src={practiceImage} alt="" loading="lazy" />
-              <img src={testMakerImage} alt="" loading="lazy" />
-              <img src={practiceImage} alt="მათემატიკის სავარჯიშოს ინტერფეისი გამრავლების თემაზე" loading="lazy" />
-            </div>
-            <div className="al-chat">
-              <p className="al-bubble al-bubble-student">შეგიძლია ჩემი საშინაო დავალება გადაამოწმო?</p>
-              <div className="al-bubble-row"><TutorBadge /><p className="al-bubble al-bubble-tutor">რა თქმა უნდა! უმეტესობა სწორია, მაგრამ გრაფიკებთან დაკავშირებულ ამოცანებში ხარვეზებს ვხედავ.</p></div>
-              <div className="al-bubble-row"><TutorBadge /><p className="al-bubble al-bubble-tutor">რისი გაკეთება გინდა?</p></div>
-              <div className="al-homework-actions">
-                <button type="button" onClick={() => setHomeworkReply('კარგი, ნაბიჯ-ნაბიჯ ავაგოთ გრაფიკულად უტოლობები.')}>გადახედე, როგორ ავაგოთ გრაფიკულად უტოლობები</button>
-                <button type="button" onClick={() => setHomeworkReply('კარგი, ვიმუშაოთ ამოცანაზე, რომელიც გამოვტოვე — ნაბიჯ-ნაბიჯ.')}>ვიმუშაოთ ამოცანაზე, რომელიც გამოვტოვე</button>
-              </div>
-              {homeworkReply && <p className="al-homework-reply" role="status">{homeworkReply}</p>}
-            </div>
+            <form className="al-support-form" onSubmit={submitSupportRequest}>
+              <label>
+                სახელი
+                <input name="name" required autoComplete="name" placeholder="მაგ., ანა მესხი" />
+              </label>
+              <label>
+                კლასი
+                <select name="grade" defaultValue="">
+                  <option value="">აირჩიე კლასი</option>
+                  {CURRICULUM.map((grade) => (
+                    <option key={grade.grade} value={grade.grade}>{grade.roman} კლასი</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                საკონტაქტო ინფორმაცია
+                <input name="contact" required autoComplete="email" placeholder="ტელეფონი ან ელფოსტა" />
+              </label>
+              <label>
+                შეკითხვა
+                <textarea name="question" required rows={4} placeholder="მაგ., ვერ გავიგე, როგორ ამოვხსნა უტოლობა" />
+              </label>
+              <button className="al-button al-button-green" type="submit" disabled={supportState === 'sending'}>
+                {supportState === 'sending' ? 'იგზავნება…' : 'გაგზავნა მასწავლებლისთვის'}
+              </button>
+            </form>
+            {supportState === 'sent' && (
+              <p className="al-support-done" role="status">მადლობა! შეკითხვა მასწავლებელს მიუვიდა — გაგიპასუხებთ მალე.</p>
+            )}
+            {supportState === 'error' && (
+              <p className="al-support-error" role="alert">ვერ გაგზავნა. სცადე თავიდან ცოტა ხანში.</p>
+            )}
           </div>
-          <p className="al-illustrative-note">საილუსტრაციო მაგალითი</p>
         </div>
         <div className="al-copy-block al-reveal">
-          <h3>დახმარება მაშინვე, როცა გჭირდება</h3>
-          <p>ატვირთე საშინაო დავალება, გვითხარი, რა იქნება ტესტზე, ან უბრალოდ მკითხე რამეზე Axi-ს — ის ყველაფერს გადაამოწმებს და ნებისმიერ ამოცანაზე დაგეხმარება.</p>
-          <a className="al-blue-link" href="#/try-it-out">სცადე <span aria-hidden="true">→</span></a>
+          <h3>გაჭირდა რამეზე? დაგეხმარება ნამდვილი მასწავლებელი</h3>
+          <p>დაწერე, რა თემაზე გჭირდება დახმარება და სად გაიჭედე. ჩვენი გუნდის მასწავლებელი იმავე დღეს მოგწერს პასუხს და მშვიდად, ნაბიჯ-ნაბიჯ აგიხსნის. პასუხობს ნამდვილი ადამიანი — არა ავტომატური სისტემა.</p>
         </div>
       </div></section>
-
       <section className="al-section"><div className="al-container al-narrow">
         <div className="al-copy-block al-reveal">
           <h3>ნახე, რა უკვე იცი — და რა ჯერ გასაძლიერებელია</h3>
