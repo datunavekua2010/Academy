@@ -4,7 +4,7 @@ import { bank, screen } from './g1-counting-helpers';
 export const g1ComparisonLessons = [
   { ...lesson('g1-u13-l1', 'ვადარებ ჯგუფებსა და რიცხვებს 10-მდე.', [
     ...screen(1, choice('mystery','explore','რომელ ჯგუფში მეტია?', ['ა','ბ','ტოლია'],1,'ბ ჯგუფში მეტი საგანია.', ['დაითვალე ორივე ჯგუფი.'],'moreLess',{type:'compare',a:3,b:5,view:'objects',glyph:'apple'})),
-    ...screen(2, explore('pair','შევადაროთ წყვილებით','დაამატე ან მოაკელი საგნები; აირჩიე წყვილებით ჩვენება.',{tool:'compare',max:10,start:[4,6],glyph:'ball'})),
+    ...screen(2, explore('pair','შევადაროთ წყვილებით','დაამატე ან მოაკელი საგნები; აირჩიე წყვილებით ჩვენება.',{ tool: 'zip-ten-frame' })),
     ...screen(3, explain('words','მეტი, ნაკლები, ტოლი','როცა ორივე ჯგუფში ერთნაირი რაოდენობაა, ისინი ტოლია.',[{type:'text',text:'5 მეტია 3-ზე. 3 ნაკლებია 5-ზე. 4 და 4 ტოლია.'}])),
     ...screen(4, bank('compare','compare10','g1-u05-2-larger',411,'practice'), bank('smaller','compare10','g1-u05-2-smaller',430,'practice')),
     ...screen(5, explore('build','შევქმნათ ორი ჯგუფი','შეცვალე რაოდენობები და შეამოწმე, როდის არის ჯგუფები ტოლი.',{tool:'compare',max:10,start:[3,5],glyph:'star'})),

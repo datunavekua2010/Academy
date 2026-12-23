@@ -22,4 +22,6 @@ export const grade1Explorations: Record<string, Record<number, string>> = {
  'g1-u07-l1':{0:'face',2:'set',5:'match'}, 'g1-u08-l1':{0:'flat',3:'side',4:'corner'}, 'g1-u09-l1':{0:'balance',3:'sentence'},
  'g1-u10-l1':{1:'one',3:'venn'}, 'g1-u10-l2':{0:'chart',4:'build'}, 'g1-u21-l4':{0:'mirror',1:'half',2:'symmetry-sort'},
  'g1-u24-l1':{0:'pattern-preview',3:'clues'}, 'g1-u24-l2':{0:'balance',3:'number-clues'},
+ 'g1-u01-l4':{0:'size-compare'}, 'g1-u02-l6':{0:'review-frame'},
+ 'g1-u12-l5':{0:'review-line'}, 'g1-u13-l5':{0:'review-frame'},
 };

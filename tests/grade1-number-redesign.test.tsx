@@ -60,7 +60,7 @@ describe('Grade 1 lesson redesign', () => {
    expect(rows.map((row: {lessonId: string}) => row.lessonId)).toEqual(expected);
   });
  });
- it('lets a learner use a restored hands-on counting tool inside an explanation', () => {
+ it('lets a learner use the ten-frame counting diagram inside an explanation', () => {
   const lesson=LESSON_CONTENT['g1-u02-l1'];
   render(<LessonPlayer entry={getLessonEntry(lesson.id)!} lesson={lesson} backTo="/student/lessons" />);
   const opening=lesson.activities[0] as QuestionActivity;
@@ -69,8 +69,8 @@ describe('Grade 1 lesson redesign', () => {
   fireEvent.click(screen.getByRole('button',{name:'პასუხის შემოწმება'}));
   fireEvent.click(screen.getByRole('button',{name:'გაგრძელება'}));
   const tool=screen.getByRole('region',{name:'დავიწყოთ დათვლა'});
-  fireEvent.click(within(tool).getAllByRole('button',{name:/ვარსკვლავი/})[0]);
-  expect(within(tool).getByText('1',{selector:'strong'})).toBeTruthy();
+  fireEvent.click(within(tool).getByRole('button',{name:/Cell 1, empty/}));
+  expect(within(tool).getByRole('button',{name:/Cell 1, .* counter/})).toBeTruthy();
   expect(screen.getByRole('heading',{name:'ერთი საგანი — ერთი რიცხვი'})).toBeTruthy();
  });
  it('takes a student through the question, six Axi-led pages, two checks and the unchanged homework follow-up', async () => {
