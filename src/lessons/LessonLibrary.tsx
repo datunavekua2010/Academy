@@ -92,6 +92,30 @@ export function LessonLibrary({ selectedGrade }: { selectedGrade?: GradeNumber }
                         </span>
                         <span className="lib-unit-go" aria-hidden="true">→</span>
                       </Link>
+                      <ol className="lib-lessons">
+                        {unit.lessons.map((lesson) => {
+                          const content = lesson.planned ? undefined : LESSON_CONTENT[lesson.id];
+                          const status = getLessonProgress(progress, lesson.id)?.status;
+                          const chip = status === 'completed' ? 'დასრულებულია' : status === 'started' ? 'დაწყებულია' : null;
+                          return (
+                            <li key={lesson.id} className="lib-lesson">
+                              {content ? (
+                                <Link to={lessonHref(lesson.id)} className="lib-lesson-link">
+                                  <span className="lib-lesson-code">{lesson.code}</span>
+                                  <span className="lib-lesson-title">{lesson.title}</span>
+                                  {chip && <span className="lib-lesson-status">{chip}</span>}
+                                </Link>
+                              ) : (
+                                <span className="lib-lesson-link is-planned">
+                                  <span className="lib-lesson-code">{lesson.code}</span>
+                                  <span className="lib-lesson-title">{lesson.title}</span>
+                                  <span className="lib-lesson-status">დაგეგმილია</span>
+                                </span>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ol>
                     </li>
                   );
                 })}

@@ -4,7 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { StudentApp } from '../src/student/StudentApp';
 import { LessonPlayer } from '../src/lessons/LessonPlayer';
-import { getLessonEntry } from '../src/lessons/catalog';
+import { getLessonEntry, topicsForGrade } from '../src/lessons/catalog';
+import type { GradeNumber } from '../src/lessons/types';
 import { g6u10l3 } from './fixtures/retired-g6-demo';
 import { LEARN_STORAGE_KEY, resetProgressCache } from '../src/lessons/progress';
 vi.mock('../src/lessons/LessonFollowup', () => ({ LessonFollowup: () => null }));
@@ -42,6 +43,26 @@ describe('My lessons library', () => {
     expect(screen.getByRole('heading', { name: 'ინტერაქტიული გაკვეთილები' })).toBeTruthy();
     expect(screen.queryByText('განრიგი')).toBeNull();
     expect(screen.queryByText(/ანა კვარაცხელია/)).toBeNull();
+  });
+
+  it('segregates lessons under their topics in every grade', () => {
+    const romans = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+    const { container } = go('#/student/lessons');
+    const tabs = within(screen.getByRole('group', { name: 'კლასის არჩევა' }));
+    for (let grade = 1; grade <= 9; grade++) {
+      fireEvent.click(tabs.getByRole('button', { name: `${romans[grade]} კლასი` }));
+      const topics = topicsForGrade(grade as GradeNumber);
+      const topicEls = Array.from(container.querySelectorAll('.lib-topic'));
+      expect(topicEls.length).toBe(topics.length);
+      expect(topicEls.length).toBeGreaterThan(0);
+      const expectedLessons = topics.reduce((n, t) => n + t.units.reduce((m, un) => m + un.lessons.length, 0), 0);
+      expect(container.querySelectorAll('.lib-lesson').length).toBe(expectedLessons);
+      for (const el of topicEls) {
+        expect(el.querySelector('.lib-topic-title')?.textContent?.trim()).toBeTruthy();
+        expect(el.querySelectorAll('.lib-unit').length).toBeGreaterThan(0);
+        expect(el.querySelectorAll('.lib-lesson').length).toBeGreaterThan(0);
+      }
+    }
   });
 
   it('shows the approved Grade → Topic → Unit titles and switches grade', () => {
