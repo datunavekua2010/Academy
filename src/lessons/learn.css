@@ -277,10 +277,10 @@ a.lib-lesson-link:hover { background: #f5f8ff; }
 .lp-tile.is-button:focus-visible { outline: 3px solid rgba(37, 99, 235, .5); outline-offset: 2px; }
 
 /* explain */
-.lp-explain { display: grid; gap: 16px; }
-.lp-exploration { display: grid; gap: 12px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #dce5e5; }
-.lp-exploration h2 { margin: 0; font-size: 1.1rem; }
-.lp-text { margin: 0; line-height: 1.7; font-size: 1.02rem; color: #26334b; }
+.lp-explain { display: grid; gap: 18px; }
+.lp-exploration { display: grid; gap: 12px; margin-top: 10px; padding: 18px; border: 1px solid #e8dfc9; border-radius: 20px; background: linear-gradient(180deg, #fffdf6, #fff); box-shadow: 0 8px 22px rgba(88, 70, 20, .08); }
+.lp-exploration h2 { margin: 0; font-size: 1.15rem; color: var(--navy); border-left: 5px solid #f97316; padding-left: 10px; }
+.lp-text { margin: 0; line-height: 1.75; font-size: 1.05rem; color: #26334b; background: #f4f8fb; border: 1px solid #e2ecf4; border-radius: 16px; padding: 16px 18px; }
 .lp-equation { margin: 0; padding: 18px 8px; text-align: left; border-left: 4px solid #6d28d9; padding-left: 18px; background: linear-gradient(90deg, #f5f3ff, transparent); border-radius: 0 14px 14px 0; }
 .lp-equation-lines { display: grid; gap: 6px; font-size: 1.6rem; }
 .lp-equation-line { animation: lp-in .4s ease both; }
@@ -292,6 +292,7 @@ a.lib-lesson-link:hover { background: #f5f8ff; }
 .lp-callout { margin: 0; padding: 12px 14px; border-radius: 12px; line-height: 1.6; }
 .lp-callout.is-warning { background: #fffbeb; border: 1px dashed #d97706; color: #78350f; }
 .lp-callout.is-tip { background: #f0fdfa; border: 1px solid #5eead4; color: #115e59; }
+.zip-widget-frame { border: 1px solid #e2e8f0; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 6px 18px rgba(23, 43, 77, .08); }
 
 /* completion */
 .lp-summary { display: grid; gap: 12px; }

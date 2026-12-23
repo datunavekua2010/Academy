@@ -873,6 +873,10 @@ export type ExploreTool =
   | { tool: 'g2-logic-lab'; mode: 'triangle'|'code'|'age'|'eliminate'|'color'|'conditions'|'estimate' }
   | { tool: 'g2-data-geometry'; mode: 'survey'|'table'|'tally'|'tally-table'|'equal-shapes'|'pictogram'|'bars'|'dots'|'chance'|'thermometer'|'perimeter'|'inside' }
   /** Grade 1 counting, grouping and sorting explorers. */
+  | { tool: 'zip-ten-frame' }
+  | { tool: 'zip-base-ten' }
+  | { tool: 'zip-number-line' }
+  | { tool: 'zip-pattern' }
   | { tool: 'hundred-chart'; start: number }
   | { tool: 'ten-groups'; groups: number }
   | { tool: 'count-path'; start: number; direction: 'forward' | 'backward'; steps: number }
