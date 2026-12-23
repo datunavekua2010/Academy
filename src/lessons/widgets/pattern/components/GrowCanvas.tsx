@@ -24,11 +24,12 @@ export default function GrowCanvas({ shapes, palette, animate, duration }: Props
   useEffect(() => {
     const el = wrap.current;
     if (!el) return;
+    setSize({ w: el.clientWidth, h: el.clientHeight });
+    if (typeof ResizeObserver === 'undefined') return;
     const ro = new ResizeObserver(() => {
       setSize({ w: el.clientWidth, h: el.clientHeight });
     });
     ro.observe(el);
-    setSize({ w: el.clientWidth, h: el.clientHeight });
     return () => ro.disconnect();
   }, []);
 

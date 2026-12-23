@@ -49,7 +49,7 @@ export const g1AdditionLessons = [
   ...screen(1,explore('workshop','შეკრების სახელოსნო','შეეხე ცხრილის უჯრას.',{tool:'addition-table'})),
   ...screen(2,explore('table','აღმოაჩინე ცხრილი','მწკრივი და სვეტი გვიჩვენებს შესაკრებებს.',{tool:'addition-table'})),
   ...screen(3,bank('cell','addTable','g1-u06-12-table-cell',411,'practice')),
-  ...screen(4,explore('pairs','აირჩიე შესაკრებები','შექმენი სხვადასხვა წყვილი, რომელთა ჯამიც 8-ია.',{tool:'addition-ways',target:8})),
+  ...screen(4,explore('pairs','აირჩიე შესაკრებები','შექმენი სხვადასხვა წყვილი, რომელთა ჯამიც 8-ია.',{tool:'zip-ten-frame'})),
   ...screen(5,choice('choose','practice','რომელი წყვილის ჯამია 9?', ['4 და 5','2 და 5','3 და 5'],0,'4 + 5 = 9.',['შეამოწმე თითოეული წყვილის ჯამი.'],'addChoose')),
   ...screen(6,bank('c1','addTable','g1-u06-12-table-cell',511),bank('c2','addTable','g1-u06-12-table-diagonal',412),choice('c3','check','რომელი წყვილის ჯამია 10?', ['3 და 7','3 და 6','2 და 7'],0,'3 + 7 = 10.',[],'addChoose'),choice('c4','check','რომელი წყვილის ჯამია 8?', ['1 და 5','2 და 6','4 და 3'],1,'2 + 6 = 8.',[],'addChoose'),numeric('c5','check','ცხრილის 4-ე მწკრივისა და 5-ე სვეტის ჯამი რა არის?',9,'4 + 5 = 9.',[],'addTable')),
  ],['შეკრების ცხრილი','შესაკრებების არჩევა'],20),

@@ -51,7 +51,7 @@ export default function App() {
   const strip = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = strip.current?.querySelector('[data-active="true"]') as HTMLElement | null;
-    el?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    if (typeof el?.scrollIntoView === 'function') el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
   }, [gen, patternId]);
 
   const genList = useMemo(() => {

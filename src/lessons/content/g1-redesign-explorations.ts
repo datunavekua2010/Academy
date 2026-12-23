@@ -9,7 +9,7 @@ export const grade1Explorations: Record<string, Record<number, string>> = {
  'g1-u13-l1':{1:'pair',3:'build'}, 'g1-u13-l2':{0:'tens',2:'round'}, 'g1-u13-l3':{0:'guided-asc',2:'guided-desc',3:'line'}, 'g1-u13-l4':{0:'pair',2:'equal'},
  'g1-u14-l1':{0:'join'}, 'g1-u14-l2':{0:'story',3:'strategy'}, 'g1-u14-l3':{2:'five-pairs',3:'missing',5:'story'}, 'g1-u14-l4':{0:'ten-pairs',2:'missing',3:'make-ten'},
  'g1-u14-l5':{0:'zero-join',1:'build-double',4:'twenty'}, 'g1-u15-l1':{1:'build'}, 'g1-u15-l2':{0:'target',2:'three'}, 'g1-u15-l3':{0:'table',3:'pairs'},
- 'g1-u16-l1':{1:'remove'}, 'g1-u16-l2':{2:'act',3:'line'}, 'g1-u16-l3':{0:'zero-model',2:'halve',4:'difference'}, 'g1-u16-l4':{0:'model',5:'verify'}, 'g1-u16-l5':{1:'ways',3:'pair'}, 'g1-u16-l6':{2:'table'}, 'g1-u17-l1':{0:'groups',1:'add',3:'subtract'},
+ 'g1-u16-l1':{1:'remove'}, 'g1-u16-l2':{2:'act',3:'line'}, 'g1-u16-l3':{0:'zero-model',2:'halve',4:'difference'}, 'g1-u16-l4':{0:'model',5:'verify'}, 'g1-u16-l5':{1:'ways',3:'pair'}, 'g1-u16-l6':{2:'table',5:'frame-practice'}, 'g1-u17-l1':{0:'groups',1:'add',3:'subtract'},
  'g1-u17-l2':{1:'add-ones',2:'regroup',4:'line'}, 'g1-u17-l3':{0:'remove',1:'line',3:'regroup'}, 'g1-u17-l4':{0:'build'}, 'g1-u17-l5':{0:'build'},
  'g1-u18-l1':{0:'join',1:'take',4:'strategy'}, 'g1-u18-l2':{2:'support'},
  'g1-u19-l1':{0:'explore'}, 'g1-u19-l2':{0:'break',1:'exchange'},
@@ -24,4 +24,7 @@ export const grade1Explorations: Record<string, Record<number, string>> = {
  'g1-u24-l1':{0:'pattern-preview',3:'clues'}, 'g1-u24-l2':{0:'balance',3:'number-clues'},
  'g1-u01-l4':{0:'size-compare'}, 'g1-u02-l6':{0:'review-frame'},
  'g1-u12-l5':{0:'review-line'}, 'g1-u13-l5':{0:'review-frame'},
+ 'g1-u15-l4':{2:'frame'}, 'g1-u18-l3':{2:'hops'}, 'g1-u18-l4':{2:'frame'},
+ 'g1-u26-l1':{2:'frame'}, 'g1-u26-l2':{2:'hops'}, 'g1-u26-l3':{2:'blocks'}, 'g1-u26-l4':{2:'hops'},
+ 'g1-u26-l5':{2:'clock'}, 'g1-u26-l6':{2:'coins'}, 'g1-u26-l7':{2:'equal'}, 'g1-u26-l8':{2:'sides'},
 };
