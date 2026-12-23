@@ -29,7 +29,7 @@ it('links all six policies in the public footer and loads every route and direct
 },30000);
 it('does not misrepresent a checkout or ask for card details',async()=>{
  render(<Entry/>);await screen.findByRole('navigation',{name:'მთავარი ნავიგაცია'},{timeout:15000});
- expect(screen.getByText(/რეგისტრაცია და ონლაინ შეძენა ამჟამად მიუწვდომელია/)).toBeTruthy();
+ expect(screen.getByText(/ანგარიშის შექმნა და ონლაინ ყიდვა ჯერ არ მუშაობს/)).toBeTruthy();
  expect(document.querySelector('input[autocomplete="cc-number"],input[autocomplete="cc-csc"]')).toBeNull();
  go('#/policies/payment');expect(await screen.findByText(/No automatic charges, access activation or recurring billing currently occur/)).toBeTruthy();
 });
@@ -44,13 +44,13 @@ it('includes policy navigation in the public preview choice',async()=>{
 });
 
 it('shows the confirmed intended plans and makes their unavailable status clear',async()=>{
- render(<Entry/>);await screen.findByRole('navigation',{name:'მთავარი ნავიგაცია'},{timeout:15000});
- const prices=screen.getByText('Solo').closest('.al-price-rows')!;
- for(const [name,price,students] of [['Solo','19.99','1 მოსწავლე'],['Duo','34.99','2 მოსწავლე'],['Trio','53.99','3 მოსწავლე']]){
+ const {container}=render(<Entry/>);await screen.findByRole('navigation',{name:'მთავარი ნავიგაცია'},{timeout:15000});
+ const prices=container.querySelector('#student-plan .al-price-rows')!;
+ for(const [name,price,students] of [['Solo','19.99','1 მოსწავლე'],['Duo','37.99','2 მოსწავლე'],['Trio','53.99','3 მოსწავლე']]){
   const row=within(prices as HTMLElement).getByText(name).closest('div')!;expect(row.textContent).toContain(price);expect(row.textContent).toContain(students);
  }
- expect(prices.textContent).not.toContain('Four');expect(prices.textContent?.match(/30 დღე/g)).toHaveLength(3);expect(screen.getByText(/ავტომატური განახლება ყოველ 30 დღეში/)).toBeTruthy();
- go('#/policies/payment');expect(await screen.findByText(/Solo: ₾19.99 for 1 student; Duo: ₾34.99 for 2 students; Trio: ₾53.99 for 3 students/)).toBeTruthy();
+ expect(prices.textContent).not.toContain('Four');expect(screen.getByText(/ავტომატური განახლება ყოველ 30 დღეში/)).toBeTruthy();
+ go('#/policies/payment');expect(await screen.findByText(/Solo: ₾19.99 for 1 student; Duo: ₾37.99 for 2 students; Trio: ₾53.99 for 3 students/)).toBeTruthy();
  expect(screen.getByText(/renew automatically every 30 days/)).toBeTruthy();
  expect(screen.getByText(/eight lessons per 30-day period/)).toBeTruthy();
  expect(screen.getByText(/Neither a subscription cancellation control nor a verified support email is available/)).toBeTruthy();

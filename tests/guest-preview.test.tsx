@@ -22,9 +22,10 @@ import { StudentApp } from '../src/student/StudentApp';
 
 async function openGuest(hash: string) {
   window.location.hash = hash;
-  render(<StudentApp />);
+  const utils = render(<StudentApp />);
   act(() => auth.callback?.('INITIAL_SESSION', null));
   await waitFor(() => expect(screen.queryByRole('status', { name: 'იტვირთება…' })).toBeNull());
+  return utils;
 }
 
 beforeEach(() => {
@@ -50,40 +51,44 @@ describe('public guest previews', () => {
     expect(auth.from).not.toHaveBeenCalled();
   });
 
-  it('opens exercises, blocks choices, and browses another question without saving', async () => {
+  it('opens exercises, answers choices, and moves to the next question without saving to an account', async () => {
     const oldDemo = JSON.stringify({ version: 1, attempts: [{ id: 'old-demo' }] });
     window.localStorage.setItem('axiom-academy.practice.v1', oldDemo);
     const oldDraft = '{"old":"draft"}';
     window.localStorage.setItem('axiom-academy.practice.draft.v1', oldDraft);
-    await openGuest('#/student/practice');
-    expect(screen.getByText(/სტუმრის რეჟიმი: დაათვალიერე სავარჯიშოები/)).toBeTruthy();
+    const { container } = await openGuest('#/student/practice');
+    expect(screen.getByText(/სტუმრად ხარ: სავარჯიშოების გაკეთება შეგიძლია/)).toBeTruthy();
     expect(screen.queryByText('📌 მასწავლებლის მიერ მინიჭებული')).toBeNull();
+    fireEvent.click(container.querySelector('.accordion-topic-trigger')!);
+    fireEvent.click(container.querySelector('.accordion-unit-trigger')!);
     const start = await screen.findAllByRole('button', { name: /ვარჯიშის დაწყება/ });
     fireEvent.click(start[0]);
     const group = await screen.findByRole('group', { name: 'პასუხის ვარიანტები' });
     const option = within(group).getAllByRole('button')[0];
     fireEvent.click(option);
-    expect(screen.getByRole('status').textContent).toContain('ანგარიშში არ ხარ შესული');
-    expect(option.getAttribute('aria-pressed')).toBe('false');
-    expect(document.querySelector('.answer-feedback')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: /შემდეგი სავარჯიშო/ }));
+    expect(option.getAttribute('aria-pressed')).toBe('true');
+    expect(document.querySelector('.answer-feedback')).not.toBeNull();
     expect(screen.queryByText(/ანგარიშში არ ხარ შესული/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /შემდეგი კითხვა/ }));
     expect(screen.getByText('კითხვა #2')).toBeTruthy();
     expect(window.localStorage.getItem('axiom-academy.practice.v1')).toBe(oldDemo);
     expect(window.localStorage.getItem('axiom-academy.practice.draft.v1')).toBe(oldDraft);
     expect(auth.from).not.toHaveBeenCalled();
   });
 
-  it('previews a real lesson, blocks answers and does not write progress', async () => {
+  it('previews a real lesson, answers questions and keeps progress on this device only', async () => {
     await openGuest('#/student/lessons/g1-u18-l2');
     const radio = screen.getAllByRole('radio')[0] as HTMLInputElement;
     fireEvent.click(radio);
-    expect(radio.checked).toBe(false);
-    expect(screen.getByText(/ანგარიშში არ ხარ შესული/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'შემდეგი ნაბიჯი' }));
-    expect(screen.getByRole('heading',{ name: /გამოთვალე/ })).toBeTruthy();
-    expect(window.localStorage.getItem(LEARN_STORAGE_KEY)).toBeNull();
+    expect(radio.checked).toBe(true);
+    expect(screen.queryByText(/ანგარიშში არ ხარ შესული/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'პასუხის შემოწმება' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'გაგრძელება' }));
+    expect(screen.getByRole('heading',{ name: /ორი მოქმედება/ })).toBeTruthy();
+    // Guest progress stays in this browser's local key; nothing is written to an account.
+    expect(window.localStorage.getItem(LEARN_STORAGE_KEY)).not.toBeNull();
     expect(window.localStorage.getItem(`${LEARN_STORAGE_KEY}:student-1`)).toBeNull();
+    expect(auth.from).not.toHaveBeenCalled();
   });
 
   it('waits for authentication and changes a signed-in lesson to guest mode on sign-out', async () => {
@@ -97,17 +102,17 @@ describe('public guest previews', () => {
     fireEvent.click(radio);
     expect(radio.checked).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'მოსწავლის ანგარიშიდან გასვლა' }));
-    await screen.findByText(/სტუმრის რეჟიმი: შეგიძლია/);
+    await screen.findByText(/სტუმრად ხარ: გაკვეთილის გაკეთება შეგიძლია/);
     const guestRadio = screen.getAllByRole('radio')[0] as HTMLInputElement;
     expect(guestRadio.checked).toBe(false);
     fireEvent.click(guestRadio);
-    expect(guestRadio.checked).toBe(false);
+    expect(guestRadio.checked).toBe(true);
   });
 
 
   it('opens grade-specific exercises without exposing student assignments', async () => {
     await openGuest('#/student/homework/grade/3');
-    expect(await screen.findByText(/სტუმრის რეჟიმი: დაათვალიერე სავარჯიშოები/)).toBeTruthy();
+    expect(await screen.findByText(/სტუმრად ხარ: სავარჯიშოების გაკეთება შეგიძლია/)).toBeTruthy();
     expect(screen.queryByText('📌 მასწავლებლის მიერ მინიჭებული')).toBeNull();
     expect(auth.from).not.toHaveBeenCalled();
   });

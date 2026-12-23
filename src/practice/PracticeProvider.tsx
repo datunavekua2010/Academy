@@ -271,7 +271,8 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
 
   const answer = useCallback(
     (choice: string, hintUsed?: boolean): Submission | null => {
-      if (!session || preview) return null;
+      // Guests (preview) may answer locally; persistAttempt above still skips saving for them.
+      if (!session) return null;
       const submission = submitAnswer(session, choice, new Date(), hintUsed);
       if (!submission) return null;
 

@@ -12,15 +12,12 @@ vi.mock('../src/practice/PracticeProvider',()=>({usePractice:()=>({startPractice
 beforeEach(()=>{localStorage.clear();setLessonProgressOwner(null);resetProgressCache();window.scrollTo=vi.fn()});
 afterEach(()=>{cleanup();localStorage.clear();resetProgressCache()});
 describe('supplementary player and assignments',()=>{
- it('offers lesson guidance without mascot artwork',()=>{
+ it('offers no hint button and no mascot artwork',()=>{
   const id='g1-u26-l1';
   const {container}=render(<LessonPlayer entry={getLessonEntry(id)!} lesson={getLessonContent(id)!} backTo="/student/lessons"/>);
-  const help=screen.getByRole('button',{name:'მინიშნების თხოვნა'});
-  fireEvent.click(help);
-  expect(container.querySelector('.lp-bubble')?.textContent).toBeTruthy();
+  expect(screen.queryByRole('button',{name:'მინიშნების თხოვნა'})).toBeNull();
+  expect(screen.queryByRole('button',{name:'მინიშნება'})).toBeNull();
   expect(container.querySelector('.mascot-root, img[src*="raccoon"]')).toBeNull();
-  fireEvent.click(screen.getByRole('button',{name:'შეტყობინების დახურვა'}));
-  expect(container.querySelector('.lp-bubble')).toBeNull();
  });
  it.each([...ADDITIONAL_LESSONS.filter(item=>!RETIRED_LESSON_IDS.has(item.id)),...GRADE7_COMPLETION_LESSONS])('$id completes and assigns matching practice',async spec=>{
   const lesson=getLessonContent(spec.id)!;render(<LessonPlayer entry={getLessonEntry(spec.id)!} lesson={lesson} backTo="/student/lessons"/>);

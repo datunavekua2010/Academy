@@ -4,11 +4,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { StudentApp } from '../src/student/StudentApp';
 import { LessonPlayer } from '../src/lessons/LessonPlayer';
-import { getLessonEntry } from '../src/lessons/catalog';
+import { getLessonEntry, topicsForGrade } from '../src/lessons/catalog';
+import type { GradeNumber } from '../src/lessons/types';
 import { g6u10l3 } from './fixtures/retired-g6-demo';
 import { LEARN_STORAGE_KEY, resetProgressCache } from '../src/lessons/progress';
 vi.mock('../src/lessons/LessonFollowup', () => ({ LessonFollowup: () => null }));
-import { showDevLabels } from '../src/lessons/content';
+import { showDevLabels, getLessonContent } from '../src/lessons/content';
 
 function go(hash: string) {
   window.location.hash = hash;
@@ -37,11 +38,31 @@ afterEach(() => {
 });
 
 describe('My lessons library', () => {
-  it('lives inside the existing lessons page, with the original schedule still there', () => {
+  it('lives inside the existing lessons page', () => {
     go('#/student/lessons');
     expect(screen.getByRole('heading', { name: 'ინტერაქტიული გაკვეთილები' })).toBeTruthy();
-    expect(screen.getByText('განრიგი')).toBeTruthy();
-    expect(screen.getAllByText('წილადები და მათი შედარება').length).toBeGreaterThan(0);
+    expect(screen.queryByText('განრიგი')).toBeNull();
+    expect(screen.queryByText(/ანა კვარაცხელია/)).toBeNull();
+  });
+
+  it('segregates lessons under their topics in every grade', () => {
+    const romans = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+    const { container } = go('#/student/lessons');
+    const tabs = within(screen.getByRole('group', { name: 'კლასის არჩევა' }));
+    for (let grade = 1; grade <= 9; grade++) {
+      fireEvent.click(tabs.getByRole('button', { name: `${romans[grade]} კლასი` }));
+      const topics = topicsForGrade(grade as GradeNumber);
+      const topicEls = Array.from(container.querySelectorAll('.lib-topic'));
+      expect(topicEls.length).toBe(topics.length);
+      expect(topicEls.length).toBeGreaterThan(0);
+      const expectedLessons = topics.reduce((n, t) => n + t.units.reduce((m, un) => m + un.lessons.length, 0), 0);
+      expect(container.querySelectorAll('.lib-lesson').length).toBe(expectedLessons);
+      for (const el of topicEls) {
+        expect(el.querySelector('.lib-topic-title')?.textContent?.trim()).toBeTruthy();
+        expect(el.querySelectorAll('.lib-unit').length).toBeGreaterThan(0);
+        expect(el.querySelectorAll('.lib-lesson').length).toBeGreaterThan(0);
+      }
+    }
   });
 
   it('shows the approved Grade → Topic → Unit titles and switches grade', () => {
@@ -157,21 +178,12 @@ describe('lesson player (G6 · U10.3 demo)', () => {
 });
 
 describe('mascot, hints and completion rules', () => {
-  it('tapping Axi gives the next predefined hint, which can be dismissed without losing the answer', () => {
-    go('#/student/lessons/g6-u10-l3');
-    type(/გაამარტივე|ჩაწერე/, '4x');
-    fireEvent.click(screen.getByRole('button', { name: 'მინიშნების თხოვნა' }));
-    const bubble = document.querySelector('.lp-bubble') as HTMLElement;
-    expect(bubble.textContent).toContain('მინიშნება 1 / 2');
-    expect(bubble.textContent).toContain('რა აქვთ საერთო?');
-    fireEvent.click(screen.getByRole('button', { name: 'შეტყობინების დახურვა' }));
-    expect(document.querySelector('.lp-bubble')).toBeNull();
-    expect((screen.getByRole('textbox') as HTMLInputElement).value).toBe('4x');
-    // second tap → second hint; hints never run past the last one
-    fireEvent.click(screen.getByRole('button', { name: 'მინიშნების თხოვნა' }));
-    expect(document.querySelector('.lp-bubble')?.textContent).toContain('მინიშნება 2 / 2');
+  it('offers no hint buttons in lessons', () => {
+    render(<LessonPlayer entry={getLessonEntry('g1-u26-l1')!} lesson={getLessonContent('g1-u26-l1')!} backTo="/student/lessons" />);
+    expect(screen.queryByRole('button', { name: 'მინიშნების თხოვნა' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'მინიშნება' })).toBeNull();
   });
+
 
   it('closes the challenge after its attempts without revealing the answer', () => {
     go('#/student/lessons/g6-u10-l3');

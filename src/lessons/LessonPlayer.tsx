@@ -39,8 +39,8 @@ import { PreviewAnswerGuard } from '../components/PreviewAnswerGuard';
 import { Link } from '../router';
 import { allUnits, getUnit, getLessonEntry, nextLessonInUnit } from './catalog';
 import { lessonHref } from './routes';
-import { clearFeedback, initialAttempt, showNextHint, submitAnswer, type AttemptState } from './attempt';
-import { discoveryLine, introLine, reactionLine, tapLine } from './dialogue';
+import { clearFeedback, initialAttempt, submitAnswer, type AttemptState } from './attempt';
+import { discoveryLine, introLine, reactionLine } from './dialogue';
 import { Feedback } from './exercises/Feedback';
 import { ResponseInput } from './exercises/ResponseInput';
 import { ExploreToolView } from './exercises/ExploreTools';
@@ -85,7 +85,7 @@ import { REVIEW_100_SKILLS, REVIEW_COMPARE_SKILLS, REVIEW_ADDITION_SKILLS } from
 import { PRACTICE_LABELS, type LessonSkill } from './foundationSkills';
 import { RichText, plainText } from './RichText';
 import { getLessonContent, showDevLabels } from './content';
-import type { Activity, AnswerInput, ExplainActivity, ExplainBlock, Lesson, LessonEntry, Question, QuestionActivity, Stage, TilesActivity } from './types';
+import type { Activity, AnswerInput, ExplainActivity, ExplainBlock, Lesson, LessonEntry, QuestionActivity, Stage, TilesActivity } from './types';
 
 /**
  * The lesson player. It knows nothing about any particular lesson: everything
@@ -106,6 +106,7 @@ interface Props {
   /** Where "back" goes: the unit's lesson list. */
   backTo: string;
   preview?: boolean;
+  guest?: boolean;
   term2?: { snapshot:Grade7Snapshot; focus?:Grade7Skill; onFocus:(s:Grade7Skill)=>void };
 }
 
@@ -325,7 +326,7 @@ function AdaptiveGrade6Player(props: Props) {
   });
   return <LessonPlayerCore {...props} lesson={selectedLesson}/>;
 }
-function LessonPlayerCore({ entry, lesson, backTo, preview = false, term2 }: Props) {
+function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = false, term2 }: Props) {
   const progress = useLessonProgress();
   // Freeze the selection at the beginning of this run, even as progress changes.
   const [frozenActivities] = useState(() => lesson.id === 'g1-u21-l4' ? geometryReviewActivities(lesson.activities, preview ? {} : progress) : lesson.activities);
@@ -372,7 +373,6 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, term2 }: Pro
   const [term2Results,setTerm2Results]=useState<Partial<Record<Grade7Skill,{firstCorrect:number;total:number}>>>({});
   const [starterResult, setStarterResult] = useState<{skill:Grade6Skill;firstCorrect:number;total:number}|null>(null);
   const [runKey, setRunKey] = useState(0);
-  const [exploreHint, setExploreHint] = useState(0);
   const stepRef = useRef<HTMLHeadingElement>(null);
 
   const currentActivity = activities[index];
@@ -427,7 +427,6 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, term2 }: Pro
 
   useEffect(() => {
     setCoach(introFor(index));
-    setExploreHint(0);
     stepRef.current?.focus({ preventScroll: true });
     window.scrollTo?.({ top: 0 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -464,41 +463,6 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, term2 }: Pro
 
   const patch = (id: string, fn: (s: AttemptState) => AttemptState) => setAttempts((all) => ({ ...all, [id]: fn(all[id] ?? initialAttempt()) }));
 
-  const question = (a: QuestionActivity | TilesActivity): Question => a;
-
-  const exploreHints = activity.kind === 'explore' ? (activity.hints ?? []) : [];
-  const giveExploreHint = () => {
-    if (exploreHints.length === 0) return;
-    setCoach({ kind: 'hint', text: exploreHints[exploreHint % exploreHints.length], label: exploreHints.length > 1 ? `მინიშნება ${(exploreHint % exploreHints.length) + 1} / ${exploreHints.length}` : 'მინიშნება' });
-    setExploreHint((i) => i + 1);
-  };
-
-  const askHint = () => {
-    if (exploreHints.length > 0) {
-      giveExploreHint();
-      return;
-    }
-    if (!isQuestionLike(activity)) return;
-    const hints = question(activity).hints;
-    if (state.hintsShown >= hints.length) return;
-    patch(activity.id, (s) => showNextHint(s, activity));
-    setCoach({ kind: 'hint', text: hints[state.hintsShown], label: `მინიშნება ${state.hintsShown + 1} / ${hints.length}` });
-  };
-
-  const requestHelp = () => {
-    if (exploreHints.length > 0) {
-      giveExploreHint();
-      return;
-    }
-    const hints = isQuestionLike(activity) ? question(activity).hints : [];
-    const line = tapLine(activity, hints, state.hintsShown);
-    if (line.usedHint && isQuestionLike(activity)) {
-      patch(activity.id, (s) => showNextHint(s, activity));
-      setCoach({ kind: 'hint', text: line.text, label: `მინიშნება ${state.hintsShown + 1} / ${hints.length}` });
-    } else {
-      setCoach({ kind: 'intro', text: line.text });
-    }
-  };
 
   const submit = () => {
     if (preview || !isQuestionLike(activity) || state.status !== 'answering') return;
@@ -579,7 +543,6 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, term2 }: Pro
   // ───── the one primary action ─────
   type Action = { label: string; onClick: () => void; disabled?: boolean };
   let primary: Action;
-  let showHintButton = false;
 
   if (reviewPanel === 1) {
     primary = { label: 'შერჩეული სავარჯიშოები', onClick: () => setReviewPanel(2) };
@@ -593,32 +556,14 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, term2 }: Pro
     primary = { label: isLast ? 'ნახვის დასრულება' : 'შემდეგი ნაბიჯი', onClick: next };
   } else if (!isQuestionLike(activity)) {
     primary = { label: isLast ? 'გაკვეთილის დასრულება' : isFoundation && activity.id === 'welcome' ? 'დაწყება' : 'გაგრძელება', onClick: next };
-    showHintButton = exploreHints.length > 0;
   } else if (state.status !== 'answering') {
     primary = { label: isLast ? 'გაკვეთილის დასრულება' : 'გაგრძელება', onClick: next };
   } else if (activity.kind === 'tiles' && !allMoved(activity)) {
     primary = { label: 'გადაიტანე ყველა ფილა', onClick: () => undefined, disabled: true };
   } else if (state.last?.verdict === 'incorrect') {
     primary = { label: 'ხელახლა ცდა', onClick: retry };
-    showHintButton = state.hintsShown < activity.hints.length;
   } else {
     primary = { label: 'პასუხის შემოწმება', onClick: submit };
-    showHintButton = state.hintsShown < activity.hints.length;
-  }
-
-  // In catch-up, ease support only after two successful unassisted practice
-  // answers; an incorrect submission immediately makes hints available again.
-  if (lesson.id === 'g7-u20-l26' && isQuestionLike(activity) && ['target-a','target-b'].includes(activity.id) && state.attempts===0) {
-    const recent=activities.slice(0,index).filter(item=>item.kind==='question'&&item.stage==='practice').slice(-2);
-    if(recent.length===2&&recent.every(item=>attempts[item.id]?.firstTry)) showHintButton=false;
-  }
-
-  // Fade optional check hints after two unassisted first-try successes; a mistake
-  // immediately restores support. Evidence remains the actual first attempt.
-  if (isQuestionLike(activity) && activity.stage === 'check' && (lesson.id === 'g1-u16-l3' || lesson.id === 'g1-u17-l4' || lesson.id === 'g1-u17-l5') && state.attempts === 0) {
-    const earlier = activities.slice(0, index).filter((item) => item.kind === 'question' && item.stage === 'check');
-    const recent = earlier.slice(-2);
-    if (recent.length === 2 && recent.every((item) => attempts[item.id]?.firstTry)) showHintButton = false;
   }
 
   const stepDone = !isQuestionLike(activity) ? false : state.status !== 'answering';
@@ -661,10 +606,9 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, term2 }: Pro
 
       <div className="lp-body">
         <div className="lp-inner">
-        {preview && <p className="guest-preview-note">სტუმრის რეჟიმი: შეგიძლია დაათვალიერო გაკვეთილი. პასუხისთვის საჭიროა აკადემიის ანგარიში.</p>}
-        {showHelp && (
+        {guest && <p className="guest-preview-note">სტუმრად ხარ: გაკვეთილის გაკეთება შეგიძლია — პროგრესი ანგარიშზე არ შეინახება.</p>}
+        {showHelp && coach && (
           <aside className="lp-coach" aria-label="გაკვეთილის დახმარება">
-            <button type="button" className="lp-help-trigger" onClick={requestHelp}>მინიშნების თხოვნა</button>
             {coach && (
               <div className={`lp-bubble is-${coach.kind}`} role="status" aria-live="polite" key={`${coach.kind}-${coach.text}`}>
                 {coach.label && <span className="lp-bubble-label">{coach.label}</span>}
@@ -817,11 +761,6 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, term2 }: Pro
 
       <footer className="lp-actions">
         <div className="lp-actions-inner">
-          {!finished && showHintButton && (
-            <button type="button" className="btn btn-ghost lp-secondary" onClick={askHint}>
-              მინიშნება
-            </button>
-          )}
           {!finished ? (
             <button type="button" className="btn btn-primary lp-primary" onClick={primary.onClick} disabled={primary.disabled}>
               {primary.label}
