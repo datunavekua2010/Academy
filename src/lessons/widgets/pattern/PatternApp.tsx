@@ -67,15 +67,15 @@ export default function App() {
 
   return (
     <div className="w-full bg-slate-950 text-slate-200">
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(16,185,129,0.10),transparent_50%),radial-gradient(ellipse_at_bottom_right,rgba(99,102,241,0.10),transparent_50%)]" />
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(56,189,248,0.10),transparent_50%),radial-gradient(ellipse_at_bottom_right,rgba(99,102,241,0.10),transparent_50%)]" />
       <div className="relative mx-auto max-w-[1500px] px-4 py-6 sm:px-6">
         {/* header */}
         <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-              Pattern <span className="bg-gradient-to-r from-emerald-300 to-sky-400 bg-clip-text text-transparent">Grower</span>
+              ნიმუშის <span className="bg-gradient-to-r from-sky-300 to-violet-400 bg-clip-text text-transparent">მზარდი</span>
             </h1>
-            <p className="mt-1 text-sm text-slate-400">Simple rules, applied again and again, grow complex diagrams. Pick a pattern and watch it develop.</p>
+            <p className="mt-1 text-sm text-slate-400">მარტივი წესები, რომლებიც ისევ და ისევ გამოიყენება, რთულ დიაგრამებს ზრდის. აირჩიე ნიმუში და უყურე როგორ ვითარდება.</p>
           </div>
         </header>
 
@@ -90,8 +90,8 @@ export default function App() {
               }}
               className={`flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm transition ${
                 p.id === pattern.id
-                  ? 'border-emerald-400/70 bg-emerald-400/15 text-emerald-200'
-                  : 'border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/30 hover:bg-white/10'
+                  ? 'border-sky-400/70 bg-sky-400/15 text-sky-200'
+                  : 'border-violet-400/30 bg-violet-400/10 text-violet-200 hover:border-violet-300/60 hover:bg-violet-400/20'
               }`}
             >
               <span>{p.emoji}</span>
@@ -112,9 +112,9 @@ export default function App() {
             </div>
             <div className="pointer-events-none absolute right-4 top-4 rounded-xl bg-slate-950/70 px-3 py-2 text-right backdrop-blur">
               <div className="text-[11px] uppercase tracking-widest text-slate-500">{pattern.metricLabel}</div>
-              <div className="font-mono text-xl font-semibold leading-none text-emerald-300">{metric.toLocaleString()}</div>
+              <div className="font-mono text-xl font-semibold leading-none text-sky-300">{metric.toLocaleString()}</div>
               {prevMetric !== null && prevMetric > 0 && (
-                <div className="mt-1 font-mono text-[11px] text-slate-400">×{(metric / prevMetric).toFixed(3)} vs previous</div>
+                <div className="mt-1 font-mono text-[11px] text-slate-400">×{(metric / prevMetric).toFixed(3)} წინა თაობასთან შედარებით</div>
               )}
             </div>
           </section>
@@ -125,7 +125,7 @@ export default function App() {
               <p className="mb-4 text-sm leading-relaxed text-slate-300">{pattern.blurb}</p>
 
               <div className="mb-1 flex items-center justify-between text-xs uppercase tracking-wider text-slate-500">
-                <span>Generation</span>
+                <span>თაობა</span>
                 <span className="font-mono text-slate-300">
                   {gen} / {pattern.max}
                 </span>
@@ -136,15 +136,15 @@ export default function App() {
                 max={pattern.max}
                 value={gen}
                 onChange={(e) => setGen(+e.target.value)}
-                className="w-full accent-emerald-400"
+                className="w-full accent-sky-400"
               />
 
               <div className="mt-3 flex gap-2">
                 <button
                   onClick={() => setGen(gen - 1)}
                   disabled={gen <= pattern.min}
-                  className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm hover:bg-white/10 disabled:opacity-30"
-                  aria-label="Previous generation"
+                  className="rounded-lg border border-sky-400/40 bg-sky-400/15 px-3 py-2 text-sm text-sky-200 hover:bg-sky-400/25 disabled:opacity-30"
+                  aria-label="წინა თაობა"
                 >
                   ◀
                 </button>
@@ -154,27 +154,27 @@ export default function App() {
                     setPlaying((v) => !v);
                   }}
                   className={`flex-1 rounded-lg px-4 py-2 text-sm font-semibold transition ${
-                    playing ? 'bg-amber-400 text-slate-900 hover:bg-amber-300' : 'bg-emerald-400 text-slate-900 hover:bg-emerald-300'
+                    playing ? 'bg-rose-500 text-white hover:bg-rose-400' : 'bg-violet-500 text-white hover:bg-violet-400'
                   }`}
                 >
-                  {playing ? '❚❚ Pause' : '▶ Auto-grow'}
+                  {playing ? '❚❚ პაუზა' : '▶ ავტომატური ზრდა'}
                 </button>
                 <button
                   onClick={() => setGen(gen + 1)}
                   disabled={gen >= pattern.max}
-                  className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm hover:bg-white/10 disabled:opacity-30"
-                  aria-label="Next generation"
+                  className="rounded-lg border border-violet-400/40 bg-violet-400/15 px-3 py-2 text-sm text-violet-200 hover:bg-violet-400/25 disabled:opacity-30"
+                  aria-label="შემდეგი თაობა"
                 >
                   ▶
                 </button>
-                <button onClick={reset} className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm hover:bg-white/10" title="Reset">
+                <button onClick={reset} className="rounded-lg border border-rose-400/40 bg-rose-400/15 px-3 py-2 text-sm text-rose-200 hover:bg-rose-400/25" title="თავიდან">
                   ⟲
                 </button>
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-4">
                 <label className="block text-xs text-slate-500">
-                  <span className="mb-1 block uppercase tracking-wider">Speed</span>
+                  <span className="mb-1 block uppercase tracking-wider">სიჩქარე</span>
                   <input
                     type="range"
                     min={300}
@@ -186,7 +186,7 @@ export default function App() {
                   />
                 </label>
                 <label className="block text-xs text-slate-500">
-                  <span className="mb-1 block uppercase tracking-wider">Palette</span>
+                  <span className="mb-1 block uppercase tracking-wider">პალიტრა</span>
                   <select
                     value={paletteId}
                     onChange={(e) => setPaletteId(e.target.value)}
@@ -202,8 +202,8 @@ export default function App() {
               </div>
 
               <label className="mt-4 flex cursor-pointer items-center gap-2 text-sm text-slate-400">
-                <input type="checkbox" checked={animate} onChange={(e) => setAnimate(e.target.checked)} className="accent-emerald-400" />
-                Animate the drawing
+                <input type="checkbox" checked={animate} onChange={(e) => setAnimate(e.target.checked)} className="accent-sky-400" />
+                ხატვის ანიმაცია
               </label>
 
               {pattern.param && (
@@ -233,7 +233,7 @@ export default function App() {
                           className={`rounded-md border px-2 py-0.5 font-mono text-xs transition ${
                             Math.abs(param - v) < 1e-6
                               ? 'border-violet-400 bg-violet-400/20 text-violet-200'
-                              : 'border-white/10 text-slate-400 hover:border-white/30'
+                              : 'border-sky-400/30 bg-sky-400/10 text-sky-200 hover:border-sky-300/60'
                           }`}
                         >
                           {v}

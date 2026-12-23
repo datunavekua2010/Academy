@@ -8,39 +8,48 @@ const VALUE: Record<Place, number> = { thousands: 1000, hundreds: 100, tens: 10,
 const CAP: Record<Place, number> = { thousands: 9, hundreds: 20, tens: 20, ones: 30 };
 const SMALLER: Record<Place, Place | null> = { thousands: "hundreds", hundreds: "tens", tens: "ones", ones: null };
 const LARGER: Record<Place, Place | null> = { thousands: null, hundreds: "thousands", tens: "hundreds", ones: "tens" };
-const LABEL: Record<Place, string> = { thousands: "Thousands", hundreds: "Hundreds", tens: "Tens", ones: "Ones" };
-const SHAPE: Record<Place, string> = { thousands: "Cube", hundreds: "Flat", tens: "Rod", ones: "Unit" };
+const LABEL: Record<Place, string> = { thousands: "ათასეულები", hundreds: "ასეულები", tens: "ათეულები", ones: "ერთეულები" };
+const SHAPE: Record<Place, string> = { thousands: "კუბი", hundreds: "ფილა", tens: "ჯოხი", ones: "ერთეული" };
 
 const THEME: Record<Place, { fill: string; line: string; edge: string; top: string; side: string; bg: string; text: string }> = {
   thousands: { fill: "#c4b5fd", line: "#8b5cf6", edge: "#5b21b6", top: "#ddd6fe", side: "#a78bfa", bg: "bg-violet-50", text: "text-violet-700" },
-  hundreds: { fill: "#fcd34d", line: "#f59e0b", edge: "#b45309", top: "#fde68a", side: "#fbbf24", bg: "bg-amber-50", text: "text-amber-700" },
+  hundreds: { fill: "#fda4af", line: "#f43f5e", edge: "#be123c", top: "#fecdd3", side: "#fb7185", bg: "bg-rose-50", text: "text-rose-700" },
   tens: { fill: "#7dd3fc", line: "#0ea5e9", edge: "#0369a1", top: "#bae6fd", side: "#38bdf8", bg: "bg-sky-50", text: "text-sky-700" },
-  ones: { fill: "#86efac", line: "#22c55e", edge: "#15803d", top: "#bbf7d0", side: "#4ade80", bg: "bg-emerald-50", text: "text-emerald-700" },
+  ones: { fill: "#5eead4", line: "#14b8a6", edge: "#0f766e", top: "#99f6e4", side: "#2dd4bf", bg: "bg-teal-50", text: "text-teal-700" },
 };
 
 const U = 9; // pixel size of one unit cube
 
-const ONES_WORDS = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
-const TENS_WORDS = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+const ONES_WORDS = ["ნული","ერთი","ორი","სამი","ოთხი","ხუთი","ექვსი","შვიდი","რვა","ცხრა","ათი","თერთმეტი","თორმეტი","ცამეტი","თოთხმეტი","თხუთმეტი","თექვსმეტი","ჩვიდმეტი","თვრამეტი","ცხრამეტი","ოცი"];
+const TENS_WORDS = ["","","ოცი","ოცდაათი","ორმოცი","ორმოცდაათი","სამოცი","სამოცდაათი","ოთხმოცი","ოთხმოცდაათი"];
+const TENS_STEMS = ["","","ოცდა","ოცდათ","ორმოცდა","ორმოცდათ","სამოცდა","სამოცდათ","ოთხმოცდა","ოთხმოცდათ"];
+const HUNDREDS_WORDS = ["","ასი","ორასი","სამასი","ოთხასი","ხუთასი","ექვსასი","შვიდასი","რვაასი","ცხრაასი"];
 
+function below100(n: number): string {
+  if (n < 20) return ONES_WORDS[n];
+  const t = Math.floor(n / 10);
+  const o = n % 10;
+  if (o === 0) return TENS_WORDS[t];
+  const stem = TENS_STEMS[t];
+  return stem.endsWith("თ") ? stem + ONES_WORDS[10 + o] : stem + ONES_WORDS[o].replace(/ი$/, "");
+}
 function below1000(n: number): string {
   const parts: string[] = [];
-  if (n >= 100) { parts.push(`${ONES_WORDS[Math.floor(n / 100)]} hundred`); n %= 100; }
-  if (n >= 20) { parts.push(TENS_WORDS[Math.floor(n / 10)] + (n % 10 ? `-${ONES_WORDS[n % 10]}` : "")); }
-  else if (n > 0) parts.push(ONES_WORDS[n]);
+  if (n >= 100) { parts.push(HUNDREDS_WORDS[Math.floor(n / 100)]); n %= 100; }
+  if (n > 0) parts.push(below100(n));
   return parts.join(" ");
 }
 function toWords(n: number): string {
-  if (n === 0) return "zero";
+  if (n === 0) return "ნული";
   const th = Math.floor(n / 1000);
   const rest = n % 1000;
-  return [th ? `${below1000(th)} thousand` : "", rest ? below1000(rest) : ""].filter(Boolean).join(" ");
+  return [th ? `${below1000(th)} ათასი` : "", rest ? below1000(rest) : ""].filter(Boolean).join(" ");
 }
 
 function Block({ place, onClick }: { place: Place; onClick: () => void }) {
   const t = THEME[place];
   const common = { className: "cursor-pointer transition hover:brightness-110 hover:-translate-y-0.5", onClick };
-  const title = <title>Click to remove</title>;
+  const title = <title>წასაშლელად დააწკაპუნე</title>;
 
   if (place === "ones") {
     return (
@@ -173,21 +182,21 @@ export default function BaseTenApp() {
   };
   const check = () => {
     if (target === null) return;
-    if (value === target && fullyRegrouped) setFeedback({ ok: true, msg: `Correct! ${target} built with the fewest blocks. 🎉` });
-    else if (value === target) setFeedback({ ok: false, msg: "Right value! Now regroup so every place has 9 or fewer." });
-    else if (value < target) setFeedback({ ok: false, msg: `Not yet — you're ${(target - value).toLocaleString()} short.` });
-    else setFeedback({ ok: false, msg: `Too much — you're ${(value - target).toLocaleString()} over.` });
+    if (value === target && fullyRegrouped) setFeedback({ ok: true, msg: `სწორია! ${target} აშენებულია ყველაზე ნაკლები ბლოკით. 🎉` });
+    else if (value === target) setFeedback({ ok: false, msg: "მნიშვნელობა სწორია! ახლა გააერთიანე ისე, რომ ყოველი თანრიგი 9-ზე ნაკლები იყოს." });
+    else if (value < target) setFeedback({ ok: false, msg: `ჯერ არ არის — ${(target - value).toLocaleString()} გაკლია.` });
+    else setFeedback({ ok: false, msg: `ძალიან ბევრია — ${(value - target).toLocaleString()} ზედმეტია.` });
   };
 
   const expanded = PLACES.filter((p) => counts[p] > 0).map((p) => (counts[p] * VALUE[p]).toLocaleString("en-US")).join(" + ");
 
   return (
-    <div className="w-full bg-gradient-to-br from-violet-50 via-white to-emerald-50 px-4 py-8 text-slate-800">
+    <div className="w-full bg-gradient-to-br from-violet-50 via-white to-teal-50 px-4 py-8 text-slate-800">
       <div className="mx-auto max-w-6xl space-y-6">
         <header className="text-center">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Base-Ten Block Composer</h1>
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">ათიანი ბლოკების აწყობა</h1>
           <p className="mt-1 text-slate-500">
-            Build numbers with units, rods, flats and cubes. Click any block to remove it.
+            ააშენე რიცხვები ერთეულებით, ჯოხებით, ფილებითა და კუბებით. ბლოკის მოსაშორებლად დააწკაპუნე მასზე.
           </p>
         </header>
 
@@ -195,7 +204,7 @@ export default function BaseTenApp() {
         <section className="rounded-2xl bg-white p-5 shadow">
           <div className="flex flex-wrap items-center justify-center gap-6">
             <div className="text-center">
-              <div className="text-xs uppercase tracking-wide text-slate-400">Value</div>
+              <div className="text-xs uppercase tracking-wide text-slate-400">მნიშვნელობა</div>
               <div className="text-6xl font-extrabold tabular-nums">{value.toLocaleString("en-US")}</div>
               <div className="max-w-xs text-sm capitalize text-slate-500">{toWords(value)}</div>
             </div>
@@ -204,14 +213,14 @@ export default function BaseTenApp() {
             </div>
           </div>
           <div className="mt-4 text-center text-slate-600">
-            <span className="font-semibold">Expanded form: </span>
+            <span className="font-semibold">გაშლილი ფორმა: </span>
             {expanded ? `${expanded} = ${value.toLocaleString("en-US")}` : "—"}
           </div>
           {needsRegroup && (
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-3 rounded-xl bg-amber-100 px-4 py-2 text-sm text-amber-900">
-              💡 You have 10 or more of something — trade 10 for 1 of the next place!
-              <button onClick={regroupAll} className="rounded-lg bg-amber-500 px-3 py-1 font-semibold text-white hover:bg-amber-600">
-                Regroup everything
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-3 rounded-xl bg-sky-100 px-4 py-2 text-sm text-sky-900">
+              💡 გაქვს 10 ან მეტი ერთნაირი ბლოკი — 10 გაცვალე 1-ით შემდეგი თანრიგიდან!
+              <button onClick={regroupAll} className="rounded-lg bg-sky-600 px-3 py-1 font-semibold text-white hover:bg-sky-700">
+                ყველას გაერთიანება
               </button>
             </div>
           )}
@@ -220,18 +229,18 @@ export default function BaseTenApp() {
         {/* Tools */}
         <section className="flex flex-wrap items-center justify-center gap-3 rounded-2xl bg-white p-4 shadow">
           <form className="flex items-center gap-2" onSubmit={(e) => { e.preventDefault(); submitInput(); }}>
-            <label className="text-sm text-slate-500" htmlFor="num">Show number:</label>
+            <label className="text-sm text-slate-500" htmlFor="num">აჩვენე რიცხვი:</label>
             <input
               id="num" type="number" min={0} max={9999} value={input}
               onChange={(e) => setInput(e.target.value)} placeholder="0–9999"
               className="w-28 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-violet-500 focus:outline-none"
             />
-            <button className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700 active:scale-95">Build</button>
+            <button className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700 active:scale-95">აშენება</button>
           </form>
-          <button onClick={clear} className="rounded-xl bg-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-300 active:scale-95">Clear</button>
+          <button onClick={clear} className="rounded-xl bg-rose-500 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-600 active:scale-95">გასუფთავება</button>
           {target === null ? (
             <button onClick={newChallenge} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 active:scale-95">
-              Start challenge
+              გამოწვევის დაწყება
             </button>
           ) : null}
         </section>
@@ -239,12 +248,12 @@ export default function BaseTenApp() {
         {target !== null && (
           <section className="flex flex-wrap items-center justify-center gap-3 rounded-2xl bg-indigo-50 p-4 text-center">
             <span className="text-lg font-semibold text-indigo-900">
-              Build <span className="rounded-lg bg-white px-3 py-1 text-2xl text-indigo-600">{target.toLocaleString("en-US")}</span>
+              ააშენე <span className="rounded-lg bg-white px-3 py-1 text-2xl text-indigo-600">{target.toLocaleString("en-US")}</span>
             </span>
-            <button onClick={check} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 active:scale-95">Check</button>
-            <button onClick={newChallenge} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 active:scale-95">New number</button>
-            <button onClick={() => { setTarget(null); setFeedback(null); }} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 active:scale-95">Stop</button>
-            {feedback && <p className={`w-full font-semibold ${feedback.ok ? "text-emerald-600" : "text-rose-600"}`}>{feedback.msg}</p>}
+            <button onClick={check} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 active:scale-95">შემოწმება</button>
+            <button onClick={newChallenge} className="rounded-xl bg-sky-100 px-4 py-2 text-sm font-semibold text-sky-800 hover:bg-sky-200 active:scale-95">ახალი რიცხვი</button>
+            <button onClick={() => { setTarget(null); setFeedback(null); }} className="rounded-xl bg-rose-100 px-4 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-200 active:scale-95">გაჩერება</button>
+            {feedback && <p className={`w-full font-semibold ${feedback.ok ? "text-teal-600" : "text-rose-600"}`}>{feedback.msg}</p>}
           </section>
         )}
 
@@ -263,12 +272,12 @@ export default function BaseTenApp() {
                   </div>
                   <div className="flex items-center gap-1">
                     <button
-                      onClick={() => change(p, -1)} disabled={counts[p] === 0} aria-label={`Remove ${SHAPE[p]}`}
-                      className="h-9 w-9 rounded-lg bg-slate-100 text-xl font-bold hover:bg-slate-200 disabled:opacity-30"
+                      onClick={() => change(p, -1)} disabled={counts[p] === 0} aria-label={`ამოღება: ${SHAPE[p]}`}
+                      className="h-9 w-9 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200 disabled:opacity-30"
                     >−</button>
                     <div className="w-10 text-center text-2xl font-extrabold tabular-nums">{counts[p]}</div>
                     <button
-                      onClick={() => change(p, 1)} disabled={counts[p] >= CAP[p]} aria-label={`Add ${SHAPE[p]}`}
+                      onClick={() => change(p, 1)} disabled={counts[p] >= CAP[p]} aria-label={`დამატება: ${SHAPE[p]}`}
                       className="h-9 w-9 rounded-lg text-xl font-bold text-white hover:brightness-110 disabled:opacity-30"
                       style={{ background: t.edge }}
                     >+</button>
@@ -276,7 +285,7 @@ export default function BaseTenApp() {
                 </div>
 
                 <div className={`flex min-h-[150px] flex-wrap content-start items-end gap-2 rounded-xl p-3 ${t.bg}`}>
-                  {counts[p] === 0 && <span className="m-auto text-sm text-slate-400">No {LABEL[p].toLowerCase()} yet</span>}
+                  {counts[p] === 0 && <span className="m-auto text-sm text-slate-400">ჯერ {LABEL[p].toLowerCase()} არ არის</span>}
                   {Array.from({ length: counts[p] }).map((_, i) => (
                     <Block key={i} place={p} onClick={() => change(p, -1)} />
                   ))}
@@ -286,17 +295,17 @@ export default function BaseTenApp() {
                   {up && (
                     <button
                       onClick={() => regroup(p)} disabled={counts[p] < 10 || counts[up] >= CAP[up]}
-                      className="rounded-lg bg-slate-800 px-3 py-1.5 font-semibold text-white hover:bg-slate-700 disabled:opacity-30"
+                      className="rounded-lg bg-teal-600 px-3 py-1.5 font-semibold text-white hover:bg-teal-700 disabled:opacity-30"
                     >
-                      Trade 10 {LABEL[p].toLowerCase()} → 1 {SHAPE[up].toLowerCase()}
+                      გაცვალე 10 {LABEL[p].toLowerCase()} → 1 {SHAPE[up].toLowerCase()}
                     </button>
                   )}
                   {down && (
                     <button
                       onClick={() => breakApart(p)} disabled={counts[p] < 1 || counts[down] + 10 > CAP[down]}
-                      className="rounded-lg bg-slate-200 px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-300 disabled:opacity-30"
+                      className="rounded-lg bg-rose-100 px-3 py-1.5 font-semibold text-rose-800 hover:bg-rose-200 disabled:opacity-30"
                     >
-                      Break 1 {SHAPE[p].toLowerCase()} → 10 {SHAPE[down].toLowerCase()}s
+                      დაშალე 1 {SHAPE[p].toLowerCase()} → 10 {SHAPE[down].toLowerCase()}
                     </button>
                   )}
                 </div>

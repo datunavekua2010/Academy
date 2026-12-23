@@ -80,7 +80,7 @@ export default function NumberLineApp() {
     const to = from + delta;
     const r = rangeRef.current;
     if (to < r.min || to > r.max) {
-      setMsg(`Oops! The frog would hop off the number line (${r.min} to ${r.max}).`);
+      setMsg(`უფს! ბაყაყი წრფიდან გადახტება (${r.min}-დან ${r.max}-მდე).`);
       return false;
     }
     if (delta === 0) return false;
@@ -102,10 +102,10 @@ export default function NumberLineApp() {
     if (busy) return;
     const a = parseInt(eqA, 10);
     const b = parseInt(eqB, 10);
-    if (Number.isNaN(a) || Number.isNaN(b) || b < 0) { setMsg("Enter whole numbers for the equation."); return; }
-    if (a < min || a > max) { setMsg(`Start must be between ${min} and ${max}.`); return; }
+    if (Number.isNaN(a) || Number.isNaN(b) || b < 0) { setMsg("განტოლებისთვის შეიყვანე მთელი რიცხვები."); return; }
+    if (a < min || a > max) { setMsg(`დასაწყისი უნდა იყოს ${min}-დან ${max}-მდე.`); return; }
     const end = eqOp === "+" ? a + b : a - b;
-    if (end < min || end > max) { setMsg(`The answer ${end} is off this number line — try a different range.`); return; }
+    if (end < min || end > max) { setMsg(`პასუხი ${end} ამ წრფეზე არ არის — სცადე სხვა დიაპაზონი.`); return; }
     reset(a);
     await wait(50);
     const myToken = token.current;
@@ -187,24 +187,24 @@ export default function NumberLineApp() {
     : `Start at ${startVal}`;
 
   return (
-    <div className="w-full bg-gradient-to-br from-emerald-50 via-white to-sky-50 px-4 py-8 text-slate-800">
+    <div className="w-full bg-gradient-to-br from-sky-50 via-white to-violet-50 px-4 py-8 text-slate-800">
       <div className="mx-auto max-w-5xl space-y-6">
         <header className="text-center">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Number-Line Hopper</h1>
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">რიცხვის წრფეზე ნახტომები</h1>
           <p className="mt-1 text-slate-500">
-            Hop the frog along the line to add and subtract. Click any number on the line to hop straight there.
+            ბაყაყი წრფეზე ხტება შეკრებისა და გამოკლების ასახასვლელად. ნებისმიერ რიცხვზე დაწკაპუნებით პირდაპირ მანამდე გადახტება.
           </p>
         </header>
 
         {/* Challenge banner */}
         {target !== null && (
-          <section className={`rounded-2xl p-4 text-center font-semibold ${won ? "bg-emerald-100 text-emerald-800" : "bg-indigo-50 text-indigo-900"}`}>
+          <section className={`rounded-2xl p-4 text-center font-semibold ${won ? "bg-teal-100 text-teal-800" : "bg-indigo-50 text-indigo-900"}`}>
             {won
-              ? `🎉 The frog reached ${target} in ${hops.length} hop${hops.length === 1 ? "" : "s"}!`
-              : `Challenge: start at ${startVal} and hop the frog to ${target} 🚩`}
+              ? `🎉 ბაყაყმა მიაღწია ${target}-ს ${hops.length} ნახტომით!`
+              : `გამოწვევა: დაიწყე ${startVal}-დან და ბაყაყი მიიყვანე ${target}-მდე 🚩`}
             <div className="mt-2 flex justify-center gap-2">
-              <button onClick={newChallenge} className="rounded-xl bg-indigo-600 px-4 py-1.5 text-sm text-white hover:bg-indigo-700 active:scale-95">New challenge</button>
-              <button onClick={() => { setTarget(null); setWon(false); }} className="rounded-xl bg-white px-4 py-1.5 text-sm text-slate-600 hover:bg-slate-100 active:scale-95">Stop</button>
+              <button onClick={newChallenge} className="rounded-xl bg-indigo-600 px-4 py-1.5 text-sm text-white hover:bg-indigo-700 active:scale-95">ახალი გამოწვევა</button>
+              <button onClick={() => { setTarget(null); setWon(false); }} className="rounded-xl bg-rose-100 px-4 py-1.5 text-sm text-rose-700 hover:bg-rose-200 active:scale-95">გაჩერება</button>
             </div>
           </section>
         )}
@@ -216,14 +216,14 @@ export default function NumberLineApp() {
             className="w-full cursor-pointer select-none"
             onClick={onLineClick}
             role="img"
-            aria-label="Number line"
+            aria-label="რიცხვის წრფე"
           >
             <defs>
               <marker id="arrow-f" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M0,0 L8,4 L0,8 z" fill="#16a34a" />
+                <path d="M0,0 L8,4 L0,8 z" fill="#0284c7" />
               </marker>
               <marker id="arrow-b" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M0,0 L8,4 L0,8 z" fill="#ea580c" />
+                <path d="M0,0 L8,4 L0,8 z" fill="#7c3aed" />
               </marker>
             </defs>
 
@@ -234,7 +234,7 @@ export default function NumberLineApp() {
               const hh = arcHeight(Math.abs(x1 - x0));
               const fwd = h.to > h.from;
               const y0 = LINE_Y - 4;
-              const col = fwd ? "#16a34a" : "#ea580c";
+              const col = fwd ? "#0284c7" : "#7c3aed";
               const d = Math.abs(h.to - h.from);
               return (
                 <g key={i}>
@@ -268,10 +268,10 @@ export default function NumberLineApp() {
 
             {/* visited landing dots */}
             {hops.map((h, i) => (
-              <circle key={`d${i}`} cx={x(h.to)} cy={LINE_Y} r={6} fill={h.to > h.from ? "#16a34a" : "#ea580c"} stroke="#fff" strokeWidth={2} />
+              <circle key={`d${i}`} cx={x(h.to)} cy={LINE_Y} r={6} fill={h.to > h.from ? "#0284c7" : "#7c3aed"} stroke="#fff" strokeWidth={2} />
             ))}
             <circle cx={x(startVal)} cy={LINE_Y} r={8} fill="#2563eb" stroke="#fff" strokeWidth={2.5} />
-            <text x={x(startVal)} y={LINE_Y + 56} textAnchor="middle" fontSize={12} fontWeight={700} fill="#2563eb">START</text>
+            <text x={x(startVal)} y={LINE_Y + 56} textAnchor="middle" fontSize={12} fontWeight={700} fill="#2563eb">სტარტი</text>
 
             {/* target flag */}
             {target !== null && (
@@ -287,11 +287,11 @@ export default function NumberLineApp() {
           </svg>
 
           <div className="mt-2 text-center">
-            <div className="text-sm uppercase tracking-wide text-slate-400">Number sentence</div>
+            <div className="text-sm uppercase tracking-wide text-slate-400">რიცხვის ჩანაწერი</div>
             <div className="text-xl font-bold tabular-nums sm:text-2xl">{sentence}</div>
             {hops.length > 0 && (
               <div className="text-sm text-slate-500">
-                Net change: {total > 0 ? "+" : total < 0 ? "−" : ""}{Math.abs(total)} · {hops.length} hop{hops.length === 1 ? "" : "s"}
+                საერთო ცვლილება: {total > 0 ? "+" : total < 0 ? "−" : ""}{Math.abs(total)} · {hops.length} ნახტომი
               </div>
             )}
           </div>
@@ -301,77 +301,77 @@ export default function NumberLineApp() {
         {/* Controls */}
         <section className="grid gap-4 md:grid-cols-2">
           <div className="space-y-3 rounded-2xl bg-white p-4 shadow">
-            <h2 className="font-bold">Hop it yourself</h2>
+            <h2 className="font-bold">გადახტუნე შენ თვითონ</h2>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm text-slate-500">Hop size:</span>
+              <span className="text-sm text-slate-500">ნახტომის სიგრძე:</span>
               {SIZES.map((s) => (
                 <button
                   key={s} onClick={() => setSize(s)}
-                  className={`h-9 w-9 rounded-lg text-sm font-bold ${size === s ? "bg-emerald-500 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}
+                  className={`h-9 w-9 rounded-lg text-sm font-bold ${size === s ? "bg-sky-500 text-white" : "bg-sky-100 text-sky-800 hover:bg-sky-200"}`}
                 >{s}</button>
               ))}
             </div>
             <div className="flex flex-wrap gap-2">
-              <button onClick={() => hopBy(-1)} disabled={busy} className="rounded-xl bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600 active:scale-95 disabled:opacity-40">← Hop back {size}</button>
-              <button onClick={() => hopBy(1)} disabled={busy} className="rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-600 active:scale-95 disabled:opacity-40">Hop forward {size} →</button>
-              <button onClick={undo} disabled={busy || hops.length === 0} className="rounded-xl bg-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-300 active:scale-95 disabled:opacity-40">Undo</button>
-              <button onClick={() => reset(startVal)} className="rounded-xl bg-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-300 active:scale-95">Restart</button>
+              <button onClick={() => hopBy(-1)} disabled={busy} className="rounded-xl bg-violet-500 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-600 active:scale-95 disabled:opacity-40">← უკან {size}</button>
+              <button onClick={() => hopBy(1)} disabled={busy} className="rounded-xl bg-teal-500 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-600 active:scale-95 disabled:opacity-40">{size}-ით წინ →</button>
+              <button onClick={undo} disabled={busy || hops.length === 0} className="rounded-xl bg-sky-100 px-4 py-2 text-sm font-semibold text-sky-800 hover:bg-sky-200 active:scale-95 disabled:opacity-40">გაუქმება</button>
+              <button onClick={() => reset(startVal)} className="rounded-xl bg-rose-100 px-4 py-2 text-sm font-semibold text-rose-800 hover:bg-rose-200 active:scale-95">თავიდან დაწყება</button>
             </div>
           </div>
 
           <div className="space-y-3 rounded-2xl bg-white p-4 shadow">
-            <h2 className="font-bold">Hop an equation</h2>
+            <h2 className="font-bold">განტოლების გადახტომა</h2>
             <div className="flex flex-wrap items-center gap-2">
               <input
-                type="number" value={eqA} onChange={(e) => setEqA(e.target.value)} aria-label="Start number"
-                className="w-20 rounded-lg border border-slate-300 px-2 py-2 text-center text-lg font-bold focus:border-emerald-500 focus:outline-none"
+                type="number" value={eqA} onChange={(e) => setEqA(e.target.value)} aria-label="საწყისი რიცხვი"
+                className="w-20 rounded-lg border border-slate-300 px-2 py-2 text-center text-lg font-bold focus:border-sky-500 focus:outline-none"
               />
               <button
                 onClick={() => setEqOp(eqOp === "+" ? "−" : "+")}
-                className={`h-10 w-10 rounded-lg text-xl font-bold text-white ${eqOp === "+" ? "bg-emerald-500" : "bg-orange-500"}`}
-                aria-label="Toggle plus or minus"
+                className={`h-10 w-10 rounded-lg text-xl font-bold text-white ${eqOp === "+" ? "bg-teal-500" : "bg-violet-500"}`}
+                aria-label="შეკრების ან გამოკლების შეცვლა"
               >{eqOp}</button>
               <input
-                type="number" min={0} value={eqB} onChange={(e) => setEqB(e.target.value)} aria-label="Amount to hop"
-                className="w-20 rounded-lg border border-slate-300 px-2 py-2 text-center text-lg font-bold focus:border-emerald-500 focus:outline-none"
+                type="number" min={0} value={eqB} onChange={(e) => setEqB(e.target.value)} aria-label="ნახტომის რაოდენობა"
+                className="w-20 rounded-lg border border-slate-300 px-2 py-2 text-center text-lg font-bold focus:border-sky-500 focus:outline-none"
               />
               <button onClick={runEquation} disabled={busy} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 active:scale-95 disabled:opacity-40">
-                Hop in {size}s 🐸
+                გადახტუნე {size}-ებით 🐸
               </button>
             </div>
-            <p className="text-xs text-slate-400">Uses the hop size on the left. Try 8 − 5 in ones, then 20 + 10 in tens.</p>
+            <p className="text-xs text-slate-400">იყენებს მარცხენა ნახტომის სიგრძეს. სცადე 8 − 5 ერთეულებით, შემდეგ კი 20 + 10 ათეულებით.</p>
           </div>
 
           <div className="space-y-3 rounded-2xl bg-white p-4 shadow">
-            <h2 className="font-bold">Number line range</h2>
+            <h2 className="font-bold">წრფის დიაპაზონი</h2>
             <div className="flex flex-wrap gap-2">
               {RANGES.map((r, i) => (
                 <button
                   key={r.label} onClick={() => changeRange(i)}
-                  className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${rangeIdx === i ? "bg-slate-800 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}
+                  className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${rangeIdx === i ? "bg-sky-600 text-white" : "bg-violet-100 text-violet-800 hover:bg-violet-200"}`}
                 >{r.label}</button>
               ))}
             </div>
           </div>
 
           <div className="space-y-3 rounded-2xl bg-white p-4 shadow">
-            <h2 className="font-bold">Challenge</h2>
+            <h2 className="font-bold">გამოწვევა</h2>
             <button onClick={newChallenge} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 active:scale-95">
-              Give me a target 🚩
+              მომეცი მიზანი 🚩
             </button>
-            <p className="text-xs text-slate-400">The frog starts somewhere random — hop it to the flag using any hops you like.</p>
+            <p className="text-xs text-slate-400">ბაყაყი სადღაც შემთხვევით იწყებს — ნებისმიერი ნახტომებით მიიყვანე დროშამდე.</p>
           </div>
         </section>
 
         {/* history */}
         {hops.length > 0 && (
           <section className="rounded-2xl bg-white p-4 shadow">
-            <h2 className="mb-2 font-bold">Hop history</h2>
+            <h2 className="mb-2 font-bold">ნახტომების ისტორია</h2>
             <div className="flex flex-wrap gap-2">
               {hops.map((h, i) => (
                 <span
                   key={i}
-                  className={`rounded-full px-3 py-1 text-sm font-semibold ${h.to > h.from ? "bg-emerald-100 text-emerald-800" : "bg-orange-100 text-orange-800"}`}
+                  className={`rounded-full px-3 py-1 text-sm font-semibold ${h.to > h.from ? "bg-teal-100 text-teal-800" : "bg-violet-100 text-violet-800"}`}
                 >
                   {h.from} → {h.to} ({h.to > h.from ? "+" : "−"}{Math.abs(h.to - h.from)})
                 </span>

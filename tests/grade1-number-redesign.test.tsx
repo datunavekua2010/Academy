@@ -69,8 +69,8 @@ describe('Grade 1 lesson redesign', () => {
   fireEvent.click(screen.getByRole('button',{name:'პასუხის შემოწმება'}));
   fireEvent.click(screen.getByRole('button',{name:'გაგრძელება'}));
   const tool=screen.getByRole('region',{name:'დავიწყოთ დათვლა'});
-  fireEvent.click(within(tool).getByRole('button',{name:/Cell 1, empty/}));
-  expect(within(tool).getByRole('button',{name:/Cell 1, .* counter/})).toBeTruthy();
+  fireEvent.click(within(tool).getByRole('button',{name:/უჯრა 1, ცარიელი/}));
+  expect(within(tool).getByRole('button',{name:/უჯრა 1, .* სათვლელი/})).toBeTruthy();
   expect(screen.getByRole('heading',{name:'ერთი საგანი — ერთი რიცხვი'})).toBeTruthy();
  });
  it('takes a student through the question, six Axi-led pages, two checks and the unchanged homework follow-up', async () => {
