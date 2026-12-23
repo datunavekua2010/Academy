@@ -4,7 +4,9 @@
  * chat widgets and clean rounded cards. Georgian copy lives in App.tsx.
  */
 .axiom-landing {
-  --al-paper: #f7f5f1;
+  --al-paper: #f9efdb;
+  --al-orange: #f97316;
+  --al-orange-dark: #ea580c;
   --al-cream: #f4efe7;
   --al-ink: #141414;
   --al-muted: #67675f;
@@ -77,8 +79,8 @@
   transition: transform .18s ease, background .18s ease, border-color .18s ease;
 }
 .al-button:hover { transform: translateY(-1px); }
-.al-button-green { background: var(--al-green); color: #fff; box-shadow: 0 10px 24px rgba(35,206,98,.35); }
-.al-button-green:hover { background: var(--al-green-dark); }
+.al-button-green { background: var(--al-orange); color: #fff; box-shadow: 0 10px 24px rgba(249,115,22,.35); }
+.al-button-green:hover { background: var(--al-orange-dark); }
 .al-button-white { background: #fff; color: var(--al-ink); border-color: var(--al-line); box-shadow: var(--al-shadow-soft); }
 .al-button-white:hover { border-color: var(--al-ink); }
 .al-button-outline { background: #fff; border-color: #cfc9bb; color: var(--al-ink); }
