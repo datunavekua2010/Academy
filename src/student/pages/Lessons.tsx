@@ -26,7 +26,7 @@ export function Lessons({ sub = '' }: { sub?: string }) {
     );
   }
   return (
-    <div className="student-page">
+    <div className="student-page lessons-page">
       <PageIntro
         eyebrow="ჩემი გაკვეთილები"
         title="გაკვეთილები და თემები"

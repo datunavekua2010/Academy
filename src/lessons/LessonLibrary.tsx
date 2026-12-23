@@ -12,6 +12,19 @@ const GRADE9_TOPICS = topicsForGrade(9);
 const GRADE9_TOPIC_COUNT = GRADE9_TOPICS.length;
 const GRADE9_LESSON_COUNT = GRADE9_TOPICS.flatMap(topic => topic.units).reduce((count, unit) => count + unit.lessons.length, 0);
 
+function topicIcon(title: string): string {
+  if (/გეომეტრ|ფორმ|სივრც|კუთხ|სიმეტრ/.test(title)) return '🔺';
+  if (/დრო|საათ|კალენდარ/.test(title)) return '⏰';
+  if (/ფული|მონეტ|თანხ/.test(title)) return '🪙';
+  if (/წილ|ნაწილ|ნახევარ|მეოთხედ/.test(title)) return '🍰';
+  if (/ცხრილ|დიაგრამ|გრაფიკ/.test(title)) return '📊';
+  if (/ლოგიკ|თავსატეხ|სასწორ|მიმდევრობ|ნიმუშ|კანონზომიერ/.test(title)) return '🧩';
+  if (/შეკრებ|გამოკლებ|მოქმედებ/.test(title)) return '➕';
+  if (/გაზომ|სიგრძ|წონ|მეტრ|ლიტრ/.test(title)) return '📏';
+  if (/რიცხვ|თვლ|ათეულ|ასეულ|წრფ/.test(title)) return '🔢';
+  return '📚';
+}
+
 function unitCounts(unit: UnitEntry, progress: ProgressMap): { done: number; ready: number } {
   return {
     done: unit.lessons.filter((l) => !l.planned && getLessonProgress(progress, l.id)?.status === 'completed').length,
@@ -75,6 +88,7 @@ export function LessonLibrary({ selectedGrade }: { selectedGrade?: GradeNumber }
           return (
             <details className="lib-topic" key={topic.id} open={grade >= 8 || readyInTopic > 0}>
               <summary>
+                <span className="lib-topic-icon" aria-hidden="true">{topicIcon(topic.title)}</span>
                 <span className="lib-topic-num">თემა {topic.number}</span>
                 <span className="lib-topic-title">{topic.title}</span>
                 <span className="lib-topic-meta">{topic.units.length} ბლოკი</span>
@@ -103,7 +117,7 @@ export function LessonLibrary({ selectedGrade }: { selectedGrade?: GradeNumber }
                                 <Link to={lessonHref(lesson.id)} className="lib-lesson-link">
                                   <span className="lib-lesson-code">{lesson.code}</span>
                                   <span className="lib-lesson-title">{lesson.title}</span>
-                                  {chip && <span className="lib-lesson-status">{chip}</span>}
+                                  {chip && <span className={`lib-lesson-status ${status === 'completed' ? 'is-done' : 'is-started'}`}>{chip}</span>}
                                 </Link>
                               ) : (
                                 <span className="lib-lesson-link is-planned">
