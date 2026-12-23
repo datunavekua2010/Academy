@@ -56,10 +56,6 @@ export function StudentLayout({ children, activeSection }: { children: ReactNode
           </Link>
 
           <div className="student-header-actions">
-            <Link to="/" className="student-site-link">
-              მთავარი გვერდი
-            </Link>
-
             {mode !== 'test' && !student && <Link to="/student" className="student-signout">შესვლა</Link>}
 
             {student && (

@@ -42,20 +42,6 @@ export const STUDENT_NAV: StudentNavItem[] = [
     ),
   },
   {
-    key: 'path',
-    to: '/student/path',
-    label: 'სასწავლო გზა',
-    description: 'თემები ნაბიჯ-ნაბიჯ',
-    tone: 'violet',
-    icon: (
-      <svg {...iconProps}>
-        <path d="M6 6h7a4 4 0 0 1 0 8h-2a4 4 0 0 0 0 8h7" />
-        <circle cx="5" cy="6" r="2" />
-        <circle cx="19" cy="22" r="2" />
-      </svg>
-    ),
-  },
-  {
     key: 'homework',
     to: '/student/homework',
     label: 'საშინაო დავალება',
