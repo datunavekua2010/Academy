@@ -76,6 +76,7 @@ function LessonRow({
               'inline-flex h-9 min-w-[4.5rem] shrink-0 items-center justify-center rounded-xl px-2.5 text-[13px] font-bold tabular-nums transition-colors',
               done ? 'g-solid' : 'g-tint g-text'
             )}
+            style={{ color: done ? '#fff' : 'color-mix(in oklab, var(--g) 82%, var(--ink))' }}
           >
             {lesson.code}
           </span>
@@ -165,10 +166,14 @@ function GradePicker({
                 'font-serif text-[1.35rem] font-bold leading-none sm:text-2xl',
                 active ? 'text-white' : 'g-text'
               )}
+              style={{ color: active ? '#fff' : 'color-mix(in oklab, var(--g) 82%, var(--ink))' }}
             >
               {g.roman}
             </span>
-            <span className={cn('mt-1.5 text-[11px] font-semibold', active ? 'text-white/85' : 'text-muted')}>
+            <span
+              className={cn('mt-1.5 text-[11px] font-semibold', active ? 'text-white/85' : 'text-muted')}
+              style={{ color: active ? 'rgba(255,255,255,.85)' : 'var(--muted)' }}
+            >
               კლასი
             </span>
             <span className="absolute inset-x-3 bottom-2 h-1 overflow-hidden rounded-full bg-black/10">
