@@ -75,7 +75,7 @@ export function Feedback({ question, state, quizFeedback = false, deferVerdict =
 /** Design-sheet variant of Feedback (first-10 Grade 1 lessons): rendered inside the
  *  footer on a tinted surface with the prototype's headings. Text content is the
  *  very same explanation / per-question feedback / revealed answer as Feedback. */
-export function FeedbackSheet({ question, state }: { question: Question; state: AttemptState }) {
+export function FeedbackSheet({ question, state, deferVerdict = false }: { question: Question; state: AttemptState; deferVerdict?: boolean }) {
   const { status, last } = state;
   let kind: 'ok' | 'no' | 'info' | null = null;
   let heading = '';
@@ -83,7 +83,11 @@ export function FeedbackSheet({ question, state }: { question: Question; state: 
   let revealed: string | undefined;
   let revealedMode = false;
 
-  if (status === 'correct') {
+  if (deferVerdict && (status === 'correct' || status === 'exhausted')) {
+    kind = 'info';
+    heading = 'პასუხი ჩაიწერა';
+    body = 'შედეგებს შემოწმების შემდეგ განვიხილავთ.';
+  } else if (status === 'correct') {
     kind = 'ok';
     heading = 'სწორია!';
     body = question.explanation;

@@ -85,7 +85,7 @@ import { REVIEW_100_SKILLS, REVIEW_COMPARE_SKILLS, REVIEW_ADDITION_SKILLS } from
 import { PRACTICE_LABELS, type LessonSkill } from './foundationSkills';
 import { RichText, plainText } from './RichText';
 import { getLessonContent, showDevLabels } from './content';
-import type { Activity, AnswerInput, ExplainActivity, ExplainBlock, Lesson, LessonEntry, QuestionActivity, Stage, TilesActivity } from './types';
+import type { Activity, AnswerInput, ExplainActivity, ExplainBlock, GradeNumber, Lesson, LessonEntry, QuestionActivity, Stage, TilesActivity } from './types';
 
 /**
  * The lesson player. It knows nothing about any particular lesson: everything
@@ -101,20 +101,20 @@ const STAGE_LABEL: Record<Stage, string> = {
 };
 
 /**
- * Every Grade 1 and Grade 2 lesson wears the edtech lesson-UI redesign
+ * Every lesson in Grades 1–9 wears the edtech lesson-UI redesign
  * (src/lessons/edtech-redesign.css). Presentation only: the same content,
- * prompts, questions and scoring as every other grade.
+ * prompts, questions and scoring for every grade.
  */
-const gradeLessonIds = (grade: 1 | 2): string[] =>
+const gradeLessonIds = (grade: GradeNumber): string[] =>
   topicsForGrade(grade).flatMap((topic) => topic.units.flatMap((unit) => unit.lessons.map((lesson) => lesson.id)));
-export const EDTECH_REDESIGN_IDS: string[] = [...gradeLessonIds(1), ...gradeLessonIds(2)];
-/** @deprecated alias — the redesign now covers Grade 2 as well. */
+export const EDTECH_REDESIGN_IDS: string[] = ([1, 2, 3, 4, 5, 6, 7, 8, 9] as GradeNumber[]).flatMap(gradeLessonIds);
+/** @deprecated alias — the redesign covers all grades. */
 export const EDTECH_REDESIGN_G1_IDS = EDTECH_REDESIGN_IDS;
 
 /**
  * Lessons whose body content is set in black, bold, smaller sans type
  * (see .lp-content-black in edtech-redesign.css) — headers keep the serif
- * display face. Covers all of Grade 1 and Grade 2 (same set as the redesign).
+ * display face. Covers every grade (same set as the redesign).
  */
 export const CONTENT_BLACK_LESSON_IDS: string[] = EDTECH_REDESIGN_IDS;
 
@@ -806,7 +806,7 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
       <footer className="lp-actions">
         <div className="lp-actions-inner">
           {isEdtechRedesign && !finished && reviewPanel === 0 && isQuestionLike(activity) && (
-            <FeedbackSheet question={activity} state={state} />
+            <FeedbackSheet question={activity} state={state} deferVerdict={Boolean(['g7-u20-l8','g7-u20-l13','g7-u20-l19','g7-u20-l24','g7-u20-l32','g7-u20-l37','g7-u20-l43','g7-u20-l52','g7-u20-l57'].includes(lesson.id) || ['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31'].includes(lesson.id)) && activity.stage === 'check'} />
           )}
           {!finished ? (
             <button type="button" className="btn btn-primary lp-primary" onClick={primary.onClick} disabled={primary.disabled}>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Edtech lesson-UI redesign — applied to ALL Grade 1 and Grade 2 lessons
+   Edtech lesson-UI redesign — applied to lessons in ALL grades 1-9
    (see EDTECH_REDESIGN_IDS in LessonPlayer.tsx). Everything here ports
    the standalone redesign prototype's design system: cream paper/canvas,
    brand orange + sea teal + good/bad/sun feedback colours, Noto Serif
@@ -396,8 +396,8 @@
 
 /* ── blacked-out lesson content (opt-in lessons, see CONTENT_BLACK_LESSON_IDS)
    Body copy goes black and bold like the serif headers, but smaller and in
-   the sans face, so headings stay distinct. Applied to every Grade 1
-   and Grade 2 lesson. ─────────────────────────────────────────────────── */
+   the sans face, so headings stay distinct. Applied to every
+   lesson in Grades 1-9. ─────────────────────────────────────────────────── */
 .lp-root.lp-content-black .lp-lead,
 .lp-root.lp-content-black .lp-text,
 .lp-root.lp-content-black .lp-callout,
@@ -437,7 +437,7 @@
 .lp-root[data-grade="5"], .lib-unit-page[data-grade="5"] { --grade: #5b4bd6; --grade-dark: #4839b4; --grade-deep: #3a2d99; --grade-soft: #eeebfd; --grade-line: #ccc4f6; }
 .lp-root[data-grade="6"], .lib-unit-page[data-grade="6"] { --grade: #a23b94; --grade-dark: #832e78; --grade-deep: #6d2563; --grade-soft: #f9eaf6; --grade-line: #eeb9e4; }
 .lp-root[data-grade="7"], .lib-unit-page[data-grade="7"] { --grade: #c4501b; --grade-dark: #a03e12; --grade-deep: #843311; --grade-soft: #fdeee6; --grade-line: #f3c3a8; }
-.lp-root[data-grade="8"], .lib-unit-page[data-grade="8"] { --grade: #077a94; --grade-dark: #056478; --grade-deep: #04505f; --grade-soft: #e6f4f7; --grade-line: #b3dbe6; }
+.lp-root[data-grade="8"], .lib-unit-page[data-grade="8"], .g8-design[data-grade="8"] { --grade: #077a94; --grade-dark: #056478; --grade-deep: #04505f; --grade-soft: #e6f4f7; --grade-line: #b3dbe6; }
 .lp-root[data-grade="9"], .lib-unit-page[data-grade="9"] { --grade: #4e7d12; --grade-dark: #3d630d; --grade-deep: #33520a; --grade-soft: #f0f6e2; --grade-line: #cfe0a8; }
 
 /* Edtech redesign (I–II): remap the brand-orange scale to the grade colour. */

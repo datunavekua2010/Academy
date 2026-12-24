@@ -5,7 +5,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { StudentApp } from '../src/student/StudentApp';
 import { EDTECH_REDESIGN_IDS } from '../src/lessons/LessonPlayer';
 import { LESSON_CONTENT } from '../src/lessons/content';
-import { topicsForGrade } from '../src/lessons/catalog';
+import { getLessonEntry, topicsForGrade } from '../src/lessons/catalog';
 
 const gradeIds = (grade: 1 | 2 | 3): string[] =>
   topicsForGrade(grade as never).flatMap((t) => t.units.flatMap((u) => u.lessons.map((l) => l.id)));
@@ -41,11 +41,14 @@ afterEach(() => {
   window.location.hash = '';
 });
 
-describe('edtech lesson-UI redesign scope (Grade 1 + Grade 2)', () => {
-  it('covers every Grade 1 and Grade 2 lesson (160), in catalog order', () => {
-    expect(EDTECH_REDESIGN_IDS).toEqual([...gradeIds(1), ...gradeIds(2)]);
-    expect(EDTECH_REDESIGN_IDS).toHaveLength(160);
-    for (const id of EDTECH_REDESIGN_IDS) expect(LESSON_CONTENT[id], id).toBeTruthy();
+describe('edtech lesson-UI redesign scope (all grades)', () => {
+  it('covers every catalog lesson in Grades 1-9, in catalog order', () => {
+    const all = [1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((g) => gradeIds(g as never));
+    expect(EDTECH_REDESIGN_IDS).toEqual(all);
+    for (const id of EDTECH_REDESIGN_IDS) {
+      const entry = getLessonEntry(id);
+      expect(LESSON_CONTENT[id] || entry?.planned, id).toBeTruthy();
+    }
   });
 
   it('renders the redesign shell with segmented progress on g1-u02-l1', () => {
@@ -62,7 +65,7 @@ describe('edtech lesson-UI redesign scope (Grade 1 + Grade 2)', () => {
     expect(screen.getByRole('progressbar', { name: 'გაკვეთილის პროგრესი' })).toBeTruthy();
   });
 
-  it('applies deep in both grades but not to Grade 3', () => {
+  it('applies in Grades 1 and 2 and beyond (Grade 3 included)', () => {
     go('#/student/lessons/g1-u11-l1');
     expect(screen.getByTestId('lesson-player').classList.contains('lp-root--edtech')).toBe(true);
     cleanup();
@@ -73,9 +76,9 @@ describe('edtech lesson-UI redesign scope (Grade 1 + Grade 2)', () => {
 
     go(`#/student/lessons/${gradeIds(3)[0]}`);
     const root = screen.getByTestId('lesson-player');
-    expect(root.classList.contains('lp-root--edtech')).toBe(false);
-    expect(root.getAttribute('data-edtech-redesign')).toBeNull();
-    expect(document.querySelector('.lp-segments')).toBeNull();
+    expect(root.classList.contains('lp-root--edtech')).toBe(true);
+    expect(root.getAttribute('data-edtech-redesign')).toBe('true');
+    expect(document.querySelector('.lp-segments')).toBeTruthy();
   });
 
   it('shows wrong/correct feedback as a footer sheet, not inline', () => {
@@ -99,7 +102,7 @@ describe('edtech lesson-UI redesign scope (Grade 1 + Grade 2)', () => {
     expect(good?.textContent).toContain('სწორია!');
   });
 
-  it('blacks out lesson content across Grade 1 and Grade 2, but not Grade 3', () => {
+  it('blacks out lesson content across all grades', () => {
     go('#/student/lessons/g1-u02-l1');
     expect(screen.getByTestId('lesson-player').classList.contains('lp-content-black')).toBe(true);
     cleanup();
@@ -113,7 +116,7 @@ describe('edtech lesson-UI redesign scope (Grade 1 + Grade 2)', () => {
     cleanup();
 
     go(`#/student/lessons/${gradeIds(3)[0]}`);
-    expect(screen.getByTestId('lesson-player').classList.contains('lp-content-black')).toBe(false);
+    expect(screen.getByTestId('lesson-player').classList.contains('lp-content-black')).toBe(true);
   });
 });
 
@@ -140,5 +143,24 @@ describe('ZIP widgets in Grade 2', () => {
     expect(toolsOf('g2-u16-l6')).toContain('g2-data-geometry');
     expect(toolsOf('g2-u16-l7')).toContain('money-lab');
     expect(toolsOf('g2-u16-l8')).toContain('zip-pattern');
+  });
+});
+
+describe('ZIP widgets in Grades 3-9', () => {
+  it('places a fitting ZIP widget in every grade from 3 to 8', () => {
+    for (const g of [3, 4, 5, 6, 7, 8]) {
+      const withZip = gradeIds(g as never).filter((id) => toolsOf(id).some((t) => t.startsWith('zip-')));
+      expect(withZip.length, `grade ${g}`).toBeGreaterThan(0);
+    }
+  });
+
+  it('matches widgets to topics', () => {
+    expect(toolsOf('g3-u01-l2')).toContain('zip-base-ten');
+    expect(toolsOf('g3-u14-l1')).toContain('zip-pattern');
+    expect(toolsOf('g4-u01-l3')).toContain('zip-base-ten');
+    expect(toolsOf('g5-u20-l1')).toContain('zip-base-ten');
+    expect(toolsOf('g5-u20-l3')).toContain('zip-number-line');
+    expect(toolsOf('g6-u20-l8')).toContain('zip-number-line');
+    expect(toolsOf('g8-u01-l3')).toContain('zip-number-line');
   });
 });
