@@ -114,9 +114,9 @@ export const EDTECH_REDESIGN_G1_IDS = EDTECH_REDESIGN_IDS;
 /**
  * Lessons whose body content is set in black, bold, smaller sans type
  * (see .lp-content-black in edtech-redesign.css) — headers keep the serif
- * display face. Starts with Grade 1 lesson 1; extend lesson by lesson.
+ * display face. Covers all of Grade 1 and Grade 2 (same set as the redesign).
  */
-export const CONTENT_BLACK_LESSON_IDS: string[] = ['g1-u02-l1'];
+export const CONTENT_BLACK_LESSON_IDS: string[] = EDTECH_REDESIGN_IDS;
 
 interface Props {
   entry: LessonEntry;

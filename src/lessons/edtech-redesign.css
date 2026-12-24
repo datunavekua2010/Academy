@@ -396,8 +396,8 @@
 
 /* ── blacked-out lesson content (opt-in lessons, see CONTENT_BLACK_LESSON_IDS)
    Body copy goes black and bold like the serif headers, but smaller and in
-   the sans face, so headings stay distinct. Applied first to Grade 1
-   lesson 1 (g1-u02-l1) only. ─────────────────────────────────────────── */
+   the sans face, so headings stay distinct. Applied to every Grade 1
+   and Grade 2 lesson. ─────────────────────────────────────────────────── */
 .lp-root.lp-content-black .lp-lead,
 .lp-root.lp-content-black .lp-text,
 .lp-root.lp-content-black .lp-callout,
