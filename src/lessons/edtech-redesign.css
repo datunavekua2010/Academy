@@ -445,7 +445,7 @@
 .lp-root--edtech[data-grade="2"] { --ed-brand-50: #fdf7ec; --ed-brand-100: #f7e8cb; --ed-brand-200: #eccf92; --ed-brand-400: #cf8a1d; --ed-brand-500: #b86a00; --ed-brand-600: #97580a; --ed-brand-700: #7a4708; }
 
 /* Legacy player (III–IX): code label, progress fill and primary button. */
-.lp-root:not(.lp-root--edtech) .lp-code { color: var(--grade); }
-.lp-root:not(.lp-root--edtech) .lp-bar-fill { background: var(--grade); }
-.lp-root:not(.lp-root--edtech) .btn-primary { background: var(--grade); border-color: var(--grade-dark); box-shadow: 0 3px 0 var(--grade-dark); }
-.lp-root:not(.lp-root--edtech) .btn-primary:hover:not(:disabled) { background: var(--grade-dark); }
+.lp-root[data-grade]:not(.lp-root--edtech) .lp-code { color: var(--grade); }
+.lp-root[data-grade]:not(.lp-root--edtech) .lp-bar-fill { background: var(--grade); }
+.lp-root[data-grade]:not(.lp-root--edtech) .btn-primary { background: var(--grade); border-color: var(--grade-dark); box-shadow: 0 3px 0 var(--grade-dark); }
+.lp-root[data-grade]:not(.lp-root--edtech) .btn-primary:hover:not(:disabled) { background: var(--grade-dark); }

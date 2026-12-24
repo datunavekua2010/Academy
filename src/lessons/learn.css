@@ -152,11 +152,11 @@ a.lib-lesson-link:hover { background: #f0f7ff; transform: translateX(3px); }
 /* Unit page follows the grade colour (see palettes in edtech-redesign.css):
    number tile, lesson code label and the start/continue button. */
 .lib-unit-page .unit-lesson:not(.is-soon) .unit-lesson-num { background: var(--grade-soft); color: var(--grade-deep); }
-.lib-unit-page .unit-lesson-code { color: var(--grade-dark); }
-.lib-unit-page .btn-primary,
-.student-shell .lib-unit-page .btn-primary { background: var(--grade); border-color: var(--grade-dark); box-shadow: 0 3px 0 var(--grade-dark); }
-.lib-unit-page .btn-primary:hover:not(:disabled),
-.student-shell .lib-unit-page .btn-primary:hover:not(:disabled) { background: var(--grade-dark); }
+.lib-unit-page[data-grade] .unit-lesson-code { color: var(--grade-dark); }
+.lib-unit-page[data-grade] .btn-primary,
+.student-shell .lib-unit-page[data-grade] .btn-primary { background: var(--grade); border-color: var(--grade-dark); box-shadow: 0 3px 0 var(--grade-dark); }
+.lib-unit-page[data-grade] .btn-primary:hover:not(:disabled),
+.student-shell .lib-unit-page[data-grade] .btn-primary:hover:not(:disabled) { background: var(--grade-dark); }
 
 /* ───────────────────────────── player shell ───────────────────────────── */
 
