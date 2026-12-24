@@ -603,7 +603,7 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
   const showQuestion = isQuestionLike(activity) && (preview || activity.kind === 'question' || allMoved(activity));
 
   return (
-    <div className={`lp-root${isEdtechRedesign ? ' lp-root--edtech' : ''}${isContentBlack ? ' lp-content-black' : ''}`} data-testid="lesson-player" data-learning-stage={learningStage(entry.grade)} data-edtech-redesign={isEdtechRedesign || undefined}>
+    <div className={`lp-root${isEdtechRedesign ? ' lp-root--edtech' : ''}${isContentBlack ? ' lp-content-black' : ''}`} data-testid="lesson-player" data-learning-stage={learningStage(entry.grade)} data-edtech-redesign={isEdtechRedesign || undefined} data-grade={entry.grade}>
       <header className="lp-top">
         <div className="lp-top-row">
           <Link to={backTo} className="lp-back" aria-label="უკან, გაკვეთილების სიაში">

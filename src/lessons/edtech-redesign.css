@@ -422,3 +422,30 @@
 .lp-root.lp-content-black .lp-lead .lp-math,
 .lp-root.lp-content-black .lp-worked ol li .lp-math,
 .lp-root.lp-content-black .lp-callout .lp-math { font-family: inherit; }
+
+/* ── per-grade accent ────────────────────────────────────────────────────
+   The lesson player and unit page follow the grade's catalog colour
+   (same palette as the grade picker chips) instead of brand orange:
+   I red, II amber, III teal, IV blue, V violet, VI magenta, VII burnt
+   orange, VIII steel-teal, IX green. --grade* are set from data-grade;
+   the edtech redesign (grades I–II) remaps its --ed-brand scale so the
+   check button, code chip, progress segments and focus rings follow. */
+.lp-root[data-grade="1"], .lib-unit-page[data-grade="1"] { --grade: #d0314f; --grade-dark: #a81e3c; --grade-deep: #8c1d33; --grade-soft: #fdeef1; --grade-line: #f4b9c7; }
+.lp-root[data-grade="2"], .lib-unit-page[data-grade="2"] { --grade: #b86a00; --grade-dark: #96560a; --grade-deep: #7a4708; --grade-soft: #fbf2df; --grade-line: #ecd3a0; }
+.lp-root[data-grade="3"], .lib-unit-page[data-grade="3"] { --grade: #0b8576; --grade-dark: #0a6d62; --grade-deep: #075e54; --grade-soft: #e3f4f1; --grade-line: #b5e0d9; }
+.lp-root[data-grade="4"], .lib-unit-page[data-grade="4"] { --grade: #2467c9; --grade-dark: #1c54a6; --grade-deep: #17457f; --grade-soft: #e8f0fc; --grade-line: #bcd2f4; }
+.lp-root[data-grade="5"], .lib-unit-page[data-grade="5"] { --grade: #5b4bd6; --grade-dark: #4839b4; --grade-deep: #3a2d99; --grade-soft: #eeebfd; --grade-line: #ccc4f6; }
+.lp-root[data-grade="6"], .lib-unit-page[data-grade="6"] { --grade: #a23b94; --grade-dark: #832e78; --grade-deep: #6d2563; --grade-soft: #f9eaf6; --grade-line: #eeb9e4; }
+.lp-root[data-grade="7"], .lib-unit-page[data-grade="7"] { --grade: #c4501b; --grade-dark: #a03e12; --grade-deep: #843311; --grade-soft: #fdeee6; --grade-line: #f3c3a8; }
+.lp-root[data-grade="8"], .lib-unit-page[data-grade="8"] { --grade: #077a94; --grade-dark: #056478; --grade-deep: #04505f; --grade-soft: #e6f4f7; --grade-line: #b3dbe6; }
+.lp-root[data-grade="9"], .lib-unit-page[data-grade="9"] { --grade: #4e7d12; --grade-dark: #3d630d; --grade-deep: #33520a; --grade-soft: #f0f6e2; --grade-line: #cfe0a8; }
+
+/* Edtech redesign (I–II): remap the brand-orange scale to the grade colour. */
+.lp-root--edtech[data-grade="1"] { --ed-brand-50: #fdf2f5; --ed-brand-100: #fbdce4; --ed-brand-200: #f4a9bc; --ed-brand-400: #df5473; --ed-brand-500: #d0314f; --ed-brand-600: #b0243f; --ed-brand-700: #8c1d33; }
+.lp-root--edtech[data-grade="2"] { --ed-brand-50: #fdf7ec; --ed-brand-100: #f7e8cb; --ed-brand-200: #eccf92; --ed-brand-400: #cf8a1d; --ed-brand-500: #b86a00; --ed-brand-600: #97580a; --ed-brand-700: #7a4708; }
+
+/* Legacy player (III–IX): code label, progress fill and primary button. */
+.lp-root:not(.lp-root--edtech) .lp-code { color: var(--grade); }
+.lp-root:not(.lp-root--edtech) .lp-bar-fill { background: var(--grade); }
+.lp-root:not(.lp-root--edtech) .btn-primary { background: var(--grade); border-color: var(--grade-dark); box-shadow: 0 3px 0 var(--grade-dark); }
+.lp-root:not(.lp-root--edtech) .btn-primary:hover:not(:disabled) { background: var(--grade-dark); }
