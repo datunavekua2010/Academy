@@ -1,0 +1,271 @@
+/*
+ * Lesson catalog redesign — the edtech-lesson-catalog-redesign prototype's
+ * design system (its index.css), scoped under `.cr-root` for Academy.
+ *
+ * Utilities come from Tailwind (theme.css + utilities.css only, no global
+ * preflight, so the reset the prototype relies on is re-declared here under
+ * `.cr-root` in @layer base — utilities still win). Colour/font utilities
+ * (bg-paper, text-ink, font-serif, ...) are registered by the @theme block
+ * below and resolve the CSS variables defined on `.cr-root`. Helper classes
+ * (.g-solid, .g-tint, .card-shadow, animations) are copied from the
+ * prototype with keyframes renamed cr-* to avoid Academy collisions.
+ */
+
+@theme inline {
+  --font-sans: 'Noto Sans Georgian Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Noto Serif Georgian Variable', ui-serif, Georgia, serif;
+
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+}
+
+@layer base {
+  /* Prototype :root tokens, scoped to the catalog subtree. */
+  .cr-root {
+    color-scheme: light;
+    --paper: #f6f1e7;
+    --surface: #fffdf9;
+    --sunken: #efe8da;
+    --ink: #2a1d19;
+    --muted: #6c5d55;
+    --faint: #a09285;
+    --line: #e5dbcb;
+    --accent: #b8431f;
+    --accent-soft: #fbe5d8;
+    --on-accent: #fffaf5;
+    --ok: #0b8576;
+    --shadow: 42 29 25;
+
+    /* Prototype body styles. */
+    font-family: 'Noto Sans Georgian Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-feature-settings: 'tnum' 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prototype .dark tokens (dormant unless .cr-dark is added). */
+  .cr-root.cr-dark {
+    color-scheme: dark;
+    --paper: #16110e;
+    --surface: #211a16;
+    --sunken: #2b221d;
+    --ink: #f5ede3;
+    --muted: #b9a999;
+    --faint: #7f7064;
+    --line: #3a2f28;
+    --accent: #f4926a;
+    --accent-soft: #3b251b;
+    --on-accent: #1d0f08;
+    --ok: #3cc9b5;
+    --shadow: 0 0 0;
+  }
+
+  /* Scoped preflight subset (Academy loads no global preflight). */
+  .cr-root *,
+  .cr-root *::before,
+  .cr-root *::after {
+    box-sizing: border-box;
+    border: 0 solid;
+    margin: 0;
+    padding: 0;
+  }
+  .cr-root h1,
+  .cr-root h2,
+  .cr-root h3,
+  .cr-root h4,
+  .cr-root h5,
+  .cr-root h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  .cr-root ul,
+  .cr-root ol {
+    list-style: none;
+  }
+  .cr-root button,
+  .cr-root input,
+  .cr-root select,
+  .cr-root textarea,
+  .cr-root optgroup {
+    font-family: inherit;
+    font-size: 100%;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background: transparent;
+  }
+  .cr-root button {
+    cursor: pointer;
+  }
+  .cr-root a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  .cr-root svg {
+    display: block;
+    vertical-align: middle;
+  }
+  .cr-root img,
+  .cr-root video {
+    max-width: 100%;
+    height: auto;
+  }
+  .cr-root ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .cr-root :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+}
+
+@layer components {
+  /* ---------- Per-grade colour helpers (driven by --g) ---------- */
+  .cr-root .g-solid {
+    background: var(--g);
+    color: #fff;
+  }
+  .cr-root .g-tint {
+    background: color-mix(in oklab, var(--g) 11%, var(--surface));
+  }
+  .cr-root .g-tint-strong {
+    background: color-mix(in oklab, var(--g) 20%, var(--surface));
+  }
+  .cr-root .g-text {
+    color: color-mix(in oklab, var(--g) 82%, var(--ink));
+  }
+  .cr-root .g-border {
+    border-color: color-mix(in oklab, var(--g) 28%, var(--line));
+  }
+  .cr-root .g-glow {
+    box-shadow: 0 10px 24px -10px color-mix(in oklab, var(--g) 70%, transparent);
+  }
+  .cr-root .g-head {
+    background:
+      radial-gradient(120% 140% at 0% 0%, color-mix(in oklab, var(--g) 22%, transparent) 0%, transparent 60%),
+      color-mix(in oklab, var(--g) 7%, var(--surface));
+  }
+
+  /* ---------- Utilities ---------- */
+  .cr-root .card-shadow {
+    box-shadow:
+      0 1px 0 rgb(var(--shadow) / 0.04),
+      0 12px 32px -18px rgb(var(--shadow) / 0.22);
+  }
+
+  .cr-root .paper-grain {
+    background-image: radial-gradient(color-mix(in oklab, var(--ink) 7%, transparent) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .cr-root .animate-rise {
+    animation: cr-rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .cr-root .animate-sheet {
+    animation: cr-sheet-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .cr-root .animate-fade {
+    animation: cr-fade 0.25s ease both;
+  }
+  .cr-root .skeleton {
+    background: linear-gradient(
+      100deg,
+      color-mix(in oklab, var(--ink) 6%, transparent) 30%,
+      color-mix(in oklab, var(--ink) 12%, transparent) 50%,
+      color-mix(in oklab, var(--ink) 6%, transparent) 70%
+    );
+    background-size: 200% 100%;
+    animation: cr-shimmer 2.2s linear infinite;
+  }
+}
+
+@keyframes cr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes cr-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes cr-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes cr-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-root *,
+  .cr-root *::before,
+  .cr-root *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * sidebar-dashboard.css (unlayered) forces its own heading font/color and
+ * `color: inherit` on paragraphs inside .student-page. Unlayered author
+ * rules beat Tailwind's layered utilities, so the catalog subtree restores
+ * the prototype's values with more specific rules. Scoped to .student-shell,
+ * which is exactly where those conflicts exist.
+ */
+.student-shell .student-page .cr-root h1,
+.student-shell .student-page .cr-root h2,
+.student-shell .student-page .cr-root h3,
+.student-shell .student-page .cr-root h4 {
+  font-family: 'Noto Serif Georgian Variable', ui-serif, Georgia, serif;
+  color: var(--ink);
+  letter-spacing: normal;
+}
+.student-shell .student-page .cr-root h1.tracking-tight {
+  letter-spacing: -0.025em;
+}
+.student-shell .student-page .cr-root p.text-muted {
+  color: var(--muted);
+}
+.student-shell .student-page .cr-root p.text-faint {
+  color: var(--faint);
+}
+.student-shell .student-page .cr-root p.text-ink {
+  color: var(--ink);
+}
+.student-shell .cr-root :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}

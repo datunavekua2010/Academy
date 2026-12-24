@@ -3,7 +3,6 @@ import { LessonLibrary } from '../../lessons/LessonLibrary';
 import { LessonScreen } from '../../lessons/LessonScreen';
 import { parseLessonsRoute } from '../../lessons/routes';
 import { UnitPage } from '../../lessons/UnitPage';
-import { PageIntro } from './PageIntro';
 import { useStudentSession } from '../session';
 
 /** "My lessons": the interactive lesson library. Sub-routes: `#/student/lessons/<unit>` and `#/student/lessons/<lesson>`. */
@@ -27,11 +26,6 @@ export function Lessons({ sub = '' }: { sub?: string }) {
   }
   return (
     <div className="student-page lessons-page">
-      <PageIntro
-        eyebrow="ჩემი გაკვეთილები"
-        title="გაკვეთილები და თემები"
-        description="აქ ნახავ ინტერაქტიულ გაკვეთილებს თემების მიხედვით. თითოეული თემა ეყრდნობა წინა ცოდნას, ამიტომ თანმიმდევრობა მნიშვნელოვანია."
-      />
       {guest && <p className="guest-preview-note">სტუმრად ხარ: გაკვეთილების გახსნა და სავარჯიშოების გაკეთება შეგიძლია — პროგრესი ანგარიშზე არ შეინახება.</p>}
       <LessonLibrary selectedGrade={route.grade} />
     </div>

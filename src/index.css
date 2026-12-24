@@ -13,5 +13,7 @@
 @import "./practice/practice-restored.css";
 @import "./student/sidebar-dashboard.css";
 
+@import "./lessons/catalog-redesign.css";
+
 @import "tailwindcss/theme.css";
 @import "tailwindcss/utilities.css";
