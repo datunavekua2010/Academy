@@ -28,7 +28,7 @@
 .axiom-landing *, .axiom-landing *::before, .axiom-landing *::after { box-sizing: border-box; }
 .axiom-landing h1, .axiom-landing h2, .axiom-landing h3, .axiom-landing h4, .axiom-landing p, .axiom-landing figure { margin: 0; }
 .axiom-landing h1, .axiom-landing h2, .axiom-landing h3 {
-  font-family: Georgia, 'Noto Serif Georgian', 'Times New Roman', serif;
+  font-family: 'Noto Serif Georgian Variable', 'Noto Serif Georgian', Georgia, 'Times New Roman', serif;
   font-weight: 500;
   letter-spacing: -.01em;
   line-height: 1.18;
@@ -114,7 +114,7 @@
 .al-hero-card svg { width: 100%; height: auto; display: block; }
 .al-hero-copy { text-align: center; max-width: 880px; margin-inline: auto; }
 .al-hero-copy h1 { font-size: clamp(2.7rem, 7vw, 5rem); line-height: 1.12; }
-.al-hero-copy h1 em { font-style: italic; }
+.al-hero-copy h1 em { font-style: normal; color: var(--al-teal); }
 .al-hero-intro { max-width: 640px; margin: 22px auto 0 !important; color: var(--al-muted); font-size: clamp(1.05rem, 2.2vw, 1.3rem); line-height: 1.55; }
 .al-actions { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 34px; }
 .al-actions .al-button { width: min(540px, 100%); min-height: 64px; font-size: 1.15rem; }
@@ -236,7 +236,7 @@
 .al-grade-tabs button { padding: 14px 26px; border: 1px solid var(--al-line); border-radius: 999px; background: #fff; color: #8a877f; font-size: 1.05rem; font-weight: 650; box-shadow: var(--al-shadow-soft); }
 .al-grade-tabs button.is-active { background: var(--al-ink); border-color: var(--al-ink); color: #fff; }
 .al-grade-visual-card { display: grid; justify-items: center; gap: 18px; margin-top: 26px; padding: clamp(28px, 5vw, 48px); background: #fff; border-radius: 28px; box-shadow: var(--al-shadow-soft); }
-.al-grade-visual-card > span { font-family: Georgia, 'Noto Serif Georgian', serif; font-size: 1.15rem; font-weight: 700; }
+.al-grade-visual-card > span { font-family: 'Noto Serif Georgian Variable', 'Noto Serif Georgian', Georgia, serif; font-size: 1.15rem; font-weight: 700; }
 .al-grade-symbols { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; }
 .al-grade-symbols span:nth-child(2) { color: #e8a33d; }
 .al-grade-symbols span:nth-child(4) { color: #7c5cd6; }
@@ -336,7 +336,7 @@
 .al-footer-grid a:hover { color: #fff; }
 .al-policy-links { display: grid; gap: 10px; }
 .al-footer-legal { margin-top: 36px !important; max-width: 720px; color: #8f8a80; font-size: .88rem; }
-.al-footer-word { margin-top: 40px; font-family: Georgia, 'Noto Serif Georgian', serif; font-size: clamp(2.6rem, 9vw, 6.5rem); line-height: 1; letter-spacing: -.02em; color: #fff; }
+.al-footer-word { margin-top: 40px; font-family: 'Noto Serif Georgian Variable', 'Noto Serif Georgian', Georgia, serif; font-size: clamp(2.6rem, 9vw, 6.5rem); line-height: 1; letter-spacing: -.02em; color: #fff; }
 .al-footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 34px; padding-top: 22px; border-top: 1px solid #2a2a28; color: #8f8a80; font-size: .9rem; }
 
 /* Placeholder pages behind the blue links */
@@ -360,11 +360,11 @@
 }
 @media (max-width: 760px) {
   .al-header { top: 8px; padding-top: 8px; }
-  .al-header-pill { padding: 7px 8px 7px 20px; min-height: 60px; }
-  .al-brand { font-size: 1.2rem; }
-  .al-menu { display: flex; }
+  .al-header-pill { padding: 6px 6px 6px 16px; min-height: 58px; gap: 10px; }
+  .al-brand { font-size: 1.05rem; }
+  .al-menu { display: flex; width: 40px; height: 40px; }
   .al-login { display: none; }
-  .al-get-started { padding: 10px 20px; }
+  .al-get-started { padding: 9px 16px; font-size: .9rem; white-space: nowrap; }
   .al-nav-links {
     display: none; position: absolute; top: calc(100% + 10px); left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 4px;
@@ -374,7 +374,10 @@
   .al-nav-links a { padding: 12px 14px; border-radius: 12px; font-size: 1rem; }
   .al-nav-links a:hover { background: var(--al-paper); }
   .al-hero { padding-bottom: 48px; }
-  .al-hero-cards { transform: rotate(-2deg) scale(.82); transform-origin: center top; margin-bottom: 8px; }
+  .al-hero-cards { transform: none; width: 100%; margin: 6px auto 26px; padding-inline: 0; }
+  .al-hero-card { display: none; }
+  .al-hero-card-a { display: block; margin-inline: auto; transform: rotate(-3deg); }
+  .al-hero-copy h1 { font-size: clamp(2.1rem, 9vw, 2.7rem); }
   .al-topic-grid { grid-template-columns: 1fr; }
   .al-footer-grid { grid-template-columns: repeat(2, 1fr); }
   .al-tab-toggle button { min-width: 132px; padding: 13px 22px; }
