@@ -98,6 +98,15 @@ describe('edtech lesson-UI redesign scope (Grade 1 + Grade 2)', () => {
     expect(good?.classList.contains('is-ok')).toBe(true);
     expect(good?.textContent).toContain('სწორია!');
   });
+
+  it('blacks out lesson content only in Grade 1 lesson 1', () => {
+    go('#/student/lessons/g1-u02-l1');
+    expect(screen.getByTestId('lesson-player').classList.contains('lp-content-black')).toBe(true);
+    cleanup();
+
+    go('#/student/lessons/g1-u02-l2');
+    expect(screen.getByTestId('lesson-player').classList.contains('lp-content-black')).toBe(false);
+  });
 });
 
 describe('ZIP widgets in Grade 2', () => {

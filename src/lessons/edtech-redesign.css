@@ -393,3 +393,32 @@
   60% { transform: translateX(-4px); }
   80% { transform: translateX(4px); }
 }
+
+/* ── blacked-out lesson content (opt-in lessons, see CONTENT_BLACK_LESSON_IDS)
+   Body copy goes black and bold like the serif headers, but smaller and in
+   the sans face, so headings stay distinct. Applied first to Grade 1
+   lesson 1 (g1-u02-l1) only. ─────────────────────────────────────────── */
+.lp-root.lp-content-black .lp-lead,
+.lp-root.lp-content-black .lp-text,
+.lp-root.lp-content-black .lp-callout,
+.lp-root.lp-content-black .lp-worked ol li,
+.lp-root.lp-content-black .lp-concepts li {
+  color: #1f1a17;
+  font-family: "Noto Sans Georgian Variable", "Noto Sans Georgian", "FiraGO", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.lp-root.lp-content-black .lp-lead,
+.lp-root.lp-content-black .lp-text { line-height: 1.75; }
+.lp-root.lp-content-black .lp-ask,
+.lp-root.lp-content-black .lp-lesson-goal {
+  color: #1f1a17;
+  font-family: "Noto Sans Georgian Variable", "Noto Sans Georgian", "FiraGO", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+}
+.lp-root.lp-content-black .lp-ask { font-size: 1.1rem; }
+.lp-root.lp-content-black .lp-lesson-goal { font-size: .95rem; }
+.lp-root.lp-content-black .lp-text .lp-math,
+.lp-root.lp-content-black .lp-lead .lp-math,
+.lp-root.lp-content-black .lp-worked ol li .lp-math,
+.lp-root.lp-content-black .lp-callout .lp-math { font-family: inherit; }
