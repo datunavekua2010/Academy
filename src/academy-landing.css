@@ -114,7 +114,7 @@
 .al-hero-card svg { width: 100%; height: auto; display: block; }
 .al-hero-copy { text-align: center; max-width: 880px; margin-inline: auto; }
 .al-hero-copy h1 { font-size: clamp(2.7rem, 7vw, 5rem); line-height: 1.12; }
-.al-hero-copy h1 em { font-style: normal; font-synthesis: none; color: var(--al-teal); }
+.al-hero-copy h1 em { font-style: italic; }
 .al-hero-intro { max-width: 640px; margin: 22px auto 0 !important; color: var(--al-muted); font-size: clamp(1.05rem, 2.2vw, 1.3rem); line-height: 1.55; }
 .al-actions { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 34px; }
 .al-actions .al-button { width: min(540px, 100%); min-height: 64px; font-size: 1.15rem; }
