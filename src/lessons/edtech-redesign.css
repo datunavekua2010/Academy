@@ -1,0 +1,395 @@
+/* ==========================================================================
+   Edtech lesson-UI redesign — applied ONLY to the first 10 Grade 1 lessons
+   (see EDTECH_REDESIGN_G1_IDS in LessonPlayer.tsx). Everything here ports
+   the standalone redesign prototype's design system: cream paper/canvas,
+   brand orange + sea teal + good/bad/sun feedback colours, Noto Serif
+   Georgian display type, paper card stage, segmented header progress,
+   3D-edge primary button and the sliding feedback sheet in the footer.
+   Lesson content, prompts and scoring are untouched.
+   ========================================================================== */
+
+.lp-root.lp-root--edtech {
+  --ed-paper: #fbf8f3;
+  --ed-canvas: #f4efe7;
+  --ed-line: #e9e1d4;
+  --ed-ink: #1f1a17;
+  --ed-ink-soft: #5d544d;
+  --ed-ink-faint: #9a8f84;
+  --ed-brand-50: #fff4ec;
+  --ed-brand-100: #ffe3d0;
+  --ed-brand-200: #ffc49c;
+  --ed-brand-400: #fb8a4a;
+  --ed-brand-500: #f26a1b;
+  --ed-brand-600: #d9540c;
+  --ed-brand-700: #b0420a;
+  --ed-sea-50: #ecf7f5;
+  --ed-sea-100: #cdeae5;
+  --ed-sea-500: #1c9a8a;
+  --ed-sea-700: #0f6b5f;
+  --ed-good-50: #ecf9ef;
+  --ed-good-100: #c9efd2;
+  --ed-good-500: #22a04b;
+  --ed-good-600: #178038;
+  --ed-good-800: #0f5a27;
+  --ed-bad-50: #fff0f0;
+  --ed-bad-100: #ffd3d3;
+  --ed-bad-500: #e5484d;
+  --ed-bad-800: #9b1c20;
+  --ed-sun-100: #fff0bf;
+  --ed-sun-500: #f5b50a;
+  --ed-display: "Noto Serif Georgian Variable", "Noto Serif Georgian", Georgia, "Times New Roman", serif;
+  font-family: "Noto Sans Georgian Variable", "Noto Sans Georgian", "FiraGO", ui-sans-serif, system-ui, sans-serif;
+  background: var(--ed-paper);
+  color: var(--ed-ink);
+  -webkit-font-smoothing: antialiased;
+}
+.lp-root.lp-root--edtech :focus-visible { outline: 3px solid var(--ed-brand-400); outline-offset: 2px; }
+
+/* ── header: back tile, code chip, segmented progress ─────────────────── */
+.lp-root.lp-root--edtech .lp-top {
+  background: rgba(251, 248, 243, .95);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: none;
+}
+.lp-root.lp-root--edtech .lp-top-row { width: 100%; max-width: none; padding: 12px 16px; gap: 12px; }
+.lp-root.lp-root--edtech .lp-back {
+  width: 44px; height: 44px; border-radius: 16px; border: 1px solid var(--ed-line);
+  background: #fff; color: var(--ed-ink); box-shadow: 0 1px 0 var(--ed-line);
+  transition: transform .12s ease, background-color .15s ease;
+}
+.lp-root.lp-root--edtech .lp-back:hover { background: var(--ed-paper); border-color: var(--ed-line); }
+.lp-root.lp-root--edtech .lp-back:active { transform: scale(.95); }
+.lp-root.lp-root--edtech .lp-title { gap: 4px; line-height: 1.2; }
+.lp-root.lp-root--edtech .lp-code {
+  justify-self: start; display: inline-flex; align-items: center;
+  background: var(--ed-brand-100); color: var(--ed-brand-700);
+  border-radius: 6px; padding: 2px 6px;
+  font-size: .75rem; font-weight: 700; letter-spacing: .02em; line-height: 1.25;
+}
+.lp-root.lp-root--edtech .lp-name { font-size: .95rem; font-weight: 700; color: var(--ed-ink); line-height: 1.2; }
+.lp-root.lp-root--edtech .lp-count {
+  color: var(--ed-ink-faint); font-size: .75rem; font-weight: 500; font-variant-numeric: tabular-nums;
+}
+.lp-root.lp-root--edtech .lp-bar { display: none; }
+.lp-root.lp-root--edtech .lp-segments {
+  display: flex; gap: 4px; padding: 0 16px 12px; border-bottom: 1px solid var(--ed-line);
+}
+.lp-root.lp-root--edtech .lp-segments span {
+  height: 6px; flex: 1; border-radius: 999px; background: var(--ed-line);
+  transition: background-color .5s ease;
+}
+.lp-root.lp-root--edtech .lp-segments span.is-done { background: var(--ed-brand-500); }
+.lp-root.lp-root--edtech .lp-segments span.is-current { background: var(--ed-brand-400); }
+
+/* ── body + stage card ────────────────────────────────────────────────── */
+.lp-root.lp-root--edtech .lp-body { background: var(--ed-canvas); padding: 20px 16px 32px; }
+.lp-root.lp-root--edtech .lp-inner {
+  width: min(480px, 100%); max-width: 480px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.lp-root.lp-root--edtech .lp-stage {
+  grid-column: auto; grid-row: auto;
+  background: var(--ed-paper); border: 1px solid var(--ed-line); border-radius: 28px;
+  padding: 20px 20px 24px; gap: 16px;
+  box-shadow: 0 14px 36px -24px rgba(80, 50, 20, .45);
+  animation: edtech-rise .45s cubic-bezier(.2, .8, .2, 1) both;
+}
+.lp-root.lp-root--edtech .guest-preview-note {
+  background: var(--ed-sea-50); color: var(--ed-sea-700);
+  border-radius: 16px; padding: 14px; font-size: .95rem; line-height: 1.6;
+}
+
+/* coach / tip banner */
+.lp-root.lp-root--edtech .lp-coach { min-height: 0; }
+.lp-root.lp-root--edtech .lp-bubble {
+  display: flex; align-items: flex-start; gap: 12px;
+  border-radius: 16px; padding: 14px 12px 14px 14px;
+  background: var(--ed-sea-50); border: 1px solid var(--ed-sea-100); color: var(--ed-sea-700);
+  box-shadow: none; font-size: .95rem; line-height: 1.45;
+  animation: edtech-rise .45s cubic-bezier(.2, .8, .2, 1) both;
+}
+.lp-root.lp-root--edtech .lp-bubble.is-hint { background: var(--ed-sun-100); border-color: rgba(245, 181, 10, .35); color: #6b4a00; }
+.lp-root.lp-root--edtech .lp-bubble.is-reaction { background: #fff; border-color: var(--ed-line); color: var(--ed-ink); }
+.lp-root.lp-root--edtech .lp-bubble.is-discovery { background: var(--ed-good-50); border-color: var(--ed-good-100); color: var(--ed-good-800); }
+.lp-root.lp-root--edtech .lp-bubble-icon {
+  display: grid; place-items: center; flex: none;
+  width: 32px; height: 32px; border-radius: 50%; background: var(--ed-sea-500); color: #fff;
+}
+.lp-root.lp-root--edtech .lp-bubble.is-hint .lp-bubble-icon,
+.lp-root.lp-root--edtech .lp-bubble.is-intro .lp-bubble-icon { background: var(--ed-sea-500); }
+.lp-root.lp-root--edtech .lp-bubble.is-hint .lp-bubble-icon { background: var(--ed-sun-500); }
+.lp-root.lp-root--edtech .lp-bubble.is-reaction .lp-bubble-icon { background: var(--ed-brand-500); }
+.lp-root.lp-root--edtech .lp-bubble.is-discovery .lp-bubble-icon { background: var(--ed-good-500); }
+.lp-root.lp-root--edtech .lp-bubble-icon svg { width: 18px; height: 18px; }
+.lp-root.lp-root--edtech .lp-bubble-label { color: inherit; opacity: .75; }
+.lp-root.lp-root--edtech .lp-bubble-close {
+  position: static; margin-left: auto; flex: none;
+  width: 32px; height: 32px; border-radius: 50%; color: inherit; opacity: .7;
+}
+.lp-root.lp-root--edtech .lp-bubble-close:hover { background: rgba(0, 0, 0, .05); }
+
+/* ── stage typography ─────────────────────────────────────────────────── */
+.lp-root.lp-root--edtech .lp-stage-label {
+  margin: 0; display: inline-flex; align-items: center; gap: 8px;
+  font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ed-ink-soft);
+}
+.lp-root.lp-root--edtech .lp-stage-label::before {
+  content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--ed-brand-500);
+}
+.lp-root.lp-root--edtech .lp-stage-label.is-challenge::before { background: var(--ed-sea-500); }
+.lp-root.lp-root--edtech .lp-stage-label.is-explore::before { background: var(--ed-sea-500); }
+.lp-root.lp-root--edtech .lp-stage-label.is-understand::before { background: var(--ed-brand-500); }
+.lp-root.lp-root--edtech .lp-stage-label.is-practice::before { background: var(--ed-brand-500); }
+.lp-root.lp-root--edtech .lp-stage-label.is-check::before { background: var(--ed-brand-500); }
+.lp-root.lp-root--edtech .lp-stage-label.is-done::before { background: var(--ed-good-500); }
+.lp-root.lp-root--edtech .lp-heading {
+  font-family: var(--ed-display);
+  font-size: 1.7rem; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; color: var(--ed-ink);
+}
+.lp-root.lp-root--edtech .lp-lesson-goal {
+  background: var(--ed-sea-50); border: none; border-radius: 16px;
+  padding: 14px; color: var(--ed-sea-700); font-size: .95rem; line-height: 1.6;
+}
+.lp-root.lp-root--edtech .lp-lead { font-size: 1.05rem; font-weight: 500; line-height: 1.8; color: var(--ed-ink-soft); }
+.lp-root.lp-root--edtech .lp-ask { font-size: 1.2rem; font-weight: 600; line-height: 1.35; color: var(--ed-ink); }
+.lp-root.lp-root--edtech .lp-math { font-family: var(--ed-display); }
+
+/* explain blocks */
+.lp-root.lp-root--edtech .lp-text {
+  background: #fff; border: 1px solid var(--ed-line); border-radius: 16px;
+  padding: 14px 16px; color: var(--ed-ink-soft); font-size: 1.02rem; line-height: 1.85;
+}
+.lp-root.lp-root--edtech .lp-equation {
+  background: var(--ed-ink); border: none; border-radius: 16px; padding: 16px; color: #fff;
+}
+.lp-root.lp-root--edtech .lp-equation-lines { font-family: var(--ed-display); font-size: 1.35rem; font-weight: 600; }
+.lp-root.lp-root--edtech .lp-equation figcaption { color: var(--ed-brand-400); }
+.lp-root.lp-root--edtech .lp-equation figcaption::before { content: '★ '; }
+.lp-root.lp-root--edtech .lp-worked { border-left: none; padding-left: 0; }
+.lp-root.lp-root--edtech .lp-worked h3 { font-family: var(--ed-display); font-size: 1.15rem; color: var(--ed-ink); }
+.lp-root.lp-root--edtech .lp-worked ol {
+  list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; counter-reset: edtech-step;
+}
+.lp-root.lp-root--edtech .lp-worked ol li {
+  counter-increment: edtech-step; position: relative;
+  background: #fff; border: 1px solid var(--ed-line); border-radius: 16px;
+  padding: 14px 14px 14px 52px; color: var(--ed-ink); font-size: 1.02rem; line-height: 1.6;
+}
+.lp-root.lp-root--edtech .lp-worked ol li::before {
+  content: counter(edtech-step); position: absolute; left: 14px; top: 14px;
+  width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--ed-ink); color: #fff; font-size: .875rem; font-weight: 700;
+}
+.lp-root.lp-root--edtech .lp-step-math { font-family: var(--ed-display); }
+.lp-root.lp-root--edtech .lp-callout { border-radius: 16px; padding: 14px 16px; font-size: 1rem; line-height: 1.7; }
+.lp-root.lp-root--edtech .lp-callout.is-tip,
+.lp-root.lp-root--edtech .lp-callout.is-warning {
+  background: var(--ed-sun-100); border: 1px solid rgba(245, 181, 10, .35); color: #6b4a00;
+}
+.lp-root.lp-root--edtech .lp-exploration {
+  background: #fff; border: 1px solid var(--ed-line); border-radius: 24px; padding: 20px;
+  box-shadow: 0 10px 30px -18px rgba(80, 50, 20, .35);
+}
+.lp-root.lp-root--edtech .lp-exploration h2 {
+  font-family: var(--ed-display); font-size: 1.35rem; line-height: 1.3;
+  color: var(--ed-ink); border-left: none; padding-left: 0;
+}
+.lp-root.lp-root--edtech .lp-visual { background: #fff; border: 1px solid var(--ed-line); border-radius: 16px; }
+.lp-root.lp-root--edtech .zip-widget-frame {
+  border-color: var(--ed-line); border-radius: 24px;
+  box-shadow: 0 10px 30px -18px rgba(80, 50, 20, .35);
+}
+
+/* tiles */
+.lp-root.lp-root--edtech .lp-tile-zone { border: 2px solid var(--ed-line); border-radius: 16px; background: #fff; }
+.lp-root.lp-root--edtech .lp-tile-zone.is-target { border-color: var(--ed-brand-400); background: var(--ed-brand-50); }
+.lp-root.lp-root--edtech .lp-zone-title { color: var(--ed-ink-soft); }
+.lp-root.lp-root--edtech .lp-tile.tone-blue { background: var(--ed-brand-50); border-color: var(--ed-brand-500); color: var(--ed-brand-700); }
+.lp-root.lp-root--edtech .lp-tile.tone-yellow { background: var(--ed-sun-100); border-color: var(--ed-sun-500); color: #7a5600; }
+
+/* ── choices (design Option) ──────────────────────────────────────────── */
+.lp-root.lp-root--edtech .lp-choices { gap: 12px; }
+.lp-root.lp-root--edtech .lp-choice {
+  gap: 16px; min-height: 68px; padding: 12px 16px;
+  border: 2px solid var(--ed-line); border-radius: 16px; background: #fff;
+  box-shadow: 0 3px 0 var(--ed-line);
+  transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease, transform .1s ease;
+}
+.lp-root.lp-root--edtech .lp-choice:hover:not(.is-locked):not(.is-correct):not(.is-wrong) { border-color: var(--ed-brand-200); background: #fff; }
+.lp-root.lp-root--edtech .lp-choice:active:not(.is-locked) { transform: scale(.985); }
+.lp-root.lp-root--edtech .lp-choice.is-selected {
+  border-color: var(--ed-brand-500); background: var(--ed-brand-50); box-shadow: 0 3px 0 var(--ed-brand-200);
+}
+.lp-root.lp-root--edtech .lp-choice.is-correct {
+  border-color: var(--ed-good-500); background: var(--ed-good-50); box-shadow: 0 3px 0 var(--ed-good-100);
+  animation: edtech-pop .3s ease both;
+}
+.lp-root.lp-root--edtech .lp-choice.is-wrong {
+  border-color: var(--ed-bad-500); background: var(--ed-bad-50); box-shadow: 0 3px 0 var(--ed-bad-100);
+  animation: edtech-shake .4s ease-in-out both;
+}
+.lp-root.lp-root--edtech .lp-choice-dot {
+  width: 36px; height: 36px; flex: none; display: grid; place-items: center;
+  border: 2px solid var(--ed-line); border-radius: 50%; background: transparent;
+  color: var(--ed-ink-soft); font-size: .875rem; font-weight: 700;
+  box-shadow: none;
+}
+.lp-root.lp-root--edtech .lp-choice:nth-child(1) .lp-choice-dot::before { content: 'ა'; }
+.lp-root.lp-root--edtech .lp-choice:nth-child(2) .lp-choice-dot::before { content: 'ბ'; }
+.lp-root.lp-root--edtech .lp-choice:nth-child(3) .lp-choice-dot::before { content: 'გ'; }
+.lp-root.lp-root--edtech .lp-choice:nth-child(4) .lp-choice-dot::before { content: 'დ'; }
+.lp-root.lp-root--edtech .lp-choice:nth-child(5) .lp-choice-dot::before { content: 'ე'; }
+.lp-root.lp-root--edtech .lp-choice:nth-child(6) .lp-choice-dot::before { content: 'ვ'; }
+.lp-root.lp-root--edtech .lp-choice.is-selected .lp-choice-dot { border-color: var(--ed-brand-500); background: var(--ed-brand-500); color: #fff; }
+.lp-root.lp-root--edtech .lp-choice.is-correct .lp-choice-dot { border-color: var(--ed-good-500); background: var(--ed-good-500); color: #fff; }
+.lp-root.lp-root--edtech .lp-choice.is-correct .lp-choice-dot::before { content: '✓'; }
+.lp-root.lp-root--edtech .lp-choice.is-wrong .lp-choice-dot { border-color: var(--ed-bad-500); background: var(--ed-bad-500); color: #fff; }
+.lp-root.lp-root--edtech .lp-choice.is-wrong .lp-choice-dot::before { content: '✕'; }
+.lp-root.lp-root--edtech .lp-choice.is-locked .lp-choice-dot { opacity: .55; }
+.lp-root.lp-root--edtech .lp-choice.is-correct.is-locked .lp-choice-dot,
+.lp-root.lp-root--edtech .lp-choice.is-wrong.is-locked .lp-choice-dot { opacity: 1; }
+.lp-root.lp-root--edtech .lp-choice-text {
+  font-family: var(--ed-display); font-size: 1.25rem; font-weight: 600; color: var(--ed-ink); line-height: 1.35;
+}
+.lp-root.lp-root--edtech .lp-choice-tag { display: none; }
+
+/* ── inputs ───────────────────────────────────────────────────────────── */
+.lp-root.lp-root--edtech .lp-input {
+  border: 2px solid var(--ed-line); border-radius: 12px; background: var(--ed-paper);
+  color: var(--ed-ink); font-weight: 600;
+}
+.lp-root.lp-root--edtech .lp-input:focus { border-color: var(--ed-brand-500); background: #fff; box-shadow: none; }
+.lp-root.lp-root--edtech .lp-input:disabled { background: var(--ed-paper); color: var(--ed-ink-faint); }
+.lp-root.lp-root--edtech .lp-unit { color: var(--ed-ink-soft); }
+
+/* ── footer: idle bar, feedback sheet, 3D-edge primary ────────────────── */
+.lp-root.lp-root--edtech .lp-actions {
+  background: var(--ed-paper); border-top: 1px solid var(--ed-line);
+  padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+}
+.lp-root.lp-root--edtech .lp-actions:has(.lp-feedback-sheet) {
+  border-top-color: transparent;
+  box-shadow: 0 -12px 30px -12px rgba(31, 26, 23, .25);
+  animation: edtech-sheet .35s cubic-bezier(.2, .9, .3, 1) both;
+}
+.lp-root.lp-root--edtech .lp-actions:has(.lp-feedback-sheet.is-ok) { background: var(--ed-good-50); }
+.lp-root.lp-root--edtech .lp-actions:has(.lp-feedback-sheet.is-no) { background: var(--ed-bad-50); }
+.lp-root.lp-root--edtech .lp-actions:has(.lp-feedback-sheet.is-info) { background: var(--ed-sun-100); }
+.lp-root.lp-root--edtech .lp-actions-inner { width: min(480px, 100%); max-width: 480px; justify-content: center; }
+.lp-root.lp-root--edtech .lp-actions .lp-primary {
+  flex: 1 1 100%; min-width: 0; min-height: 56px;
+  border: none; border-radius: 16px; padding: 16px 24px;
+  background: var(--ed-brand-500); color: #fff;
+  font-size: 1.05rem; font-weight: 700; letter-spacing: .02em;
+  box-shadow: 0 4px 0 var(--ed-brand-700);
+  transition: transform .1s ease, box-shadow .1s ease, background-color .2s ease;
+}
+.lp-root.lp-root--edtech .lp-actions .lp-primary:hover:not(:disabled) { background: var(--ed-brand-600); transform: none; }
+.lp-root.lp-root--edtech .lp-actions .lp-primary:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--ed-brand-700); }
+.lp-root.lp-root--edtech .lp-actions .lp-primary:disabled {
+  background: var(--ed-line); color: var(--ed-ink-faint); box-shadow: 0 4px 0 #d8cfbf; opacity: 1;
+}
+.lp-root.lp-root--edtech .lp-actions:has(.lp-feedback-sheet.is-ok) .lp-primary { background: var(--ed-good-500); box-shadow: 0 4px 0 var(--ed-good-800); }
+.lp-root.lp-root--edtech .lp-actions:has(.lp-feedback-sheet.is-ok) .lp-primary:hover:not(:disabled) { background: var(--ed-good-600); }
+.lp-root.lp-root--edtech .lp-actions:has(.lp-feedback-sheet.is-no) .lp-primary { background: var(--ed-bad-500); box-shadow: 0 4px 0 var(--ed-bad-800); }
+.lp-root.lp-root--edtech .lp-actions:has(.lp-feedback-sheet.is-no) .lp-primary:hover:not(:disabled) { filter: brightness(.95); }
+.lp-root.lp-root--edtech .lp-actions .lp-secondary {
+  border: 1px solid var(--ed-line); background: #fff; color: var(--ed-ink);
+  border-radius: 16px; box-shadow: 0 1px 0 var(--ed-line); font-weight: 700;
+}
+.lp-root.lp-root--edtech .lp-actions .lp-secondary:hover { background: var(--ed-paper); }
+
+/* feedback sheet content (rendered inside the footer) */
+.lp-root.lp-root--edtech .lp-feedback-sheet {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%;
+  margin: 0 0 16px; padding: 0; border: none; background: transparent; box-shadow: none;
+  text-align: left; line-height: 1.45;
+}
+.lp-root.lp-root--edtech .lp-feedback-sheet-icon {
+  display: grid; place-items: center; flex: none;
+  width: 40px; height: 40px; border-radius: 50%; background: var(--ed-sun-500); color: #fff;
+  animation: edtech-pop .4s cubic-bezier(.3, 1.5, .5, 1) both;
+}
+.lp-root.lp-root--edtech .lp-feedback-sheet.is-ok .lp-feedback-sheet-icon { background: var(--ed-good-500); }
+.lp-root.lp-root--edtech .lp-feedback-sheet.is-no .lp-feedback-sheet-icon,
+.lp-root.lp-root--edtech .lp-feedback-sheet.is-revealed .lp-feedback-sheet-icon { background: var(--ed-bad-500); }
+.lp-root.lp-root--edtech .lp-feedback-sheet-icon svg { width: 20px; height: 20px; }
+.lp-root.lp-root--edtech .lp-feedback-sheet-title { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.25; color: var(--ed-good-800); }
+.lp-root.lp-root--edtech .lp-feedback-sheet.is-no .lp-feedback-sheet-title,
+.lp-root.lp-root--edtech .lp-feedback-sheet.is-revealed .lp-feedback-sheet-title { color: var(--ed-bad-800); }
+.lp-root.lp-root--edtech .lp-feedback-sheet.is-info:not(.is-revealed) .lp-feedback-sheet-title { color: #7a5600; }
+.lp-root.lp-root--edtech .lp-feedback-sheet .lp-feedback-body { margin-top: 4px; font-size: .95rem; line-height: 1.45; color: var(--ed-good-800); }
+.lp-root.lp-root--edtech .lp-feedback-sheet.is-no .lp-feedback-body { color: var(--ed-bad-800); }
+.lp-root.lp-root--edtech .lp-feedback-sheet.is-revealed .lp-feedback-body { color: var(--ed-ink); }
+.lp-root.lp-root--edtech .lp-feedback-sheet.is-info:not(.is-revealed) .lp-feedback-body { color: #6b4a00; }
+.lp-root.lp-root--edtech .lp-feedback-sheet .lp-feedback-answer { margin-top: 6px; font-size: .95rem; color: var(--ed-ink); }
+.lp-root.lp-root--edtech .lp-feedback-sheet .lp-feedback-answer strong { font-family: var(--ed-display); }
+
+/* ── completion / summary ─────────────────────────────────────────────── */
+.lp-root.lp-root--edtech .lp-done { text-align: center; }
+.lp-root.lp-root--edtech .lp-done .lp-stage-label { justify-self: center; }
+.lp-root.lp-root--edtech .lp-done .lp-heading { text-align: center; font-size: 1.9rem; }
+.lp-root.lp-root--edtech .lp-stars { display: flex; justify-content: center; align-items: flex-end; gap: 8px; }
+.lp-root.lp-root--edtech .lp-stars svg { width: 56px; height: 56px; }
+.lp-root.lp-root--edtech .lp-stars svg:nth-child(2) { width: 80px; height: 80px; margin-bottom: 12px; }
+.lp-root.lp-root--edtech .lp-stars svg.is-on { color: var(--ed-sun-500); filter: drop-shadow(0 4px 0 rgba(176, 120, 0, .25)); animation: edtech-pop .4s cubic-bezier(.3, 1.5, .5, 1) both; }
+.lp-root.lp-root--edtech .lp-stars svg.is-off { color: var(--ed-line); animation: edtech-pop .4s cubic-bezier(.3, 1.5, .5, 1) both; }
+.lp-root.lp-root--edtech .lp-score { text-align: center; }
+.lp-root.lp-root--edtech .lp-score strong { font-family: var(--ed-display); font-size: 2.2rem; color: var(--ed-ink); }
+.lp-root.lp-root--edtech .lp-score span { color: var(--ed-ink-soft); }
+.lp-root.lp-root--edtech .lp-concepts {
+  background: #fff; border: 1px solid var(--ed-line); border-radius: 24px; padding: 20px; text-align: left;
+}
+.lp-root.lp-root--edtech .lp-concepts > span {
+  display: block; margin-bottom: 12px;
+  font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ed-ink-soft);
+}
+.lp-root.lp-root--edtech .lp-concepts ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.lp-root.lp-root--edtech .lp-concepts li { position: relative; padding-left: 32px; line-height: 1.6; color: var(--ed-ink); }
+.lp-root.lp-root--edtech .lp-concepts li::before {
+  content: '✓'; position: absolute; left: 0; top: 1px;
+  width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--ed-good-500); color: #fff; font-size: .75rem; font-weight: 700;
+}
+.lp-root.lp-root--edtech .lp-objective span:first-child { color: var(--ed-brand-600); }
+.lp-root.lp-root--edtech .lp-unit-done {
+  background: var(--ed-good-50); border: 1px solid var(--ed-good-100); color: var(--ed-good-800);
+  border-radius: 16px; padding: 14px; line-height: 1.6;
+}
+.lp-root.lp-root--edtech .lp-done-note { color: var(--ed-ink-soft); text-align: left; }
+
+/* ── desktop: centred phone-like frame ────────────────────────────────── */
+@media (min-width: 768px) {
+  .lp-root.lp-root--edtech {
+    width: min(30rem, calc(100% - 3rem));
+    height: min(52rem, calc(100dvh - 3rem));
+    margin: auto;
+    border: 1px solid var(--ed-line); border-radius: 36px; overflow: hidden;
+    box-shadow: 0 30px 80px -30px rgba(80, 40, 10, .35);
+  }
+  .lp-root.lp-root--edtech .lp-body { padding: 20px; }
+  .lp-root.lp-root--edtech .lp-inner { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-root.lp-root--edtech .lp-stage,
+  .lp-root.lp-root--edtech .lp-bubble,
+  .lp-root.lp-root--edtech .lp-choice.is-correct,
+  .lp-root.lp-root--edtech .lp-choice.is-wrong,
+  .lp-root.lp-root--edtech .lp-feedback-sheet-icon,
+  .lp-root.lp-root--edtech .lp-actions:has(.lp-feedback-sheet),
+  .lp-root.lp-root--edtech .lp-stars svg { animation: none; }
+}
+
+@keyframes edtech-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes edtech-sheet { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes edtech-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes edtech-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}

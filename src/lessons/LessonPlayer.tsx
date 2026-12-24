@@ -41,7 +41,7 @@ import { allUnits, getUnit, getLessonEntry, nextLessonInUnit } from './catalog';
 import { lessonHref } from './routes';
 import { clearFeedback, initialAttempt, submitAnswer, type AttemptState } from './attempt';
 import { discoveryLine, introLine, reactionLine } from './dialogue';
-import { Feedback } from './exercises/Feedback';
+import { Feedback, FeedbackSheet } from './exercises/Feedback';
 import { ResponseInput } from './exercises/ResponseInput';
 import { ExploreToolView } from './exercises/ExploreTools';
 import { TilesBoard } from './exercises/TilesBoard';
@@ -99,6 +99,16 @@ const STAGE_LABEL: Record<Stage, string> = {
   practice: 'პრაქტიკა',
   check: 'შემოწმება',
 };
+
+/**
+ * First 10 Grade 1 lessons (catalog order) wearing the edtech lesson-UI
+ * redesign (src/lessons/edtech-redesign.css). Presentation only: the same
+ * content, prompts, questions and scoring as every other lesson.
+ */
+export const EDTECH_REDESIGN_G1_IDS = [
+  'g1-u02-l1', 'g1-u02-l2', 'g1-u02-l3', 'g1-u02-l4', 'g1-u02-l5', 'g1-u02-l6',
+  'g1-u01-l1', 'g1-u01-l2', 'g1-u01-l3', 'g1-u01-l4',
+];
 
 interface Props {
   entry: LessonEntry;
@@ -457,6 +467,8 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
   if (starterResult) { const previous=skillResults[starterResult.skill]??{firstCorrect:0,total:0}; skillResults[starterResult.skill]={firstCorrect:previous.firstCorrect+starterResult.firstCorrect,total:previous.total+starterResult.total}; }
   const isFoundation = [...ADDITIONAL_LESSONS, ...GRADE7_COMPLETION_LESSONS].some(item => item.id === lesson.id) || /^g7-u20-l(?:[1-9]|[1234][0-9]|5[0-7])$/.test(lesson.id) || /^g6-u20-l(?:[1-9]|[123456][0-9]|7[0-2])$/.test(lesson.id) || /^g5-u20-l(?:[1-9]|1[0-9]|2[0-9]|3[0-9]|4[0-9]|5[0-9]|6[0-9]|7[0-2])$/.test(lesson.id) || /^g4-u(?:01-l[1-6]|02-l[1-3]|03-l[1-6]|04-l[1-4]|05-l1|06-l1|07-l[1-4]|08-l[1-2]|09-l[1-3]|10-l[1-3]|11-l[1-6]|12-l[1-2]|19-l[1-4]|22-l1|23-l1|24-l[1-3]|25-l1|26-l[1-3]|27-l1|28-l[1-4]|29-l(?:[1-9]|1[0-3])|30-l1|31-l1)$/.test(lesson.id) || /^g3-u01-l[1-4]$|^g3-u02-l[1-3]$|^g3-u03-l[1-8]$|^g3-u04-l[1-6]$|^g3-u05-l[1-3]$|^g3-u06-l[1-3]$|^g3-u07-l[1-4]$|^g3-u08-l[1-2]$|^g3-u09-l[1-2]$|^g3-u12-l[1-5]$|^g3-u10-l[1-5]$|^g3-u11-l[1-3]$|^g3-u13-l[1-2]$|^g3-u14-l[1-4]$|^g3-u15-l[12]$|^g3-u16-l(?:[1-9]|1[0-6])$|^g3-u17-l[1-8]$/.test(lesson.id) || /^g2-u(?:01-l5|02-l[45]|03-l5|05-l5|06-l5|07-l[45]|09-l[3-5]|10-l[45]|12-l5|13-l5|15-l2)$/.test(lesson.id) || /^g2-u01-l[1-4]$/.test(lesson.id) || /^g2-u02-l[1-3]$/.test(lesson.id) || /^g2-u04-l[1-5]$/.test(lesson.id) || /^g2-u06-l[1-4]$/.test(lesson.id) || /^g2-u07-l[1-3]$/.test(lesson.id) || /^g2-u08-l[1-5]$/.test(lesson.id) || /^g2-u10-l[1-3]$/.test(lesson.id) || /^g2-u11-l[1-5]$/.test(lesson.id) || /^g2-u13-l[1-4]$/.test(lesson.id) || /^g2-u14-l[1-5]$/.test(lesson.id) || /^g2-u15-l1$/.test(lesson.id) || /^g2-u12-l[1-4]$/.test(lesson.id) || /^g2-u09-l[1-2]$/.test(lesson.id) || /^g2-u05-l[1-4]$/.test(lesson.id) || /^g2-u03-l[1-4]$/.test(lesson.id) || /^g1-u0[3-9]-l1$/.test(lesson.id) || /^g1-u10-l[1-2]$/.test(lesson.id) || /^g1-u11-l[1-3]$/.test(lesson.id) || /^g1-u12-l[1-5]$/.test(lesson.id) || /^g1-u13-l[1-5]$/.test(lesson.id) || /^g1-u14-l[1-5]$/.test(lesson.id) || /^g1-u15-l[1-4]$/.test(lesson.id) || /^g1-u16-l[1-6]$/.test(lesson.id) || /^g1-u17-l[1-5]$/.test(lesson.id) || /^g1-u18-l[1-4]$/.test(lesson.id) || /^g1-u19-l[1-2]$/.test(lesson.id) || /^g1-u20-l[1-2]$/.test(lesson.id) || /^g1-u21-l[1-4]$/.test(lesson.id) || /^g1-u22-l[1-3]$/.test(lesson.id) || /^g1-u23-l[1-2]$/.test(lesson.id) || lesson.id === 'g1-u25-l1' || /^g1-u24-l[1-2]$/.test(lesson.id) || /^g1-u01-l[1-4]$/.test(lesson.id) || /^g1-u02-l[1-6]$/.test(lesson.id);
   const passed = checkCorrect >= lesson.completion.minCheckCorrect;
+  const isEdtechRedesign = EDTECH_REDESIGN_G1_IDS.includes(lesson.id);
+  const edtechStars = checkIds.length > 0 && checkCorrect >= checkIds.length ? 3 : checkIds.length > 0 && checkCorrect >= Math.ceil(checkIds.length / 2) ? 2 : 1;
 
   const tileMoved = (a: TilesActivity): number[] => moved[a.id] ?? a.tiles.map(() => 0);
   const allMoved = (a: TilesActivity): boolean => tileMoved(a).every((m, i) => m >= a.tiles[i].count);
@@ -582,7 +594,7 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
   const showQuestion = isQuestionLike(activity) && (preview || activity.kind === 'question' || allMoved(activity));
 
   return (
-    <div className="lp-root" data-testid="lesson-player" data-learning-stage={learningStage(entry.grade)}>
+    <div className={`lp-root${isEdtechRedesign ? ' lp-root--edtech' : ''}`} data-testid="lesson-player" data-learning-stage={learningStage(entry.grade)} data-edtech-redesign={isEdtechRedesign || undefined}>
       <header className="lp-top">
         <div className="lp-top-row">
           <Link to={backTo} className="lp-back" aria-label="უკან, გაკვეთილების სიაში">
@@ -602,6 +614,13 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
           </span>
         </div>
         <ProgressTrack className="lp-bar" fillClassName="lp-bar-fill" label="გაკვეთილის პროგრესი" max={screenCount} value={finished ? screenCount : screenNumber} percent={progressPct} valueText={finished ? 'დასრულდა' : lesson.screenCount ? `ეკრანი ${screenNumber} ${screenCount}-დან${screenItems.length > 1 ? `, დავალება ${substep} ${screenItems.length}-დან` : ''}` : `ნაბიჯი ${index + 1} ${total}-დან`} />
+        {isEdtechRedesign && (
+          <div className="lp-segments" aria-hidden="true">
+            {Array.from({ length: screenCount }, (_, i) => (
+              <span key={i} className={finished || i < screenNumber - 1 ? 'is-done' : i === screenNumber - 1 ? 'is-current' : undefined} />
+            ))}
+          </div>
+        )}
       </header>
 
       <div className="lp-body">
@@ -612,6 +631,13 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
             {coach && (
               <div className={`lp-bubble is-${coach.kind}`} role="status" aria-live="polite" key={`${coach.kind}-${coach.text}`}>
                 {coach.label && <span className="lp-bubble-label">{coach.label}</span>}
+                {isEdtechRedesign && (
+                  <span className="lp-bubble-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      {coach.kind === 'discovery' ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" /></>}
+                    </svg>
+                  </span>
+                )}
                 <RichText text={coach.text.replace(/^\s*(?:აქსი|Axi)\s*:\s*/i, '')} />
                 <button type="button" className="lp-bubble-close" onClick={() => setCoach(null)} aria-label="შეტყობინების დახურვა">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
@@ -685,7 +711,7 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
                   readOnly={preview}
                 />
                 </PreviewAnswerGuard>
-                <Feedback question={activity} state={state} deferVerdict={Boolean(['g7-u20-l8','g7-u20-l13','g7-u20-l19','g7-u20-l24','g7-u20-l32','g7-u20-l37','g7-u20-l43','g7-u20-l52','g7-u20-l57'].includes(lesson.id) || ['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31'].includes(lesson.id)) && activity.stage === 'check'} quizFeedback={['g7-u20-l8','g7-u20-l13','g7-u20-l19','g7-u20-l24','g7-u20-l32','g7-u20-l37','g7-u20-l43','g7-u20-l52','g7-u20-l57'].includes(lesson.id) && activity.stage === 'check' || ['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31','g6-u20-l37','g6-u20-l46','g6-u20-l54','g6-u20-l62','g6-u20-l69','g6-u20-l72'].includes(lesson.id) && activity.stage === 'check' || Boolean(GRADE5_REVIEW_SETS[lesson.id]) && lesson.id !== 'g5-u20-l25' && lesson.id !== 'g5-u20-l45' && !['g5-u20-l64','g5-u20-l69','g5-u20-l70','g5-u20-l71'].includes(lesson.id) && activity.stage === 'check'} />
+                {!isEdtechRedesign && <Feedback question={activity} state={state} deferVerdict={Boolean(['g7-u20-l8','g7-u20-l13','g7-u20-l19','g7-u20-l24','g7-u20-l32','g7-u20-l37','g7-u20-l43','g7-u20-l52','g7-u20-l57'].includes(lesson.id) || ['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31'].includes(lesson.id)) && activity.stage === 'check'} quizFeedback={['g7-u20-l8','g7-u20-l13','g7-u20-l19','g7-u20-l24','g7-u20-l32','g7-u20-l37','g7-u20-l43','g7-u20-l52','g7-u20-l57'].includes(lesson.id) && activity.stage === 'check' || ['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31','g6-u20-l37','g6-u20-l46','g6-u20-l54','g6-u20-l62','g6-u20-l69','g6-u20-l72'].includes(lesson.id) && activity.stage === 'check' || Boolean(GRADE5_REVIEW_SETS[lesson.id]) && lesson.id !== 'g5-u20-l25' && lesson.id !== 'g5-u20-l45' && !['g5-u20-l64','g5-u20-l69','g5-u20-l70','g5-u20-l71'].includes(lesson.id) && activity.stage === 'check'} />}
               </div>
             )}
           </section>
@@ -711,6 +737,15 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
         {finished && !preview && (
           <section className="lp-stage lp-done" key="done">
             <p className="lp-stage-label is-done">{passed ? 'დასრულებულია' : 'კიდევ ერთი ცდა'}</p>
+            {isEdtechRedesign && (
+              <div className="lp-stars" aria-hidden="true">
+                {[0, 1, 2].map((i) => (
+                  <svg key={i} viewBox="0 0 24 24" fill="currentColor" className={i < edtechStars ? 'is-on' : 'is-off'} style={{ animationDelay: `${i * 140}ms` }} aria-hidden="true">
+                    <path d="m12 2.8 2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17l-5.6 3.1 1.2-6.3L3 9.4l6.3-.8L12 2.8Z" />
+                  </svg>
+                ))}
+              </div>
+            )}
             <h1 className="lp-heading" tabIndex={-1} ref={stepRef}>
               {passed ? 'გაკვეთილი დასრულდა' : 'ჯერ არ დასრულებულა'}
             </h1>
@@ -761,6 +796,9 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
 
       <footer className="lp-actions">
         <div className="lp-actions-inner">
+          {isEdtechRedesign && !finished && reviewPanel === 0 && isQuestionLike(activity) && (
+            <FeedbackSheet question={activity} state={state} />
+          )}
           {!finished ? (
             <button type="button" className="btn btn-primary lp-primary" onClick={primary.onClick} disabled={primary.disabled}>
               {primary.label}

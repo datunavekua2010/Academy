@@ -71,3 +71,56 @@ export function Feedback({ question, state, quizFeedback = false, deferVerdict =
     </div>
   );
 }
+
+/** Design-sheet variant of Feedback (first-10 Grade 1 lessons): rendered inside the
+ *  footer on a tinted surface with the prototype's headings. Text content is the
+ *  very same explanation / per-question feedback / revealed answer as Feedback. */
+export function FeedbackSheet({ question, state }: { question: Question; state: AttemptState }) {
+  const { status, last } = state;
+  let kind: 'ok' | 'no' | 'info' | null = null;
+  let heading = '';
+  let body: string | undefined;
+  let revealed: string | undefined;
+  let revealedMode = false;
+
+  if (status === 'correct') {
+    kind = 'ok';
+    heading = 'სწორია!';
+    body = question.explanation;
+  } else if (status === 'exhausted') {
+    kind = 'info';
+    revealedMode = true;
+    heading = 'ვნახოთ სწორი პასუხი';
+    body = question.explanation;
+    if (question.revealOnExhaust !== false) {
+      const raw = describeAnswer(question.response);
+      revealed = ['numeric', 'expression', 'blanks', 'line'].includes(question.response.type) ? `$${raw}$` : raw;
+    }
+  } else if (last?.verdict === 'incorrect') {
+    kind = 'no';
+    heading = 'თითქმის!';
+    body = last.feedback;
+  } else if (last?.verdict === 'incomplete') {
+    kind = 'info';
+    heading = 'შეავსე პასუხი';
+    body = last.feedback;
+  }
+
+  if (!kind) return null;
+  return (
+    <div className={`lp-feedback lp-feedback-sheet is-${kind}${revealedMode ? ' is-revealed' : ''}`} role="status" aria-live="polite">
+      <span className="lp-feedback-sheet-icon" aria-hidden="true">
+        <Icon kind={kind === 'ok' ? 'ok' : kind === 'no' || revealedMode ? 'no' : 'info'} />
+      </span>
+      <div className="lp-feedback-sheet-copy">
+        <p className="lp-feedback-sheet-title">{heading}</p>
+        {body && <RichText text={body} className="lp-feedback-body" />}
+        {revealed && (
+          <p className="lp-feedback-answer">
+            სწორი პასუხი: <strong><RichText text={revealed} /></strong>
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
