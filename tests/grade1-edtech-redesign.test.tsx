@@ -5,6 +5,12 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { StudentApp } from '../src/student/StudentApp';
 import { EDTECH_REDESIGN_G1_IDS } from '../src/lessons/LessonPlayer';
 import { LESSON_CONTENT } from '../src/lessons/content';
+import { topicsForGrade } from '../src/lessons/catalog';
+
+const grade1Ids = (): string[] =>
+  topicsForGrade(1 as never).flatMap((t) => t.units.flatMap((u) => u.lessons.map((l) => l.id)));
+const firstGrade2Id = (): string =>
+  topicsForGrade(2 as never).flatMap((t) => t.units.flatMap((u) => u.lessons))[0].id;
 
 function go(hash: string) {
   window.location.hash = hash;
@@ -22,12 +28,10 @@ afterEach(() => {
   window.location.hash = '';
 });
 
-describe('edtech lesson-UI redesign scope (first 10 Grade 1 lessons)', () => {
-  it('covers exactly the first ten Grade 1 lessons in catalog order', () => {
-    expect(EDTECH_REDESIGN_G1_IDS).toEqual([
-      'g1-u02-l1', 'g1-u02-l2', 'g1-u02-l3', 'g1-u02-l4', 'g1-u02-l5', 'g1-u02-l6',
-      'g1-u01-l1', 'g1-u01-l2', 'g1-u01-l3', 'g1-u01-l4',
-    ]);
+describe('edtech lesson-UI redesign scope (all Grade 1 lessons)', () => {
+  it('covers every Grade 1 lesson in the catalog (80), in catalog order', () => {
+    expect(EDTECH_REDESIGN_G1_IDS).toEqual(grade1Ids());
+    expect(EDTECH_REDESIGN_G1_IDS).toHaveLength(80);
     for (const id of EDTECH_REDESIGN_G1_IDS) expect(LESSON_CONTENT[id], id).toBeTruthy();
   });
 
@@ -45,8 +49,12 @@ describe('edtech lesson-UI redesign scope (first 10 Grade 1 lessons)', () => {
     expect(screen.getByRole('progressbar', { name: 'გაკვეთილის პროგრესი' })).toBeTruthy();
   });
 
-  it('does not apply the redesign to the 11th Grade 1 lesson', () => {
+  it('applies deep in the grade (g1-u11-l1) but not to other grades', () => {
     go('#/student/lessons/g1-u11-l1');
+    expect(screen.getByTestId('lesson-player').classList.contains('lp-root--edtech')).toBe(true);
+    cleanup();
+
+    go(`#/student/lessons/${firstGrade2Id()}`);
     const root = screen.getByTestId('lesson-player');
     expect(root.classList.contains('lp-root--edtech')).toBe(false);
     expect(root.getAttribute('data-edtech-redesign')).toBeNull();

@@ -37,7 +37,7 @@ import { ProgressTrack } from '../ui/ProgressTrack';
 import { learningStage } from '../ui/learningStage';
 import { PreviewAnswerGuard } from '../components/PreviewAnswerGuard';
 import { Link } from '../router';
-import { allUnits, getUnit, getLessonEntry, nextLessonInUnit } from './catalog';
+import { allUnits, getUnit, getLessonEntry, nextLessonInUnit, topicsForGrade } from './catalog';
 import { lessonHref } from './routes';
 import { clearFeedback, initialAttempt, submitAnswer, type AttemptState } from './attempt';
 import { discoveryLine, introLine, reactionLine } from './dialogue';
@@ -101,14 +101,13 @@ const STAGE_LABEL: Record<Stage, string> = {
 };
 
 /**
- * First 10 Grade 1 lessons (catalog order) wearing the edtech lesson-UI
- * redesign (src/lessons/edtech-redesign.css). Presentation only: the same
- * content, prompts, questions and scoring as every other lesson.
+ * Every Grade 1 lesson wears the edtech lesson-UI redesign
+ * (src/lessons/edtech-redesign.css). Presentation only: the same content,
+ * prompts, questions and scoring as every other grade.
  */
-export const EDTECH_REDESIGN_G1_IDS = [
-  'g1-u02-l1', 'g1-u02-l2', 'g1-u02-l3', 'g1-u02-l4', 'g1-u02-l5', 'g1-u02-l6',
-  'g1-u01-l1', 'g1-u01-l2', 'g1-u01-l3', 'g1-u01-l4',
-];
+export const EDTECH_REDESIGN_G1_IDS: string[] = topicsForGrade(1).flatMap((topic) =>
+  topic.units.flatMap((unit) => unit.lessons.map((lesson) => lesson.id)),
+);
 
 interface Props {
   entry: LessonEntry;

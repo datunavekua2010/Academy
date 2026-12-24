@@ -203,11 +203,11 @@ describe('Grade 1 lesson player', () => {
     if ((id === 'g1-u02-l6' && activity.id === 'count-1') || (((id === 'g3-u15-l2' || id.startsWith('g4-') || id.startsWith('g5-') || id.startsWith('g6-') || id.startsWith('g7-')) || /^g1-u(?:1[123456789]|2[0-5])-/.test(id) || id.startsWith('g2-')) && !madeMistake && activity.stage === 'check' && (activity.response.type === 'choice' || activity.response.type === 'numeric'))) {
       madeMistake = true;
       answer(activity.response, true);
-      expect(screen.getByText('ჯერ არ არის სწორი')).toBeTruthy();
+      expect(screen.getByText(id.startsWith('g1-') ? 'თითქმის!' : 'ჯერ არ არის სწორი')).toBeTruthy();
       fireEvent.click(screen.getByRole('button',{name:'ხელახლა ცდა'}));
     }
     answer(id === 'g5-u20-l3' && activity.id === 'final' && madeMistake ? grade5WeakestReflection({g5U01_7:{firstCorrect:1,total:2}}).response : activity.response);
-    expect(screen.getAllByText('სწორია')[0]).toBeTruthy();
+    expect(screen.getAllByText(/სწორია/)[0]).toBeTruthy();
    }
    fireEvent.click(screen.getByRole('button',{name: i === 0 && activity.id === 'welcome' ? 'დაწყება' : i === lesson.activities.length - 1 ? 'გაკვეთილის დასრულება' : 'გაგრძელება'}));
   }
