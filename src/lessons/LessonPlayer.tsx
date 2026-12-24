@@ -101,13 +101,15 @@ const STAGE_LABEL: Record<Stage, string> = {
 };
 
 /**
- * Every Grade 1 lesson wears the edtech lesson-UI redesign
+ * Every Grade 1 and Grade 2 lesson wears the edtech lesson-UI redesign
  * (src/lessons/edtech-redesign.css). Presentation only: the same content,
  * prompts, questions and scoring as every other grade.
  */
-export const EDTECH_REDESIGN_G1_IDS: string[] = topicsForGrade(1).flatMap((topic) =>
-  topic.units.flatMap((unit) => unit.lessons.map((lesson) => lesson.id)),
-);
+const gradeLessonIds = (grade: 1 | 2): string[] =>
+  topicsForGrade(grade).flatMap((topic) => topic.units.flatMap((unit) => unit.lessons.map((lesson) => lesson.id)));
+export const EDTECH_REDESIGN_IDS: string[] = [...gradeLessonIds(1), ...gradeLessonIds(2)];
+/** @deprecated alias — the redesign now covers Grade 2 as well. */
+export const EDTECH_REDESIGN_G1_IDS = EDTECH_REDESIGN_IDS;
 
 interface Props {
   entry: LessonEntry;
@@ -466,7 +468,7 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
   if (starterResult) { const previous=skillResults[starterResult.skill]??{firstCorrect:0,total:0}; skillResults[starterResult.skill]={firstCorrect:previous.firstCorrect+starterResult.firstCorrect,total:previous.total+starterResult.total}; }
   const isFoundation = [...ADDITIONAL_LESSONS, ...GRADE7_COMPLETION_LESSONS].some(item => item.id === lesson.id) || /^g7-u20-l(?:[1-9]|[1234][0-9]|5[0-7])$/.test(lesson.id) || /^g6-u20-l(?:[1-9]|[123456][0-9]|7[0-2])$/.test(lesson.id) || /^g5-u20-l(?:[1-9]|1[0-9]|2[0-9]|3[0-9]|4[0-9]|5[0-9]|6[0-9]|7[0-2])$/.test(lesson.id) || /^g4-u(?:01-l[1-6]|02-l[1-3]|03-l[1-6]|04-l[1-4]|05-l1|06-l1|07-l[1-4]|08-l[1-2]|09-l[1-3]|10-l[1-3]|11-l[1-6]|12-l[1-2]|19-l[1-4]|22-l1|23-l1|24-l[1-3]|25-l1|26-l[1-3]|27-l1|28-l[1-4]|29-l(?:[1-9]|1[0-3])|30-l1|31-l1)$/.test(lesson.id) || /^g3-u01-l[1-4]$|^g3-u02-l[1-3]$|^g3-u03-l[1-8]$|^g3-u04-l[1-6]$|^g3-u05-l[1-3]$|^g3-u06-l[1-3]$|^g3-u07-l[1-4]$|^g3-u08-l[1-2]$|^g3-u09-l[1-2]$|^g3-u12-l[1-5]$|^g3-u10-l[1-5]$|^g3-u11-l[1-3]$|^g3-u13-l[1-2]$|^g3-u14-l[1-4]$|^g3-u15-l[12]$|^g3-u16-l(?:[1-9]|1[0-6])$|^g3-u17-l[1-8]$/.test(lesson.id) || /^g2-u(?:01-l5|02-l[45]|03-l5|05-l5|06-l5|07-l[45]|09-l[3-5]|10-l[45]|12-l5|13-l5|15-l2)$/.test(lesson.id) || /^g2-u01-l[1-4]$/.test(lesson.id) || /^g2-u02-l[1-3]$/.test(lesson.id) || /^g2-u04-l[1-5]$/.test(lesson.id) || /^g2-u06-l[1-4]$/.test(lesson.id) || /^g2-u07-l[1-3]$/.test(lesson.id) || /^g2-u08-l[1-5]$/.test(lesson.id) || /^g2-u10-l[1-3]$/.test(lesson.id) || /^g2-u11-l[1-5]$/.test(lesson.id) || /^g2-u13-l[1-4]$/.test(lesson.id) || /^g2-u14-l[1-5]$/.test(lesson.id) || /^g2-u15-l1$/.test(lesson.id) || /^g2-u12-l[1-4]$/.test(lesson.id) || /^g2-u09-l[1-2]$/.test(lesson.id) || /^g2-u05-l[1-4]$/.test(lesson.id) || /^g2-u03-l[1-4]$/.test(lesson.id) || /^g1-u0[3-9]-l1$/.test(lesson.id) || /^g1-u10-l[1-2]$/.test(lesson.id) || /^g1-u11-l[1-3]$/.test(lesson.id) || /^g1-u12-l[1-5]$/.test(lesson.id) || /^g1-u13-l[1-5]$/.test(lesson.id) || /^g1-u14-l[1-5]$/.test(lesson.id) || /^g1-u15-l[1-4]$/.test(lesson.id) || /^g1-u16-l[1-6]$/.test(lesson.id) || /^g1-u17-l[1-5]$/.test(lesson.id) || /^g1-u18-l[1-4]$/.test(lesson.id) || /^g1-u19-l[1-2]$/.test(lesson.id) || /^g1-u20-l[1-2]$/.test(lesson.id) || /^g1-u21-l[1-4]$/.test(lesson.id) || /^g1-u22-l[1-3]$/.test(lesson.id) || /^g1-u23-l[1-2]$/.test(lesson.id) || lesson.id === 'g1-u25-l1' || /^g1-u24-l[1-2]$/.test(lesson.id) || /^g1-u01-l[1-4]$/.test(lesson.id) || /^g1-u02-l[1-6]$/.test(lesson.id);
   const passed = checkCorrect >= lesson.completion.minCheckCorrect;
-  const isEdtechRedesign = EDTECH_REDESIGN_G1_IDS.includes(lesson.id);
+  const isEdtechRedesign = EDTECH_REDESIGN_IDS.includes(lesson.id);
   const edtechStars = checkIds.length > 0 && checkCorrect >= checkIds.length ? 3 : checkIds.length > 0 && checkCorrect >= Math.ceil(checkIds.length / 2) ? 2 : 1;
 
   const tileMoved = (a: TilesActivity): number[] => moved[a.id] ?? a.tiles.map(() => 0);

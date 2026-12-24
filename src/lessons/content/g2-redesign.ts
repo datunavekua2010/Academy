@@ -1,6 +1,6 @@
 import { grade2NextPages, NEXT_GRADE2_IDS } from './g2-next-redesign';
 import { grade2NextQuestions } from './g2-next-selections';
-import type { Lesson, QuestionActivity } from '../types';
+import type { ExploreTool, Lesson, QuestionActivity } from '../types';
 
 type Page = [title: string, explanation: string, axi: string];
 type Draft = { questions: [string,string,string]; pages: Page[]; tools?: Record<number,string> };
@@ -187,6 +187,54 @@ for (const id of NEXT_GRADE2_IDS) {
  if (!pages || pages.length !== 6 || !grade2NextQuestions[id]) throw new Error(`Invalid Grade 2 teaching sequence: ${id}`);
  drafts[id] = {pages, questions: grade2NextQuestions[id], tools: nextTools[id]};
 }
+
+/* ZIP widgets (supplied earlier for Grade 1) added beside the teaching page
+ * whose idea they practise. They are ungraded explorations: lesson prompts,
+ * questions and scoring stay exactly as authored. Where a page already has
+ * its original lab, the widget rides along as an additional exploration;
+ * where a lesson had no tool at all, the widget becomes its first one. */
+type ZipWidgetId = 'zip-ten-frame' | 'zip-base-ten' | 'zip-number-line' | 'zip-pattern';
+const ZIP_WIDGETS: Record<ZipWidgetId, { title: string; prompt: string }> = {
+ 'zip-ten-frame': { title: 'ათიანი ჩარჩო', prompt: 'შეეხე წერტილებს, დაითვალე ისინი და ნახე, რამდენი აკლია ათიანამდე.' },
+ 'zip-base-ten': { title: 'ათეულები და ერთეულები', prompt: 'ააგე რიცხვი ასეულებით, ათეულებით და ერთეულებით. ნახე, როგორ იწერება და კითხულობს რიცხვი.' },
+ 'zip-number-line': { title: 'რიცხვითი ღერძი', prompt: 'გადაადგილდი ნახტომებით წინ და უკან და დააკვირდი, როგორ იცვლება რიცხვი.' },
+ 'zip-pattern': { title: 'ნიმუში და წესი', prompt: 'გააგრძელე ნიმუში და გამოიცანი, რა წესით იცვლება ყოველი მომდევნო ელემენტი.' },
+};
+const zipTool = (id: ZipWidgetId): ExploreTool =>
+  id === 'zip-ten-frame' ? { tool: 'zip-ten-frame' }
+  : id === 'zip-base-ten' ? { tool: 'zip-base-ten' }
+  : id === 'zip-number-line' ? { tool: 'zip-number-line' }
+  : { tool: 'zip-pattern' };
+const zipWidgets: Record<string, Record<number, ZipWidgetId>> = {
+ 'g2-u01-l1':{4:'zip-base-ten'}, 'g2-u01-l2':{2:'zip-base-ten'}, 'g2-u01-l3':{2:'zip-number-line'},
+ 'g2-u01-l4':{0:'zip-number-line'}, 'g2-u01-l5':{2:'zip-base-ten'},
+ 'g2-u02-l1':{0:'zip-ten-frame'}, 'g2-u02-l2':{3:'zip-number-line'}, 'g2-u02-l3':{0:'zip-number-line'},
+ 'g2-u02-l4':{0:'zip-base-ten'}, 'g2-u02-l5':{4:'zip-number-line'},
+ 'g2-u03-l1':{1:'zip-ten-frame'}, 'g2-u03-l2':{0:'zip-ten-frame'}, 'g2-u03-l3':{2:'zip-number-line'},
+ 'g2-u03-l4':{2:'zip-ten-frame'}, 'g2-u03-l5':{2:'zip-number-line'},
+ 'g2-u04-l1':{2:'zip-base-ten'}, 'g2-u04-l2':{2:'zip-base-ten'}, 'g2-u04-l3':{0:'zip-number-line'},
+ 'g2-u04-l4':{1:'zip-base-ten'}, 'g2-u04-l5':{2:'zip-base-ten'},
+ 'g2-u05-l1':{0:'zip-base-ten'}, 'g2-u05-l2':{0:'zip-number-line'}, 'g2-u05-l3':{1:'zip-number-line'},
+ 'g2-u05-l4':{1:'zip-base-ten'}, 'g2-u05-l5':{2:'zip-base-ten'},
+ 'g2-u06-l1':{0:'zip-number-line'}, 'g2-u06-l2':{2:'zip-base-ten'}, 'g2-u06-l3':{0:'zip-base-ten'},
+ 'g2-u06-l4':{4:'zip-number-line'}, 'g2-u06-l5':{4:'zip-number-line'},
+ 'g2-u07-l1':{0:'zip-base-ten'}, 'g2-u07-l2':{4:'zip-base-ten'}, 'g2-u07-l3':{3:'zip-base-ten'},
+ 'g2-u07-l4':{2:'zip-base-ten'}, 'g2-u07-l5':{3:'zip-base-ten'},
+ 'g2-u08-l1':{1:'zip-ten-frame'}, 'g2-u08-l2':{0:'zip-number-line'}, 'g2-u08-l3':{0:'zip-number-line'},
+ 'g2-u08-l4':{0:'zip-number-line'}, 'g2-u08-l5':{4:'zip-number-line'},
+ 'g2-u09-l1':{2:'zip-number-line'}, 'g2-u09-l2':{1:'zip-number-line'}, 'g2-u09-l3':{0:'zip-number-line'},
+ 'g2-u09-l4':{2:'zip-number-line'}, 'g2-u09-l5':{1:'zip-number-line'},
+ 'g2-u14-l1':{0:'zip-pattern'},
+ 'g2-u16-l1':{2:'zip-base-ten'}, 'g2-u16-l2':{2:'zip-base-ten'}, 'g2-u16-l3':{0:'zip-ten-frame'},
+ 'g2-u16-l4':{0:'zip-number-line'}, 'g2-u16-l8':{0:'zip-pattern'},
+};
+/* Tool-less added lessons whose topic has no ZIP widget get the matching
+ * internal lab instead (bar chart, perimeter, money tray). */
+const addedLabs: Record<string, Record<number, { title: string; prompt: string; tool: ExploreTool }>> = {
+ 'g2-u16-l5':{0:{title:'სვეტის აგება',prompt:'ააგე სვეტოვანი დიაგრამა ცხრილის მიხედვით: ვაშლი 3, მსხალი 2, ბანანი 4.',tool:{tool:'g2-data-geometry',mode:'bars'}}},
+ 'g2-u16-l6':{0:{title:'პერიმეტრის შემოვლა',prompt:'შემოუარე მართკუთხედს და დააკვირდი, როგორ ემატება გვერდების სიგრძეები.',tool:{tool:'g2-data-geometry',mode:'perimeter'}}},
+ 'g2-u16-l7':{0:{title:'მონეტებით შეკრება',prompt:'დაამატე მონეტები და დააკვირდი ჯამს.',tool:{tool:'money-lab',tray:[1,2,5,10,20,50]}}},
+};
 export const REDESIGNED_G2_IDS = Object.keys(drafts);
 export function redesignGrade2Lesson(lesson: Lesson): Lesson {
  const draft = drafts[lesson.id];
@@ -206,7 +254,13 @@ export function redesignGrade2Lesson(lesson: Lesson): Lesson {
  const [start,first,second]=draft.questions.map(question);
  return {...lesson,screenCount: ['g2-u07-l3','g2-u08-l5'].includes(lesson.id) ? 12 : 10,shufflePractice:false,completion:{...lesson.completion,minCheckCorrect:Math.min(2,lesson.completion.minCheckCorrect)},activities:[
   {...start,stage:'challenge',screen:1,mascot:{intro:'გამარჯობა! ჯერ ერთად მოვსინჯოთ კითხვა; შეცდომაც სწავლის ნაწილია.'}},
-  ...draft.pages.map(([title,explanation,axi],i)=>{const end=explanation.indexOf('.')+1;return {id:`axi-explain-${i+1}`,kind:'explain' as const,stage:'understand' as const,screen:i+2,title,prompt:explanation.slice(0,end),blocks:[{type:'text' as const,text:explanation.slice(end).trim()}],mascot:{intro:axi},interactive:interactive(i)};}),
+  ...draft.pages.map(([title,explanation,axi],i)=>{
+   const end=explanation.indexOf('.')+1;
+   const zipId=zipWidgets[lesson.id]?.[i];
+   const added=addedLabs[lesson.id]?.[i] ?? (zipId ? {...ZIP_WIDGETS[zipId],tool:zipTool(zipId)} : undefined);
+   const main=interactive(i);
+   return {id:`axi-explain-${i+1}`,kind:'explain' as const,stage:'understand' as const,screen:i+2,title,prompt:explanation.slice(0,end),blocks:[{type:'text' as const,text:explanation.slice(end).trim()}],mascot:{intro:axi},interactive:main ?? added,additionalInteractives:main && added ? [added] : undefined};
+  }),
   {...first,screen:8,mascot:{intro:'ახლა შენ სცადე დამოუკიდებლად — ყურადღებით წაიკითხე.'}},
   {...second,screen:9,mascot:{intro:'კიდევ ერთი კითხვა და ჩვენი მოგზაურობა დასრულდება!'}},
  ]};

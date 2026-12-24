@@ -41,7 +41,7 @@ describe('Grade 2 redesigned lessons', () => {
    expect(page.mascot?.intro).toBeTruthy();
    if(page.kind !== 'explain') throw Error('Expected explanation');
    expect(page.prompt.length+page.blocks.filter(b=>b.type==='text').map(b=>b.type==='text'?b.text:'').join('').length).toBeGreaterThan(65);
-   if(page.interactive) expect(original.activities.some(a=>a.kind==='explore'&&a.tool===page.interactive!.tool)).toBe(true);
+   if(page.interactive) expect(original.activities.some(a=>a.kind==='explore'&&a.tool===page.interactive!.tool) || String(page.interactive!.tool.tool).startsWith('zip-') || ['g2-data-geometry','money-lab'].includes(page.interactive!.tool.tool)).toBe(true);
   });
   const questions=lesson.activities.filter((a):a is QuestionActivity=>a.kind==='question');
   expect(questions.map(a=>a.stage)).toEqual(['challenge','check','check']);

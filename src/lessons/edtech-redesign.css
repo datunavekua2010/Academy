@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Edtech lesson-UI redesign — applied to ALL Grade 1 lessons
-   (see EDTECH_REDESIGN_G1_IDS in LessonPlayer.tsx). Everything here ports
+   Edtech lesson-UI redesign — applied to ALL Grade 1 and Grade 2 lessons
+   (see EDTECH_REDESIGN_IDS in LessonPlayer.tsx). Everything here ports
    the standalone redesign prototype's design system: cream paper/canvas,
    brand orange + sea teal + good/bad/sun feedback colours, Noto Serif
    Georgian display type, paper card stage, segmented header progress,

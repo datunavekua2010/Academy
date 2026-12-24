@@ -3,14 +3,27 @@ import './helpers/signed-in-student';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { StudentApp } from '../src/student/StudentApp';
-import { EDTECH_REDESIGN_G1_IDS } from '../src/lessons/LessonPlayer';
+import { EDTECH_REDESIGN_IDS } from '../src/lessons/LessonPlayer';
 import { LESSON_CONTENT } from '../src/lessons/content';
 import { topicsForGrade } from '../src/lessons/catalog';
 
-const grade1Ids = (): string[] =>
-  topicsForGrade(1 as never).flatMap((t) => t.units.flatMap((u) => u.lessons.map((l) => l.id)));
-const firstGrade2Id = (): string =>
-  topicsForGrade(2 as never).flatMap((t) => t.units.flatMap((u) => u.lessons))[0].id;
+const gradeIds = (grade: 1 | 2 | 3): string[] =>
+  topicsForGrade(grade as never).flatMap((t) => t.units.flatMap((u) => u.lessons.map((l) => l.id)));
+
+type AnyAct = any;
+function toolsOf(lessonId: string): string[] {
+  const lesson = LESSON_CONTENT[lessonId] as any;
+  const out: string[] = [];
+  for (const a of lesson.activities as AnyAct[]) {
+    if (a.kind === 'explore' && a.tool?.tool) out.push(String(a.tool.tool));
+    if (a.kind === 'explain') {
+      for (const t of [a.interactive, ...(a.additionalInteractives ?? [])].filter(Boolean)) {
+        if (t?.tool?.tool) out.push(String(t.tool.tool));
+      }
+    }
+  }
+  return out;
+}
 
 function go(hash: string) {
   window.location.hash = hash;
@@ -28,11 +41,11 @@ afterEach(() => {
   window.location.hash = '';
 });
 
-describe('edtech lesson-UI redesign scope (all Grade 1 lessons)', () => {
-  it('covers every Grade 1 lesson in the catalog (80), in catalog order', () => {
-    expect(EDTECH_REDESIGN_G1_IDS).toEqual(grade1Ids());
-    expect(EDTECH_REDESIGN_G1_IDS).toHaveLength(80);
-    for (const id of EDTECH_REDESIGN_G1_IDS) expect(LESSON_CONTENT[id], id).toBeTruthy();
+describe('edtech lesson-UI redesign scope (Grade 1 + Grade 2)', () => {
+  it('covers every Grade 1 and Grade 2 lesson (160), in catalog order', () => {
+    expect(EDTECH_REDESIGN_IDS).toEqual([...gradeIds(1), ...gradeIds(2)]);
+    expect(EDTECH_REDESIGN_IDS).toHaveLength(160);
+    for (const id of EDTECH_REDESIGN_IDS) expect(LESSON_CONTENT[id], id).toBeTruthy();
   });
 
   it('renders the redesign shell with segmented progress on g1-u02-l1', () => {
@@ -49,12 +62,16 @@ describe('edtech lesson-UI redesign scope (all Grade 1 lessons)', () => {
     expect(screen.getByRole('progressbar', { name: 'გაკვეთილის პროგრესი' })).toBeTruthy();
   });
 
-  it('applies deep in the grade (g1-u11-l1) but not to other grades', () => {
+  it('applies deep in both grades but not to Grade 3', () => {
     go('#/student/lessons/g1-u11-l1');
     expect(screen.getByTestId('lesson-player').classList.contains('lp-root--edtech')).toBe(true);
     cleanup();
 
-    go(`#/student/lessons/${firstGrade2Id()}`);
+    go('#/student/lessons/g2-u16-l8');
+    expect(screen.getByTestId('lesson-player').classList.contains('lp-root--edtech')).toBe(true);
+    cleanup();
+
+    go(`#/student/lessons/${gradeIds(3)[0]}`);
     const root = screen.getByTestId('lesson-player');
     expect(root.classList.contains('lp-root--edtech')).toBe(false);
     expect(root.getAttribute('data-edtech-redesign')).toBeNull();
@@ -69,7 +86,6 @@ describe('edtech lesson-UI redesign scope (all Grade 1 lessons)', () => {
     const sheet = document.querySelector('.lp-actions .lp-feedback-sheet');
     expect(sheet?.classList.contains('is-no')).toBe(true);
     expect(sheet?.textContent).toContain('თითქმის!');
-    // the per-question feedback text rides along in the sheet
     expect(sheet?.textContent?.length).toBeGreaterThan('თითქმის!'.length);
     expect(document.querySelector('.lp-question .lp-feedback-sheet')).toBeNull();
     expect(document.querySelectorAll('.lp-feedback')).toHaveLength(1);
@@ -81,5 +97,31 @@ describe('edtech lesson-UI redesign scope (all Grade 1 lessons)', () => {
     const good = document.querySelector('.lp-actions .lp-feedback-sheet');
     expect(good?.classList.contains('is-ok')).toBe(true);
     expect(good?.textContent).toContain('სწორია!');
+  });
+});
+
+describe('ZIP widgets in Grade 2', () => {
+  it('every Grade 2 lesson has at least one interactive exploration', () => {
+    for (const id of gradeIds(2)) expect(toolsOf(id).length, id).toBeGreaterThan(0);
+  });
+
+  it('51 Grade 2 lessons carry a ZIP widget beside the teaching page', () => {
+    const withZip = gradeIds(2).filter((id) => toolsOf(id).some((t) => t.startsWith('zip-')));
+    expect(withZip).toHaveLength(51);
+    expect(toolsOf('g2-u02-l4')).toContain('zip-base-ten');
+    expect(toolsOf('g2-u09-l4')).toContain('zip-number-line');
+    expect(toolsOf('g2-u03-l2')).toContain('zip-ten-frame');
+    expect(toolsOf('g2-u14-l1')).toContain('zip-pattern');
+  });
+
+  it('previously tool-less lessons gained their first lab', () => {
+    expect(toolsOf('g2-u03-l3')).toContain('zip-number-line');
+    expect(toolsOf('g2-u07-l3')).toContain('zip-base-ten');
+    expect(toolsOf('g2-u08-l5')).toContain('zip-number-line');
+    expect(toolsOf('g2-u16-l1')).toContain('zip-base-ten');
+    expect(toolsOf('g2-u16-l5')).toContain('g2-data-geometry');
+    expect(toolsOf('g2-u16-l6')).toContain('g2-data-geometry');
+    expect(toolsOf('g2-u16-l7')).toContain('money-lab');
+    expect(toolsOf('g2-u16-l8')).toContain('zip-pattern');
   });
 });
