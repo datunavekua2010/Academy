@@ -2,8 +2,8 @@
    Correct/incorrect feedback retains its distinct semantic colours. */
 .student-shell {
   --navy: #14213d; --ink: #14213d; --muted: #465976; --line: #dce4f1;
-  --page: #f9efdb; --blue: #3b5bdb; --blue-dark: #2947b5; --teal: #3b5bdb;
-  background: #f9efdb; color: #14213d;
+  --page: #ffffff; --blue: #3b5bdb; --blue-dark: #2947b5; --teal: #3b5bdb;
+  background: #ffffff; color: #14213d;
 }
 .student-shell .student-header { background: rgba(255,255,255,.97); border-color: #dce4f1; }
 .student-shell .student-brand .brand-mark { background: #3b5bdb; }
