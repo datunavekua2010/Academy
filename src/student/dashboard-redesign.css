@@ -1,0 +1,134 @@
+/*
+ * Student dashboard redesign — the edtech-exercise-catalog-redesign
+ * prototype's design system (its index.css), scoped under `.xd-root`
+ * for Academy's student dashboard page. Utilities come from Tailwind
+ * (theme.css + utilities.css only, registered below via @theme inline
+ * and resolved from the variables defined on `.xd-root`), the same
+ * pattern as lessons/catalog-redesign.css. Token names that the
+ * catalog theme already owns (paper, surface, ink, line) are shared
+ * and redefined per-root here; everything else is xd-prefixed.
+ * The page background stays white (paper token) per product direction;
+ * surfaces keep the prototype's warm tints.
+ */
+
+@theme inline {
+  --font-display: "Fraunces", "Noto Serif Georgian Variable", "Noto Serif Georgian", Georgia, serif;
+
+  --color-paper-2: var(--xd-paper-2);
+  --color-line-soft: var(--xd-line-soft);
+  --color-ink-2: var(--xd-ink-2);
+  --color-ink-3: var(--xd-ink-3);
+
+  --color-brand-50: var(--xd-brand-50);
+  --color-brand-100: var(--xd-brand-100);
+  --color-brand-200: var(--xd-brand-200);
+  --color-brand-500: var(--xd-brand-500);
+  --color-brand-600: var(--xd-brand-600);
+  --color-brand-700: var(--xd-brand-700);
+  --color-brand-900: var(--xd-brand-900);
+
+  --color-accent-50: var(--xd-accent-50);
+  --color-accent-100: var(--xd-accent-100);
+  --color-accent-500: var(--xd-accent-500);
+  --color-accent-600: var(--xd-accent-600);
+  --color-accent-700: var(--xd-accent-700);
+
+  --color-gold-50: var(--xd-gold-50);
+  --color-gold-300: var(--xd-gold-300);
+  --color-gold-700: var(--xd-gold-700);
+
+  --color-danger-50: var(--xd-danger-50);
+  --color-danger-100: var(--xd-danger-100);
+  --color-danger-300: var(--xd-danger-300);
+  --color-danger-600: var(--xd-danger-600);
+  --color-danger-700: var(--xd-danger-700);
+
+  --shadow-card: var(--xd-shadow-card);
+  --shadow-pop: var(--xd-shadow-pop);
+}
+
+@layer base {
+  .xd-root {
+    --paper: #ffffff;
+    --surface: #fffdf8;
+    --ink: #1d2a26;
+    --line: #e6dcc7;
+
+    --xd-paper-2: #efe8d8;
+    --xd-line-soft: #efe7d6;
+    --xd-ink-2: #4a5a54;
+    --xd-ink-3: #7b8a83;
+
+    --xd-brand-50: #eaf6ef;
+    --xd-brand-100: #d2ecdd;
+    --xd-brand-200: #a8dabf;
+    --xd-brand-500: #1f8a62;
+    --xd-brand-600: #177552;
+    --xd-brand-700: #115c41;
+    --xd-brand-900: #0b3a2a;
+
+    --xd-accent-50: #fff1e6;
+    --xd-accent-100: #ffe0c8;
+    --xd-accent-500: #e0692a;
+    --xd-accent-600: #c4551c;
+    --xd-accent-700: #9e4214;
+
+    --xd-gold-50: #fdf5d9;
+    --xd-gold-300: #eccf6e;
+    --xd-gold-700: #7a5b06;
+
+    --xd-danger-50: #fdeceb;
+    --xd-danger-100: #f8d4d1;
+    --xd-danger-300: #e8a09a;
+    --xd-danger-600: #c23a33;
+    --xd-danger-700: #9c2a25;
+
+    --xd-shadow-card: 0 1px 0 rgba(29, 42, 38, 0.03), 0 8px 24px -12px rgba(80, 60, 20, 0.18);
+    --xd-shadow-pop: 0 2px 0 rgba(29, 42, 38, 0.04), 0 18px 40px -18px rgba(23, 117, 82, 0.45);
+
+    font-family: "Noto Sans Georgian Variable", "Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .xd-root :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--xd-brand-500) 55%, white);
+    outline-offset: 2px;
+  }
+
+  .xd-root ::selection {
+    background: var(--xd-brand-100);
+  }
+}
+
+@keyframes xd-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.xd-rise {
+  animation: xd-rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xd-root *, .xd-root *::before, .xd-root *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

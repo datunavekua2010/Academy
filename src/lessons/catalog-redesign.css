@@ -32,7 +32,7 @@
   /* Prototype :root tokens, scoped to the catalog subtree. */
   .cr-root {
     color-scheme: light;
-    --paper: #f6f1e7;
+    --paper: #ffffff;
     --surface: #fffdf9;
     --sunken: #efe8da;
     --ink: #2a1d19;

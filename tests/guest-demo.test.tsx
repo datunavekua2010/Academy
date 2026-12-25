@@ -10,7 +10,7 @@ afterEach(() => { cleanup(); localStorage.clear(); resetProgressCache(); window.
 it('opens the clearly labelled test account without sign-in or sign-out', () => {
   window.location.hash = '#/student';
   render(<StudentApp />);
-  expect(screen.getByRole('heading', { name: /გამარჯობა, მოსწავლე/ })).toBeTruthy();
+  expect(screen.getByRole('heading', { name: /ისწავლე და ივარჯიშე/ })).toBeTruthy();
   expect(screen.getByText(/ადგილობრივი სივრცე · დავალებები/)).toBeTruthy();
   expect(screen.queryByLabelText('ელფოსტა')).toBeNull();
   expect(screen.queryByLabelText('პაროლი')).toBeNull();
