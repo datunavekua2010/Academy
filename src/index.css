@@ -16,6 +16,8 @@
 
 @import "./lessons/catalog-redesign.css";
 @import "./student/dashboard-redesign.css";
+@import "./student/shell-redesign.css";
+@import "./practice/practice-edtech.css";
 
 @import "tailwindcss/theme.css";
 @import "tailwindcss/utilities.css";

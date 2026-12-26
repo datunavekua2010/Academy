@@ -7,7 +7,7 @@ import { StudentApp } from '../src/student/StudentApp';
 
 const BUBBLES = [
   'ჩემი გაკვეთილები',
-  'საშინაო დავალება',
+  'გამოტოვებული დავალებები',
   'ვარჯიში',
   'სწავლის სერია',
 ];
@@ -110,7 +110,7 @@ describe('unified homework + practice', () => {
 
     // The homework page is the same system, filtered to assigned subtopics.
     expect(
-      screen.getByRole('heading', { level: 1, name: 'მასწავლებლის მიერ მინიჭებული' }),
+      screen.getByRole('heading', { level: 1, name: 'შეუსრულებელი საშინაო დავალებები' }),
     ).toBeTruthy();
     expect(screen.getAllByRole('link', { name: /გახსენი სრული სავარჯიშო სისტემა/ }).length).toBe(1);
 

@@ -1,23 +1,21 @@
 // @vitest-environment jsdom
 import './helpers/signed-in-student';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { StudentApp } from '../src/student/StudentApp';
 
 beforeEach(() => { localStorage.clear(); window.location.hash = '#/student'; window.scrollTo = vi.fn(); });
 afterEach(() => { cleanup(); localStorage.clear(); window.location.hash = ''; });
 
-it('opens the actual student progress and profile from the bottom bar without leaving the dashboard', () => {
+it('shows progress inside the profile section reached from the sidebar', async () => {
   render(<StudentApp />);
-  const pages = screen.getByRole('navigation', { name: 'დაფის გვერდები' });
-  fireEvent.click(within(pages).getByRole('button', { name: 'ჩემი პროგრესი' }));
-  expect(screen.getByRole('heading', { name: 'შედეგები და შემდეგი ნაბიჯი', level: 2 })).toBeTruthy();
-  expect(screen.getByText(/ჯერ არ გაქვს დასრულებული სესია/)).toBeTruthy();
-  expect(window.location.hash).toBe('#/student');
-  fireEvent.click(within(pages).getByRole('button', { name: 'ჩემი პროფილი' }));
-  expect(screen.getByRole('heading', { name: 'პირადი ინფორმაცია', level: 2 })).toBeTruthy();
+  const sidebar = screen.getByRole('navigation', { name: 'მოსწავლის ნავიგაცია' });
+  fireEvent.click(within(sidebar).getByRole('link', { name: /ჩემი პროფილი/ }));
+  await waitFor(() => expect(window.location.hash).toBe('#/student/profile'));
+  expect(await screen.findByRole('heading', { name: 'პირადი ინფორმაცია', level: 1 })).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'ნინო ბერიძე' })).toBeTruthy();
-  expect(window.location.hash).toBe('#/student');
+  expect(screen.getByRole('heading', { name: 'ჩემი პროგრესი', level: 3 })).toBeTruthy();
+  expect(screen.getByRole('link', { name: /პროგრესის ნახვა/ }).getAttribute('href')).toBe('#/student/progress');
 });
 
 it.each([

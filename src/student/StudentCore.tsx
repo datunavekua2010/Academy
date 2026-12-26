@@ -24,7 +24,7 @@ const StudentLearningPathPage = lazy(() => import('./pages/StudentLearningPathPa
 const TITLES: Record<string, string> = {
   '': 'მოსწავლის დაფა',
   lessons: 'ჩემი გაკვეთილები',
-  homework: 'საშინაო დავალება',
+  homework: 'გამოტოვებული დავალებები',
   practice: 'ვარჯიში',
   progress: 'ჩემი პროგრესი',
   achievements: 'მიღწევები',

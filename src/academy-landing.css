@@ -45,6 +45,8 @@
 .al-skip:focus { transform: none; }
 .al-section { padding: clamp(56px, 9vw, 110px) 0; }
 .al-reveal { transition: opacity .6s ease, transform .6s ease; }
+.al-how-card-link, .al-feature { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
+.al-how-card-link:hover, .al-feature:hover { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(52,64,54,.14); }
 .al-reveal-pending { opacity: 0; transform: translateY(24px); }
 
 /* Header — floating pill */
@@ -92,7 +94,11 @@
 .al-text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Hero */
-.al-hero { overflow: hidden; padding: 18px 0 64px; }
+.al-hero { overflow: hidden; padding: 18px 0 64px; position: relative;
+  background:
+    radial-gradient(560px 360px at 12% -6%, rgba(31,138,98,.12), transparent 70%),
+    radial-gradient(640px 420px at 92% 0%, rgba(224,105,42,.10), transparent 70%);
+}
 .al-hero-cards {
   display: flex; justify-content: center; gap: 18px;
   width: max-content; max-width: none;

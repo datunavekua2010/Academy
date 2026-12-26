@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { ALL_LESSONS, GRADES, flatten, type FlatLesson, type Grade } from './catalogData';
 import { cn } from './cn';
-import { Collapse, Eyebrow, ProgressBar, gradeVars } from './ui';
+import { Collapse, ProgressBar, gradeVars } from './ui';
 import type { GradeNumber } from '../types';
 
 /**
@@ -431,14 +431,6 @@ export function Catalog({ gradeNum, onGrade, done, onToggle, onOpen, onBack }: P
           aria-hidden
           className="paper-grain pointer-events-none absolute -right-10 -top-6 hidden h-56 w-96 [mask-image:radial-gradient(closest-side,black,transparent)] md:block"
         />
-        <Eyebrow>ჩემი გაკვეთილები</Eyebrow>
-        <h1 className="mt-5 max-w-3xl font-serif text-[2.5rem] font-bold leading-[1.2] tracking-tight text-ink sm:text-6xl sm:leading-[1.15]">
-          გაკვეთილები და თემები
-        </h1>
-        <p className="mt-5 max-w-2xl text-[17px] leading-[1.75] text-muted sm:text-lg">
-          აქ ნახავ ინტერაქტიულ გაკვეთილებს თემების მიხედვით. თითოეული თემა ეყრდნობა წინა ცოდნას, ამიტომ თანმიმდევრობა
-          მნიშვნელოვანია.
-        </p>
         <div className="mt-6">
           <Hierarchy />
         </div>
