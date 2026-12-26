@@ -16,18 +16,29 @@ import { usePractice } from '../practice/PracticeProvider';
 import { CURRICULUM } from '../practice/curriculum';
 import { topicSubtopics, type GradeId } from '../practice/types';
 import type { SubtopicProgress } from '../practice/store';
-import { GRADES } from '../lessons/catalog/catalogData';
 import { cn } from '../lessons/catalog/cn';
 import { Link, navigate } from '../router';
 
 /**
  * Student dashboard (navigation page) — the edtech-exercise-catalog
  * prototype's LessonsView design applied to Academy's real practice
- * catalog and progress (src/student/dashboard-redesign.css). Grade
- * accents use the lesson catalog's palette (GRADES in
- * lessons/catalog/catalogData.ts); the lesson player's own grade
- * colour rules are untouched.
+ * catalog and progress (src/student/dashboard-redesign.css), colours
+ * and typography exactly as in the prototype. Only the lesson
+ * player's own grade colours / answer buttons are untouched.
  */
+
+/** Grade colours copied from the prototype's data/catalog.ts. */
+const ZIP_GRADES = [
+  { n: 1, roman: 'I', color: '#d6336c', soft: '#fde8ef' },
+  { n: 2, roman: 'II', color: '#d9780f', soft: '#fdf0dc' },
+  { n: 3, roman: 'III', color: '#0f9d8a', soft: '#dcf5f0' },
+  { n: 4, roman: 'IV', color: '#1971c2', soft: '#e1eefb' },
+  { n: 5, roman: 'V', color: '#c4551c', soft: '#ffe9da' },
+  { n: 6, roman: 'VI', color: '#5f3dc4', soft: '#ebe5fb' },
+  { n: 7, roman: 'VII', color: '#b02bc4', soft: '#f6e3fa' },
+  { n: 8, roman: 'VIII', color: '#0b86b3', soft: '#dcf1fa' },
+  { n: 9, roman: 'IX', color: '#3b4fd6', soft: '#e4e8fc' },
+] as const;
 
 type Status = 'new' | 'progress' | 'done';
 type Filter = 'all' | 'new' | 'progress' | 'done' | 'hw';
@@ -221,26 +232,22 @@ export function Dashboard() {
                   <p className="text-right text-xs font-medium text-ink-3">აირჩიე კლასი და თემა</p>
                 </div>
                 <div className="mt-4 grid grid-cols-3 gap-2.5">
-                  {GRADES.map((g) => {
-                    const active = g.num === displayGrade;
+                  {ZIP_GRADES.map((g) => {
+                    const active = g.n === displayGrade;
                     return (
                       <button
-                        key={g.num}
+                        key={g.n}
                         type="button"
                         onClick={() => {
-                          setDisplayGrade(g.num as GradeId);
-                          setGrade(g.num as GradeId);
+                          setDisplayGrade(g.n as GradeId);
+                          setGrade(g.n as GradeId);
                           setOpenId(null);
                           setFilter('all');
                         }}
                         aria-pressed={active}
                         style={
                           active
-                            ? {
-                                background: `color-mix(in oklab, ${g.color} 12%, white)`,
-                                borderColor: g.color,
-                                boxShadow: `0 8px 18px -10px ${g.color}`,
-                              }
+                            ? { background: g.soft, borderColor: g.color, boxShadow: `0 8px 18px -10px ${g.color}` }
                             : undefined
                         }
                         className={cn(

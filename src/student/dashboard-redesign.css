@@ -7,12 +7,12 @@
  * pattern as lessons/catalog-redesign.css. Token names that the
  * catalog theme already owns (paper, surface, ink, line) are shared
  * and redefined per-root here; everything else is xd-prefixed.
- * The page background stays white (paper token) per product direction;
- * surfaces keep the prototype's warm tints.
+ * Colours, typography and surfaces are the prototype's exactly
+ * (paper #f6f1e6, Fraunces display, brand green / accent orange).
  */
 
 @theme inline {
-  --font-display: "Fraunces", "Noto Serif Georgian Variable", "Noto Serif Georgian", Georgia, serif;
+  --font-display: "Fraunces Variable", "Fraunces", "Noto Serif Georgian Variable", "Noto Serif Georgian", Georgia, serif;
 
   --color-paper-2: var(--xd-paper-2);
   --color-line-soft: var(--xd-line-soft);
@@ -49,7 +49,7 @@
 
 @layer base {
   .xd-root {
-    --paper: #ffffff;
+    --paper: #f6f1e6;
     --surface: #fffdf8;
     --ink: #1d2a26;
     --line: #e6dcc7;
@@ -88,6 +88,11 @@
 
     font-family: "Noto Sans Georgian Variable", "Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", sans-serif;
     color: var(--ink);
+    min-height: 100dvh;
+    background:
+      radial-gradient(900px 420px at 85% -10%, rgba(31, 138, 98, 0.10), transparent 60%),
+      radial-gradient(700px 380px at -10% 10%, rgba(224, 105, 42, 0.08), transparent 60%),
+      var(--paper);
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
