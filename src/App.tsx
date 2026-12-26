@@ -213,7 +213,7 @@ export default function App() {
     <main id="main-content">
       <section className="al-hero" id="home"><div className="al-container">
         <div className="al-hero-cards">
-          <div className="al-hero-card al-hero-card-a">
+          <div className="al-hero-card al-hero-card-a" aria-hidden="true">
             <span className="al-hero-card-label">გამოთქმის შევსება</span>
             <div className="al-area-model al-area-model-small">
               <span className="al-area-side">z</span><span className="al-area-top">2</span>

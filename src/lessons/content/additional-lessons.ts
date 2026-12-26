@@ -3,7 +3,7 @@ import {PRACTICE_REFS} from '../foundationSkills';
 import {RETIRED_LESSON_IDS} from '../retiredLessons';
 import {generateQuestion} from '../../practice/generator';
 import type {Activity, Lesson, QuestionActivity} from '../types';
-import {explain, welcome} from './g1-foundation-helpers';
+import {explain, explore, welcome} from './g1-foundation-helpers';
 
 // Explicit choices keep each worked example and its independently generated questions on the same skill.
 const templates:Record<string,string[]>={
@@ -82,6 +82,16 @@ function task(spec:typeof ADDITIONAL_LESSONS[number],index:number,stage:'explore
  const hint='გაიხსენე ახსნილი წესი და ყურადღებით წაიკითხე პირობა.';
  return {id:`task-${index}`,screen,kind:'question',stage,prompt:item.prompt,response,explanation:item.explanation,skill:spec.skill,hints:stage==='check'?[]:[hint],fallbackFeedback:hint,sourceTemplateId:template,sourceSeed:seed,...(item.visual?{visual:{type:'bank-text' as const,text:item.visual,...(item.clocks?.length?{clocks:item.clocks}:{})}}:{})};
 }
+const EXPLORATIONS:Record<string,Activity>={
+ 'g1-u26-l1':explore('frame','შეკრება ჩარჩოთი','ააგე ჯამები ათიან ჩარჩოზე და შეამოწმე.',{tool:'zip-ten-frame'}),
+ 'g1-u26-l2':explore('hops','გამოკლება ნახტომებით','ბაყაყი წრფეზე უკან გადახტუნე და სხვაობა ნახე.',{tool:'zip-number-line'}),
+ 'g1-u26-l3':explore('blocks','ათეულები ბლოკებით','ათეულები ბლოკებით დაამატე და ჯამი ნახე.',{tool:'zip-base-ten'}),
+ 'g1-u26-l4':explore('hops','მიმდევრობა წრფეზე','ნახტომებით აჩვენე რიცხვების მიმდევრობა.',{tool:'zip-number-line'}),
+ 'g1-u26-l5':explore('clock','საათის ისრები','დააკვირდი საათის ისრებს და დააყენე დრო.',{tool:'clock-lab',start:{h:3,m:0},times:[{h:3,m:0},{h:6,m:30},{h:9,m:0}]}),
+ 'g1-u26-l6':explore('coins','მონეტები','დაამატე მონეტები და დათვალე თანხა.',{tool:'money-lab',tray:[1,2,5,10,20,50]}),
+ 'g1-u26-l7':explore('equal','ტოლი ნაწილები','შეადარე ნაწილების ზომები.',{tool:'equal-part-pictures'}),
+ 'g1-u26-l8':explore('sides','გვერდები','შეეხე ფიგურის თითოეულ გვერდს და დათვალე.',{tool:'shape-detective',mode:'side'}),
+};
 const ALL_ADDITIONAL_LESSONS = [...ADDITIONAL_LESSONS, ...GRADE7_COMPLETION_LESSONS];
 export const additionalLessons:Lesson[]=ALL_ADDITIONAL_LESSONS.map(spec=>{
  const applicationCheck=application(spec);
@@ -92,7 +102,7 @@ export const additionalLessons:Lesson[]=ALL_ADDITIONAL_LESSONS.map(spec=>{
   {...welcome(spec.title,`დღეს ვისწავლით: ${spec.title}.`),screen:1},
   {...explain('concept','გავიგოთ',spec.idea,[{type:'text',text:'დაფიქრდი, როგორ გვეხმარება ეს წესი ამოცანის ამოხსნაში.'}]),screen:2},
   {...explain('example','მაგალითი',spec.prompt,[{type:'text',text:`პასუხი: ${spec.options[0]}. ${spec.explanation}`}]),screen:3},
-  task(spec,0,'explore',4),task(spec,1,'practice',5),task(spec,2,'practice',5),task(spec,3,'check',6),task(spec,4,'check',6),task(spec,5,'check',6),...(applicationCheck?[applicationCheck]:[]),
+  task(spec,0,'explore',4),task(spec,1,'practice',5),task(spec,2,'practice',5),task(spec,3,'check',6),task(spec,4,'check',6),task(spec,5,'check',6),...(applicationCheck?[applicationCheck]:[]),...(EXPLORATIONS[spec.id]?[{...EXPLORATIONS[spec.id],screen:7}]:[]),
   ...(olderGrade?[{...explain('recap','შეჯამება',spec.idea,[{type:'text' as const,text:'გაკვეთილის შემდეგ შეგიძლია ამავე თემის საშინაო სავარჯიშო სცადო.'}]),screen:7}]:[]),
  ];
  return {id:spec.id,status:'draft',objective:`ვიყენებ წესს: ${spec.title}.`,prerequisites:[],minutes:15,concepts:[spec.title],completion:{minCheckCorrect:applicationCheck?3:2},mascot:{complete:'კარგი მუშაობაა! სცადე საშინაო დავალებაც.',retry:'კიდევ ერთხელ ვცადოთ.'},activities,screenCount:7,shufflePractice:false,...(next?{nextPreview:{label:'შემდეგი გაკვეთილი',lessonId:next}}:{})};

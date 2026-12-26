@@ -12,3 +12,21 @@
 .g8-explanation{padding:1rem 1.15rem;border-left:4px solid #315c9c;background:#edf4ff;border-radius:0 12px 12px 0}
 .g8-explanation h2{font-size:1.1rem;margin:0 0 .5rem;color:#173b70}
 .g8-explanation p{margin:.6rem 0}.g8-explanation p:last-child{margin-bottom:0}
+
+/* All-grades edtech parity (Grades 1-9): Grade 8's bespoke player wears the
+   same design language as the main lesson player — cream paper canvas,
+   serif headings, blacked-out sans body copy, and the Grade VIII colour
+   (--grade* from edtech-redesign.css) on the header chip, primary button
+   and callout edges. Colours/fonts only; markup and behaviour unchanged. */
+.g8-design[data-grade="8"]{background:#f4efe7;color:#1f1a17}
+.g8-design[data-grade="8"] .g8-header{background:#fbf8f3;border-bottom:1px solid var(--grade-line,#b3dbe6)}
+.g8-design[data-grade="8"] .g8-header>a{color:#1f1a17;font-weight:700}
+.g8-design[data-grade="8"] .g8-header>a:hover{color:var(--grade,#077a94)}
+.g8-design[data-grade="8"] .g8-header>span{background:var(--grade-soft,#e6f4f7);color:var(--grade-deep,#04505f);border-radius:999px;padding:.3rem .75rem;font-weight:700}
+.g8-design[data-grade="8"] h1,.g8-design[data-grade="8"] h2{font-family:"Noto Serif Georgian Variable","Noto Serif Georgian",Georgia,"Times New Roman",serif;color:#1f1a17}
+.g8-design[data-grade="8"] .g8-screen p,.g8-design[data-grade="8"] .g8-screen li{color:#1f1a17;font-family:"Noto Sans Georgian Variable","Noto Sans Georgian","FiraGO",ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:1rem;line-height:1.75}
+.g8-design[data-grade="8"] .g8-explanation{border-left-color:var(--grade,#077a94);background:#fbf8f3}
+.g8-design[data-grade="8"] .g8-explanation h2{color:var(--grade-deep,#04505f)}
+.g8-design[data-grade="8"] .g8-tool,.g8-design[data-grade="8"] .g8-example{border-color:var(--grade-line,#b3dbe6);background:#fbf8f3}
+.g8-design[data-grade="8"] .btn-primary{background:var(--grade,#077a94);color:#fff;box-shadow:0 3px 0 var(--grade-dark,#056478)}
+.g8-design[data-grade="8"] .btn-primary:hover{background:var(--grade-dark,#056478)}

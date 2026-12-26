@@ -4,7 +4,7 @@ import { Link } from '../router';
 import { useStudentSession } from './session';
 import { STUDENT_NAV } from './navItems';
 
-const HIDDEN_SIDEBAR_TABS = new Set(['streaks', 'practice']);
+const HIDDEN_SIDEBAR_TABS = new Set(['streaks', 'practice', 'progress']);
 const SIDEBAR_NAV = STUDENT_NAV.filter((item) => !HIDDEN_SIDEBAR_TABS.has(item.key));
 
 const BrandMark = () => (
@@ -55,11 +55,16 @@ export function StudentLayout({ children, activeSection }: { children: ReactNode
             </span>
           </Link>
 
-          <div className="student-header-actions">
-            <Link to="/" className="student-site-link">
-              მთავარი გვერდი
+          <nav className="student-header-nav" aria-label="ძირითადი ნავიგაცია">
+            <Link to="/student/lessons" className={`student-header-link ${activeSection === 'lessons' ? 'active' : ''}`} aria-current={activeSection === 'lessons' ? 'page' : undefined}>
+              ჩემი გაკვეთილები
             </Link>
+            <Link to="/student/homework" className={`student-header-link ${activeSection === 'homework' ? 'active' : ''}`} aria-current={activeSection === 'homework' ? 'page' : undefined}>
+              გამოტოვებული დავალებები
+            </Link>
+          </nav>
 
+          <div className="student-header-actions">
             {mode !== 'test' && !student && <Link to="/student" className="student-signout">შესვლა</Link>}
 
             {student && (
@@ -107,7 +112,7 @@ export function StudentLayout({ children, activeSection }: { children: ReactNode
           <p className="student-sidebar-label">მოსწავლის სივრცე</p>
           <nav aria-label="მოსწავლის ნავიგაცია">
             <Link to="/student" className={`student-sidebar-link ${!activeSection ? 'active' : ''}`} aria-current={!activeSection ? 'page' : undefined}>
-              <span className="student-sidebar-icon" aria-hidden="true">⌂</span><span>მთავარი დაფა</span>
+              <span className="student-sidebar-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M4 11.5 12 4l8 7.5" /><path d="M6 10v9h12v-9" /></svg></span><span>მთავარი დაფა</span>
             </Link>
             {SIDEBAR_NAV.map((item) => <Link key={item.key} to={item.to} className={`student-sidebar-link ${activeSection === item.key ? 'active' : ''}`} aria-current={activeSection === item.key ? 'page' : undefined}>
               <span className="student-sidebar-icon" aria-hidden="true">{item.icon}</span><span>{item.label}</span>

@@ -25,6 +25,7 @@ import { Grade3LogicLab } from './Grade3LogicLab';
 import { Grade3WorldLab } from './Grade3WorldLab';
 import { Grade3ScheduleLab } from './Grade3ScheduleTools';
 import { Grade2LogicLab } from './Grade2LogicLab';
+import { ZipTenFrameWidget, ZipBaseTenWidget, ZipNumberLineWidget, ZipPatternWidget } from '../widgets/ZipWidgets';
 import { Grade2DataGeometry } from './Grade2DataGeometry';
 import { Grade2Chart, NumberWordMatch, OrdinalRow, ModelChoice, LineWalk, RomanLab, ChooseDouble, MultiAdd, OperationStrategy, HelpfulPair } from './Grade2FoundationTools';
 import { FewestCoinRows, EnoughMoney, PayWithCoins, FairGroups, FairShare, EqualPartPictures, CoinCollection } from './FoundationMoneySharing';
@@ -533,6 +534,10 @@ export function ExploreToolView({ tool }: { tool: ExploreTool }) {
       return <AdditionWays target={tool.target} />;
     case 'pair-groups':
       return <PairGroups a={tool.a} b={tool.b} />;
+    case 'zip-ten-frame': return <ZipTenFrameWidget />;
+    case 'zip-base-ten': return <ZipBaseTenWidget />;
+    case 'zip-number-line': return <ZipNumberLineWidget />;
+    case 'zip-pattern': return <ZipPatternWidget />;
     case 'hundred-chart':
       return <HundredChart start={tool.start} />;
     case 'ten-groups':

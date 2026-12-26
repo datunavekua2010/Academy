@@ -123,6 +123,21 @@ export function markCompleted(lessonId: string, checkCorrect: number, checkTotal
   });
 }
 
+/** Manually mark/unmark a lesson as completed (catalog checkbox). Marking
+ * preserves any recorded check evidence; unmarking downgrades to 'started'
+ * so a later real completion can restore the recorded results. */
+export function setLessonCompleted(lessonId: string, completed: boolean): void {
+  const key = lessonProgressKey(lessonId);
+  const previous = snapshot()[key];
+  if (completed) {
+    if (previous?.status === 'completed') return;
+    write({ ...snapshot(), [key]: { ...previous, status: 'completed', completedAt: previous?.completedAt ?? new Date().toISOString() } });
+  } else {
+    if (!previous || previous.status !== 'completed') return;
+    write({ ...snapshot(), [key]: { ...previous, status: 'started' } });
+  }
+}
+
 /** Store Grade 8 page completion separately from formative checks. */
 export function markGrade8Page(lessonId: string, page: number, checkCorrect = false): void {
   if (!Number.isInteger(page) || page < 1 || page > 8) return;

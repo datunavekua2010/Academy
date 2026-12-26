@@ -760,29 +760,42 @@
 .grade-tabs {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 7px;
-  margin-bottom: 20px;
+  gap: 9px;
+  margin-bottom: 22px;
 }
 .grade-tab {
+  --ga: #0d9488; --gb: #2dd4bf;
   display: grid;
-  gap: 1px;
-  padding: 10px 6px;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  background: #fff;
+  gap: 2px;
+  padding: 14px 6px 12px;
+  border: 2px solid #e6ebf5;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffffff, #f8fafc);
   color: #52617b;
   text-align: center;
-  transition: .18s ease;
+  box-shadow: 0 2px 8px rgba(23, 43, 77, .05);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
 }
-.grade-tab:hover { border-color: #bfd4f5; background: #f8fbff; }
-.grade-tab-roman { font-size: 1rem; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
-.grade-tab-label { font-size: .66rem; font-weight: 600; color: var(--muted); }
+.grade-tab:nth-child(1) { --ga: #e11d48; --gb: #fb7185; }
+.grade-tab:nth-child(2) { --ga: #d97706; --gb: #fbbf24; }
+.grade-tab:nth-child(3) { --ga: #0d9488; --gb: #2dd4bf; }
+.grade-tab:nth-child(4) { --ga: #0284c7; --gb: #38bdf8; }
+.grade-tab:nth-child(5) { --ga: #7c3aed; --gb: #a78bfa; }
+.grade-tab:nth-child(6) { --ga: #4f46e5; --gb: #818cf8; }
+.grade-tab:nth-child(7) { --ga: #c026d3; --gb: #e879f9; }
+.grade-tab:nth-child(8) { --ga: #0891b2; --gb: #22d3ee; }
+.grade-tab:nth-child(9) { --ga: #2563eb; --gb: #60a5fa; }
+.grade-tab:hover { border-color: var(--ga); transform: translateY(-2px); box-shadow: 0 9px 18px rgba(23, 43, 77, .13); }
+.grade-tab-roman { font-size: 1.32rem; font-weight: 900; line-height: 1.1; color: var(--ga); letter-spacing: -.01em; }
+.grade-tab-label { font-size: .66rem; font-weight: 700; color: var(--muted); letter-spacing: .07em; text-transform: uppercase; }
 .grade-tab.is-active {
-  border-color: var(--blue);
-  background: linear-gradient(180deg, #eff6ff, #fff);
-  box-shadow: 0 8px 20px rgba(37, 99, 235, .13);
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--ga), var(--gb));
+  box-shadow: 0 11px 22px rgba(23, 43, 77, .22);
+  transform: translateY(-1px) scale(1.03);
 }
-.grade-tab.is-active .grade-tab-roman { color: var(--blue-dark); }
+.grade-tab.is-active .grade-tab-roman { color: #fff; }
+.grade-tab.is-active .grade-tab-label { color: rgba(255, 255, 255, .88); }
 .grade-tab:focus-visible { outline: 3px solid rgba(37, 99, 235, .35); outline-offset: 2px; }
 
 /* ---------- curriculum accordion (Grade → Topic → Unit → Subtopic) ---------- */

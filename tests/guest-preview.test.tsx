@@ -122,7 +122,7 @@ describe('public guest previews', () => {
     await openGuest('#/student');
     expect(screen.queryByLabelText('პაროლი')).toBeNull();
     act(() => auth.callback?.('SIGNED_IN', { user: { id: 'student-1', email: 'student@example.test' } }));
-    expect(await screen.findByRole('heading', { name: /გამარჯობა, Test/ })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: /ისწავლე და ივარჯიშე/ })).toBeTruthy();
   });
 
   it('does not turn a signed-in user with an invalid profile into a guest', async () => {

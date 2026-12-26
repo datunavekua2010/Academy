@@ -22,13 +22,13 @@ it('keeps the six streak badges separate and displays no unverified awards', () 
   for (const badge of STREAK_BADGES) expect(screen.getByRole('heading', { name: badge.name })).toBeTruthy();
 });
 
-it('links to the page through Axi, keeps achievements, and provides a dashboard entry', async () => {
+it('links to the page through Axi and provides a dashboard entry', async () => {
   render(<StudentApp />);
   fireEvent.click(screen.getByRole('button', { name: 'Axi-ს ნავიგაციაზე გადასვლა' }));
   fireEvent.click(screen.getByRole('button', { name: 'Axi-ს ნავიგაციის გახსნა' }));
   const nav = screen.getByRole('navigation', { name: 'მოსწავლის სექციები' });
-  expect(within(nav).getAllByRole('link')).toHaveLength(5);
-  expect(within(nav).getByRole('link', { name: /მიღწევები/ }).getAttribute('href')).toBe('#/student/achievements');
+  expect(within(nav).getAllByRole('link')).toHaveLength(4);
+  expect(within(nav).queryByRole('link', { name: /მიღწევები/ })).toBeNull();
   const streaks = within(nav).getByRole('link', { name: /სწავლის სერია/ });
   expect(streaks.getAttribute('href')).toBe('#/student/streaks');
   fireEvent.click(streaks);

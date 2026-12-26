@@ -48,28 +48,28 @@ describe('My lessons library', () => {
   it('segregates lessons under their topics in every grade', () => {
     const romans = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
     const { container } = go('#/student/lessons');
-    const tabs = within(screen.getByRole('group', { name: 'კლასის არჩევა' }));
+    const tabs = within(screen.getByRole('radiogroup', { name: 'კლასის არჩევა' }));
     for (let grade = 1; grade <= 9; grade++) {
-      fireEvent.click(tabs.getByRole('button', { name: `${romans[grade]} კლასი` }));
+      fireEvent.click(tabs.getByRole('radio', { name: `${romans[grade]} კლასი` }));
       const topics = topicsForGrade(grade as GradeNumber);
-      const topicEls = Array.from(container.querySelectorAll('.lib-topic'));
+      const topicEls = Array.from(container.querySelectorAll('[data-testid="catalog-topic"]'));
       expect(topicEls.length).toBe(topics.length);
       expect(topicEls.length).toBeGreaterThan(0);
       const expectedLessons = topics.reduce((n, t) => n + t.units.reduce((m, un) => m + un.lessons.length, 0), 0);
-      expect(container.querySelectorAll('.lib-lesson').length).toBe(expectedLessons);
-      for (const el of topicEls) {
-        expect(el.querySelector('.lib-topic-title')?.textContent?.trim()).toBeTruthy();
-        expect(el.querySelectorAll('.lib-unit').length).toBeGreaterThan(0);
-        expect(el.querySelectorAll('.lib-lesson').length).toBeGreaterThan(0);
+      expect(container.querySelectorAll('[data-testid="catalog-lesson-row"]').length).toBe(expectedLessons);
+      for (const [index, el] of topicEls.entries()) {
+        expect(el.querySelector('h2')?.textContent?.trim()).toBe(topics[index].title);
+        expect(el.querySelectorAll('[data-testid="catalog-lesson-row"]').length).toBeGreaterThan(0);
       }
     }
   });
 
   it('shows the approved Grade → Topic → Unit titles and switches grade', () => {
     go('#/student/lessons');
-    fireEvent.click(within(screen.getByRole('group', { name: 'კლასის არჩევა' })).getByRole('button', { name: /^VI\s/ }));
+    fireEvent.click(within(screen.getByRole('radiogroup', { name: 'კლასის არჩევა' })).getByRole('radio', { name: /^VI\s/ }));
     expect(screen.getByText('Algebraic Expressions')).toBeTruthy();
-    expect(document.querySelector('a[href="#/student/lessons/g6-u10"]')?.textContent).toContain('Combining Like Terms');
+    expect(screen.getByText('Combining Like Terms')).toBeTruthy();
+    expect(document.querySelector('a[href="#/student/lessons/g6-u10"]')).toBeNull();
   });
 
   it('opens the unit page with five unavailable lessons', () => {

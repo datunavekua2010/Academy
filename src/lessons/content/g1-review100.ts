@@ -1,9 +1,10 @@
-import { choice, lesson, numeric, objects, q, welcome } from './g1-foundation-helpers';
+import { choice, lesson, numeric, objects, q, welcome, explore } from './g1-foundation-helpers';
 import { bank, screen } from './g1-counting-helpers';
 
 /** Two independent items per bank skill; mistakes are recorded on the first attempt. */
 export const g1Review100 = { ...lesson('g1-u12-l5', 'ვამოწმებ 100-მდე თვლას, რიცხვების წარმოდგენას და დალაგებას.', [
   ...screen(1, welcome('გამეორება: რიცხვები 100-მდე', 'მოდი, მშვიდად შევამოწმოთ ის, რაც ვისწავლეთ. დრო შეზღუდული არ არის.')),
+  ...screen(2, explore('review-line', 'ღერძი გამეორებისთვის', 'გადაადგილდი რიცხვით ღერძზე და შეადარე რიცხვები.', { tool: 'zip-number-line' })),
   ...screen(2,
     numeric('obj1','check','რამდენი ვარსკვლავია?',6,'ექვსი ვარსკვლავია.',[],'objectsU03',objects(6,'star',61)),
     numeric('obj2','check','რამდენი თევზია?',8,'რვა თევზია.',[],'objectsU03',objects(8,'fish',19)),

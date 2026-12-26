@@ -134,7 +134,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
   // renders it. Only a genuinely missing topic/subtopic/question is an error.
   if (!topic || !subtopic || (!question && !finished && !session.exhausted)) {
     return (
-      <div className="practice-stage" data-learning-stage={learningStage(session.ref.grade)} data-grade-band={session.ref.grade <= 3 ? 'young' : 'older'}>
+      <div className="practice-stage" data-learning-stage={learningStage(session.ref.grade)} data-grade-band={session.ref.grade <= 3 ? 'young' : 'older'} data-grade={session.ref.grade}>
         <p className="demo-note">სესია ვერ ჩაიტვირთა. სცადე თავიდან.</p>
         <button type="button" className="btn btn-primary" onClick={onExit}>
           დაბრუნება
@@ -275,7 +275,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
     );
 
   return (
-    <div className="practice-stage" data-learning-stage={learningStage(session.ref.grade)} data-grade-band={session.ref.grade <= 3 ? 'young' : 'older'}>
+    <div className="practice-stage" data-learning-stage={learningStage(session.ref.grade)} data-grade-band={session.ref.grade <= 3 ? 'young' : 'older'} data-grade={session.ref.grade}>
       <div className="session-top">
         <button type="button" className="back-link as-button" onClick={onExit}>
           <span aria-hidden="true">←</span> სესიიდან გასვლა

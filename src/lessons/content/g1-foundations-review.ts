@@ -1,7 +1,8 @@
-import { choice, lesson, numeric, objects, q, welcome } from './g1-foundation-helpers';
+import { choice, lesson, numeric, objects, q, welcome, explore } from './g1-foundation-helpers';
 
 export const g1ReviewLesson = lesson('g1-u02-l6', 'ვამოწმებ დათვლას, ათეულებს, რიგს, შედარებას და ლუწსა და კენტს.', [
   welcome('გამეორება: რიცხვები 20-მდე', 'შევამოწმებთ დათვლას, ათეულებს, რიგს, შედარებას და დაწყვილებას.'),
+  explore('review-frame', 'ათის ჩარჩო გამეორებისთვის', 'შეავსე ათის ჩარჩო და შეამოწმე რაოდენობა.', { tool: 'zip-ten-frame' }),
   numeric('count-1', 'check', 'რამდენი ვარსკვლავია?', 7, 'ვარსკვლავი შვიდია.', [], 'counting', objects(7, 'star', 31)),
   choice('count-2', 'check', 'რომელი რიცხვია ცხრა?', ['7', '9', '8'], 1, 'ცხრა იწერება 9.', [], 'counting'),
   choice('tens-1', 'check', 'ერთი ათეული და 6 ერთეული რამდენია?', ['16', '6', '17'], 0, 'ათი და ექვსი არის 16.', [], 'tens'),

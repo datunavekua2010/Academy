@@ -1,0 +1,140 @@
+/*
+ * Student top bar + left sidebar — the exercise-catalog prototype's
+ * header design (warm paper blur bar, green brand tile, pill nav)
+ * applied to Academy's StudentLayout chrome. Scoped under
+ * .student-shell and imported after sidebar-dashboard.css so these
+ * rules win ties. Destinations/labels live in navItems.tsx +
+ * StudentLayout; this file only restyles them.
+ */
+
+.student-shell .student-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in oklab, #f6f1e6 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e6dcc7;
+  box-shadow: none;
+}
+
+.student-shell .student-brand .brand-mark {
+  background: #177552;
+  border-radius: 12px;
+  color: #ffffff;
+  box-shadow: 0 6px 14px -6px rgba(23, 117, 82, 0.8);
+}
+
+.student-shell .student-brand .brand-name {
+  font-family: "Fraunces Variable", "Fraunces", "Noto Serif Georgian Variable", Georgia, serif;
+  color: #0b3a2a;
+  letter-spacing: -0.01em;
+}
+
+.student-shell .student-brand .brand-sub {
+  color: #7b8a83;
+}
+
+.student-shell .student-header-nav {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .student-shell .student-header-nav {
+    display: flex;
+  }
+}
+
+.student-shell .student-header-link {
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #4a5a54;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.student-shell .student-header-link:hover {
+  background: #efe8d8;
+  color: #1d2a26;
+}
+
+.student-shell .student-header-link.active {
+  background: #0b3a2a;
+  color: #ffffff;
+}
+
+.student-shell .student-header-actions {
+  margin-left: auto;
+}
+
+.student-shell .student-chip {
+  background: #fffdf8;
+  border: 1px solid #e6dcc7;
+}
+
+.student-shell .student-avatar {
+  background: #eaf6ef;
+  color: #177552;
+  box-shadow: 0 0 0 4px #fffdf8;
+}
+
+.student-shell .student-signout {
+  border-radius: 999px;
+  color: #4a5a54;
+}
+
+.student-shell .student-signout:hover {
+  background: #efe8d8;
+  color: #1d2a26;
+}
+
+.student-shell .test-account-banner {
+  background: rgba(234, 246, 239, 0.85);
+  border-bottom: 1px solid #d2ecdd;
+  color: #115c41;
+}
+
+/* Left sidebar: borderless paper rail with pill links (zip palette). */
+.student-shell .student-sidebar {
+  background: transparent;
+  border-right: 0;
+}
+
+.student-shell .student-sidebar-label {
+  color: #7b8a83;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.student-shell .student-sidebar-link {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #4a5a54;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.student-shell .student-sidebar-link:hover {
+  background: #efe8d8;
+  color: #1d2a26;
+}
+
+.student-shell .student-sidebar-link.active {
+  background: #0b3a2a;
+  color: #ffffff;
+  box-shadow: 0 10px 22px -12px rgba(11, 58, 42, 0.55);
+}
+
+.student-shell .student-sidebar-note {
+  background: #fffdf8;
+  border: 1px solid #e6dcc7;
+  border-radius: 20px;
+}

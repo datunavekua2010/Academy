@@ -23,7 +23,7 @@ export function UnitPage({ unitId, preview = false }: { unitId: string; preview?
   }
 
   return (
-    <div className="student-page lib-unit-page">
+    <div className="student-page lib-unit-page" data-grade={unit.grade}>
       <div className="page-intro">
         <Link to={gradeLibraryHref(unit.grade)} className="back-link">
           <span aria-hidden="true">←</span> ჩემი გაკვეთილები

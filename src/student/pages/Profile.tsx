@@ -3,6 +3,9 @@ import { PageIntro } from './PageIntro';
 import { useStudentSession } from '../session';
 import { StudentCodeControls } from '../../classrooms/ClassroomCodeControls';
 import { classroomCodeServices } from '../../classrooms/codeService';
+import { Link } from '../../router';
+import { usePractice } from '../../practice/PracticeProvider';
+import { overallStats } from '../../practice/store';
 import { supabaseConfiguration } from '../../lib/supabase';
 
 const PREFERENCES = [
@@ -13,6 +16,8 @@ const PREFERENCES = [
 
 export function Profile({ embedded = false }: { embedded?: boolean } = {}) {
   const { student, mode, signedIn } = useStudentSession();
+  const { attempts, assignments } = usePractice();
+  const stats = overallStats(attempts, assignments);
   const [prefs, setPrefs] = useState<Record<string, boolean>>({
     reminders: true,
     parent: true,
@@ -44,6 +49,27 @@ export function Profile({ embedded = false }: { embedded?: boolean } = {}) {
           </div>
         </div>
       </div>
+
+      <section className="student-card" style={{ marginTop: 18 }}>
+        <h3>ჩემი პროგრესი</h3>
+        <dl className="info-list">
+          <div className="info-row">
+            <dt>დასრულებული დავალება</dt>
+            <dd>{stats.completed} / {stats.assigned}</dd>
+          </div>
+          <div className="info-row">
+            <dt>სწორი პასუხები</dt>
+            <dd>{stats.correct}</dd>
+          </div>
+          <div className="info-row">
+            <dt>სულ ცდა</dt>
+            <dd>{stats.attempts}</dd>
+          </div>
+        </dl>
+        <Link to="/student/progress" className="btn btn-primary btn-small" style={{ marginTop: 12 }}>
+          პროგრესის ნახვა <span aria-hidden="true">→</span>
+        </Link>
+      </section>
 
       <div className="student-grid cols-2" style={{ marginTop: 18 }}>
         <section className="student-card">

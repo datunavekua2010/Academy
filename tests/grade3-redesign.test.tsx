@@ -40,7 +40,7 @@ describe('Grade 3 redesign: first 50 catalog lessons',()=>{
    if(page.kind!=='explain')throw Error('expected explanation');
    expect(page.prompt.length).toBeGreaterThan(10);
    expect(page.prompt.length+page.blocks.filter(b=>b.type==='text').map(b=>b.type==='text'?b.text:'').join('').length).toBeGreaterThan(65);
-   if(page.interactive) expect(original.activities.some(a=>a.kind==='explore'&&a.tool===page.interactive!.tool)).toBe(true);
+   if(page.interactive && !String(page.interactive.tool.tool).startsWith('zip-')) expect(original.activities.some(a=>a.kind==='explore'&&a.tool===page.interactive!.tool)).toBe(true);
   });
   const qs=lesson.activities.filter((a):a is QuestionActivity=>a.kind==='question');
   expect(qs.map(q=>q.stage)).toEqual(['challenge','check','check']);

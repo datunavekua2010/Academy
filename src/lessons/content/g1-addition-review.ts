@@ -1,4 +1,4 @@
-import { choice, lesson, welcome } from './g1-foundation-helpers';
+import { choice, explore, lesson, welcome } from './g1-foundation-helpers';
 import { bank, screen } from './g1-counting-helpers';
 
 /** Two first-attempt observations for each existing U06 subtopic, not mastery. */
@@ -10,4 +10,5 @@ export const g1AdditionReview = {...lesson('g1-u15-l4','ვიმეორებ
  ...screen(5,bank('missing1','addMissing','g1-u06-7-missing-small',410),bank('missing2','addMissing','g1-u06-7-missing-first',411)),
  ...screen(6,bank('ways1','addWays','g1-u06-9-pair-to-ten',410),bank('ways2','addWays','g1-u06-9-partner-choice',411),bank('multi1','addMulti','g1-u06-10-three-small',410),bank('multi2','addMulti','g1-u06-10-three-mid',411)),
  ...screen(7,bank('truth1','addTruth','g1-u06-8-true-small',410),bank('truth2','addTruth','g1-u06-8-true-mid',411),bank('table1','addTable','g1-u06-12-table-cell',410),bank('table2','addTable','g1-u06-12-table-cell',512),choice('choose1','check','რომელი წყვილის ჯამია 10?', ['4 და 6','4 და 5','3 და 6'],0,'4 + 6 = 10.',[],'addChoose'),choice('choose2','check','რომელი წყვილის ჯამია 7?', ['3 და 3','2 და 5','1 და 5'],1,'2 + 5 = 7.',[],'addChoose')),
+ ...screen(8,explore('frame','ათიანი ჩარჩო','ააგე ჯამები ჩარჩოზე და შეამოწმე.',{tool:'zip-ten-frame'})),
 ],18,['შეკრება სურათებით','ნული და ორმაგი','უცნობი შესაკრები','შეკრების ცხრილი']),minutes:25,screenCount:10};

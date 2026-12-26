@@ -7,10 +7,10 @@ const make = (id: string, objective: string, items: Activity[], concepts: string
 export const g1Number100Lessons = [
   make('g1-u11-l2', 'ვითვლი 100-მდე და ვაგრძელებ მიმდევრობას ათეულებით.', [
     ...screen(1, explore('goal', 'მივაღწიოთ 100-ს', 'დაათვალიერე ათეულების ჯგუფები.', {tool:'ten-groups', groups:10})),
-    ...screen(2, explore('groups', 'ერთი ჯგუფი — ათი საგანი', 'შეეხე ათეულს და დაითვალე მასში საგნები. დაამატე შემდეგი ჯგუფი.', {tool:'ten-groups', groups:4})),
+    ...screen(2, explore('groups', 'ერთი ჯგუფი — ათი საგანი', 'შეეხე ათეულს და დაითვალე მასში საგნები. დაამატე შემდეგი ჯგუფი.', { tool: 'zip-base-ten' })),
     ...screen(3, explore('tens', 'ვითვლით ათეულებით', 'ყოველ ღილაკზე ერთი ათეული ემატება: 10, 20, 30 და ასე 100-მდე.', {tool:'ten-groups', groups:10})),
     ...screen(4, numeric('gap', 'practice', 'რომელი ათეული აკლია: 20, 30, □, 50?', 40, '30-ის შემდეგ ათეულებით თვლისას 40 მოდის.', ['დაამატე ერთი ათეული.'], 'skipTens')),
-    ...screen(5, explore('path', 'ათეულების გზა', 'გადახტი ათ-ათი ნაბიჯით და მოძებნე 70.', {tool:'skip-line', min:0, max:100, steps:[10]})),
+    ...screen(5, explore('path', 'ათეულების გზა', 'გადახტი ათ-ათი ნაბიჯით და მოძებნე 70.', { tool: 'zip-number-line' })),
     ...screen(6,
       numeric('c1','check','რომელი რიცხვი მოდის შემდეგ: 40, 50, □?',60,'50-ს დავუმატოთ ათი — მივიღებთ 60-ს.',[],'skipTens'),
       numeric('c2','check','რომელი რიცხვი აკლია: 70, □, 90?',80,'70-ის შემდეგ მოდის 80.',[],'skipTens'),
@@ -21,7 +21,7 @@ export const g1Number100Lessons = [
   make('g1-u11-l3', 'ვირჩევ საგნებს და ვქმნი სასურველ რაოდენობას.', [
     ...screen(1, q('target','explore','საჭიროა 4 ვაშლი. აირჩიე 4.', {type:'collect',total:7,answer:4,glyph:'apple',layout:'scatter',seed:2}, 'ოთხი ვაშლი აირჩიე.', ['შეეხე სათითაოდ ოთხ ვაშლს.'], 'targetCount')),
     ...screen(2, q('select','practice','აირჩიე 6 ბურთი.', {type:'collect',total:9,answer:6,glyph:'ball',layout:'scatter',seed:15}, 'ექვსი ბურთი მონიშნე.', ['შეამოწმე მონიშნული საგნების რაოდენობა.'], 'selectCount')),
-    ...screen(3, explore('count','გადაამოწმე რაოდენობა','შეეხე თითოეულ საგანს ერთხელ და დაითვალე.', {tool:'count-objects',glyph:'star',counts:[6],layouts:[{layout:'scatter',seed:12}]})),
+    ...screen(3, explore('count','გადაამოწმე რაოდენობა','შეეხე თითოეულ საგანს ერთხელ და დაითვალე.', { tool: 'zip-ten-frame' })),
     ...screen(4, q('another','practice','აირჩიე 5 თევზი.', {type:'collect',total:8,answer:5,glyph:'fish',layout:'rows'}, 'მონიშნულია ხუთი თევზი.', ['დათვალე მონიშნული თევზები.'], 'selectCount')),
     ...screen(5, bank('guided','targetCount','g1-u03-5-how-many-more', 411, 'practice')),
     ...screen(6,
@@ -34,7 +34,7 @@ export const g1Number100Lessons = [
   make('g1-u12-l1', 'ვიკვლევ ასეულის ცხრილს და რიცხვს წარმოვადგენ ათეულებითა და ერთეულებით.', [
     ...screen(1, explore('chart','ასეულის ცხრილი','შეეხე რიცხვებს; სცადე ისრებით გადაადგილებაც.',{tool:'hundred-chart',start:22})),
     ...screen(2, explore('pattern','რიცხვების ნიმუში','მარჯვნივ ერთით გადადი; ქვემოთ ათით. სცადე ორივე.',{tool:'hundred-chart',start:24})),
-    ...screen(3, explore('groups','შევქმნათ ათეული','დაამატე ათი ერთეული და შეცვალე ისინი ერთი ათეულით.',{tool:'place-lab',start:{hundreds:0,tens:0,ones:0},max:20,allowRegroup:true})),
+    ...screen(3, explore('groups','შევქმნათ ათეული','დაამატე ათი ერთეული და შეცვალე ისინი ერთი ათეულით.',{ tool: 'zip-base-ten' })),
     ...screen(4, explore('ones','დავუმატოთ ერთეულები','დაამატე ერთეულები ათეულებს და დააკვირდი რიცხვს.',{tool:'place-lab',start:{hundreds:0,tens:2,ones:1},max:9,allowRegroup:true})),
     ...screen(5, q('build','practice','ააგე 34 ათეულებითა და ერთეულებით.',{type:'place-build',target:34,max:9,allowRegroup:false},'34 არის 3 ათეული და 4 ერთეული.',['ჯერ სამი ათეული აირჩიე, შემდეგ ოთხი ერთეული.'],'place100')),
     ...screen(6,
@@ -47,7 +47,7 @@ export const g1Number100Lessons = [
   make('g1-u12-l2', 'ვუკავშირებ რიცხვებს მათ სახელებს და ვპოულობ მათ ღერძზე.', [
     ...screen(1, choice('detective','explore','რომელი რიცხვია „ორმოცი“?', ['40','14','4'],0,'ორმოცი იწერება 40.', ['დაუკავშირე სახელი ციფრებს.'], 'words100')),
     ...screen(2, bank('match','words100','g1-u04-3-word-to-number',411,'practice')),
-    ...screen(3, explore('line','ღერძი 100-მდე','გადაადგილე მარკერი, ან გამოიყენე ისრები.',{tool:'number-line',min:0,max:100,start:45})),
+    ...screen(3, explore('line','ღერძი 100-მდე','გადაადგილე მარკერი, ან გამოიყენე ისრები.',{ tool: 'zip-number-line' })),
     ...screen(4, numeric('gap','practice','რომელი რიცხვი აკლია: 47, 48, □, 50?',49,'48-ის შემდეგ 49 მოდის.', ['დაითვალე 48-ის შემდეგ.'],'line100')),
     ...screen(5, q('locate','practice','მონიშნე ღერძზე 27.',{type:'line',min:0,max:100,answer:27,labelled:[0,10,20,30,40,50,60,70,80,90,100],start:20,arrows:true},'27 არის 20-ის შემდეგ შვიდი ნაბიჯით.',['იპოვე 20 და გადადი შვიდი ნაბიჯით.'],'line100')),
     ...screen(6,
@@ -71,7 +71,7 @@ export const g1Number100Lessons = [
   make('g1-u12-l4', 'ვარჩევ ლუწ და კენტ რიცხვებს, ციფრებსა და ასოებს.', [
     ...screen(1, warm('დალაგების თამაში','დააკვირდი ნიშნებს: 4, 7, ა, 2, ბ. როგორ დავაჯგუფოთ ისინი?')),
     ...screen(2, explore('sort-parity','ლუწი თუ კენტი?','აირჩიე ჯგუფი ყოველი რიცხვისთვის.',{tool:'sort-symbols',mode:'parity'})),
-    ...screen(3, explore('pair','დაწყვილება','დააწყვილე საგნები. დარჩა ერთი?',{tool:'parity-lab',start:7})),
+    ...screen(3, explore('pair','დაწყვილება','დააწყვილე საგნები. დარჩა ერთი?',{ tool: 'zip-ten-frame' })),
     ...screen(4, explore('sort-symbol','ციფრი თუ ასო?','შეეხე შესაბამის ჯგუფს თითოეული ბარათისთვის.',{tool:'sort-symbols',mode:'symbols'})),
     ...screen(5, bank('mixed','sortSymbols','g1-u04-8-digit-or-letter',411,'practice'), bank('mixed2','sortParity','g1-u04-7-even-or-odd',412,'practice')),
     ...screen(6,

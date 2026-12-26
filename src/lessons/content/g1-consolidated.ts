@@ -5,16 +5,16 @@ const make=(id:string,objective:string,activities:Activity[]):Lesson=>({...lesso
 export const g1ConsolidatedLessons:Lesson[]=[
  make('g1-u03-l1','ვპოულობ მთელის უცნობ ნაწილს და ვამოწმებ შეკრებით.',[
  ...screen(1,welcome('ნაწილები და მთელი','ვიპოვოთ დაკარგული ნაწილი.'),choice('warm','explore','2 და 3 რამდენია ერთად?',['4','5','6'],1,'2 + 3 = 5.',['ორივე ნაწილი დაითვალე.'],'addMeaning')),
- ...screen(2,explore('parts','მთელი არ იცვლება','გადაიტანე საგნები ერთი ნაწილიდან მეორეში.',{tool:'frame-pairs',size:10,start:4,reveal:true,revealAfter:2})),
- ...screen(3,explore('missing','დაფარული ნაწილი','იპოვე რაც აკლია მთელს.',{tool:'missing-part',glyph:'apple',examples:[{whole:10,known:4},{whole:5,known:3}]})),
+ ...screen(2,explore('parts','მთელი არ იცვლება','გადაიტანე საგნები ერთი ნაწილიდან მეორეში.',{tool:'zip-ten-frame'})),
+ ...screen(3,explore('missing','დაფარული ნაწილი','იპოვე რაც აკლია მთელს.',{tool:'zip-ten-frame'})),
  ...screen(4,explore('story','ამოცანა ნაწილებზე','ცნობილი ნაწილი და მთელი შეადარე.',{tool:'story-bond',glyph:'apple',stories:[{kind:'part',label:'ხუთი ვაშლი',text:'5 ვაშლიდან 2 წითელია. რამდენი არ არის წითელი?',a:2,b:3}]})),
  ...screen(5,bank('practice','addMissing','g1-u06-7-missing-small',410,'practice')),
  ...screen(6,bank('c1','addMissing','g1-u06-7-missing-small',510),bank('c2','addWays','g1-u06-9-pair-to-ten',511),bank('c3','addMeaning','g1-u06-1-two-plates',512),choice('c4','check','5 = 2 + □. რა აკლია?',['2','3','4'],1,'2 + 3 = 5.',['ხუთამდე დაითვალე.'],'addMissing'))]),
  make('g1-u04-l1','ვითვლი წინ და უკან და გონებაში ვკრებ და ვაკლებ.',[
  ...screen(1,welcome('ნაბიჯები რიცხვებზე','დაიწყე თვლა და გააგრძელე.')),
- ...screen(2,explore('forward','ნაბიჯები წინ','მარჯვნივ ყოველი ნაბიჯი ერთს ამატებს.',{tool:'jump-line',direction:'forward',min:0,max:20,glyph:'apple',examples:[{a:5,b:3}]})),
- ...screen(3,explore('back','ნაბიჯები უკან','მარცხნივ ყოველი ნაბიჯი ერთს აკლებს.',{tool:'jump-line',direction:'back',min:0,max:20,glyph:'apple',examples:[{a:9,b:4}]})),
- ...screen(4,explore('ten','ათამდე შევსება','ჯერ ათი შეავსე, შემდეგ დაამატე დარჩენილი.',{tool:'make-ten',examples:[{a:8,b:4},{a:9,b:3}]})),
+ ...screen(2,explore('forward','ნაბიჯები წინ','მარჯვნივ ყოველი ნაბიჯი ერთს ამატებს.',{tool:'zip-number-line'})),
+ ...screen(3,explore('back','ნაბიჯები უკან','მარცხნივ ყოველი ნაბიჯი ერთს აკლებს.',{tool:'zip-number-line'})),
+ ...screen(4,explore('ten','ათამდე შევსება','ჯერ ათი შეავსე, შემდეგ დაამატე დარჩენილი.',{tool:'zip-ten-frame'})),
  ...screen(5,bank('practice','addLine','g1-u06-4-walk-small',410,'practice'),bank('practice2','subLine','g1-u07-4-walk-small',411,'practice')),
  ...screen(6,bank('c1','addLine','g1-u06-4-walk-small',510),bank('c2','subLine','g1-u07-4-walk-small',511),bank('c3','add20','g1-u06-6-carry-small',512),bank('c4','addLine','g1-u06-4-walk-small-two',513))]),
  make('g1-u05-l1','ვარჩევ მთელს, ტოლ ნაწილებს, ნახევარს და მეოთხედს.',[
@@ -49,7 +49,7 @@ export const g1ConsolidatedLessons:Lesson[]=[
  ...screen(1,welcome('სასწორი','ვნახოთ, როდის არის მხარეები თანაბარი.')),
  ...screen(2,explore('balance','შეადარე მხარეები','დადე წონები ორივე მხარეს.',{tool:'balance-lab',weights:[1,1,1,1,1,1],start:{left:[1,1,1],right:[1]}})),
  ...screen(3,bank('guided','logicBalance','g1-u16-3-add-to-balance',410,'practice')),
- ...screen(4,explore('sentence','ააწყვე ტოლობა','შეარჩიე ბარათები და შეამოწმე ტოლობა.',{tool:'sentence-lab',cards:[1,2,3,4],signs:['+','−'],result:4})),
+ ...screen(4,explore('sentence','ააწყვე ტოლობა','გადახტუნე განტოლება და შეამოწმე ტოლობა.',{tool:'zip-number-line'})),
  ...screen(5,bank('true','addTruth','g1-u06-8-true-small',411,'practice')),
  ...screen(6,bank('c1','logicBalance','g1-u16-3-is-scale-balanced',510),bank('c2','logicBalance','g1-u16-3-add-to-balance',511),bank('c3','logicBalance','g1-u16-3-which-side-lower',512),bank('c4','addTruth','g1-u06-8-true-small',513))]),
 ];

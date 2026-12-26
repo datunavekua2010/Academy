@@ -45,14 +45,13 @@ export function Homework() {
           const progress = progressForAssignment(assignment);
           return { assignment, topic, subtopic, progress, status: assignmentStatus(progress) };
         })
-        .filter((item) => item.topic && item.subtopic)
+        .filter((item) => item.topic && item.subtopic && item.status !== 'completed')
         .sort((a, b) => new Date(a.assignment.dueAt).getTime() - new Date(b.assignment.dueAt).getTime());
       return { grade, curriculum, items };
     });
 
   const all = groups.flatMap((group) => group.items);
-  const completed = all.filter((item) => item.status === 'completed').length;
-  const openCount = all.length - completed;
+  const openCount = all.length;
 
   if (session) {
     return (
@@ -65,25 +64,23 @@ export function Homework() {
   return (
     <div className="student-page homework-page">
       <PageIntro
-        eyebrow="საშინაო დავალება"
-        title="მასწავლებლის მიერ მინიჭებული"
-        description="ეს არის იგივე ვარჯიშის სისტემა — მხოლოდ იმ ქვეთემებით, რომლებიც აკადემიამ საშინაო დავალებად მოგანიჭა. იმუშავე პირდაპირ აქ, ფურცლების ატვირთვა არ სჭირდება."
+        eyebrow="გამოტოვებული დავალებები"
+        title="შეუსრულებელი საშინაო დავალებები"
+        description="აქ მხოლოდ ის მინიჭებული ქვეთემებია, რომლებზეც ჯერ არ გაქვს 100 ქულა აღებული. დასრულებული დავალებები ამ სიაში აღარ ჩანს."
       />
 
       <p><Link to="/student/homework" className="text-link">← Choose another grade</Link> · {getGrade(selectedGrade).label}</p>
-      {all.length === 0 && <p>No homework is currently available for this grade. <Link to="/student/practice">Explore the curriculum in practice.</Link></p>}
+      {all.length === 0 && <p>ამ კლასისთვის შეუსრულებელი დავალება არ არის — ყველაფერი შესრულებულია. <Link to="/student/practice">გახსენი სავარჯიშოები</Link></p>}
       {refreshAssignments && <><button type="button" className="btn btn-ghost" disabled={refreshing} onClick={() => void refresh()}>დავალებების განახლება</button><p>სია ავტომატურად არ ახლდება; განაახლე გაუქმებული დავალებების სანახავად. დაწყებული სესიის შედეგი შესაძლოა შენარჩუნდეს.</p>{refreshError && <p role="alert">სია ვერ განახლდა. სცადე ხელახლა.</p>}</>}
       <p className="demo-note">დავალებების შედეგები ბრაუზერში მოწმდება და სერვერის მიერ ჯერ არ არის დადასტურებული.</p>
       <div className="task-summary" role="status">
         <strong>
-          {completed}/{all.length}
+          {all.length}
         </strong>
         <span>
           {all.length === 0
-            ? 'ამ კლასისთვის დავალება არ არის.'
-            : openCount === 0
-            ? 'ყველა დავალებაზე დაფიქსირდა ადგილობრივად შეფასებული შედეგი.'
-            : `${openCount} დავალებაზე შედეგი ჯერ არ აღწევს 100 ქულას.`}
+            ? 'ყველა დავალება შესრულებულია.'
+            : `${openCount} დავალება ჯერ არ არის დასრულებული.`}
         </span>
       </div>
 
@@ -92,7 +89,7 @@ export function Homework() {
           <div className="section-label">
             <h2 id={`hw-grade-${grade}`}>{curriculum.label}</h2>
             <span>
-              {items.filter((item) => item.status === 'completed').length}/{items.length} ადგილობრივად შეფასებული
+              {items.length} დავალება
             </span>
           </div>
 

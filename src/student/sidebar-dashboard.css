@@ -140,7 +140,7 @@
 
 /* Match the public landing's paper, ink, warm orange and editorial typography. */
 .student-shell {
-  --student-paper: #f6f1e7;
+  --student-paper: #ffffff;
   --student-paper-deep: #eee6d8;
   --student-ink: #35231d;
   --student-muted: #74675e;
@@ -262,7 +262,7 @@
   --ink: #35231d;
   --muted: #74675e;
   --line: #e5dac9;
-  --page: #f6f1e7;
+  --page: #ffffff;
   --blue: #d96525;
   --blue-dark: #b94c2b;
   --teal: #c36332;
@@ -274,11 +274,11 @@
   --axiom-ink: #35231d;
   --axiom-muted: #74675e;
   --axiom-line: #e5dac9;
-  background: #f6f1e7;
+  background: #ffffff;
   color: #35231d;
   font-family: 'Noto Sans Georgian', system-ui, sans-serif;
 }
-.student-shell :is(.student-main, .student-page, .practice-page) { background-color: #f6f1e7; color: #35231d; }
+.student-shell :is(.student-main, .student-page, .practice-page) { background-color: #ffffff; color: #35231d; }
 .student-shell :is(h1, h2, h3, h4, .page-title, .section-label h2) {
   color: #35231d;
   font-family: Georgia, 'Noto Sans Georgian', serif;
@@ -323,7 +323,7 @@
 /* Homework grade carousel: IX uses the same warm treatment as the other eight cards. */
 .student-shell:has(.grade-selection),
 .student-shell:has(.grade-selection) .student-main,
-.student-shell .grade-selection { background: #f6f1e7; color: #35231d; }
+.student-shell .grade-selection { background: #ffffff; color: #35231d; }
 .student-shell .grade-selection-inner { color: #35231d; }
 .student-shell .grade-selection-brand,
 .student-shell .grade-selection-caption { color: #827365; }

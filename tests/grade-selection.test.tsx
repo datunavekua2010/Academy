@@ -28,7 +28,7 @@ describe('homework grade selection', () => {
   it('opens from Axi and keeps profile and chosen grade separate through homework and return', async () => {
     render(<StudentApp />);
     const panel = screen.getByRole('navigation', { name: 'მოსწავლის ნავიგაცია' });
-    const homeworkLink = within(panel).getByRole('link', { name: /საშინაო დავალება/ });
+    const homeworkLink = within(panel).getByRole('link', { name: /გამოტოვებული დავალებები/ });
     expect(homeworkLink.getAttribute('href')).toBe('#/student/homework');
     fireEvent.click(homeworkLink);
     window.location.hash = '#/student/homework';

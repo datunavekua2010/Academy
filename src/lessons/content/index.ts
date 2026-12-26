@@ -12,6 +12,7 @@ import { redesignGrade5Lesson } from './g5-redesign';
 import { redesignGrade4Lesson } from './g4-redesign';
 import { redesignGrade3Lesson } from './g3-redesign';
 import { redesignGrade2Lesson } from './g2-redesign';
+import { withZipWidgets } from './zip-all-grades';
 import { redesignGrade1NumberLesson } from './g1-number-redesign';
 import {additionalLessons} from './additional-lessons';
 import {g7Term2Lessons} from '../grade7Term2';
@@ -88,6 +89,12 @@ import { g1ComparisonLessons } from './g1-comparisons';
 export const LESSON_CONTENT: Record<string, Lesson> = Object.fromEntries(
   [...G8_FIRST_LESSONS.map(withGrade8Design), ...GRADE8_ALGEBRA_LESSONS.map(withGrade8Design), ...GRADE8_FUNCTIONS_LESSONS.map(withGrade8Design), ...GRADE8_GEOMETRY_LESSONS.map(withGrade8Design), ...GRADE8_YEAR_END_LESSONS.map(withGrade8Design), ...additionalLessons, ...g7Term2Lessons, ...g7Lessons43to57, ...g7Lessons27to42, ...g7CatchupLessons, ...g7Lessons16to24, ...g7Lessons1to15, ...g6Lessons67to68, ...g6Lessons63to72, ...g6Lessons47to62, ...g6Lessons33to46, ...g6FirstLessons, ...g6NextInstructionalLessons, ...g6CatchupLessons, ...g5YearEndLessons, ...g5FinalLessons, ...g5MeasurementMore, ...g5DecimalsPercents, ...g5TermReview, ...g5FractionOperations, ...g5FractionFoundations, ...g5SpeedLessons, ...g5Reviews, ...g5OperationsLessons, ...g5FirstLessons, ...g5DivisibilityLessons, ...g4Instructional60to72, ...g4LogicContinuation, ...g4LogicPatternLessons, g4DecimalLesson, g4FractionDecimalReview, ...g4FractionLessons, g4TimeMotionReview, ...g4MotionProbability, ...g4GeometryContinuation, ...g4FirstLessons, ...g4Lessons13to27, ...g4Lessons28to41, ...g3ExtraLogicLessons, ...g3ExtraStrategyLessons, ...g3LogicFractionLessons, ...g3WorldLessons, ...g3OperationsDataLessons, ...g2ConsolidatedLessons, ...g1ConsolidatedLessons, ...g3DivisionQuantityLessons, ...g3MultiplicationLessons, ...g1NumberBonds, ...g1SortingCharts, ...g3WordEquationLessons, ...g3FoundationScheduleLessons, ...g2TimeLogicFractionLessons, ...g2DataMeasureMoneyLessons, ...g2ComparisonModelLessons, ...g2AddSubLessons, ...g2FoundationLessons, ...g1MoneySharing, ...g1GeometryTimeLogicLessons, ...g1MixedModelsPatterns, ...g1PositionLessons, ...g1NumberLessons, g1ReviewLesson, ...g1CountingLessons, ...g1Number100Lessons, g1Review100, ...g1ComparisonLessons, ...g1OrderingLessons, ...g1AdditionLessons, g1AdditionReview, ...g1SubtractionLessons, ...g1TensOperationsLessons].map((item) => [item.id, redesignGrade7First(redesignGrade6Supplement(redesignGrade6More(redesignGrade6Lesson(redesignGrade5Lesson(redesignGrade4Lesson(redesignGrade3Lesson(redesignGrade2Lesson(redesignGrade1NumberLesson(item)))))))))]),
 );
+
+// Grades 3-9: attach the fitting ZIP exploration widget beside the
+// explanation page (Grades 1-2 already carry theirs).
+for (const [id, lesson] of Object.entries(LESSON_CONTENT)) {
+  LESSON_CONTENT[id] = withZipWidgets(lesson);
+}
 
 export const getLessonContent = (lessonId: string): Lesson | undefined => LESSON_CONTENT[lessonId];
 
