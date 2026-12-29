@@ -12,7 +12,7 @@ describe('trusted diagnostic without a learning path', () => {
     grant usage on schema auth to authenticated,anon; grant execute on function auth.uid() to authenticated,anon;`);
    await db.exec(readFileSync('supabase/migrations/20261120154717_initial_academy.sql','utf8'));
    await db.exec(`create function academy_private.lock_role_lifecycle(p_id uuid,p_role text) returns void language plpgsql as $$ begin perform pg_advisory_xact_lock(hashtextextended(p_id::text||p_role,0)); end $$;`);
-   for (const f of ['202612120001_learning_path_provisional.sql','202612130001_learning_path_diagnostic.sql','202703040001_diagnostic_without_learning_path.sql']) await db.exec(readFileSync('supabase/migrations/'+f,'utf8'));
+   for (const f of ['202612120001_learning_path_provisional.sql','202612130001_learning_path_diagnostic.sql','20261222160623_diagnostic_without_learning_path.sql']) await db.exec(readFileSync('supabase/migrations/'+f,'utf8'));
    const a='00000000-0000-4000-8000-000000000001', b='00000000-0000-4000-8000-000000000002';
    for (const id of [a,b]) {
     await db.query('insert into auth.users values($1)',[id]);
