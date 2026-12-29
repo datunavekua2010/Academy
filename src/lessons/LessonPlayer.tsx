@@ -28,8 +28,7 @@ import {Grade6Review,Grade6ShortRemediation} from './exercises/Grade6Review';
 import {Grade5YearSummary} from './exercises/Grade5YearSummary';
 import {Grade5CatchUp} from './exercises/Grade5CatchUp';
 import {Grade5Review} from './exercises/Grade5Review';
-import {GRADE5_REVIEW_SETS} from './grade5Foundations';
-import {grade5WeakestReflection} from './content/g5-first-lessons';
+
 import { GRADE4_REVIEW_SETS } from './grade4Foundations';
 import { GRADE2_REVIEW_SETS } from './grade2Foundations';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -401,19 +400,6 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
   const stepRef = useRef<HTMLHeadingElement>(null);
 
   const currentActivity = activities[index];
-  // On the final screen of Grade 5 Lesson 3, select a fresh question from
-  // the lowest observed first-attempt check result. Ties and no misses use a
-  // deterministic fallback; the reflection itself does not alter the score.
-  const reflectionResults: Record<string, {firstCorrect:number;total:number}> = {};
-  if (lesson.id === 'g5-u20-l3' && currentActivity?.id === 'final') {
-    for (const item of activities) {
-      if (item.kind !== 'question' || item.stage !== 'check' || !item.skill) continue;
-      const attempt = attempts[item.id];
-      if (!attempt || attempt.attempts === 0) continue;
-      const result = reflectionResults[item.skill] ?? {firstCorrect:0,total:0};
-      reflectionResults[item.skill] = {firstCorrect:result.firstCorrect+(attempt.firstTry?1:0),total:result.total+1};
-    }
-  }
   const g7Weak = lesson.id === 'g7-u20-l1' && currentActivity?.id === 'adaptive-practice' ? activities.filter((a):a is QuestionActivity=>a.kind==='question'&&['connect-absolute','connect-opposite','connect-reciprocal','connect-form'].includes(a.id)).find(a=>attempts[a.id] && !attempts[a.id].firstTry)?.skill as Grade7Skill | undefined : undefined;
   // The selected skills depend only on already-finished early practice, so a
   // question never changes while the learner is answering or retrying it.
@@ -432,8 +418,7 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
     return skill?{...bank7(skill,Number(lesson.id.split('-l')[1])*1000+(item.id==='personal-a'?40:item.id==='personal-b'?41:42),item.stage==='check'?'check':'practice',item.id),screen:item.screen}:item;
   };
   const resolvedActivities=activities.map(resolveG7);
-  const activity = prerequisiteWeak && currentActivity ? {...bank7(prerequisiteWeak,16099,'practice','prerequisite-review'),screen:currentActivity.screen} : g7Weak && currentActivity ? {...bank7(g7Weak,17031,'practice','adaptive-practice'),screen:currentActivity.screen} : lesson.id === 'g5-u20-l3' && currentActivity?.id === 'final'
-    ? grade5WeakestReflection(reflectionResults) : currentActivity ? resolveG7(currentActivity) : currentActivity;
+  const activity = prerequisiteWeak && currentActivity ? {...bank7(prerequisiteWeak,16099,'practice','prerequisite-review'),screen:currentActivity.screen} : g7Weak && currentActivity ? {...bank7(g7Weak,17031,'practice','adaptive-practice'),screen:currentActivity.screen} : currentActivity ? resolveG7(currentActivity) : currentActivity;
   const total = activities.length;
   const state = (isQuestionLike(activity) && attempts[activity.id]) || initialAttempt();
 
@@ -520,7 +505,7 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
     if (index < total - 1) {
       setIndex(index + 1);
     } else {
-      if (!preview && (lesson.id === 'g1-u12-l5' || lesson.id === 'g1-u13-l5' || lesson.id === 'g1-u15-l4' || GRADE2_REVIEW_SETS[lesson.id] || GRADE4_REVIEW_SETS[lesson.id] || (GRADE5_REVIEW_SETS[lesson.id] && REDESIGNED_G5_IDS.includes(lesson.id)))) {
+      if (!preview && (lesson.id === 'g1-u12-l5' || lesson.id === 'g1-u13-l5' || lesson.id === 'g1-u15-l4' || GRADE2_REVIEW_SETS[lesson.id] || GRADE4_REVIEW_SETS[lesson.id])) {
         if (Object.keys(skillResults).length) recordLessonReview(lesson.id, skillResults);
         setReviewPanel(1); return;
       }
@@ -589,11 +574,8 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
   }
 
   const stepDone = !isQuestionLike(activity) ? false : state.status !== 'answering';
-  // Redesigned Grade 5 reviews add two post-quiz panels after screen 9.
-  // Preview skips those panels, so only include them in the normal flow.
-  const screenCount = !preview && ((GRADE5_REVIEW_SETS[lesson.id] && REDESIGNED_G5_IDS.includes(lesson.id)))
-    ? Math.max(lesson.screenCount ?? total, 11) : (lesson.screenCount ?? total);
-  const screenNumber = reviewPanel ? ((REDESIGNED_G1_NUMBER_IDS.includes(lesson.id) || REDESIGNED_G2_IDS.includes(lesson.id) || REDESIGNED_G4_IDS.includes(lesson.id) || REDESIGNED_G5_IDS.includes(lesson.id)) ? 9 : GRADE4_REVIEW_SETS[lesson.id] ? 4 : GRADE2_REVIEW_SETS[lesson.id] ? 6 : lesson.id === 'g1-u13-l5' ? 6 : 7) + reviewPanel : (activity.screen ?? index + 1);
+  const screenCount = lesson.screenCount ?? total;
+  const screenNumber = reviewPanel ? ((REDESIGNED_G1_NUMBER_IDS.includes(lesson.id) || REDESIGNED_G2_IDS.includes(lesson.id) || REDESIGNED_G4_IDS.includes(lesson.id)) ? 9 : GRADE4_REVIEW_SETS[lesson.id] ? 4 : GRADE2_REVIEW_SETS[lesson.id] ? 6 : lesson.id === 'g1-u13-l5' ? 6 : 7) + reviewPanel : (activity.screen ?? index + 1);
   const screenItems = reviewPanel || activity.screen === undefined ? [] : activities.filter((item) => item.screen === activity.screen);
   const substep = screenItems.findIndex((item) => item.id === activity.id) + 1;
   const progressPct = finished ? 100 : lesson.screenCount
@@ -721,7 +703,7 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
                   readOnly={preview}
                 />
                 </PreviewAnswerGuard>
-                {!isEdtechRedesign && <Feedback question={activity} state={state} deferVerdict={Boolean(['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31'].includes(lesson.id)) && activity.stage === 'check'} quizFeedback={['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31','g6-u20-l37','g6-u20-l46','g6-u20-l54','g6-u20-l62','g6-u20-l69','g6-u20-l72'].includes(lesson.id) && activity.stage === 'check' || Boolean(GRADE5_REVIEW_SETS[lesson.id]) && lesson.id !== 'g5-u20-l25' && lesson.id !== 'g5-u20-l45' && !['g5-u20-l64','g5-u20-l69','g5-u20-l70','g5-u20-l71'].includes(lesson.id) && activity.stage === 'check'} />}
+                {!isEdtechRedesign && <Feedback question={activity} state={state} deferVerdict={false} quizFeedback={false} />}
               </div>
             )}
           </section>
@@ -730,7 +712,7 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
         {reviewPanel === 1 && <section className="lp-stage">
           <h1 className="lp-heading" tabIndex={-1} ref={stepRef}>შედეგები მიმართულებების მიხედვით</h1>
           <p>პირველი ცდის შედეგები; ეს მცირე შემოწმება არ ადასტურებს თემის ათვისებას.</p>
-          {((GRADE2_REVIEW_SETS[lesson.id] && REDESIGNED_G2_IDS.includes(lesson.id)) || (GRADE4_REVIEW_SETS[lesson.id] && REDESIGNED_G4_IDS.includes(lesson.id)) || (GRADE5_REVIEW_SETS[lesson.id] && REDESIGNED_G5_IDS.includes(lesson.id)))
+          {((GRADE2_REVIEW_SETS[lesson.id] && REDESIGNED_G2_IDS.includes(lesson.id)) || (GRADE4_REVIEW_SETS[lesson.id] && REDESIGNED_G4_IDS.includes(lesson.id)))
             ? <><p>ორი კითხვა ყველა მიმართულების შესაფასებლად საკმარისი არ არის. ნაჩვენებია მხოლოდ ამ ცდაში დასმული კითხვების შედეგები.{lesson.id === 'g6-u20-l70' && starterResult ? ' სურვილისამებრ არჩეული საწყისი ცდაც ამ ჩანაწერებში შედის; ის ორი შემოწმების ქულაში არ ითვლება.' : ''}</p><ul>{Object.entries(skillResults).map(([skill, result]) => result && <li key={skill}>{PRACTICE_LABELS[skill as LessonSkill]}: {result.firstCorrect} / {result.total}</li>)}</ul></>
             : <ul>{(GRADE4_REVIEW_SETS[lesson.id] ?? GRADE2_REVIEW_SETS[lesson.id] ?? (lesson.id === 'g1-u13-l5' ? REVIEW_COMPARE_SKILLS : lesson.id === 'g1-u15-l4' ? REVIEW_ADDITION_SKILLS : REVIEW_100_SKILLS)).map((skill) => { const result = skillResults[skill] ?? {firstCorrect:0,total:0}; return <li key={skill}>{PRACTICE_LABELS[skill]}: {result.firstCorrect} / {result.total}{result.total < 2 ? ' — არასაკმარისი პასუხი; დამატებითი გამეორება' : ''}</li>; })}</ul>}
         </section>}
@@ -791,7 +773,7 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
               )}
               {passed && lesson.nextPreview && <p className="lp-done-note">შემდეგ: {lesson.nextPreview.lessonId && getLessonEntry(lesson.nextPreview.lessonId) ? <Link to={lessonHref(lesson.nextPreview.lessonId)}>{lesson.nextPreview.label}</Link> : lesson.nextPreview.label}</p>}
               <p className="lp-done-note">{passed ? 'გაკვეთილის დასრულება ამ მოწყობილობაზე შეინახა. თემის ათვისება ცალკე შეფასებას საჭიროებს.' : `დასრულებისთვის საჭიროა მინიმუმ ${lesson.completion.minCheckCorrect} სწორი პასუხი. სცადე შემოწმება ხელახლა.`}</p>
-              {isFoundation && lesson.id !== 'g1-u12-l5' && lesson.id !== 'g1-u13-l5' && lesson.id !== 'g1-u15-l4' && !GRADE2_REVIEW_SETS[lesson.id] && !GRADE4_REVIEW_SETS[lesson.id] && !GRADE5_REVIEW_SETS[lesson.id] && !GRADE6_REVIEW_SETS[lesson.id] && !GRADE7_REVIEW_SETS[lesson.id] && lesson.id !== 'g5-u20-l26' && lesson.id !== 'g5-u20-l46' && lesson.id !== 'g5-u20-l72' && lesson.id !== 'g6-u20-l72' && <FoundationPractice lessonId={lesson.id} results={skillResults} />}
+              {isFoundation && lesson.id !== 'g1-u12-l5' && lesson.id !== 'g1-u13-l5' && lesson.id !== 'g1-u15-l4' && !GRADE2_REVIEW_SETS[lesson.id] && !GRADE4_REVIEW_SETS[lesson.id] && !GRADE6_REVIEW_SETS[lesson.id] && !GRADE7_REVIEW_SETS[lesson.id] && lesson.id !== 'g6-u20-l72' && <FoundationPractice lessonId={lesson.id} results={skillResults} />}
               {lesson.id === 'g5-u20-l72' && REDESIGNED_G5_IDS.includes(lesson.id) && <Grade5YearSummary results={skillResults} preview={preview}/>}
               {lesson.id === 'g6-u20-l72' && REDESIGNED_G6_IDS.includes(lesson.id) && <><Grade6ShortRemediation activities={activities} attempts={attempts}/><Grade6YearSummary mode="feedback" results={skillResults} preview={preview}/><Grade6YearSummary mode="plan" results={skillResults} preview={preview}/><Grade6YearSummary mode="celebrate" results={skillResults} preview={preview}/></>}
               {passed && !isFoundation && <LessonFollowup lessonId={lesson.id} />}

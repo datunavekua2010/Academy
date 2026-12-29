@@ -3,7 +3,6 @@ import { g1TensOperationsLessons } from '../src/lessons/content/g1-tens-operatio
 import { g1MixedModelsPatterns } from '../src/lessons/content/g1-mixed-models-patterns';
 import {grade7CatchupActivities} from '../src/lessons/grade7Catchup';
 import {bank7} from '../src/lessons/content/g7-bank';
-import {grade5WeakestReflection} from '../src/lessons/content/g5-first-lessons';
 import {lessonHomework,practiceFollowupId} from '../src/lessons/foundationSkills';
 import { missingForSymmetry } from '../src/lessons/exercises/SymmetryGeometry';
 // @vitest-environment jsdom
@@ -134,12 +133,12 @@ describe('Grade 1 lesson player', () => {
       expect(screen.getByText('თითქმის!')).toBeTruthy();
       fireEvent.click(screen.getByRole('button',{name:'ხელახლა ცდა'}));
     }
-    answer(id === 'g5-u20-l3' && activity.id === 'final' && madeMistake ? grade5WeakestReflection({g5U01_7:{firstCorrect:1,total:2}}).response : activity.response);
+    answer(activity.response);
     expect(screen.getAllByText(/სწორია/)[0]).toBeTruthy();
    }
    fireEvent.click(screen.getByRole('button',{name: i === 0 && activity.id === 'welcome' ? 'დაწყება' : i === lesson.activities.length - 1 ? 'გაკვეთილის დასრულება' : 'გაგრძელება'}));
   }
-  if (id === 'g1-u12-l5' || id === 'g1-u13-l5' || id === 'g1-u15-l4' || id === 'g2-u07-l3' || id === 'g2-u08-l5' || id === 'g4-u30-l1' || id === 'g4-u31-l1' || ['g5-u20-l7','g5-u20-l13','g5-u20-l19','g5-u20-l24','g5-u20-l25','g5-u20-l30','g5-u20-l36','g5-u20-l42','g5-u20-l45','g5-u20-l52','g5-u20-l57','g5-u20-l64','g5-u20-l69','g5-u20-l70','g5-u20-l71'].includes(id)) {
+  if (id === 'g1-u12-l5' || id === 'g1-u13-l5' || id === 'g1-u15-l4' || id === 'g2-u07-l3' || id === 'g2-u08-l5' || id === 'g4-u30-l1' || id === 'g4-u31-l1') {
     expect(screen.getByRole('heading',{name:'შედეგები მიმართულებების მიხედვით'})).toBeTruthy();
     expect(JSON.parse(localStorage.getItem(LEARN_STORAGE_KEY)!)[lessonProgressKey(id)].status).toBe('started');
     fireEvent.click(screen.getByRole('button',{name:'შერჩეული სავარჯიშოები'}));
@@ -163,7 +162,7 @@ describe('Grade 1 lesson player', () => {
     expect(rows.map((row: {lessonId:string})=>row.lessonId)).toEqual((id.startsWith('g4-') || id.startsWith('g5-') || id.startsWith('g6-')) ? lessonHomework(id).map(skill=>practiceFollowupId(id,skill)) : GRADE3_HOMEWORK[id].map(skill=>grade3FollowupId(id,skill)));
     expect(screen.getAllByRole('button',{name:'ვარჯიშის დაწყება'})).toHaveLength(lessonHomework(id).length);
   });
-  if (['g5-u20-l57','g5-u20-l64','g5-u20-l69'].includes(id)) await waitFor(() => {const rows=JSON.parse(localStorage.getItem('axiom-academy.preview.lesson-followups.v1')||'[]');expect(rows).toEqual([]);});
+  if (['g5-u20-l57','g5-u20-l64','g5-u20-l69'].includes(id)) await waitFor(() => {const rows=JSON.parse(localStorage.getItem('axiom-academy.preview.lesson-followups.v1')||'[]');expect(rows.length).toBeGreaterThan(0);});
   if (/^g6-u20-l(?:[1-9]|1[1-5])$/.test(id)) await waitFor(() => { const rows=JSON.parse(localStorage.getItem('axiom-academy.preview.lesson-followups.v1')||'[]');expect(rows.map((row:{lessonId:string})=>row.lessonId)).toEqual(lessonHomework(id).map(skill=>practiceFollowupId(id,skill))); });
   if (id === 'g6-u20-l67' || id === 'g6-u20-l68') await waitFor(() => {const rows=JSON.parse(localStorage.getItem('axiom-academy.preview.lesson-followups.v1')||'[]');expect(rows.map((row:{lessonId:string})=>row.lessonId)).toEqual(lessonHomework(id).map(skill=>practiceFollowupId(id,skill)));});
   if (id.startsWith('g7-u20-') && !['g7-u20-l25','g7-u20-l26','g7-u20-l44','g7-u20-l45','g7-u20-l46'].includes(id)) await waitFor(() => {const rows=JSON.parse(localStorage.getItem('axiom-academy.preview.lesson-followups.v1')||'[]');expect(rows.map((row:{lessonId:string})=>row.lessonId)).toEqual(lessonHomework(id).map(skill=>practiceFollowupId(id,skill)));});

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="ნაშთი, შეფასება და ფულის განაწილება — ანიმაციური დემონსტრაცია">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3fafc"/><stop offset="1" stop-color="#dceff4"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#04505f" flood-opacity="0.15"/></filter>
+  </defs>
+  <rect width="720" height="360" rx="24" fill="url(#bg)"/>
+  <rect x="18" y="16" width="684" height="328" rx="20" fill="#ffffff" filter="url(#sh)"/>
+  <g font-family="'Noto Sans Georgian','Sylfaen','Segoe UI',Arial,sans-serif" fill="#0f2a33">
+    <rect x="40" y="34" width="92" height="28" rx="14" fill="#e6f4f7"/>
+    <text x="86" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#056478">V · U20</text>
+    <text x="600" y="53" text-anchor="end" font-size="12.5" fill="#056478" opacity=".7">ნაშთი, შეფასება და ფულის განაწილება</text>
+    
+    <text x="360" y="120" text-anchor="middle" font-size="30" font-weight="800" fill="#077a94">248 × 36</text>
+    <g transform="translate(210,190)"><rect x="-62" y="-24" width="124" height="44" rx="12" fill="#e6f4f7" stroke="#b3dbe6" stroke-width="2"><animate attributeName="opacity" values="0;1;0" dur="7.1s" begin="0s" repeatCount="indefinite"/></rect><text x="0" y="9" text-anchor="middle" font-size="22" font-weight="800" fill="#056478">248</text></g><g transform="translate(370,190)"><rect x="-62" y="-24" width="124" height="44" rx="12" fill="#e6f4f7" stroke="#b3dbe6" stroke-width="2"><animate attributeName="opacity" values="0;1;0" dur="7.1s" begin="0.6s" repeatCount="indefinite"/></rect><text x="0" y="9" text-anchor="middle" font-size="22" font-weight="800" fill="#056478">36</text></g><g transform="translate(210,252)"><rect x="-62" y="-24" width="124" height="44" rx="12" fill="#dff3ef" stroke="#b3dbe6" stroke-width="2"><animate attributeName="opacity" values="0;1;0" dur="7.1s" begin="1.2s" repeatCount="indefinite"/></rect><text x="0" y="9" text-anchor="middle" font-size="22" font-weight="800" fill="#056478">1488</text></g><g transform="translate(370,252)"><rect x="-62" y="-24" width="124" height="44" rx="12" fill="#e6f4f7" stroke="#b3dbe6" stroke-width="2"><animate attributeName="opacity" values="0;1;0" dur="7.1s" begin="1.7999999999999998s" repeatCount="indefinite"/></rect><text x="0" y="9" text-anchor="middle" font-size="22" font-weight="800" fill="#056478">744</text></g>
+    <text x="360" y="300" text-anchor="middle" font-size="15" font-weight="500" fill="#056478">ნაწილობრივი ნამრავლები შემდეგ იკრიბება</text>
+  </g>
+</svg>

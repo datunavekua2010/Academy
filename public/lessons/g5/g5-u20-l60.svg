@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="ალბათობა და დრო — ანიმაციური დემონსტრაცია">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3fafc"/><stop offset="1" stop-color="#dceff4"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#04505f" flood-opacity="0.15"/></filter>
+  </defs>
+  <rect width="720" height="360" rx="24" fill="url(#bg)"/>
+  <rect x="18" y="16" width="684" height="328" rx="20" fill="#ffffff" filter="url(#sh)"/>
+  <g font-family="'Noto Sans Georgian','Sylfaen','Segoe UI',Arial,sans-serif" fill="#0f2a33">
+    <rect x="40" y="34" width="92" height="28" rx="14" fill="#e6f4f7"/>
+    <text x="86" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#056478">V · U20</text>
+    <text x="600" y="53" text-anchor="end" font-size="12.5" fill="#056478" opacity=".7">ალბათობა და დრო</text>
+    
+    <circle cx="240" cy="190" r="88" fill="#e6f4f7" stroke="#077a94" stroke-width="5"/>
+    <text x="240" y="135" text-anchor="middle" font-size="22" font-weight="800" fill="#077a94">1</text><text x="293.6935750346352" y="228" text-anchor="middle" font-size="22" font-weight="800" fill="#077a94">2</text><text x="186.3064249653648" y="228.00000000000003" text-anchor="middle" font-size="22" font-weight="800" fill="#077a94">3</text>
+    <g><animateTransform attributeName="transform" type="rotate" from="0 240 190" to="360 240 190" dur="34.5s" repeatCount="indefinite"/>
+      <line x1="240" y1="190" x2="240" y2="116" stroke="#d0314f" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <circle cx="240" cy="190" r="10" fill="#04505f"/>
+    <text x="540" y="150" text-anchor="middle" font-size="19" font-weight="700" fill="#056478">3 ტოლი შედეგი</text>
+    <text x="540" y="196" text-anchor="middle" font-size="28" font-weight="800" fill="#077a94">P(2) = 1/3</text>
+    <text x="540" y="240" text-anchor="middle" font-size="16" font-weight="600" fill="#056478">დიაპაზონი 1–6</text>
+    <text x="360" y="314" text-anchor="middle" font-size="15" font-weight="500" fill="#056478">ალბათობა = ხელსაყრელი შედეგები / ყველა შედეგი</text>
+  </g>
+</svg>
