@@ -161,6 +161,12 @@
   background: #fff; border: 1px solid var(--ed-line); border-radius: 16px;
   padding: 14px 16px; color: var(--ed-ink-soft); font-size: 1.02rem; line-height: 1.85;
 }
+.lp-root.lp-root--edtech .lp-demo {
+  margin: 0 0 14px; border-radius: 18px; overflow: hidden;
+  border: 1px solid var(--ed-line); background: #fff;
+}
+.lp-root.lp-root--edtech .lp-demo img { display: block; width: 100%; height: auto; }
+.lp-root.lp-root--edtech .lp-demo figcaption { padding: 8px 14px 10px; font-size: .875rem; color: var(--ed-muted, #57677a); }
 .lp-root.lp-root--edtech .lp-equation {
   background: var(--ed-ink); border: none; border-radius: 16px; padding: 16px; color: #fff;
 }

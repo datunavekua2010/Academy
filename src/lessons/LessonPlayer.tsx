@@ -148,6 +148,13 @@ function ExplainView({ activity }: { activity: ExplainActivity }) {
                 <RichText text={block.text} />
               </p>
             );
+          case 'demo':
+            return (
+              <figure className="lp-demo" key={i}>
+                <img src={block.src} alt={block.alt} loading="lazy" decoding="async" />
+                {block.caption && <figcaption>{block.caption}</figcaption>}
+              </figure>
+            );
           case 'equation':
             return (
               <figure className="lp-equation" key={i}>

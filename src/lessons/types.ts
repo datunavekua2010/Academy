@@ -1140,6 +1140,8 @@ export interface ExploreActivity extends ActivityBase {
 
 export type ExplainBlock =
   | { type: 'text'; text: string }
+  /** Animated topic demonstration (SVG or GIF) shown as a picture. */
+  | { type: 'demo'; src: string; alt: string; caption?: string }
   | { type: 'equation'; lines: string[]; caption?: string }
   | { type: 'worked'; title: string; steps: Array<{ text: string; math?: string }> }
   | { type: 'callout'; tone: 'tip' | 'warning'; text: string }

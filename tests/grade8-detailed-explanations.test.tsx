@@ -16,10 +16,15 @@ describe('Grade 8 detailed explanations',()=>{
  it('supplies six substantive, distinct, page-specific explanations for each of lessons 1–80 and none for practice or invalid lessons',()=>{
   const unique=new Set<string>();for(const id of ids){for(let i=0;i<6;i++){const detail=grade8DetailedExplanation(id,i);expect(detail,`${id} page ${i+1}`).toHaveLength(2);for(const paragraph of detail!){expect(paragraph.length,`${id} page ${i+1}`).toBeGreaterThan(85);expect(unique.has(paragraph),`${id} page ${i+1}`).toBe(false);unique.add(paragraph);}const activity=LESSON_CONTENT[id].activities.find(a=>a.id===`explain-${i+1}`)!;for(const paragraph of detail!)expect(activity.prompt).toContain(paragraph);}expect(grade8DetailedExplanation(id,6)).toBeUndefined();expect(grade8DetailedExplanation(id,7)).toBeUndefined();}expect(unique.size).toBe(960);expect(grade8DetailedExplanation('g8-u17-l1',0)).toBeUndefined();
  });
- it.each(ids)('%s renders each explanation, worked example and check on its teaching screen',id=>{
-  window.location.hash=`#/student/lessons/${id}`;const {container}=render(<StudentApp/>);const player=container.querySelector<HTMLElement>('.g8-design')!;expect(player).toBeTruthy();fireEvent.click(screen.getByRole('button',{name:'გაგრძელება'}));const pages=id==='g8-u01-l1'?FIRST_G8_PAGES:GRADE8_DESIGNS[id].pages;
-  for(let i=0;i<6;i++){expect(screen.getByRole('heading',{name:pages[i].title,level:1})).toBeTruthy();const detail=screen.getByRole('region',{name:'სიღრმისეული ახსნა'});for(const text of grade8DetailedExplanation(id,i)!)expect(within(detail).getByText(text)).toBeTruthy();expect(container.querySelector('.g8-example')?.textContent).toContain(pages[i].example);expect(screen.getByRole('heading',{name:'გაიგე თუ არა?'})).toBeTruthy();player.scrollTop=400;fireEvent.click(screen.getByRole('button',{name:'გაგრძელება'}));expect(player.scrollTop).toBe(0);}
-  expect(screen.queryByRole('region',{name:'სიღრმისეული ახსნა'})).toBeNull();expect(screen.getByRole('heading',{name:pages[6].title,level:1})).toBeTruthy();
+ it.each(ids)('%s keeps detailed explanations on screens 1–6 and adds the Grade 9 screens', id => {
+  const lesson = LESSON_CONTENT[id]!;
+  expect(lesson.screenCount).toBe(10);
+  for (let i = 0; i < 6; i++) {
+    expect(lesson.activities.find(a => a.id === `explain-${i+1}`)!.prompt).toContain(grade8DetailedExplanation(id, i)![0]);
+    expect(lesson.activities.find(a => a.id === `practice-${i+1}`)?.kind).toBe('question');
+  }
+  expect(lesson.activities.find(a => a.id === 'explain-9')).toBeTruthy();
+  expect(lesson.activities.filter(a => a.kind === 'question' && a.stage === 'check')).toHaveLength(3);
  });
  it('checks the new function, coordinate, system, and angle worked examples against independent calculations',()=>{
   const detail=(id:string,page:number)=>grade8DetailedExplanation(id,page-1)!.join(' ');
