@@ -29,7 +29,7 @@ describe('Grade 3 lessons 53–55',()=>{
   expect(g3LogicFractionLessons.slice(0,3).map(l=>l.id)).toEqual(ids);
   expect(LESSON_CONTENT['g3-u14-l1']).toBeTruthy();expect(LESSON_CONTENT['g3-u14-l2']).toBeTruthy();
   for(const [i,l] of g3LogicFractionLessons.slice(0,3).entries()){
-   expect(LESSON_CONTENT[l.id].activities.filter(a=>a.kind==='question'&&a.stage==='check')).toHaveLength(2);expect(getLessonEntry(l.id)).toBeTruthy();expect(parseLessonsRoute(l.id).page).toBe('lesson');expect(l.screenCount).toBe(7);expect([...new Set(l.activities.map(a=>a.screen))]).toEqual([1,2,3,4,5,6]);expect(new Set(l.activities.map(a=>a.id)).size).toBe(l.activities.length);
+   expect(LESSON_CONTENT[l.id].activities.filter(a=>a.kind==='question'&&a.stage==='check')).toHaveLength(3);expect(getLessonEntry(l.id)).toBeTruthy();expect(parseLessonsRoute(l.id).page).toBe('lesson');expect(l.screenCount).toBe(7);expect([...new Set(l.activities.map(a=>a.screen))]).toEqual([1,2,3,4,5,6]);expect(new Set(l.activities.map(a=>a.id)).size).toBe(l.activities.length);
    const checks=l.activities.filter((a):a is QuestionActivity=>a.kind==='question'&&a.stage==='check');expect(checks.length).toBeGreaterThanOrEqual(4);expect(checks.length).toBeLessThanOrEqual(6);expect(new Set(checks.map(a=>JSON.stringify([a.prompt,a.visual]))).size).toBe(checks.length);
    for(const q of l.activities)if(q.kind==='question'){expect(q.hints.length).toBeGreaterThan(0);expect(q.fallbackFeedback).toBeTruthy();}
    expect(l.nextPreview?.lessonId).toBe(ids[i+1] ?? 'g3-u15-l2');expect(lessonProgressKey(l.id)).toBe(`${l.id}@grade3-foundations-v1`);expect(getLessonProgress({[l.id]:{status:'completed'}},l.id)).toBeUndefined();

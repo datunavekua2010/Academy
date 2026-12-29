@@ -16,9 +16,9 @@ describe('Grade 3 lessons 1–13',()=>{
   expect(g3FoundationScheduleLessons.map(l=>l.id)).toEqual(ids);
   const sql=readFileSync('supabase/migrations/202612290001_grade3_foundation_followups.sql','utf8');
   for(const [i,id] of ids.entries()){
-   const l=LESSON_CONTENT[id];expect(getLessonEntry(id)).toBeTruthy();expect(l.screenCount).toBe(10);expect([...new Set(l.activities.map(a=>a.screen))]).toEqual([1,2,3,4,5,6,7,8,9]);expect(new Set(l.activities.map(a=>a.id)).size).toBe(l.activities.length);expect(l.nextPreview?.lessonId).toBe(ids[i+1]??'g3-u03-l7');expect(lessonProgressKey(id)).toBe(`${id}@grade3-foundations-v1`);expect(getLessonProgress({[id]:{status:'completed'}},id)).toBeUndefined();
-   const checks=l.activities.filter(a=>a.kind==='question'&&a.stage==='check');expect(checks.length).toBe(2);
-   for(const a of l.activities)if(a.kind==='question')expect(a.hints?.length).toBeGreaterThan(0);
+   const l=LESSON_CONTENT[id];expect(getLessonEntry(id)).toBeTruthy();expect(l.screenCount).toBe(10);expect([...new Set(l.activities.map(a=>a.screen))]).toEqual([1,2,3,4,5,6,7,8,9,10]);expect(new Set(l.activities.map(a=>a.id)).size).toBe(l.activities.length);expect(l.nextPreview?.lessonId).toBe(ids[i+1]??'g3-u03-l7');expect(lessonProgressKey(id)).toBe(`${id}@grade3-foundations-v1`);expect(getLessonProgress({[id]:{status:'completed'}},id)).toBeUndefined();
+   const checks=l.activities.filter(a=>a.kind==='question'&&a.stage==='check');expect(checks.length).toBe(3);
+   for(const a of l.activities)if(a.kind==='question'&&a.stage==='practice')expect(a.hints?.length).toBeGreaterThan(0);
    for(const skill of GRADE3_HOMEWORK[id]){const ref=GRADE3_PRACTICE[skill];expect(getSubtopic(3,ref.topicId,ref.subtopicId)).toBeTruthy();expect(hasTemplates(ref)).toBe(true);expect(hasLessonPracticeMapping(grade3FollowupId(id,skill))).toBe(true);expect(sql).toContain(`('${grade3FollowupId(id,skill)}', 3, '${ref.topicId}', '${ref.subtopicId}')`);}
   }
  });

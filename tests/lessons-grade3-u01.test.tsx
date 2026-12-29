@@ -1,12 +1,37 @@
 // @vitest-environment jsdom
 import './helpers/signed-in-student';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { StudentApp } from '../src/student/StudentApp';
 import { LESSON_CONTENT } from '../src/lessons/content';
-import { LEARN_STORAGE_KEY, resetProgressCache } from '../src/lessons/progress';
+import { LEARN_STORAGE_KEY, lessonProgressKey, resetProgressCache } from '../src/lessons/progress';
 import { estimateCalculation, roundingInterval } from '../src/lessons/exercises/RoundingGeometry';
 import { RoundingLab } from '../src/lessons/exercises/RoundingTools';
+
+function answerResponse(r: any) {
+  if (r.type === 'choice') fireEvent.click(screen.getAllByRole('radio')[r.options.findIndex((o: any) => o.id === r.answer)]);
+  else if (r.type === 'numeric') fireEvent.change(screen.getByRole('textbox'), { target: { value: String(r.answer) } });
+  else if (r.type === 'table-pick') {
+    const option = r.options.find((x: any) => x.id === r.answer);
+    fireEvent.click(within(screen.getByRole('group', { name: 'რიცხვის ბარათები' })).getByRole('button', { name: option.text }));
+    fireEvent.click(screen.getByRole('button', { name: 'ცარიელი უჯრა' }));
+  } else if (r.type === 'order') {
+    const target = [...r.items].sort((a: any, b: any) => r.direction === 'asc' ? a - b : b - a);
+    const current = [...r.items];
+    for (let i = 0; i < target.length; i++) {
+      const from = current.indexOf(target[i]); if (from === i) continue;
+      fireEvent.click(screen.getByRole('button', { name: new RegExp(`^რიცხვი ${target[i]}, ადგილი`) }));
+      fireEvent.click(screen.getByRole('button', { name: new RegExp(`^რიცხვი ${current[i]}, ადგილი`) }));
+      const [item] = current.splice(from, 1); current.splice(i, 0, item);
+    }
+  } else if (r.type === 'number-bins') {
+    for (let i = 0; i < r.items.length; i++) {
+      fireEvent.click(within(screen.getByRole('group', { name: 'დასალაგებელი ბარათები' })).getByRole('button', { name: r.items[i] }));
+      fireEvent.click(screen.getByRole('button', { name: r.bins[r.answers[i]] }));
+    }
+  } else throw new Error(`unexpected response ${r.type}`);
+  fireEvent.click(screen.getByRole('button', { name: 'პასუხის შემოწმება' }));
+}
 
 beforeEach(() => { window.localStorage.clear(); resetProgressCache(); window.location.hash = ''; window.scrollTo = vi.fn(); });
 afterEach(() => { cleanup(); window.localStorage.clear(); resetProgressCache(); window.location.hash = ''; });
@@ -31,47 +56,33 @@ describe('rounding and estimating', () => {
     fireEvent.click(screen.getByRole('button', { name: 'ზუსტი პასუხის ნახვა' }));
     expect(screen.getByText(/ზუსტი: 703; მიახლოებითი: 700/)).toBeTruthy();
   });
-  it.each([1, 2, 3, 4, 5])('plays lesson %i and persists progress', (number) => {
+  it.each([1, 2, 3, 4])('plays lesson %i and persists progress', (number) => {
     const id = `g3-u01-l${number}`;
     const lesson = LESSON_CONTENT[id];
-    expect(lesson.activities.map((a) => a.id)).toEqual(['challenge', 'explore', 'understand', 'practice-1', 'practice-2', 'practice-3', 'practice-4', 'check-1', 'check-2', 'check-3']);
+    expect(lesson.screenCount).toBe(10);
     window.location.hash = `#/student/lessons/${id}`;
     render(<StudentApp />);
     lesson.activities.forEach((activity, i) => {
-      if (activity.kind === 'question') {
-        const r = activity.response;
-        if (r.type === 'choice') fireEvent.click(screen.getAllByRole('radio')[r.options.findIndex((o) => o.id === r.answer)]);
-        else if (r.type === 'numeric') fireEvent.change(screen.getByRole('textbox'), { target: { value: String(r.answer) } });
-        else throw new Error(`unexpected response ${r.type}`);
-        fireEvent.click(screen.getByRole('button', { name: 'პასუხის შემოწმება' }));
-        expect(document.querySelector('.lp-feedback')?.textContent).toContain('სწორია');
-      }
+      if (activity.kind === 'question') { answerResponse(activity.response); expect(document.querySelector('.lp-feedback')?.textContent).toContain('სწორია'); }
       fireEvent.click(screen.getByRole('button', { name: i === lesson.activities.length - 1 ? 'გაკვეთილის დასრულება' : 'გაგრძელება' }));
     });
     expect(screen.getByRole('heading', { name: 'გაკვეთილი დასრულდა' })).toBeTruthy();
-    expect(JSON.parse(localStorage.getItem(LEARN_STORAGE_KEY) ?? '{}')[id]).toMatchObject({ status: 'completed', checkCorrect: 3, checkTotal: 3 });
+    expect(JSON.parse(localStorage.getItem(LEARN_STORAGE_KEY) ?? '{}')[lessonProgressKey(id)]).toMatchObject({ status: 'completed', checkCorrect: 3, checkTotal: 3 });
   });
 });
 
 
 describe('three-digit arithmetic lessons', () => {
-  it.each([1, 2, 3, 4, 5])('plays U02.%i to completion and saves progress', (number) => {
+  it.each([1, 2, 3])('plays U02.%i to completion and saves progress', (number) => {
     const id = `g3-u02-l${number}`;
     const lesson = LESSON_CONTENT[id];
     window.location.hash = `#/student/lessons/${id}`;
     render(<StudentApp />);
     lesson.activities.forEach((activity, i) => {
-      if (activity.kind === 'question') {
-        const r = activity.response;
-        if (r.type === 'choice') fireEvent.click(screen.getAllByRole('radio')[r.options.findIndex((o) => o.id === r.answer)]);
-        else if (r.type === 'numeric') fireEvent.change(screen.getByRole('textbox'), { target: { value: String(r.answer) } });
-        else throw new Error(`unexpected response ${r.type}`);
-        fireEvent.click(screen.getByRole('button', { name: 'პასუხის შემოწმება' }));
-        expect(document.querySelector('.lp-feedback')?.textContent).toContain('სწორია');
-      }
+      if (activity.kind === 'question') { answerResponse(activity.response); expect(document.querySelector('.lp-feedback')?.textContent).toContain('სწორია'); }
       fireEvent.click(screen.getByRole('button', { name: i === lesson.activities.length - 1 ? 'გაკვეთილის დასრულება' : 'გაგრძელება' }));
     });
-    expect(JSON.parse(localStorage.getItem(LEARN_STORAGE_KEY) ?? '{}')[id]).toMatchObject({ status: 'completed', checkCorrect: 3, checkTotal: 3 });
+    expect(JSON.parse(localStorage.getItem(LEARN_STORAGE_KEY) ?? '{}')[lessonProgressKey(id)]).toMatchObject({ status: 'completed', checkCorrect: 3, checkTotal: 3 });
   });
 });
 
@@ -83,17 +94,10 @@ describe('bar model lessons', () => {
     window.location.hash = `#/student/lessons/${id}`;
     render(<StudentApp />);
     lesson.activities.forEach((activity, i) => {
-      if (activity.kind === 'question') {
-        const r = activity.response;
-        if (r.type === 'choice') fireEvent.click(screen.getAllByRole('radio')[r.options.findIndex((o) => o.id === r.answer)]);
-        else if (r.type === 'numeric') fireEvent.change(screen.getByRole('textbox'), { target: { value: String(r.answer) } });
-        else throw new Error(`unexpected response ${r.type}`);
-        fireEvent.click(screen.getByRole('button', { name: 'პასუხის შემოწმება' }));
-        expect(document.querySelector('.lp-feedback')?.textContent).toContain('სწორია');
-      }
+      if (activity.kind === 'question') { answerResponse(activity.response); expect(document.querySelector('.lp-feedback')?.textContent).toContain('სწორია'); }
       fireEvent.click(screen.getByRole('button', { name: i === lesson.activities.length - 1 ? 'გაკვეთილის დასრულება' : 'გაგრძელება' }));
     });
-    expect(JSON.parse(localStorage.getItem(LEARN_STORAGE_KEY) ?? '{}')[id]).toMatchObject({ status: 'completed', checkCorrect: 3, checkTotal: 3 });
+    expect(JSON.parse(localStorage.getItem(LEARN_STORAGE_KEY) ?? '{}')[lessonProgressKey(id)]).toMatchObject({ status: 'completed', checkCorrect: 3, checkTotal: 3 });
   });
 });
 
@@ -151,21 +155,20 @@ describe('hands-on activities', () => {
 });
 
 describe('lesson structure', () => {
-  it('provides distinct authored content, demonstrations, and independent checks', () => {
-    for (let unit = 1; unit <= 3; unit++) for (let number = 1; number <= 5; number++) {
-      const id = `g3-u0${unit}-l${number}`;
+  it('provides the ten-screen lesson layout with animated demonstration and independent checks', () => {
+    for (const id of Object.keys(LESSON_CONTENT).filter((key) => /^g3-u0[1-3]-l/.test(key))) {
       const lesson = LESSON_CONTENT[id];
-      expect(lesson.status).toBe('placeholder');
+      expect(lesson.status).toBe('published');
       expect(lesson.completion.minCheckCorrect).toBe(2);
-      expect(lesson.activities.map(a => a.id)).toEqual(['challenge', 'explore', 'understand', 'practice-1', 'practice-2', 'practice-3', 'practice-4', 'check-1', 'check-2', 'check-3']);
-      expect(lesson.activities.filter(a => a.kind === 'explore')).toHaveLength(1);
-      const explain = lesson.activities.find(a => a.kind === 'explain');
-      expect(explain?.kind === 'explain' && explain.blocks.length > 2).toBe(true);
-      expect(explain?.kind === 'explain' && explain.blocks.filter(b => b.type.endsWith('-demo'))).toHaveLength(1);
-      for (const activity of lesson.activities) if (activity.kind === 'question') {
-        if (activity.stage !== 'practice') expect(activity.hints).toEqual([]);
-        if (activity.stage === 'challenge') expect(activity.revealOnExhaust).toBe(false);
-      }
+      const explains = lesson.activities.filter(a => a.kind === 'explain');
+      const practices = lesson.activities.filter(a => a.kind === 'question' && a.stage === 'practice');
+      const checks = lesson.activities.filter(a => a.kind === 'question' && a.stage === 'check');
+      expect(lesson.activities).toHaveLength(21);
+      expect(explains).toHaveLength(9);
+      expect(practices).toHaveLength(9);
+      expect(checks).toHaveLength(3);
+      expect(explains[0]?.kind === 'explain' && explains[0].blocks.some(b => b.type === 'demo')).toBe(true);
+      for (const q of checks) expect(q.kind === 'question' ? q.hints : []).toEqual([]);
     }
   });
   it('builds the story model with segments before assigning labels', async () => {
