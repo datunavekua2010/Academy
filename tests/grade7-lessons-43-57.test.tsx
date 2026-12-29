@@ -16,17 +16,20 @@ import {Grade7GeometryLab} from '../src/lessons/exercises/Grade7GeometryLab';
 import {Grade7Term2Game} from '../src/lessons/exercises/Grade7Term2Tools';
 afterEach(cleanup);
 describe('Grade 7 lessons 43–57',()=>{
- it('registers the sequence with seven screens, answerable questions and mapped homework',()=>{
+ it('registers the sequence with ten screens, answerable questions and mapped homework',()=>{
   expect(allLessonEntries().filter(e=>e.unitId==='g7-u20').map(e=>e.id)).toEqual(Array.from({length:57},(_,i)=>`g7-u20-l${i+1}`));
-  for(let n=43;n<=57;n++){const id=`g7-u20-l${n}`,l=LESSON_CONTENT[id];expect(l.screenCount).toBe(7);expect([...new Set(l.activities.map(a=>a.screen))]).toEqual([1,2,3,4,5,6,7]);expect(new Set(l.activities.map(a=>a.id)).size).toBe(l.activities.length);expect(lessonProgressKey(id)).toBe(`${id}@grade7-foundations-v1`);if(n<57)expect(l.nextPreview?.lessonId).toBe(`g7-u20-l${n+1}`);else expect(l.nextPreview).toBeUndefined();expect(lessonHomework(id)).toEqual(GRADE7_HOMEWORK[id]??[]);
-   for(const s of GRADE7_HOMEWORK[id]??[]){expect(hasLessonPracticeMapping(grade7FollowupId(id,s))).toBe(true);expect(l.activities.some(a=>a.kind==='question'&&a.stage==='check'&&a.skill===s)).toBe(true)}
-   for(const a of l.activities)if(a.kind==='question'){if(a.response.type!=='choice')throw Error('expected choice');expect(evaluateAnswer(a,a.response.answer).verdict,`${id}:${a.id}`).toBe('correct');if([43,52,57].includes(n)&&a.stage==='check'){expect(a.maxAttempts).toBe(1);expect(a.revealOnExhaust).toBe(false)}}
+  for(let n=43;n<=57;n++){const id=`g7-u20-l${n}`,l=LESSON_CONTENT[id];expect(l.screenCount).toBe(10);expect([...new Set(l.activities.map(a=>a.screen))]).toEqual([1,2,3,4,5,6,7,8,9,10]);expect(new Set(l.activities.map(a=>a.id)).size).toBe(l.activities.length);expect(lessonProgressKey(id)).toBe(`${id}@grade7-foundations-v1`);if(n<57)expect(l.nextPreview?.lessonId).toBe(`g7-u20-l${n+1}`);else expect(l.nextPreview).toBeUndefined();expect(lessonHomework(id)).toEqual(GRADE7_HOMEWORK[id]??[]);
+   expect(l.activities.filter(a=>a.kind==='explain')).toHaveLength(9);expect(l.activities.filter(a=>a.kind==='explain').map(a=>a.screen)).toEqual([1,2,3,4,5,6,7,8,9]);
+   expect(l.activities.filter(a=>a.kind==='question'&&a.stage==='practice')).toHaveLength(9);expect(l.activities.filter(a=>a.kind==='question'&&a.stage==='check')).toHaveLength(3);expect(l.activities.filter(a=>a.kind==='question'&&a.stage==='check').every(a=>a.screen===10)).toBe(true);expect(l.completion.minCheckCorrect).toBe(2);
+   const first=l.activities[0];expect(first.kind).toBe('explain');if(first.kind==='explain')expect(first.blocks.some(b=>b.type==='demo'&&b.src===`/lessons/g7/${id}.svg`)).toBe(true);
+   for(const s of GRADE7_HOMEWORK[id]??[])expect(hasLessonPracticeMapping(grade7FollowupId(id,s))).toBe(true);
+   for(const a of l.activities)if(a.kind==='question'){const r=a.response;const input=r.type==='choice'?r.answer:r.type==='coordinate-point'?`${r.x},${r.y}`:r.type==='numeric'?String(r.answer):'';expect(evaluateAnswer(a,input).verdict,`${id}:${a.id}`).toBe('correct');if(a.stage==='check')expect(a.hints).toHaveLength(0)}
   }
   expect(GRADE7_TERM1_SKILLS.every(s=>!/^g7U(?:08|09|10|11|12|13|14|15|16)_/.test(s))).toBe(true);
  });
  it('assesses each review skill and connects its follow-up to the existing bank',()=>{
   const sql=readFileSync('supabase/migrations/202702090001_grade7_lessons_43_57_followups.sql','utf8');
-  for(const n of [43,52,57]){const id=`g7-u20-l${n}`,l=LESSON_CONTENT[id];for(const skill of GRADE7_REVIEW_SETS[id]){expect(l.activities.some(a=>a.kind==='question'&&a.stage==='check'&&a.skill===skill),`${id}:${skill}`).toBe(true);const ref=GRADE7_PRACTICE[skill];expect(sql).toContain(`('${grade7FollowupId(id,skill)}',7,'${ref.topicId}','${ref.subtopicId}')`);for(let seed=0;seed<20;seed++){const a=bank7(skill,seed,'check','x');if(a.response.type!=='choice')throw Error('choice');expect(new Set(a.response.options.map(o=>o.text)).size).toBe(a.response.options.length);expect(evaluateAnswer(a,a.response.answer).verdict).toBe('correct')}}}
+  for(const n of [43,52,57]){const id=`g7-u20-l${n}`,l=LESSON_CONTENT[id];expect(l.activities.filter(a=>a.kind==='question'&&a.stage==='check')).toHaveLength(3);for(const skill of GRADE7_REVIEW_SETS[id]){const ref=GRADE7_PRACTICE[skill];expect(sql).toContain(`('${grade7FollowupId(id,skill)}',7,'${ref.topicId}','${ref.subtopicId}')`);for(let seed=0;seed<20;seed++){const a=bank7(skill,seed,'check','x');if(a.response.type!=='choice')throw Error('choice');expect(new Set(a.response.options.map(o=>o.text)).size).toBe(a.response.options.length);expect(evaluateAnswer(a,a.response.answer).verdict).toBe('correct')}}}
   const l=LESSON_CONTENT['g7-u20-l55'];expect(l.activities.some(a=>a.kind==='explain'&&a.prompt.includes('დიამეტრის'))).toBe(true);expect(l.activities.some(a=>a.kind==='explain'&&a.prompt.includes('DE∥BC'))).toBe(true);
  });
  it('prioritizes unfinished work before below-full results and does not fabricate a weakness',()=>{

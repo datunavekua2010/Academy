@@ -1,4 +1,4 @@
-import { REDESIGNED_G7_IDS, G7_SHORT_REVIEWS } from './content/g7-first-redesign';
+import { REDESIGNED_G7_IDS } from './content/g7-first-redesign';
 import { redesignGrade6Catchup, freshGrade6Question, G6_SHORT_REVIEWS } from './content/g6-redesign-next';
 import { REDESIGNED_G6_IDS } from './content/g6-redesign';
 import { REDESIGNED_G5_IDS } from './content/g5-redesign';
@@ -319,9 +319,9 @@ function ExplainView({ activity }: { activity: ExplainActivity }) {
 }
 
 export function LessonPlayer(props: Props) {
-  return /^g7-u20-l(?:44|45|46)$/.test(props.lesson.id) ? <Term2Player {...props}/> : /^g7-u20-l(?:23|25|26)$/.test(props.lesson.id) ? <AdaptiveGrade7Player {...props}/> : /^g6-u20-l(?:23|24|25|26)$/.test(props.lesson.id) ? <AdaptiveGrade6Player {...props}/> : <LessonPlayerCore {...props}/>;
+  return /^g6-u20-l(?:23|24|25|26)$/.test(props.lesson.id) ? <AdaptiveGrade6Player {...props}/> : <LessonPlayerCore {...props}/>;
 }
-function Term2Player(props:Props){
+export function Term2Player(props:Props){
  const {progressFor,progressForAssignment,assignments}=usePractice();const history=useLessonProgress(props.preview);
  const [snapshot]=useState<Grade7Snapshot>(()=>({scores:props.preview?{}:Object.fromEntries(TERM2_SKILLS.map(s=>[s,progressFor(GRADE7_PRACTICE[s])])),progress:props.preview?{}:history,assigned:props.preview?[]:(assignments??[]).filter(a=>a.ref.grade===7&&!progressForAssignment(a).completed).map(a=>a.ref)}));
  const selected=selectTerm2(snapshot);const [focus,setFocus]=useState<Grade7Skill|undefined>(selected.priorities[0]??selected.leastSecure);
@@ -329,7 +329,7 @@ function Term2Player(props:Props){
  const nextLesson=useMemo(()=>({...props.lesson,activities:term2Activities(n,snapshot,focus)}),[props.lesson,n,snapshot,focus]);
  return <LessonPlayerCore {...props} lesson={nextLesson} term2={{snapshot,focus,onFocus:setFocus}}/>;
 }
-function AdaptiveGrade7Player(props: Props) {
+export function AdaptiveGrade7Player(props: Props) {
   const {progressFor,progressForAssignment,assignments}=usePractice();
   const history=useLessonProgress(props.preview);
   const [selectedLesson]=useState(()=>{
@@ -502,7 +502,7 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
       const first = activities.find(item=>item.id==='diagnostic-a');
       if (first?.kind === 'question' && first.skill && (!attempts[first.id]?.firstTry || !next.firstTry)) setAdaptiveSecond(first.skill as Grade6Skill);
     }
-    if ((['g7-u20-l8','g7-u20-l13','g7-u20-l19','g7-u20-l24','g7-u20-l32','g7-u20-l37','g7-u20-l43','g7-u20-l52','g7-u20-l57'].includes(lesson.id) || ['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31'].includes(lesson.id)) && activity.stage === 'check' && next.status !== 'answering') {
+    if ((['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31'].includes(lesson.id)) && activity.stage === 'check' && next.status !== 'answering') {
       setCoach(null);
     } else if (next.status === 'correct' && activity.kind === 'tiles') {
       const line = discoveryLine(activity);
@@ -526,7 +526,7 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
     if (index < total - 1) {
       setIndex(index + 1);
     } else {
-      if (!preview && (lesson.id === 'g1-u12-l5' || lesson.id === 'g1-u13-l5' || lesson.id === 'g1-u15-l4' || GRADE2_REVIEW_SETS[lesson.id] || GRADE4_REVIEW_SETS[lesson.id] || (GRADE5_REVIEW_SETS[lesson.id] && REDESIGNED_G5_IDS.includes(lesson.id)) || G6_SHORT_REVIEWS.includes(lesson.id) || G7_SHORT_REVIEWS.includes(lesson.id))) {
+      if (!preview && (lesson.id === 'g1-u12-l5' || lesson.id === 'g1-u13-l5' || lesson.id === 'g1-u15-l4' || GRADE2_REVIEW_SETS[lesson.id] || GRADE4_REVIEW_SETS[lesson.id] || (GRADE5_REVIEW_SETS[lesson.id] && REDESIGNED_G5_IDS.includes(lesson.id)) || G6_SHORT_REVIEWS.includes(lesson.id))) {
         if (Object.keys(skillResults).length) recordLessonReview(lesson.id, skillResults);
         setReviewPanel(1); return;
       }
@@ -597,9 +597,9 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
   const stepDone = !isQuestionLike(activity) ? false : state.status !== 'answering';
   // Redesigned Grade 5 reviews add two post-quiz panels after screen 9.
   // Preview skips those panels, so only include them in the normal flow.
-  const screenCount = !preview && ((GRADE5_REVIEW_SETS[lesson.id] && REDESIGNED_G5_IDS.includes(lesson.id)) || G6_SHORT_REVIEWS.includes(lesson.id) || G7_SHORT_REVIEWS.includes(lesson.id))
+  const screenCount = !preview && ((GRADE5_REVIEW_SETS[lesson.id] && REDESIGNED_G5_IDS.includes(lesson.id)) || G6_SHORT_REVIEWS.includes(lesson.id))
     ? Math.max(lesson.screenCount ?? total, 11) : (lesson.screenCount ?? total);
-  const screenNumber = reviewPanel ? ((REDESIGNED_G1_NUMBER_IDS.includes(lesson.id) || REDESIGNED_G2_IDS.includes(lesson.id) || REDESIGNED_G4_IDS.includes(lesson.id) || REDESIGNED_G5_IDS.includes(lesson.id) || G6_SHORT_REVIEWS.includes(lesson.id) || G7_SHORT_REVIEWS.includes(lesson.id)) ? 9 : GRADE4_REVIEW_SETS[lesson.id] ? 4 : GRADE2_REVIEW_SETS[lesson.id] ? 6 : lesson.id === 'g1-u13-l5' ? 6 : 7) + reviewPanel : (activity.screen ?? index + 1);
+  const screenNumber = reviewPanel ? ((REDESIGNED_G1_NUMBER_IDS.includes(lesson.id) || REDESIGNED_G2_IDS.includes(lesson.id) || REDESIGNED_G4_IDS.includes(lesson.id) || REDESIGNED_G5_IDS.includes(lesson.id) || G6_SHORT_REVIEWS.includes(lesson.id)) ? 9 : GRADE4_REVIEW_SETS[lesson.id] ? 4 : GRADE2_REVIEW_SETS[lesson.id] ? 6 : lesson.id === 'g1-u13-l5' ? 6 : 7) + reviewPanel : (activity.screen ?? index + 1);
   const screenItems = reviewPanel || activity.screen === undefined ? [] : activities.filter((item) => item.screen === activity.screen);
   const substep = screenItems.findIndex((item) => item.id === activity.id) + 1;
   const progressPct = finished ? 100 : lesson.screenCount
@@ -721,13 +721,13 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
                   }}
                   onSubmit={() => (state.last?.verdict === 'incorrect' ? retry() : submit())}
                   disabled={state.status !== 'answering' || state.last?.verdict === 'incorrect'}
-                  verdict={(['g7-u20-l8','g7-u20-l13','g7-u20-l19','g7-u20-l24','g7-u20-l32','g7-u20-l37','g7-u20-l43','g7-u20-l52','g7-u20-l57'].includes(lesson.id) || ['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31'].includes(lesson.id)) && activity.stage === 'check' ? undefined : state.last?.verdict}
+                  verdict={(['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31'].includes(lesson.id)) && activity.stage === 'check' ? undefined : state.last?.verdict}
                   label={plainText(activity.kind === 'tiles' ? activity.askPrompt : activity.prompt)}
                   hintsShown={state.hintsShown}
                   readOnly={preview}
                 />
                 </PreviewAnswerGuard>
-                {!isEdtechRedesign && <Feedback question={activity} state={state} deferVerdict={Boolean(['g7-u20-l8','g7-u20-l13','g7-u20-l19','g7-u20-l24','g7-u20-l32','g7-u20-l37','g7-u20-l43','g7-u20-l52','g7-u20-l57'].includes(lesson.id) || ['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31'].includes(lesson.id)) && activity.stage === 'check'} quizFeedback={['g7-u20-l8','g7-u20-l13','g7-u20-l19','g7-u20-l24','g7-u20-l32','g7-u20-l37','g7-u20-l43','g7-u20-l52','g7-u20-l57'].includes(lesson.id) && activity.stage === 'check' || ['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31','g6-u20-l37','g6-u20-l46','g6-u20-l54','g6-u20-l62','g6-u20-l69','g6-u20-l72'].includes(lesson.id) && activity.stage === 'check' || Boolean(GRADE5_REVIEW_SETS[lesson.id]) && lesson.id !== 'g5-u20-l25' && lesson.id !== 'g5-u20-l45' && !['g5-u20-l64','g5-u20-l69','g5-u20-l70','g5-u20-l71'].includes(lesson.id) && activity.stage === 'check'} />}
+                {!isEdtechRedesign && <Feedback question={activity} state={state} deferVerdict={Boolean(['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31'].includes(lesson.id)) && activity.stage === 'check'} quizFeedback={['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31','g6-u20-l37','g6-u20-l46','g6-u20-l54','g6-u20-l62','g6-u20-l69','g6-u20-l72'].includes(lesson.id) && activity.stage === 'check' || Boolean(GRADE5_REVIEW_SETS[lesson.id]) && lesson.id !== 'g5-u20-l25' && lesson.id !== 'g5-u20-l45' && !['g5-u20-l64','g5-u20-l69','g5-u20-l70','g5-u20-l71'].includes(lesson.id) && activity.stage === 'check'} />}
               </div>
             )}
           </section>
@@ -736,7 +736,7 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
         {reviewPanel === 1 && <section className="lp-stage">
           <h1 className="lp-heading" tabIndex={-1} ref={stepRef}>შედეგები მიმართულებების მიხედვით</h1>
           <p>პირველი ცდის შედეგები; ეს მცირე შემოწმება არ ადასტურებს თემის ათვისებას.</p>
-          {((GRADE2_REVIEW_SETS[lesson.id] && REDESIGNED_G2_IDS.includes(lesson.id)) || (GRADE4_REVIEW_SETS[lesson.id] && REDESIGNED_G4_IDS.includes(lesson.id)) || (GRADE5_REVIEW_SETS[lesson.id] && REDESIGNED_G5_IDS.includes(lesson.id)) || G6_SHORT_REVIEWS.includes(lesson.id) || G7_SHORT_REVIEWS.includes(lesson.id))
+          {((GRADE2_REVIEW_SETS[lesson.id] && REDESIGNED_G2_IDS.includes(lesson.id)) || (GRADE4_REVIEW_SETS[lesson.id] && REDESIGNED_G4_IDS.includes(lesson.id)) || (GRADE5_REVIEW_SETS[lesson.id] && REDESIGNED_G5_IDS.includes(lesson.id)) || G6_SHORT_REVIEWS.includes(lesson.id))
             ? <><p>ორი კითხვა ყველა მიმართულების შესაფასებლად საკმარისი არ არის. ნაჩვენებია მხოლოდ ამ ცდაში დასმული კითხვების შედეგები.{lesson.id === 'g6-u20-l70' && starterResult ? ' სურვილისამებრ არჩეული საწყისი ცდაც ამ ჩანაწერებში შედის; ის ორი შემოწმების ქულაში არ ითვლება.' : ''}</p><ul>{Object.entries(skillResults).map(([skill, result]) => result && <li key={skill}>{PRACTICE_LABELS[skill as LessonSkill]}: {result.firstCorrect} / {result.total}</li>)}</ul></>
             : <ul>{(GRADE4_REVIEW_SETS[lesson.id] ?? GRADE2_REVIEW_SETS[lesson.id] ?? (lesson.id === 'g1-u13-l5' ? REVIEW_COMPARE_SKILLS : lesson.id === 'g1-u15-l4' ? REVIEW_ADDITION_SKILLS : REVIEW_100_SKILLS)).map((skill) => { const result = skillResults[skill] ?? {firstCorrect:0,total:0}; return <li key={skill}>{PRACTICE_LABELS[skill]}: {result.firstCorrect} / {result.total}{result.total < 2 ? ' — არასაკმარისი პასუხი; დამატებითი გამეორება' : ''}</li>; })}</ul>}
         </section>}
@@ -813,7 +813,7 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
       <footer className="lp-actions">
         <div className="lp-actions-inner">
           {isEdtechRedesign && !finished && reviewPanel === 0 && isQuestionLike(activity) && (
-            <FeedbackSheet question={activity} state={state} deferVerdict={Boolean(['g7-u20-l8','g7-u20-l13','g7-u20-l19','g7-u20-l24','g7-u20-l32','g7-u20-l37','g7-u20-l43','g7-u20-l52','g7-u20-l57'].includes(lesson.id) || ['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31'].includes(lesson.id)) && activity.stage === 'check'} />
+            <FeedbackSheet question={activity} state={state} deferVerdict={Boolean(['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31'].includes(lesson.id)) && activity.stage === 'check'} />
           )}
           {!finished ? (
             <button type="button" className="btn btn-primary lp-primary" onClick={primary.onClick} disabled={primary.disabled}>

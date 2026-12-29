@@ -1,0 +1,402 @@
+[
+ {
+  "id": "g7-u20-l1",
+  "title": "რიცხვები და მოქმედებები I",
+  "visual": "numbers"
+ },
+ {
+  "id": "g7-u20-l2",
+  "title": "რიცხვები და მოქმედებები II",
+  "visual": "numbers"
+ },
+ {
+  "id": "g7-u20-l3",
+  "title": "რიცხვები და მოქმედებები III",
+  "visual": "numbers"
+ },
+ {
+  "id": "g7-u20-l4",
+  "title": "რიცხვები და მოქმედებები IV",
+  "visual": "numbers"
+ },
+ {
+  "id": "g7-u20-l5",
+  "title": "რიცხვები და მოქმედებები V",
+  "visual": "numbers"
+ },
+ {
+  "id": "g7-u20-l6",
+  "title": "შედარება და დალაგება",
+  "visual": "numbers"
+ },
+ {
+  "id": "g7-u20-l7",
+  "title": "დალაგება და სიმრავლეები I",
+  "visual": "sets"
+ },
+ {
+  "id": "g7-u20-l8",
+  "title": "შემოწმება: რიცხვები და შედარება",
+  "visual": "review"
+ },
+ {
+  "id": "g7-u20-l9",
+  "title": "სიმრავლეები II",
+  "visual": "sets"
+ },
+ {
+  "id": "g7-u20-l10",
+  "title": "სიმრავლეები III და მიმდევრობები I",
+  "visual": "sequences"
+ },
+ {
+  "id": "g7-u20-l11",
+  "title": "მიმდევრობები II — არითმეტიკული პროგრესია",
+  "visual": "sequences"
+ },
+ {
+  "id": "g7-u20-l12",
+  "title": "მიმდევრობები III — გეომეტრიული პროგრესია",
+  "visual": "sequences"
+ },
+ {
+  "id": "g7-u20-l13",
+  "title": "შემოწმება: სიმრავლეები და მიმდევრობები",
+  "visual": "sequences"
+ },
+ {
+  "id": "g7-u20-l14",
+  "title": "ხარისხები და ფესვები I",
+  "visual": "powers"
+ },
+ {
+  "id": "g7-u20-l15",
+  "title": "ხარისხები და ფესვები II",
+  "visual": "powers"
+ },
+ {
+  "id": "g7-u20-l16",
+  "title": "ფესვები და გამოსახულებები I",
+  "visual": "powers"
+ },
+ {
+  "id": "g7-u20-l17",
+  "title": "ცვლადიანი გამოსახულებები II",
+  "visual": "algebra"
+ },
+ {
+  "id": "g7-u20-l18",
+  "title": "ცვლადიანი გამოსახულებები III",
+  "visual": "algebra"
+ },
+ {
+  "id": "g7-u20-l19",
+  "title": "შემოწმება: ხარისხები, ფესვები და გამოსახულებები",
+  "visual": "powers"
+ },
+ {
+  "id": "g7-u20-l20",
+  "title": "განტოლებები და უტოლობები I",
+  "visual": "inequality"
+ },
+ {
+  "id": "g7-u20-l21",
+  "title": "განტოლებები და უტოლობები II",
+  "visual": "inequality"
+ },
+ {
+  "id": "g7-u20-l22",
+  "title": "განტოლებები და უტოლობები III",
+  "visual": "inequality"
+ },
+ {
+  "id": "g7-u20-l23",
+  "title": "განტოლებები და უტოლობები IV",
+  "visual": "inequality"
+ },
+ {
+  "id": "g7-u20-l24",
+  "title": "შემოწმება: განტოლებები და უტოლობები",
+  "visual": "inequality"
+ },
+ {
+  "id": "g7-u20-l25",
+  "title": "სემესტრის გამეორება — რეიტინგის გარეშე",
+  "visual": "review"
+ },
+ {
+  "id": "g7-u20-l26",
+  "title": "დამატებითი დრო და განმტკიცება",
+  "visual": "review"
+ },
+ {
+  "id": "g7-u20-l27",
+  "title": "პროპორცია და პროცენტი I",
+  "visual": "percent"
+ },
+ {
+  "id": "g7-u20-l28",
+  "title": "პროპორცია და პროცენტი II",
+  "visual": "percent"
+ },
+ {
+  "id": "g7-u20-l29",
+  "title": "პროპორცია და პროცენტი III",
+  "visual": "percent"
+ },
+ {
+  "id": "g7-u20-l30",
+  "title": "მრავალსაფეხურიანი ამოცანები I",
+  "visual": "speed"
+ },
+ {
+  "id": "g7-u20-l31",
+  "title": "ამოცანები და შუალედები",
+  "visual": "inequality"
+ },
+ {
+  "id": "g7-u20-l32",
+  "title": "შემოწმება: პროპორცია, პროცენტი და ამოცანები",
+  "visual": "percent"
+ },
+ {
+  "id": "g7-u20-l33",
+  "title": "საკოორდინატო სიბრტყე II",
+  "visual": "plane"
+ },
+ {
+  "id": "g7-u20-l34",
+  "title": "საკოორდინატო სიბრტყე III",
+  "visual": "plane"
+ },
+ {
+  "id": "g7-u20-l35",
+  "title": "მონაცემები და სტატისტიკა I",
+  "visual": "data"
+ },
+ {
+  "id": "g7-u20-l36",
+  "title": "მონაცემები და სტატისტიკა II",
+  "visual": "data"
+ },
+ {
+  "id": "g7-u20-l37",
+  "title": "შემოწმება: კოორდინატები და მონაცემები",
+  "visual": "data"
+ },
+ {
+  "id": "g7-u20-l38",
+  "title": "ალბათობა I",
+  "visual": "probability"
+ },
+ {
+  "id": "g7-u20-l39",
+  "title": "ალბათობა II",
+  "visual": "probability"
+ },
+ {
+  "id": "g7-u20-l40",
+  "title": "დათვლის მეთოდები",
+  "visual": "counting"
+ },
+ {
+  "id": "g7-u20-l41",
+  "title": "ლოგიკა I",
+  "visual": "logic"
+ },
+ {
+  "id": "g7-u20-l42",
+  "title": "ლოგიკა II",
+  "visual": "logic"
+ },
+ {
+  "id": "g7-u20-l43",
+  "title": "შემოწმება: ალბათობა და ლოგიკა",
+  "visual": "probability"
+ },
+ {
+  "id": "g7-u20-l44",
+  "title": "სემესტრის გამეორება — თამაშები",
+  "visual": "review"
+ },
+ {
+  "id": "g7-u20-l45",
+  "title": "დამატებითი დრო და განმტკიცება",
+  "visual": "review"
+ },
+ {
+  "id": "g7-u20-l46",
+  "title": "სემესტრის დასასრულის დამატებითი დრო",
+  "visual": "review"
+ },
+ {
+  "id": "g7-u20-l47",
+  "title": "წრფეები, კუთხეები და წრეწირები I",
+  "visual": "angles"
+ },
+ {
+  "id": "g7-u20-l48",
+  "title": "წრფეები, კუთხეები და წრეწირები II",
+  "visual": "angles"
+ },
+ {
+  "id": "g7-u20-l49",
+  "title": "წრფეები, კუთხეები და წრეწირები III",
+  "visual": "angles"
+ },
+ {
+  "id": "g7-u20-l50",
+  "title": "წრფეები, კუთხეები და წრეწირები IV",
+  "visual": "angles"
+ },
+ {
+  "id": "g7-u20-l51",
+  "title": "წრეწირები და სამკუთხედები I",
+  "visual": "triangles"
+ },
+ {
+  "id": "g7-u20-l52",
+  "title": "შემოწმება: წრფეები, კუთხეები და წრეწირები",
+  "visual": "angles"
+ },
+ {
+  "id": "g7-u20-l53",
+  "title": "სამკუთხედები II",
+  "visual": "triangles"
+ },
+ {
+  "id": "g7-u20-l54",
+  "title": "სამკუთხედები III",
+  "visual": "triangles"
+ },
+ {
+  "id": "g7-u20-l55",
+  "title": "სამკუთხედები IV",
+  "visual": "triangles"
+ },
+ {
+  "id": "g7-u20-l56",
+  "title": "სამკუთხედები V და ოთხკუთხედები I",
+  "visual": "triangles"
+ },
+ {
+  "id": "g7-u20-l57",
+  "title": "შემოწმება: სამკუთხედები",
+  "visual": "triangles"
+ },
+ {
+  "id": "g7-u02-l1",
+  "title": "ერთნაირი საფუძვლის ხარისხების გამრავლება",
+  "visual": "powers"
+ },
+ {
+  "id": "g7-u02-l2",
+  "title": "ერთნაირი საფუძვლის ხარისხების გაყოფა",
+  "visual": "powers"
+ },
+ {
+  "id": "g7-u04-l2",
+  "title": "უტოლობა: შეკრება და გამოკლება",
+  "visual": "inequality"
+ },
+ {
+  "id": "g7-u04-l3",
+  "title": "უტოლობა: გამრავლება და გაყოფა",
+  "visual": "inequality"
+ },
+ {
+  "id": "g7-u04-l4",
+  "title": "ორსაფეხურიანი უტოლობები",
+  "visual": "inequality"
+ },
+ {
+  "id": "g7-u05-l2",
+  "title": "წერტილები საკოორდინატო სიბრტყეზე",
+  "visual": "plane"
+ },
+ {
+  "id": "g7-u07-l1",
+  "title": "სიჩქარე, დრო და მანძილი",
+  "visual": "speed"
+ },
+ {
+  "id": "g7-u07-l2",
+  "title": "სიჩქარის გამოთვლა",
+  "visual": "speed"
+ },
+ {
+  "id": "g7-u07-l3",
+  "title": "მანძილის გამოთვლა",
+  "visual": "speed"
+ },
+ {
+  "id": "g7-u07-l4",
+  "title": "მგზავრობის დროის გამოთვლა",
+  "visual": "speed"
+ },
+ {
+  "id": "g7-u10-l5",
+  "title": "ალბათობა შესაძლო შედეგებიდან",
+  "visual": "probability"
+ },
+ {
+  "id": "g7-u11-l1",
+  "title": "მოვლენათა გაერთიანება",
+  "visual": "numbers"
+ },
+ {
+  "id": "g7-u11-l3",
+  "title": "დამოუკიდებელი მოვლენების ალბათობა",
+  "visual": "probability"
+ },
+ {
+  "id": "g7-u12-l3",
+  "title": "დათვლის წესი რამდენიმე არჩევანისთვის",
+  "visual": "counting"
+ },
+ {
+  "id": "g7-u12-l4",
+  "title": "გადანაცვლებები და რიგითობა",
+  "visual": "counting"
+ },
+ {
+  "id": "g7-u13-l1",
+  "title": "კომბინაციები: არჩევა რიგის გარეშე",
+  "visual": "counting"
+ },
+ {
+  "id": "g7-u13-l2",
+  "title": "არჩევანი რიგით და რიგის გარეშე",
+  "visual": "counting"
+ },
+ {
+  "id": "g7-u13-l4",
+  "title": "ხელის ჩამორთმევები და წყვილები",
+  "visual": "counting"
+ },
+ {
+  "id": "g7-u15-l2",
+  "title": "მგზავრობის მანძილი და დრო",
+  "visual": "speed"
+ },
+ {
+  "id": "g7-u16-l4",
+  "title": "ფასდაკლება და საბოლოო ფასი",
+  "visual": "percent"
+ },
+ {
+  "id": "g7-u17-l1",
+  "title": "მასშტაბი გეგმაზე",
+  "visual": "scale"
+ },
+ {
+  "id": "g7-u18-l2",
+  "title": "მონაცემების შეგროვება და ორგანიზება",
+  "visual": "data"
+ },
+ {
+  "id": "g7-u18-l3",
+  "title": "მონაცემთა საშუალო, მედიანა და მოდა",
+  "visual": "data"
+ }
+]
