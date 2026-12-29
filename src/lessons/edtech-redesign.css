@@ -157,6 +157,23 @@
 .lp-root.lp-root--edtech .lp-math { font-family: var(--ed-display); }
 
 /* explain blocks */
+.lp-root.lp-root--edtech .lp-lead,
+.lp-root.lp-root--edtech .lp-text,
+.lp-root.lp-root--edtech .lp-callout,
+.lp-root.lp-root--edtech .lp-worked li,
+.lp-root.lp-root--edtech .lp-step-math,
+.lp-root.lp-root--edtech .lp-equation-lines {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.lp-root.lp-root--edtech .lp-lead .lp-math,
+.lp-root.lp-root--edtech .lp-text .lp-math,
+.lp-root.lp-root--edtech .lp-callout .lp-math,
+.lp-root.lp-root--edtech .lp-worked li .lp-math,
+.lp-root.lp-root--edtech .lp-step-math .lp-math,
+.lp-root.lp-root--edtech .lp-equation-line .lp-math {
+  white-space: normal;
+}
 .lp-root.lp-root--edtech .lp-text {
   background: #fff; border: 1px solid var(--ed-line); border-radius: 16px;
   padding: 14px 16px; color: var(--ed-ink-soft); font-size: 1.02rem; line-height: 1.85;
