@@ -428,8 +428,9 @@
    (same palette as the grade picker chips) instead of brand orange:
    I red, II amber, III teal, IV blue, V violet, VI magenta, VII burnt
    orange, VIII steel-teal, IX green. --grade* are set from data-grade;
-   the edtech redesign (grades I–II) remaps its --ed-brand scale so the
-   check button, code chip, progress segments and focus rings follow. */
+   the edtech redesign (all grades I–IX) remaps its --ed-brand scale to
+   the grade colour, so the check button, code chip, progress segments,
+   choices, tiles and focus rings follow the grade. */
 .lp-root[data-grade="1"], .lib-unit-page[data-grade="1"] { --grade: #d0314f; --grade-dark: #a81e3c; --grade-deep: #8c1d33; --grade-soft: #fdeef1; --grade-line: #f4b9c7; }
 .lp-root[data-grade="2"], .lib-unit-page[data-grade="2"] { --grade: #b86a00; --grade-dark: #96560a; --grade-deep: #7a4708; --grade-soft: #fbf2df; --grade-line: #ecd3a0; }
 .lp-root[data-grade="3"], .lib-unit-page[data-grade="3"] { --grade: #0b8576; --grade-dark: #0a6d62; --grade-deep: #075e54; --grade-soft: #e3f4f1; --grade-line: #b5e0d9; }
@@ -440,9 +441,16 @@
 .lp-root[data-grade="8"], .lib-unit-page[data-grade="8"], .g8-design[data-grade="8"] { --grade: #077a94; --grade-dark: #056478; --grade-deep: #04505f; --grade-soft: #e6f4f7; --grade-line: #b3dbe6; }
 .lp-root[data-grade="9"], .lib-unit-page[data-grade="9"] { --grade: #4e7d12; --grade-dark: #3d630d; --grade-deep: #33520a; --grade-soft: #f0f6e2; --grade-line: #cfe0a8; }
 
-/* Edtech redesign (I–II): remap the brand-orange scale to the grade colour. */
+/* Edtech redesign (I–IX): remap the brand-orange scale to the grade colour. */
 .lp-root--edtech[data-grade="1"] { --ed-brand-50: #fdf2f5; --ed-brand-100: #fbdce4; --ed-brand-200: #f4a9bc; --ed-brand-400: #df5473; --ed-brand-500: #d0314f; --ed-brand-600: #b0243f; --ed-brand-700: #8c1d33; }
 .lp-root--edtech[data-grade="2"] { --ed-brand-50: #fdf7ec; --ed-brand-100: #f7e8cb; --ed-brand-200: #eccf92; --ed-brand-400: #cf8a1d; --ed-brand-500: #b86a00; --ed-brand-600: #97580a; --ed-brand-700: #7a4708; }
+.lp-root--edtech[data-grade="3"] { --ed-brand-50: #eff8f6; --ed-brand-100: #c4e8e2; --ed-brand-200: #8fd2c8; --ed-brand-400: #22a294; --ed-brand-500: #0b8576; --ed-brand-600: #0a6d62; --ed-brand-700: #075e54; }
+.lp-root--edtech[data-grade="4"] { --ed-brand-50: #f0f5fd; --ed-brand-100: #d3e2fa; --ed-brand-200: #a3c1f2; --ed-brand-400: #4482dd; --ed-brand-500: #2467c9; --ed-brand-600: #1c54a6; --ed-brand-700: #17457f; }
+.lp-root--edtech[data-grade="5"] { --ed-brand-50: #f4f2fe; --ed-brand-100: #ddd8fb; --ed-brand-200: #b9b0f4; --ed-brand-400: #7567de; --ed-brand-500: #5b4bd6; --ed-brand-600: #4839b4; --ed-brand-700: #3a2d99; }
+.lp-root--edtech[data-grade="6"] { --ed-brand-50: #fcf3fa; --ed-brand-100: #f4d9ee; --ed-brand-200: #e3acd4; --ed-brand-400: #b85aab; --ed-brand-500: #a23b94; --ed-brand-600: #832e78; --ed-brand-700: #6d2563; }
+.lp-root--edtech[data-grade="7"] { --ed-brand-50: #fef5f0; --ed-brand-100: #fbe0d1; --ed-brand-200: #f2b693; --ed-brand-400: #d76a33; --ed-brand-500: #c4501b; --ed-brand-600: #a03e12; --ed-brand-700: #843311; }
+.lp-root--edtech[data-grade="8"] { --ed-brand-50: #eff8fa; --ed-brand-100: #cde9ef; --ed-brand-200: #91cfdb; --ed-brand-400: #1894b0; --ed-brand-500: #077a94; --ed-brand-600: #056478; --ed-brand-700: #04505f; }
+.lp-root--edtech[data-grade="9"] { --ed-brand-50: #f6f9ee; --ed-brand-100: #e2edc6; --ed-brand-200: #c1d78d; --ed-brand-400: #65961f; --ed-brand-500: #4e7d12; --ed-brand-600: #3d630d; --ed-brand-700: #33520a; }
 
 /* Legacy player (III–IX): code chip, progress fill, choices and primary
    button. The shell paints .lp-code/.lp-bar-fill with a solid orange

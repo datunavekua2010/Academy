@@ -10,7 +10,8 @@ import type { Question, ResponseSpec } from '../src/lessons/types';
 describe('lesson catalog (available hierarchy)', () => {
   it('keeps seven grades and exposes only implemented lessons', () => {
     expect(LESSON_CATALOG.map(g => g.grade)).toEqual([1, 2, 3, 4, 5, 6, 7]);
-    expect(allLessonEntries()).toHaveLength(560);
+    expect(allLessonEntries()).toHaveLength(820);
+    expect(allLessonEntries().filter(entry => entry.grade === 9)).toHaveLength(180);
     expect(allUnits().every(unit => unit.lessons.length > 0)).toBe(true);
     for (const entry of allLessonEntries()) expect(LESSON_CONTENT[entry.id]?.status).not.toBe('placeholder');
   });
@@ -40,7 +41,7 @@ describe('route parsing', () => {
     expect(parseLessonsRoute('g6-u10')).toEqual({ page: 'unit', unitId: 'g6-u10' });
     expect(parseLessonsRoute('g6-u10-l3/')).toEqual({ page: 'unknown' });
     expect(parseLessonsRoute('g6-u01-l4/')).toEqual({ page: 'lesson', lessonId: 'g6-u01-l4' });
-    expect(parseLessonsRoute('g9-u10')).toEqual({ page: 'unknown' });
+    expect(parseLessonsRoute('g9-u10')).toEqual({ page: 'unit', unitId: 'g9-u10' });
     expect(parseLessonsRoute('g6-u10-l6')).toEqual({ page: 'unknown' });
     expect(parseLessonsRoute('g1-u02-l6')).toEqual({ page: 'lesson', lessonId: 'g1-u02-l6' });
   });

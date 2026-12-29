@@ -44,7 +44,7 @@ export const CATALOG_TOPICS: Record<GradeNumber, TopicEntry[]> = (() => {
     }).filter((topic) => topic.units.length > 0);
   }
   out[8] = GRADE8_LESSON_TOPICS.map(topic => ({...topic, units:topic.units.map(unit => ({...unit, lessons:unit.lessons.map(lesson => ({...lesson, planned:!LESSON_CONTENT[lesson.id] || LESSON_CONTENT[lesson.id].status === 'placeholder'}))}))}));
-  out[9] = GRADE9_LESSON_TOPICS;
+  out[9] = GRADE9_LESSON_TOPICS.map(topic => ({...topic, units:topic.units.map(unit => ({...unit, lessons:unit.lessons.map(lesson => ({...lesson, planned:!LESSON_CONTENT[lesson.id] || LESSON_CONTENT[lesson.id].status === 'placeholder'}))}))}));
   return out;
 })();
 
