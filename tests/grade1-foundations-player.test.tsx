@@ -138,7 +138,7 @@ describe('Grade 1 lesson player', () => {
    }
    fireEvent.click(screen.getByRole('button',{name: i === 0 && activity.id === 'welcome' ? 'დაწყება' : i === lesson.activities.length - 1 ? 'გაკვეთილის დასრულება' : 'გაგრძელება'}));
   }
-  if (id === 'g1-u12-l5' || id === 'g1-u13-l5' || id === 'g1-u15-l4' || id === 'g2-u07-l3' || id === 'g2-u08-l5' || id === 'g4-u30-l1' || id === 'g4-u31-l1') {
+  if (id === 'g1-u12-l5' || id === 'g1-u13-l5' || id === 'g1-u15-l4' || id === 'g2-u07-l3' || id === 'g2-u08-l5') {
     expect(screen.getByRole('heading',{name:'შედეგები მიმართულებების მიხედვით'})).toBeTruthy();
     expect(JSON.parse(localStorage.getItem(LEARN_STORAGE_KEY)!)[lessonProgressKey(id)].status).toBe('started');
     fireEvent.click(screen.getByRole('button',{name:'შერჩეული სავარჯიშოები'}));
@@ -146,10 +146,6 @@ describe('Grade 1 lesson player', () => {
     if (id === 'g1-u12-l5') await waitFor(() => {
       const rows = JSON.parse(localStorage.getItem('axiom-academy.preview.lesson-followups.v1') || '[]');
       expect(rows.map((row: { lessonId: string }) => row.lessonId)).toEqual(['g1-u12-l5@grade1-foundations-v1:objectsU03']);
-    });
-    if (id === 'g4-u30-l1' || id === 'g4-u31-l1') await waitFor(() => {
-      const rows = JSON.parse(localStorage.getItem('axiom-academy.preview.lesson-followups.v1') || '[]');
-      expect(rows).toEqual([]);
     });
     fireEvent.click(screen.getByRole('button',{name:'გაკვეთილის დასრულება'}));
   }

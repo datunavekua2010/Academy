@@ -13,7 +13,7 @@ const question=(id:string,stage:Stage,prompt:string,response:ResponseSpec,explan
 const c=(id:string,stage:Stage,prompt:string,options:string[],right:number,explanation:string,skill:Grade4Skill,visual?:VisualSpec)=>question(id,stage,prompt,{type:'choice',options:options.map((text,i)=>({id:String(i),text})),answer:String(right)},explanation,skill,visual);
 const n=(id:string,stage:Stage,prompt:string,answer:number,explanation:string,skill:Grade4Skill,visual?:VisualSpec)=>question(id,stage,prompt,{type:'numeric',answer},explanation,skill,visual);
 const text=(value:string):VisualSpec=>({type:'bank-text',text:value});
-const bank=(id:string,skill:Grade4Skill,templateId:string,seed:number,stage:'practice'|'check'):QuestionActivity=>{
+export const bank=(id:string,skill:Grade4Skill,templateId:string,seed:number,stage:'practice'|'check'):QuestionActivity=>{
  const item=generateQuestion(GRADE4_PRACTICE[skill],seed,{templateId});
  if(!item||item.grade!==4||item.interaction||item.pictures?.length)throw Error(`Unsupported bank item ${templateId}`);
  const r:ResponseSpec=item.answerMode==='number'&&Number.isFinite(Number(item.answer))?{type:'numeric',answer:Number(item.answer)}:item.options.includes(item.answer)?{type:'choice',options:item.options.map((x,i)=>({id:String(i),text:x})),answer:String(item.options.indexOf(item.answer))}:(()=>{throw Error(`Unsupported answer ${templateId}`)})();

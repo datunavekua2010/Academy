@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="ვიყენებ წესს: სიგრძის ერთეულების გა… — ანიმაციური დემონსტრაცია">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3fafc"/><stop offset="1" stop-color="#dceff4"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#04505f" flood-opacity="0.15"/></filter>
+  </defs>
+  <rect width="720" height="360" rx="24" fill="url(#bg)"/>
+  <rect x="18" y="16" width="684" height="328" rx="20" fill="#ffffff" filter="url(#sh)"/>
+  <g font-family="'Noto Sans Georgian','Sylfaen','Segoe UI',Arial,sans-serif" fill="#0f2a33">
+    <rect x="40" y="34" width="92" height="28" rx="14" fill="#e6f4f7"/>
+    <text x="86" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#056478">IV · U14</text>
+    <text x="600" y="53" text-anchor="end" font-size="12.5" fill="#056478" opacity=".7">ვიყენებ წესს: სიგრძის ერთეულების გა…</text>
+    
+    <text x="360" y="118" text-anchor="middle" font-size="28" font-weight="800" fill="#077a94">1 მ = 100 სმ</text>
+    <rect x="120" y="164" width="480" height="34" rx="10" fill="#e6f4f7" stroke="#b3dbe6" stroke-width="2"/>
+    <line x1="130" y1="172" x2="130" y2="188" stroke="#056478" stroke-width="2"/><text x="130" y="218" text-anchor="middle" font-size="12.5" font-weight="600" fill="#056478">0</text><line x1="188" y1="172" x2="188" y2="188" stroke="#056478" stroke-width="2"/><text x="188" y="218" text-anchor="middle" font-size="12.5" font-weight="600" fill="#056478">50</text><line x1="246" y1="172" x2="246" y2="188" stroke="#056478" stroke-width="2"/><text x="246" y="218" text-anchor="middle" font-size="12.5" font-weight="600" fill="#056478">100</text><line x1="304" y1="172" x2="304" y2="188" stroke="#056478" stroke-width="2"/><text x="304" y="218" text-anchor="middle" font-size="12.5" font-weight="600" fill="#056478">150</text><line x1="362" y1="172" x2="362" y2="188" stroke="#056478" stroke-width="2"/><text x="362" y="218" text-anchor="middle" font-size="12.5" font-weight="600" fill="#056478">200</text><line x1="420" y1="172" x2="420" y2="188" stroke="#056478" stroke-width="2"/><text x="420" y="218" text-anchor="middle" font-size="12.5" font-weight="600" fill="#056478">250</text><line x1="478" y1="172" x2="478" y2="188" stroke="#056478" stroke-width="2"/><text x="478" y="218" text-anchor="middle" font-size="12.5" font-weight="600" fill="#056478">300</text><line x1="536" y1="172" x2="536" y2="188" stroke="#056478" stroke-width="2"/><text x="536" y="218" text-anchor="middle" font-size="12.5" font-weight="600" fill="#056478">350</text><line x1="594" y1="172" x2="594" y2="188" stroke="#056478" stroke-width="2"/><text x="594" y="218" text-anchor="middle" font-size="12.5" font-weight="600" fill="#056478">400</text>
+    <rect x="130" y="174" width="0" height="14" rx="5" fill="#077a94"><animate attributeName="width" values="0;174;0" dur="4.05s" repeatCount="indefinite"/></rect>
+    <g transform="translate(170,270)"><rect x="-74" y="-22" width="148" height="44" rx="12" fill="#dff3ef"/><text x="0" y="7" text-anchor="middle" font-size="17" font-weight="800" fill="#04505f">კმ = 1000 მ</text></g><g transform="translate(360,270)"><rect x="-74" y="-22" width="148" height="44" rx="12" fill="#dff3ef"/><text x="0" y="7" text-anchor="middle" font-size="17" font-weight="800" fill="#04505f">სთ = 60 წთ</text></g><g transform="translate(550,270)"><rect x="-74" y="-22" width="148" height="44" rx="12" fill="#dff3ef"/><text x="0" y="7" text-anchor="middle" font-size="17" font-weight="800" fill="#04505f">კგ = 1000 გ</text></g>
+    <text x="360" y="324" text-anchor="middle" font-size="14" font-weight="500" fill="#056478">ერთეულის გარდაქმნა: გაამრავლე ან გაყავი</text>
+  </g>
+</svg>
