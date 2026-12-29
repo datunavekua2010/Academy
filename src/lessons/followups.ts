@@ -38,6 +38,29 @@ for (const [lessonId, skills] of Object.entries({...GRADE4_HOMEWORK,...GRADE4_RE
 for (const [lessonId, skills] of Object.entries(GRADE3_HOMEWORK)) {
   for (const skill of skills) PREVIEW_MAPPINGS[grade3FollowupId(lessonId, skill)] = GRADE3_PRACTICE[skill];
 }
+const GRADE9_MAPPINGS: Record<string, SubtopicRef> = {
+  'g9-u01-l1': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-01' },
+  'g9-u01-l2': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-02' },
+  'g9-u01-l3': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-03' },
+  'g9-u01-l4': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-04' },
+  'g9-u01-l5': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-05' },
+  'g9-u01-l6': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-06' },
+  'g9-u01-l7': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-07' },
+  'g9-u01-l8': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-08' },
+  'g9-u01-l9': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-09' },
+  'g9-u01-l10': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-10' },
+  'g9-u02-l1': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-01' },
+  'g9-u02-l2': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-02' },
+  'g9-u02-l3': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-03' },
+  'g9-u02-l4': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-04' },
+  'g9-u02-l5': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-05' },
+  'g9-u02-l6': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-06' },
+  'g9-u02-l7': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-07' },
+  'g9-u02-l8': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-08' },
+  'g9-u02-l9': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-09' },
+  'g9-u02-l10': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-10' },
+};
+for (const [lessonId, ref] of Object.entries(GRADE9_MAPPINGS)) PREVIEW_MAPPINGS[lessonId] = ref;
 for (const [lessonId, skills] of Object.entries(GRADE2_HOMEWORK)) {
   for (const skill of skills) PREVIEW_MAPPINGS[grade2FollowupId(lessonId, skill)] = GRADE2_PRACTICE[skill];
 }
@@ -57,7 +80,7 @@ export const hasLessonPracticeMapping = (lessonId: string): boolean => !/^g1-u0[
 function parse(value: unknown): LessonFollowup[] {
   if (!Array.isArray(value)) throw new Error('Invalid follow-ups');
   return value.map((row): LessonFollowup => {
-    if (!row || typeof row.lessonId !== 'string' || !Number.isInteger(row.grade) || row.grade < 1 || row.grade > 7 ||
+    if (!row || typeof row.lessonId !== 'string' || !Number.isInteger(row.grade) || row.grade < 1 || row.grade > 9 ||
         typeof row.topicId !== 'string' || typeof row.subtopicId !== 'string' || typeof row.createdAt !== 'string' ||
         !Number.isFinite(Date.parse(row.createdAt)) || !getSubtopic(row.grade, row.topicId, row.subtopicId) ||
         !hasTemplates({ grade: row.grade, topicId: row.topicId, subtopicId: row.subtopicId })) throw new Error('Invalid follow-up');

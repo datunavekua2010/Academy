@@ -90,6 +90,11 @@ it('creates only mapped own-student follow-ups and remains idempotent', async ()
   await db.exec(readFileSync('supabase/migrations/202702100001_grade1_3_supplementary_followups.sql','utf8'));
   await db.exec(readFileSync('supabase/migrations/202702110001_grade4_7_supplementary_followups.sql','utf8'));
   await db.exec(readFileSync('supabase/migrations/202702120001_grade7_completion_followups.sql','utf8'));
+  await db.exec(readFileSync('supabase/migrations/202703030001_grade9_topic1_2_followups.sql','utf8'));
+  for (const [id, ref] of Object.entries({'g9-u01-l1':{topicId:'g9-real-numbers-and-number-systems',subtopicId:'u01-01'},'g9-u02-l10':{topicId:'g9-powers-roots-and-scientific-notation',subtopicId:'u02-10'}})) {
+   const rows=await db.query('select grade,topic_id,subtopic_id from academy_private.lesson_practice_mappings where lesson_id=$1',[id]);
+   expect(rows.rows).toEqual([{grade:9,topic_id:ref.topicId,subtopic_id:ref.subtopicId}]);
+  }
   for (const [id,skills] of Object.entries({...GRADE7_HOMEWORK,...GRADE7_REVIEW_SETS})) for(const skill of skills) { const ref=GRADE7_PRACTICE[skill];const rows=await db.query('select grade,topic_id,subtopic_id from academy_private.lesson_practice_mappings where lesson_id=$1',[grade7FollowupId(id,skill)]);expect(rows.rows,`${id}:${skill}`).toEqual([{grade:7,topic_id:ref.topicId,subtopic_id:ref.subtopicId}]); }
   for (const [id,skills] of Object.entries({...GRADE6_HOMEWORK,...GRADE6_REVIEW_SETS})) for(const skill of skills) { const ref=GRADE6_PRACTICE[skill];const rows=await db.query('select grade,topic_id,subtopic_id from academy_private.lesson_practice_mappings where lesson_id=$1',[grade6FollowupId(id,skill)]);expect(rows.rows,`${id}:${skill}`).toEqual([{grade:6,topic_id:ref.topicId,subtopic_id:ref.subtopicId}]); }
   for (const [id,skills] of Object.entries({...GRADE5_HOMEWORK,...GRADE5_REVIEW_SETS})) for(const skill of skills) { const ref=GRADE5_PRACTICE[skill];const rows=await db.query('select grade,topic_id,subtopic_id from academy_private.lesson_practice_mappings where lesson_id=$1',[grade5FollowupId(id,skill)]);expect(rows.rows,`${id}:${skill}`).toEqual([{grade:5,topic_id:ref.topicId,subtopic_id:ref.subtopicId}]); }
@@ -134,6 +139,11 @@ it('creates only mapped own-student follow-ups and remains idempotent', async ()
   for(const spec of GRADE7_COMPLETION_LESSONS){
    const key=practiceFollowupId(spec.id,spec.skill),ref=PRACTICE_REFS[spec.skill],rows=await call(key);
    expect(rows.find((row:{lessonId:string})=>row.lessonId===key)).toMatchObject({grade:ref.grade,topicId:ref.topicId,subtopicId:ref.subtopicId});
+   expect(await call(key)).toEqual(rows);
+  }
+  for (const [key, expected] of [['g9-u01-l1',{grade:9,topicId:'g9-real-numbers-and-number-systems',subtopicId:'u01-01'}],['g9-u02-l10',{grade:9,topicId:'g9-powers-roots-and-scientific-notation',subtopicId:'u02-10'}]] as const) {
+   const rows=await call(key);
+   expect(rows.find((row:{lessonId:string})=>row.lessonId===key)).toMatchObject(expected);
    expect(await call(key)).toEqual(rows);
   }
   await expect(call('g1-u02-l6@grade1-foundations-v1:madeup')).rejects.toThrow();
