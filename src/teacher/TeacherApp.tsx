@@ -15,10 +15,11 @@ import { ProgressReports } from './ProgressReports';
 import { LessonNotes } from './LessonNotes';
 import { Classrooms } from './Classrooms';
 import { TestMaker } from './TestMaker';
+import { ExerciseCatalog } from './ExerciseCatalog';
 import { TeacherSignIn, TeacherSignOut } from './TeacherSignIn';
 import { LoadingScreen } from '../components/LoadingScreen';
 import { signupClient } from '../lib/accountSignup';
-import { ChartColumn, ClipboardList, LifeBuoy, Settings, Sparkles, Users } from 'lucide-react';
+import { ChartColumn, ClipboardList, LibraryBig, LifeBuoy, Settings, Sparkles, Users } from 'lucide-react';
 import './teacher.css';
 import '../ui/blue-theme.css';
 
@@ -26,7 +27,7 @@ const PREVIEW_CLASSROOM_STUDENTS = [{ id: 'test-student', name: 'სანიმ
 
 type Access = { status: 'loading' | 'unavailable' | 'signed-out' | 'denied' | 'error' } | { status: 'ready'; user: User; name: string };
 const NAV = [
-  ['students', 'ჩემი მოსწავლეები', Users], ['assignments', 'დავალებები', ClipboardList],
+  ['students', 'ჩემი მოსწავლეები', Users], ['assignments', 'დავალებები', ClipboardList], ['exercises', 'სავარჯიშო კატალოგი', LibraryBig],
   ['analytics', 'ანალიტიკა', ChartColumn], ['interventions', 'სასწავლო მხარდაჭერა', LifeBuoy], ['settings', 'პარამეტრები', Settings],
 ] as const;
 
@@ -127,6 +128,7 @@ function PreviewContent({ section, studentId, reportStudentId, notesView }: { se
   if (section === 'progress-reports') return <ProgressReports key={reportStudentId ?? 'all'} initialStudentId={reportStudentId} students={[{ id: 'test-student', name: 'სანიმუშო მოსწავლე', grade: null }]} client={null} teacherId={null} test />;
   if (section === 'interventions') return <><TestMaker client={null} teacherId={null} /><Classrooms client={null} assigned={PREVIEW_CLASSROOM_STUDENTS} test /></>;
   if (section === 'analytics') return <><AnalyticsReportCard students={[{ id: 'test-student', name: 'სანიმუშო მოსწავლე', grade: null }]} client={null} teacherId={null} test /><section className="teacher-panel teacher-info-panel"><h2>ანალიტიკა</h2><p>რეალური მოსწავლეების მონაცემები აქ არ იტვირთება.</p></section></>;
+  if (section === 'exercises') return <ExerciseCatalog />;
   if (section === 'overview') return <>
     <div className="teacher-welcome"><div><p className="teacher-eyebrow">სამუშაო სივრცე</p><h2>მასწავლებლის დაფა</h2><p>გაეცანით მასწავლებლის სამუშაო სივრცის განლაგებას.</p></div><Link to="/teacher/students" className="teacher-button">მოსწავლეების ნახვა →</Link></div>
     <div className="teacher-metrics">{[['ჩემი მოსწავლეები', '/teacher/students'], ['ჩემი დავალებები', '/teacher/assignments'], ['ვარჯიშის სესიები', '/teacher/analytics']].map(([label, path]) => <Link className="teacher-panel" to={path} key={path}><span>{label}</span><strong aria-label="მონაცემები მიუწვდომელია">—</strong><small>მონაცემები მიუწვდომელია</small></Link>)}</div>
@@ -237,6 +239,7 @@ function Content({ client, teacherId, notesView, reportStudentId, data, onRefres
     {unverified}{data.invalidAttempts > 0 && <p className="teacher-notice">{data.invalidAttempts} ჩანაწერს პასუხების მონაცემები აკლია და აქტივობის სიაში არ ჩანს.</p>}<div className="teacher-overview-grid"><section className="teacher-panel"><div className="teacher-section-head"><h2>ჩემი მოსწავლეები</h2><Link to="/teacher/students">ყველას ნახვა →</Link></div><StudentList students={data.students.slice(0, 5)} /></section><section className="teacher-panel"><div className="teacher-section-head"><h2>სასწავლო აქტივობა</h2><Link to="/teacher/analytics">ყველას ნახვა →</Link></div><AttemptList attempts={data.attempts} names={studentMap} limit={5} embedded /></section></div>
     <section className="teacher-panel teacher-info-panel"><h2>რა არის ჯერ მიუწვდომელი?</h2><p>დადასტურებული დასრულება, ათვისება, ჩარევების ისტორია და მშობლისთვის ანგარიშის გაგზავნა ჯერ არ არის მხარდაჭერილი.</p></section>
   </>;
+  if (section === 'exercises') return <ExerciseCatalog />;
   if (section === 'students') return <section className="teacher-panel"><div className="teacher-section-head"><div><h2>მოსწავლეები</h2><p>მხოლოდ თქვენთან დაკავშირებული ანგარიშები.</p></div><span className="teacher-count">{students.length}</span></div><div className="teacher-filters"><label>ძიება სახელით<input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="მოსწავლის სახელი" /></label><label>კლასი<select value={grade} onChange={(e) => setGrade(e.target.value)}><option value="all">ყველა კლასი</option>{[1,2,3,4,5,6,7,8].map((n) => <option key={n} value={n}>{n} კლასი</option>)}</select></label></div><StudentList students={students} /></section>;
   if (section === 'assignments' && CONNECTED_HOMEWORK_REVIEW) return <ConnectedHomework client={client} teacherId={teacherId} data={data} onRefresh={onRefresh} />;
   if (section === 'assignments') return <section className="teacher-panel"><div className="teacher-section-head"><div><h2>თქვენი დავალებები</h2><p>აქ ჩანს თქვენს მიერ შექმნილი დავალებები დაკავშირებული მოსწავლეებისთვის.</p></div><span className="teacher-count">{data.assignments.length}</span></div><p className="teacher-notice">ახალი დავალების შექმნა და ცვლილება ჯერ მიუწვდომელია; დასრულების სტატუსი ვერ დასტურდება.</p>{data.assignments.length ? <ul className="teacher-list">{data.assignments.map((a) => <li key={a.id}><div><strong>{studentMap.get(a.studentId)?.name ?? 'მოსწავლე'}</strong><p>{pathName(a.grade, a.topicId, a.subunitId)}</p><small>ვადა: {date(a.dueAt)} · სტატუსი უცნობია</small></div><Link to={`/teacher/students/${a.studentId}`}>პროფილი →</Link></li>)}</ul> : <p className="teacher-empty">თქვენი დავალებები ვერ მოიძებნა.</p>}</section>;

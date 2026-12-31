@@ -10,7 +10,7 @@ it('provides a data-free teacher preview without loading any real account data',
   render(<TeacherApp />);
   expect(screen.getByRole('status').textContent).toMatch(/ეს არ არის ანგარიში/);
   const nav = screen.getByRole('navigation', { name: 'მასწავლებლის ნავიგაცია' });
-  expect(within(nav).getAllByRole('link')).toHaveLength(5);
+  expect(within(nav).getAllByRole('link')).toHaveLength(6);
   expect(within(nav).queryByRole('link', { name: /პროგრესის ანგარიშები/ })).toBeNull();
   expect(within(nav).getByRole('link', { name: /ანალიტიკა/ })).toBeTruthy();
   expect(within(nav).queryByRole('link', { name: /მიმოხილვა/ })).toBeNull();

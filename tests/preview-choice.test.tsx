@@ -20,7 +20,7 @@ it('lets users preview the isolated teacher navigation and return to the student
   render(<Shell />);
   go('#/teacher');
   const nav = await screen.findByRole('navigation', { name: 'მასწავლებლის ნავიგაცია' });
-  expect(within(nav).getAllByRole('link')).toHaveLength(5);
+  expect(within(nav).getAllByRole('link')).toHaveLength(6);
   expect(screen.getByText(/ეს არ არის ანგარიში/)).toBeTruthy();
   expect(screen.getByText(/დავალებები და შედეგები ინახება მხოლოდ ამ ბრაუზერში/)).toBeTruthy();
   expect(screen.queryByText(/მასწავლებლის სატესტო დათვალიერება/)).toBeNull();
