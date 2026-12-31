@@ -1,13 +1,15 @@
 import type { Activity, ExplainActivity, ExplainBlock, Lesson, QuestionActivity, TilesActivity } from './types';
+import { grade8DetailedExplanation } from './grade8-detailed-explanations';
 
 type QuestionLike = QuestionActivity | TilesActivity;
 
 const GRADE_1_TO_8 = /^g[1-8]-/;
 
 /** Generic hints that do not teach a method; skip them when picking method steps. */
-const GENERIC_HINT = /^(გაიხსენე ახსნილი წესი|ყურადღებით წაიკითხე პირობა|ყურადღებით დააკვირდი და სცადე|სცადე ხელახლა|ჯერ არ არის სწორი|სცადე კიდევ)/;
+const GENERIC_HINT = /^(გაიხსენე|ყურადღებით|სცადე|ჯერ არ არის|შეამოწმე პასუხი|გაარჩიე|გამოთვალე საპირისპირო)/;
 
-const DEPTH_TARGET = 520;
+/** A Grade 4–8 explanation stays compact: about 5–6 short lines at most. */
+const MAX_PAGE_TEXT = 380;
 
 const isQuestionLike = (a: Activity): a is QuestionLike => a.kind === 'question' || a.kind === 'tiles';
 
@@ -20,9 +22,26 @@ function specificHints(q: QuestionLike | undefined): string[] {
   const out: string[] = [];
   for (const raw of q.hints) {
     const hint = clean(raw);
-    if (hint.length >= 18 && !GENERIC_HINT.test(hint) && !out.includes(hint)) out.push(hint);
+    if (hint.length >= 18 && hint.length <= 140 && !GENERIC_HINT.test(hint) && !out.includes(hint)) out.push(hint);
   }
   return out;
+}
+
+/** Cut at a sentence or word boundary so the explanation never stops mid-word. */
+function clipText(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const sentences = text.split(/(?<=[.!?])\s+/u).filter(Boolean);
+  let out = '';
+  for (const sentence of sentences) {
+    if (out && out.length + 1 + sentence.length > max) break;
+    if (!out && sentence.length > max) {
+      const cut = sentence.slice(0, max);
+      const lastSpace = cut.lastIndexOf(' ');
+      return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[,;:\s]+$/u, '')}…`;
+    }
+    out = out ? `${out} ${sentence}` : sentence;
+  }
+  return out || text.slice(0, max);
 }
 
 function pagePlainText(explain: ExplainActivity): string {
@@ -104,19 +123,24 @@ function asCheck(q: QuestionLike, screen: number, index: number): QuestionLike {
 }
 
 /**
- * Turn a Grade 4–8 explanation page into an in-depth teaching page:
- * merge the lead and text blocks into the main explanation, then add method,
- * reasoning and self-check paragraphs when the page is still short.
+ * Turn a Grade 4–8 explanation page into a concise teaching page:
+ * merge the lead and text blocks, keep the page's own examples, and add
+ * a method hint only when it clearly matches the page topic.
  */
 function deepenPage(
   explain: ExplainActivity,
-  lesson: Lesson,
+  lessonId: string,
   paired: QuestionLike | undefined,
   grade: number,
 ): ExplainActivity {
   const stripped = stripWidgets(explain);
   const title = clean(stripped.title) || 'გაკვეთილი';
-  const originalPrompt = clean(stripped.prompt);
+  let originalPrompt = clean(stripped.prompt);
+  // Grade 8 pages carry two extra detail paragraphs; keep only the core page text.
+  if (lessonId.startsWith('g8-')) {
+    const detail = grade8DetailedExplanation(lessonId, (stripped.screen ?? 1) - 1) ?? [];
+    for (const paragraph of detail) originalPrompt = clean(originalPrompt.replace(clean(paragraph), ''));
+  }
   const textBlocks = stripped.blocks
     .filter((block): block is Extract<ExplainBlock, { type: 'text' }> => block.type === 'text')
     .map((block) => clean(block.text))
@@ -147,66 +171,29 @@ function deepenPage(
 
   const parts: string[] = [];
   if (questionLike) {
-    parts.push(`ამ გვერდზე განვიხილავთ თემას „${title}“ და მის ნაბიჯ-ნაბიჯ ამოხსნას.`);
-    parts.push(`პირობა: ${originalPrompt}`);
-    if (textBlocks.length) parts.push(`ამოხსნა: ${textBlocks.join(' ')}`);
+    parts.push(`მაგალითი: ${originalPrompt}`);
+    if (textBlocks.length) parts.push(textBlocks.join(' '));
   } else {
     if (originalPrompt) parts.push(originalPrompt);
     for (const text of textBlocks) {
       if (!parts.some((part) => part.includes(text))) parts.push(text);
     }
-    if (!parts.length) parts.push(`ამ გვერდზე განვიხილავთ თემას „${title}“.`);
   }
+  if (!parts.length) parts.push(`ამ გვერდზე განვიხილავთ თემას „${title}“.`);
 
   const baseText = parts.join(' ');
-  if (questionLike || baseText.length < DEPTH_TARGET) {
-    const objective = clean(lesson.objective);
-    if (objective && !baseText.includes(objective)) {
-      parts.push(`გაკვეთილის მიზანი: ${objective}`);
-    }
-    const concepts = (lesson.concepts ?? []).map(clean).filter(Boolean);
-    if (questionLike) {
-      parts.push(
-        'მსჯელობის წესი: ჯერ განსაზღვრე, რა უნდა ვიპოვოთ, შემდეგ დააკვირდი მოცემულ სიდიდეებსა და მათ შორის კავშირს. აირჩიე შესაბამისი წესი და შეასრულე მოქმედება თანმიმდევრულად, ყოველი შუალედური ნაბიჯის ჩაწერით.',
-      );
-      parts.push(
-        'შემოწმება: მიღებული პასუხი შეადარე პირობას და შეამოწმე, პასუხობს თუ არა ის დასმულ კითხვას. თუ რომელიმე ნაბიჯი ეჭვს იწვევს, გაიმეორე ის ნელა და გამოთვალე ხელახლა.',
-      );
-      parts.push(
-        'რატომ მუშაობს: წესი ეყრდნობა იმას, რომ ყველა ნაბიჯი ერთიდაიგივე ლოგიკას მიჰყვება. შუალედური შედეგების შენარჩუნება კი პასუხს სანდოს ხდის და შეცდომის პოვნას გვიადვილებს.',
-      );
-    } else if (baseText.length < DEPTH_TARGET) {
-      parts.push(
-        `ამ თემაში მთავარია გავიგოთ, რატომ მუშაობს წესი და როგორ გამოვიყენოთ იგი სხვადასხვა ამოცანაში. დაიწყე იმით, რომ ყურადღებით წაიკითხე პირობა და გამოყავი მოცემული სიდიდეები და საძიებელი.`,
-      );
-      parts.push(
-        'შემდეგ გაიხსენე შესაბამისი წესი ან მოქმედების თანმიმდევრობა და შეასრულე ნაბიჯები თანმიმდევრულად. ყველა შუალედური შედეგი ჩაწერე, რომ არ დაკარგო გამოთვლის გზა და შეცდომის პოვნა გაადვილდეს.',
-      );
-      parts.push(
-        'ბოლოს შეამოწმე პასუხი: შეადარე ის პირობას, გამოთვალე საპირისპირო მოქმედებით ან შეადარე მოსალოდნელ სიდიდეს. თუ პასუხი არ ემთხვევა პირობას, დაბრუნდი იმ ეტაპზე, სადაც გადახრა გამოჩნდა.',
-      );
-    }
-    if (concepts.length) {
-      parts.push(`გამოიყენე ცნებები: ${concepts.slice(0, 4).join(', ')}.`);
-    }
-  }
-
-  const blocks: ExplainBlock[] = [...keptBlocks];
-  const hasPlan = blocks.some((block) => block.type === 'worked' && /მოქმედების გეგმა/.test(block.title));
-  if (!hasPlan) {
-    const steps = specificHints(paired).slice(0, 2).map((hint) => ({ text: `მეთოდი: ${hint}` }));
-    steps.push(
-      { text: 'გამოყავი მოცემული და საძიებელი, შემდეგ შეასრულე ნაბიჯები თანმიმდევრულად.' },
-      { text: 'შეამოწმე პასუხი პირობის მიხედვით და გამოთვალე საპირისპირო მოქმედებით.' },
-    );
-    blocks.push({ type: 'worked', title: `მოქმედების გეგმა — ${title}`, steps });
+  // Add a method hint only when at least two topic words match this page.
+  if (baseText.length < 160) {
+    const pageStems = stems(`${title} ${baseText}`);
+    const hint = specificHints(paired).find((item) => overlapCount(pageStems, stems(item)) >= 2);
+    if (hint && !baseText.includes(hint)) parts.push(hint);
   }
 
   return {
     ...stripped,
     title,
-    prompt: parts.join(' '),
-    blocks,
+    prompt: clipText(parts.join(' '), MAX_PAGE_TEXT),
+    blocks: keptBlocks,
   };
 }
 
@@ -218,7 +205,7 @@ function deepenPage(
  * 3. Grades 1–2: the 6 explanation pages keep their original content; the
  *    practice question sits on its matching screen and the checks share the
  *    final screen.
- * 4. Grades 4–8 explanation pages get in-depth teaching text and a method plan.
+ * 4. Grades 4–8 explanation pages get concise, page-specific explanations.
  *
  * Idempotent: a lesson that was already reworked is returned as-is.
  */
@@ -256,7 +243,7 @@ export function reworkLesson(lesson: Lesson): Lesson {
     const activities: Activity[] = [];
     pages.forEach((explain, index) => {
       const screen = index + 1;
-      const page = deepenPage(explain, lesson, undefined, grade);
+      const page = deepenPage(explain, lesson.id, undefined, grade);
       activities.push({ ...page, screen });
       if (index === bestPage && practiceCandidates.length) {
         activities.push(asPractice(practiceCandidates[0]!, screen));
@@ -304,7 +291,7 @@ export function reworkLesson(lesson: Lesson): Lesson {
     const explain = pages[index];
     if (!explain) break;
     const paired = practiceByScreen.get(screen);
-    const page = deepenPage(explain, lesson, paired, grade);
+    const page = deepenPage(explain, lesson.id, paired, grade);
     activities.push({ ...page, screen });
     const practice = practiceFor(screen);
     if (practice) activities.push(asPractice(practice, screen));

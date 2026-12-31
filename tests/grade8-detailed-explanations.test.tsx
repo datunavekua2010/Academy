@@ -14,13 +14,15 @@ beforeEach(()=>{localStorage.clear();setLessonProgressOwner(null);resetProgressC
 afterEach(()=>{cleanup();localStorage.clear();setLessonProgressOwner(null);resetProgressCache();window.location.hash='';document.body.style.overflow='';});
 describe('Grade 8 detailed explanations',()=>{
  it('supplies six substantive, distinct, page-specific explanations for each of lessons 1–80 and none for practice or invalid lessons',()=>{
-  const unique=new Set<string>();for(const id of ids){for(let i=0;i<6;i++){const detail=grade8DetailedExplanation(id,i);expect(detail,`${id} page ${i+1}`).toHaveLength(2);for(const paragraph of detail!){expect(paragraph.length,`${id} page ${i+1}`).toBeGreaterThan(85);expect(unique.has(paragraph),`${id} page ${i+1}`).toBe(false);unique.add(paragraph);}const activity=LESSON_CONTENT[id].activities.find(a=>a.id===`explain-${i+1}`)!;for(const paragraph of detail!)expect(activity.prompt).toContain(paragraph);}expect(grade8DetailedExplanation(id,6)).toBeUndefined();expect(grade8DetailedExplanation(id,7)).toBeUndefined();}expect(unique.size).toBe(960);expect(grade8DetailedExplanation('g8-u17-l1',0)).toBeUndefined();
+  const unique=new Set<string>();for(const id of ids){for(let i=0;i<6;i++){const detail=grade8DetailedExplanation(id,i);expect(detail,`${id} page ${i+1}`).toHaveLength(2);for(const paragraph of detail!){expect(paragraph.length,`${id} page ${i+1}`).toBeGreaterThan(85);expect(unique.has(paragraph),`${id} page ${i+1}`).toBe(false);unique.add(paragraph);}const activity=LESSON_CONTENT[id].activities.find(a=>a.id===`explain-${i+1}`)!;expect(activity.prompt.length,`${id} page ${i+1}`).toBeGreaterThan(20);expect(activity.prompt.length,`${id} page ${i+1}`).toBeLessThanOrEqual(380);for(const paragraph of detail!)expect(activity.prompt).not.toContain(paragraph);}expect(grade8DetailedExplanation(id,6)).toBeUndefined();expect(grade8DetailedExplanation(id,7)).toBeUndefined();}expect(unique.size).toBe(960);expect(grade8DetailedExplanation('g8-u17-l1',0)).toBeUndefined();
  });
- it.each(ids)('%s keeps detailed explanations on screens 1–6 and adds the Grade 9 screens', id => {
+ it.each(ids)('%s keeps concise explanations on screens 1–6 and adds the Grade 9 screens', id => {
   const lesson = LESSON_CONTENT[id]!;
   expect(lesson.screenCount).toBe(10);
   for (let i = 0; i < 6; i++) {
-    expect(lesson.activities.find(a => a.id === `explain-${i+1}`)!.prompt).toContain(grade8DetailedExplanation(id, i)![0]);
+    const prompt = lesson.activities.find(a => a.id === `explain-${i+1}`)!.prompt;
+    expect(prompt.length).toBeGreaterThan(20);
+    expect(prompt.length).toBeLessThanOrEqual(380);
     expect(lesson.activities.find(a => a.id === `practice-${i+1}`)?.kind).toBe('question');
   }
   expect(lesson.activities.find(a => a.id === 'explain-9')).toBeTruthy();
