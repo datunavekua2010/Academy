@@ -19,7 +19,8 @@ export function createSupabaseConfiguration(url?: string, publishableKey?: strin
     }
     // Password recovery uses a separate client; do not consume callback URLs here.
     // PKCE is required for Google sign-in and also works for password sign-in.
-    return { mode: 'connected', client: createClient(endpoint, key, { auth: { detectSessionInUrl: false, flowType: 'pkce' as const } }) };
+    // Keep the signed-in account after the browser closes and refresh it while the site is open.
+    return { mode: 'connected', client: createClient(endpoint, key, { auth: { detectSessionInUrl: false, flowType: 'pkce' as const, persistSession: true, autoRefreshToken: true } }) };
   } catch {
     return { mode: 'invalid', client: null };
   }

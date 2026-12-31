@@ -1,6 +1,7 @@
 import { PolicyLinks } from '../legal/PolicyLinks';
 import { useEffect, type ReactNode } from 'react';
 import { Link } from '../router';
+import { requestLanding } from '../lib/landingSession';
 import { useStudentSession } from './session';
 import { STUDENT_NAV } from './navItems';
 
@@ -47,7 +48,7 @@ export function StudentLayout({ children, activeSection }: { children: ReactNode
 
       <header className="student-header">
         <div className="student-container student-header-inner">
-          <Link to="/student" className="brand student-brand" aria-label="მოსწავლის დაფა">
+          <Link to="/" className="brand student-brand" aria-label="Axiom Academy — მთავარი გვერდი" onClick={() => requestLanding()}>
             <BrandMark />
             <span>
               <span className="brand-name">Axiom Academy</span>

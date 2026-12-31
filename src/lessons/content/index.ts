@@ -18,6 +18,7 @@ import { redesignGrade4Lesson } from './g4-redesign';
 import { redesignGrade3Lesson } from './g3-redesign';
 import { redesignGrade2Lesson } from './g2-redesign';
 import { withZipWidgets } from './zip-all-grades';
+import { reworkLesson } from '../reworkLessons';
 import { redesignGrade1NumberLesson } from './g1-number-redesign';
 import {additionalLessons} from './additional-lessons';
 import {g7Term2Lessons} from '../grade7Term2';
@@ -121,7 +122,7 @@ function normalizeLessonWording(lesson: Lesson): Lesson {
 }
 
 for (const [id, lesson] of Object.entries(LESSON_CONTENT)) {
-  LESSON_CONTENT[id] = normalizeLessonWording(withZipWidgets(lesson));
+  LESSON_CONTENT[id] = reworkLesson(normalizeLessonWording(withZipWidgets(lesson)));
 }
 
 export const getLessonContent = (lessonId: string): Lesson | undefined => LESSON_CONTENT[lessonId];

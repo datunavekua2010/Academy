@@ -1356,6 +1356,8 @@ export interface Lesson {
   minutes?: number;
   /** Number of conceptual screens including the completion screen. */
   screenCount?: number;
+  /** Set by the Grades 1–8 rework: Grade 9 layout, no demo/interactive widgets, deeper explanations. */
+  reworked?: boolean;
   /** Text preview of a specifically supplied next topic; link only when it exists. */
   nextPreview?: { label: string; lessonId?: string };
   /** Skills named on the completion screen. */

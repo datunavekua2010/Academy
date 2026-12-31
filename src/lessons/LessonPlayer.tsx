@@ -1,3 +1,4 @@
+import { reworkLesson } from './reworkLessons';
 import { REDESIGNED_G7_IDS } from './content/g7-first-redesign';
 import { redesignGrade6Catchup, freshGrade6Question } from './content/g6-redesign-next';
 import { REDESIGNED_G6_IDS } from './content/g6-redesign';
@@ -351,8 +352,10 @@ export function AdaptiveGrade6Player(props: Props) {
   });
   return <LessonPlayerCore {...props} lesson={selectedLesson}/>;
 }
-function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = false, term2 }: Props) {
-  const isGrade9 = entry.grade === 9;
+function LessonPlayerCore({ entry, lesson: rawLesson, backTo, preview = false, guest = false, term2 }: Props) {
+  const lesson = useMemo(() => reworkLesson(rawLesson), [rawLesson]);
+  // The Grade 9 presentation (layout, raccoon coach, hints, feedback, stars) applies to every grade.
+  const isGrade9 = entry.grade <= 9;
   const progress = useLessonProgress();
   // Freeze the selection at the beginning of this run, even as progress changes.
   const [frozenActivities] = useState(() => lesson.id === 'g1-u21-l4' ? geometryReviewActivities(lesson.activities, preview ? {} : progress) : lesson.activities);

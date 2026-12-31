@@ -24,13 +24,15 @@ afterEach(() => {
 });
 
 describe('Grade 9 exercise UI upgrades', () => {
-  it('adds the g9 class to Grade 9 lessons only', () => {
+  it('adds the g9 class to lessons in every grade', () => {
     go('#/student/lessons/g9-u01-l1');
     expect(screen.getByTestId('lesson-player').classList.contains('lp-root--g9')).toBe(true);
     cleanup();
 
-    go('#/student/lessons/g8-u01-l1');
-    expect(screen.getByTestId('lesson-player').classList.contains('lp-root--g9')).toBe(false);
+    go('#/student/lessons/g4-u01-l1');
+    const g4 = screen.getByTestId('lesson-player');
+    expect(g4.classList.contains('lp-root--g9')).toBe(true);
+    expect(g4.getAttribute('data-grade')).toBe('4');
   });
 
   it('shows a hint button on a Grade 9 question and opens the hint in the coach bubble', () => {
