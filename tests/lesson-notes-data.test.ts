@@ -1,6 +1,6 @@
 import { expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { connectedLessonNotes, type LessonNote } from '../src/teacher/lessonNotes';
+import { connectedLessonNotes, type LessonNote } from '../src/teacher/lessonNotesStore';
 const base: LessonNote = { id: 'n', student_id: 'student', author_id: 'teacher', note_text: 'Test', visibility: 'parent', published_at: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z', revision: 1 };
 it('sends expected revisions and only returns scoped notes', async () => {
   const rpc = vi.fn((name: string) => name === 'tutor_lesson_notes_list' ? { order() { return this; }, range: async () => ({ data: [base], error: null }) } : Promise.resolve({ data: name === 'tutor_lesson_note_delete' ? true : [base], error: null }));

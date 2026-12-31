@@ -1,0 +1,2714 @@
+[
+  {
+    "count": 5,
+    "examples": [
+      "G8_U09_01_T1: {p}",
+      "G8_U09_01_T2: {p}"
+    ],
+    "templateSubtopic": "U09.1",
+    "curriculum": "ფუნქციის არსი",
+    "grade": 8,
+    "subtopicId": "u09-01",
+    "topicId": "g8-functions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U09_02_T1: {p}",
+      "G8_U09_02_T2: {p}"
+    ],
+    "templateSubtopic": "U09.2",
+    "curriculum": "ფუნქციის აღნიშვნა",
+    "grade": 8,
+    "subtopicId": "u09-02",
+    "topicId": "g8-functions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U09_03_T1: {p}",
+      "G8_U09_03_T2: {p}"
+    ],
+    "templateSubtopic": "U09.3",
+    "curriculum": "განსაზღვრისა და მნიშვნელობათა არეები",
+    "grade": 8,
+    "subtopicId": "u09-03",
+    "topicId": "g8-functions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U09_04_T1: {p}",
+      "G8_U09_04_T2: {p}"
+    ],
+    "templateSubtopic": "U09.4",
+    "curriculum": "ფუნქციები ცხრილებიდან",
+    "grade": 8,
+    "subtopicId": "u09-04",
+    "topicId": "g8-functions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U09_05_T1: {p}",
+      "G8_U09_05_T2: {p}"
+    ],
+    "templateSubtopic": "U09.5",
+    "curriculum": "წრფივი ფუნქციები",
+    "grade": 8,
+    "subtopicId": "u09-05",
+    "topicId": "g8-functions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U09_06_T1: {p}",
+      "G8_U09_06_T2: {p}"
+    ],
+    "templateSubtopic": "U09.6",
+    "curriculum": "დახრილობა და ცვლილების სიჩქარე",
+    "grade": 8,
+    "subtopicId": "u09-06",
+    "topicId": "g8-functions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U09_07_T1: {p}",
+      "G8_U09_07_T2: {p}"
+    ],
+    "templateSubtopic": "U09.7",
+    "curriculum": "წრფივი ფუნქციების გრაფიკები",
+    "grade": 8,
+    "subtopicId": "u09-07",
+    "topicId": "g8-functions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U09_08_T1: {p}",
+      "G8_U09_08_T2: {p}"
+    ],
+    "templateSubtopic": "U09.8",
+    "curriculum": "პირდაპირი პროპორციულობა",
+    "grade": 8,
+    "subtopicId": "u09-08",
+    "topicId": "g8-functions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U09_09_T1: {p}",
+      "G8_U09_09_T2: {p}"
+    ],
+    "templateSubtopic": "U09.9",
+    "curriculum": "ფუნქციების შედარება",
+    "grade": 8,
+    "subtopicId": "u09-09",
+    "topicId": "g8-functions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U09_10_T1: {p}",
+      "G8_U09_10_T2: {p}"
+    ],
+    "templateSubtopic": "U09.10",
+    "curriculum": "შერეული ამოცანები ფუნქციებზე",
+    "grade": 8,
+    "subtopicId": "u09-10",
+    "topicId": "g8-functions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U10_01_T1: {p}",
+      "G8_U10_01_T2: {p}"
+    ],
+    "templateSubtopic": "U10.1",
+    "curriculum": "საკოორდინატო სიბრტყე",
+    "grade": 8,
+    "subtopicId": "u10-01",
+    "topicId": "g8-linear-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U10_02_T1: {p}",
+      "G8_U10_02_T2: {p}"
+    ],
+    "templateSubtopic": "U10.2",
+    "curriculum": "წერტილების მონიშვნა",
+    "grade": 8,
+    "subtopicId": "u10-02",
+    "topicId": "g8-linear-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U10_03_T1: {p}",
+      "G8_U10_03_T2: {p}"
+    ],
+    "templateSubtopic": "U10.3",
+    "curriculum": "მანძილი ორ წერტილს შორის",
+    "grade": 8,
+    "subtopicId": "u10-03",
+    "topicId": "g8-linear-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U10_04_T1: {p}",
+      "G8_U10_04_T2: {p}"
+    ],
+    "templateSubtopic": "U10.4",
+    "curriculum": "მონაკვეთის შუაწერტილი",
+    "grade": 8,
+    "subtopicId": "u10-04",
+    "topicId": "g8-linear-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U10_05_T1: {p}",
+      "G8_U10_05_T2: {p}"
+    ],
+    "templateSubtopic": "U10.5",
+    "curriculum": "დახრილობა ორი წერტილით",
+    "grade": 8,
+    "subtopicId": "u10-05",
+    "topicId": "g8-linear-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U10_06_T1: {p}",
+      "G8_U10_06_T2: {p}"
+    ],
+    "templateSubtopic": "U10.6",
+    "curriculum": "წრფის განტოლება დახრილობითა და გადაკვეთით",
+    "grade": 8,
+    "subtopicId": "u10-06",
+    "topicId": "g8-linear-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U10_07_T1: {p}",
+      "G8_U10_07_T2: {p}"
+    ],
+    "templateSubtopic": "U10.7",
+    "curriculum": "წრფივი განტოლებების შედგენა",
+    "grade": 8,
+    "subtopicId": "u10-07",
+    "topicId": "g8-linear-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U10_08_T1: {p}",
+      "G8_U10_08_T2: {p}"
+    ],
+    "templateSubtopic": "U10.8",
+    "curriculum": "პარალელური და მართობული წრფეები",
+    "grade": 8,
+    "subtopicId": "u10-08",
+    "topicId": "g8-linear-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U10_09_T1: {p}",
+      "G8_U10_09_T2: {p}"
+    ],
+    "templateSubtopic": "U10.9",
+    "curriculum": "წრფივი მოდელები და გამოყენება",
+    "grade": 8,
+    "subtopicId": "u10-09",
+    "topicId": "g8-linear-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U10_10_T1: {p}",
+      "G8_U10_10_T2: {p}"
+    ],
+    "templateSubtopic": "U10.10",
+    "curriculum": "შერეული საკოორდინატო გეომეტრია",
+    "grade": 8,
+    "subtopicId": "u10-10",
+    "topicId": "g8-linear-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U11_01_T1: {p}",
+      "G8_U11_01_T2: {p}"
+    ],
+    "templateSubtopic": "U11.1",
+    "curriculum": "განტოლებათა სისტემის არსი",
+    "grade": 8,
+    "subtopicId": "u11-01",
+    "topicId": "g8-linear-systems"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U11_02_T1: {p}",
+      "G8_U11_02_T2: {p}"
+    ],
+    "templateSubtopic": "U11.2",
+    "curriculum": "ამოხსნა გრაფიკით",
+    "grade": 8,
+    "subtopicId": "u11-02",
+    "topicId": "g8-linear-systems"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U11_03_T1: {p}",
+      "G8_U11_03_T2: {p}"
+    ],
+    "templateSubtopic": "U11.3",
+    "curriculum": "ამოხსნა ჩასმის მეთოდით",
+    "grade": 8,
+    "subtopicId": "u11-03",
+    "topicId": "g8-linear-systems"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U11_04_T1: {p}",
+      "G8_U11_04_T2: {p}"
+    ],
+    "templateSubtopic": "U11.4",
+    "curriculum": "ამოხსნა შეკრების მეთოდით",
+    "grade": 8,
+    "subtopicId": "u11-04",
+    "topicId": "g8-linear-systems"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U11_05_T1: {p}",
+      "G8_U11_05_T2: {p}"
+    ],
+    "templateSubtopic": "U11.5",
+    "curriculum": "სისტემები განტოლებების ჯერადებით",
+    "grade": 8,
+    "subtopicId": "u11-05",
+    "topicId": "g8-linear-systems"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U11_06_T1: {p}",
+      "G8_U11_06_T2: {p}"
+    ],
+    "templateSubtopic": "U11.6",
+    "curriculum": "სისტემები ამონახსნის გარეშე ან უსასრულოდ ბევრი ამონახსნით",
+    "grade": 8,
+    "subtopicId": "u11-06",
+    "topicId": "g8-linear-systems"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U11_07_T1: {p}",
+      "G8_U11_07_T2: {p}"
+    ],
+    "templateSubtopic": "U11.7",
+    "curriculum": "ტექსტური ამოცანები სისტემებით",
+    "grade": 8,
+    "subtopicId": "u11-07",
+    "topicId": "g8-linear-systems"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U11_08_T1: {p}",
+      "G8_U11_08_T2: {p}"
+    ],
+    "templateSubtopic": "U11.8",
+    "curriculum": "სისტემები და წრფივი ფუნქციები",
+    "grade": 8,
+    "subtopicId": "u11-08",
+    "topicId": "g8-linear-systems"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U11_09_T1: {p}",
+      "G8_U11_09_T2: {p}"
+    ],
+    "templateSubtopic": "U11.9",
+    "curriculum": "სისტემები წილადებითა და ათწილადებით",
+    "grade": 8,
+    "subtopicId": "u11-09",
+    "topicId": "g8-linear-systems"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U11_10_T1: {p}",
+      "G8_U11_10_T2: {p}"
+    ],
+    "templateSubtopic": "U11.10",
+    "curriculum": "შერეული ამოცანები სისტემებზე",
+    "grade": 8,
+    "subtopicId": "u11-10",
+    "topicId": "g8-linear-systems"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U12_01_T1: {p}",
+      "G8_U12_01_T2: {p}"
+    ],
+    "templateSubtopic": "U12.1",
+    "curriculum": "კუთხეების სახეები",
+    "grade": 8,
+    "subtopicId": "u12-01",
+    "topicId": "g8-angles-lines-polygons"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U12_02_T1: {p}",
+      "G8_U12_02_T2: {p}"
+    ],
+    "templateSubtopic": "U12.2",
+    "curriculum": "შემავსებელი და დამატებითი კუთხეები",
+    "grade": 8,
+    "subtopicId": "u12-02",
+    "topicId": "g8-angles-lines-polygons"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U12_03_T1: {p}",
+      "G8_U12_03_T2: {p}"
+    ],
+    "templateSubtopic": "U12.3",
+    "curriculum": "მიმდებარე და ვერტიკალური კუთხეები",
+    "grade": 8,
+    "subtopicId": "u12-03",
+    "topicId": "g8-angles-lines-polygons"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U12_04_T1: {p}",
+      "G8_U12_04_T2: {p}"
+    ],
+    "templateSubtopic": "U12.4",
+    "curriculum": "პარალელური წრფეები და მკვეთი",
+    "grade": 8,
+    "subtopicId": "u12-04",
+    "topicId": "g8-angles-lines-polygons"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U12_05_T1: {p}",
+      "G8_U12_05_T2: {p}"
+    ],
+    "templateSubtopic": "U12.5",
+    "curriculum": "მრავალკუთხედების შიდა და გარე კუთხეები",
+    "grade": 8,
+    "subtopicId": "u12-05",
+    "topicId": "g8-angles-lines-polygons"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U12_06_T1: {p}",
+      "G8_U12_06_T2: {p}"
+    ],
+    "templateSubtopic": "U12.6",
+    "curriculum": "სამკუთხედებისა და ოთხკუთხედების თვისებები",
+    "grade": 8,
+    "subtopicId": "u12-06",
+    "topicId": "g8-angles-lines-polygons"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U12_07_T1: {p}",
+      "G8_U12_07_T2: {p}"
+    ],
+    "templateSubtopic": "U12.7",
+    "curriculum": "მრავალკუთხედების პერიმეტრი",
+    "grade": 8,
+    "subtopicId": "u12-07",
+    "topicId": "g8-angles-lines-polygons"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U12_08_T1: {p}",
+      "G8_U12_08_T2: {p}"
+    ],
+    "templateSubtopic": "U12.8",
+    "curriculum": "სამკუთხედებისა და ოთხკუთხედების ფართობი",
+    "grade": 8,
+    "subtopicId": "u12-08",
+    "topicId": "g8-angles-lines-polygons"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U12_09_T1: {p}",
+      "G8_U12_09_T2: {p}"
+    ],
+    "templateSubtopic": "U12.9",
+    "curriculum": "წრეწირის სიგრძე და წრის ფართობი",
+    "grade": 8,
+    "subtopicId": "u12-09",
+    "topicId": "g8-angles-lines-polygons"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U12_10_T1: {p}",
+      "G8_U12_10_T2: {p}"
+    ],
+    "templateSubtopic": "U12.10",
+    "curriculum": "შერეული ამოცანები კუთხეებსა და მრავალკუთხედებზე",
+    "grade": 8,
+    "subtopicId": "u12-10",
+    "topicId": "g8-angles-lines-polygons"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U13_01_T1: {p}",
+      "G8_U13_01_T2: {p}"
+    ],
+    "templateSubtopic": "U13.1",
+    "curriculum": "სამკუთხედების კლასიფიკაცია",
+    "grade": 8,
+    "subtopicId": "u13-01",
+    "topicId": "g8-triangles-congruence"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U13_02_T1: {p}",
+      "G8_U13_02_T2: {p}"
+    ],
+    "templateSubtopic": "U13.2",
+    "curriculum": "სამკუთხედის კუთხეების ჯამი",
+    "grade": 8,
+    "subtopicId": "u13-02",
+    "topicId": "g8-triangles-congruence"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U13_03_T1: {p}",
+      "G8_U13_03_T2: {p}"
+    ],
+    "templateSubtopic": "U13.3",
+    "curriculum": "სამკუთხედის გარე კუთხეები",
+    "grade": 8,
+    "subtopicId": "u13-03",
+    "topicId": "g8-triangles-congruence"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U13_04_T1: {p}",
+      "G8_U13_04_T2: {p}"
+    ],
+    "templateSubtopic": "U13.4",
+    "curriculum": "ტოლფერდა და ტოლგვერდა სამკუთხედები",
+    "grade": 8,
+    "subtopicId": "u13-04",
+    "topicId": "g8-triangles-congruence"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U13_05_T1: {p}",
+      "G8_U13_05_T2: {p}"
+    ],
+    "templateSubtopic": "U13.5",
+    "curriculum": "სამკუთხედის უტოლობა",
+    "grade": 8,
+    "subtopicId": "u13-05",
+    "topicId": "g8-triangles-congruence"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U13_06_T1: {p}",
+      "G8_U13_06_T2: {p}"
+    ],
+    "templateSubtopic": "U13.6",
+    "curriculum": "ტოლი სამკუთხედები",
+    "grade": 8,
+    "subtopicId": "u13-06",
+    "topicId": "g8-triangles-congruence"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U13_07_T1: {p}",
+      "G8_U13_07_T2: {p}"
+    ],
+    "templateSubtopic": "U13.7",
+    "curriculum": "ტოლობის ნიშნები SSS, SAS და ASA",
+    "grade": 8,
+    "subtopicId": "u13-07",
+    "topicId": "g8-triangles-congruence"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U13_08_T1: {p}",
+      "G8_U13_08_T2: {p}"
+    ],
+    "templateSubtopic": "U13.8",
+    "curriculum": "ტოლი სამკუთხედების შესაბამისი ნაწილები",
+    "grade": 8,
+    "subtopicId": "u13-08",
+    "topicId": "g8-triangles-congruence"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U13_09_T1: {p}",
+      "G8_U13_09_T2: {p}"
+    ],
+    "templateSubtopic": "U13.9",
+    "curriculum": "სამკუთხედების აგება",
+    "grade": 8,
+    "subtopicId": "u13-09",
+    "topicId": "g8-triangles-congruence"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U13_10_T1: {p}",
+      "G8_U13_10_T2: {p}"
+    ],
+    "templateSubtopic": "U13.10",
+    "curriculum": "შერეული ამოცანები სამკუთხედებზე",
+    "grade": 8,
+    "subtopicId": "u13-10",
+    "topicId": "g8-triangles-congruence"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U14_01_T1: {p}",
+      "G8_U14_01_T2: {p}"
+    ],
+    "templateSubtopic": "U14.1",
+    "curriculum": "მსგავსი ფიგურები",
+    "grade": 8,
+    "subtopicId": "u14-01",
+    "topicId": "g8-similarity-transformations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U14_02_T1: {p}",
+      "G8_U14_02_T2: {p}"
+    ],
+    "templateSubtopic": "U14.2",
+    "curriculum": "მასშტაბის კოეფიციენტი",
+    "grade": 8,
+    "subtopicId": "u14-02",
+    "topicId": "g8-similarity-transformations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U14_03_T1: {p}",
+      "G8_U14_03_T2: {p}"
+    ],
+    "templateSubtopic": "U14.3",
+    "curriculum": "მსგავსი სამკუთხედები",
+    "grade": 8,
+    "subtopicId": "u14-03",
+    "topicId": "g8-similarity-transformations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U14_04_T1: {p}",
+      "G8_U14_04_T2: {p}"
+    ],
+    "templateSubtopic": "U14.4",
+    "curriculum": "მსგავსი ფიგურების პერიმეტრები და ფართობები",
+    "grade": 8,
+    "subtopicId": "u14-04",
+    "topicId": "g8-similarity-transformations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U14_05_T1: {p}",
+      "G8_U14_05_T2: {p}"
+    ],
+    "templateSubtopic": "U14.5",
+    "curriculum": "პარალელური გადატანა",
+    "grade": 8,
+    "subtopicId": "u14-05",
+    "topicId": "g8-similarity-transformations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U14_06_T1: {p}",
+      "G8_U14_06_T2: {p}"
+    ],
+    "templateSubtopic": "U14.6",
+    "curriculum": "ღერძული სიმეტრია",
+    "grade": 8,
+    "subtopicId": "u14-06",
+    "topicId": "g8-similarity-transformations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U14_07_T1: {p}",
+      "G8_U14_07_T2: {p}"
+    ],
+    "templateSubtopic": "U14.7",
+    "curriculum": "ბრუნვა",
+    "grade": 8,
+    "subtopicId": "u14-07",
+    "topicId": "g8-similarity-transformations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U14_08_T1: {p}",
+      "G8_U14_08_T2: {p}"
+    ],
+    "templateSubtopic": "U14.8",
+    "curriculum": "ჰომოთეტია",
+    "grade": 8,
+    "subtopicId": "u14-08",
+    "topicId": "g8-similarity-transformations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U14_09_T1: {p}",
+      "G8_U14_09_T2: {p}"
+    ],
+    "templateSubtopic": "U14.9",
+    "curriculum": "სიმეტრია და უცვლელი თვისებები",
+    "grade": 8,
+    "subtopicId": "u14-09",
+    "topicId": "g8-similarity-transformations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U14_10_T1: {p}",
+      "G8_U14_10_T2: {p}"
+    ],
+    "templateSubtopic": "U14.10",
+    "curriculum": "შერეული ამოცანები მსგავსებასა და გარდაქმნებზე",
+    "grade": 8,
+    "subtopicId": "u14-10",
+    "topicId": "g8-similarity-transformations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U15_01_T1: {p}",
+      "G8_U15_01_T2: {p}"
+    ],
+    "templateSubtopic": "U15.1",
+    "curriculum": "პითაგორას თეორემა: ჰიპოტენუზის პოვნა",
+    "grade": 8,
+    "subtopicId": "u15-01",
+    "topicId": "g8-pythagorean-measurement"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U15_02_T1: {p}",
+      "G8_U15_02_T2: {p}"
+    ],
+    "templateSubtopic": "U15.2",
+    "curriculum": "უცნობი კათეტის პოვნა",
+    "grade": 8,
+    "subtopicId": "u15-02",
+    "topicId": "g8-pythagorean-measurement"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U15_03_T1: {p}",
+      "G8_U15_03_T2: {p}"
+    ],
+    "templateSubtopic": "U15.3",
+    "curriculum": "პითაგორას სამეულების ამოცნობა",
+    "grade": 8,
+    "subtopicId": "u15-03",
+    "topicId": "g8-pythagorean-measurement"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U15_04_T1: {p}",
+      "G8_U15_04_T2: {p}"
+    ],
+    "templateSubtopic": "U15.4",
+    "curriculum": "პითაგორას თეორემის შებრუნებული დებულება",
+    "grade": 8,
+    "subtopicId": "u15-04",
+    "topicId": "g8-pythagorean-measurement"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U15_05_T1: {p}",
+      "G8_U15_05_T2: {p}"
+    ],
+    "templateSubtopic": "U15.5",
+    "curriculum": "პითაგორას თეორემა ტექსტურ ამოცანებში",
+    "grade": 8,
+    "subtopicId": "u15-05",
+    "topicId": "g8-pythagorean-measurement"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U15_06_T1: {p}",
+      "G8_U15_06_T2: {p}"
+    ],
+    "templateSubtopic": "U15.6",
+    "curriculum": "მანძილი საკოორდინატო სიბრტყეზე",
+    "grade": 8,
+    "subtopicId": "u15-06",
+    "topicId": "g8-pythagorean-measurement"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U15_07_T1: {p}",
+      "G8_U15_07_T2: {p}"
+    ],
+    "templateSubtopic": "U15.7",
+    "curriculum": "შედგენილი ფიგურების პერიმეტრი და ფართობი",
+    "grade": 8,
+    "subtopicId": "u15-07",
+    "topicId": "g8-pythagorean-measurement"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U15_08_T1: {p}",
+      "G8_U15_08_T2: {p}"
+    ],
+    "templateSubtopic": "U15.8",
+    "curriculum": "წრეწირის სიგრძე და წრის ფართობი",
+    "grade": 8,
+    "subtopicId": "u15-08",
+    "topicId": "g8-pythagorean-measurement"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U15_09_T1: {p}",
+      "G8_U15_09_T2: {p}"
+    ],
+    "templateSubtopic": "U15.9",
+    "curriculum": "პრიზმების მოცულობა და ზედაპირის ფართობი",
+    "grade": 8,
+    "subtopicId": "u15-09",
+    "topicId": "g8-pythagorean-measurement"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U15_10_T1: {p}",
+      "G8_U15_10_T2: {p}"
+    ],
+    "templateSubtopic": "U15.10",
+    "curriculum": "ერთეულების გარდაქმნა და გაზომვა",
+    "grade": 8,
+    "subtopicId": "u15-10",
+    "topicId": "g8-pythagorean-measurement"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U16_01_T1: {p}",
+      "G8_U16_01_T2: {p}"
+    ],
+    "templateSubtopic": "U16.1",
+    "curriculum": "საშუალო, მედიანა, მოდა და გაბნევის დიაპაზონი",
+    "grade": 8,
+    "subtopicId": "u16-01",
+    "topicId": "g8-statistics-probability-review"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U16_02_T1: {p}",
+      "G8_U16_02_T2: {p}"
+    ],
+    "templateSubtopic": "U16.2",
+    "curriculum": "სიხშირეთა ცხრილები და მონაცემების ორგანიზება",
+    "grade": 8,
+    "subtopicId": "u16-02",
+    "topicId": "g8-statistics-probability-review"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U16_03_T1: {p}",
+      "G8_U16_03_T2: {p}"
+    ],
+    "templateSubtopic": "U16.3",
+    "curriculum": "სვეტოვანი დიაგრამები და წრფივი გრაფიკები",
+    "grade": 8,
+    "subtopicId": "u16-03",
+    "topicId": "g8-statistics-probability-review"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U16_04_T1: {p}",
+      "G8_U16_04_T2: {p}"
+    ],
+    "templateSubtopic": "U16.4",
+    "curriculum": "გაბნევის დიაგრამები და კორელაცია",
+    "grade": 8,
+    "subtopicId": "u16-04",
+    "topicId": "g8-statistics-probability-review"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U16_05_T1: {p}",
+      "G8_U16_05_T2: {p}"
+    ],
+    "templateSubtopic": "U16.5",
+    "curriculum": "ელემენტარულ ხდომილებათა სივრცე",
+    "grade": 8,
+    "subtopicId": "u16-05",
+    "topicId": "g8-statistics-probability-review"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U16_06_T1: {p}",
+      "G8_U16_06_T2: {p}"
+    ],
+    "templateSubtopic": "U16.6",
+    "curriculum": "თეორიული ალბათობა",
+    "grade": 8,
+    "subtopicId": "u16-06",
+    "topicId": "g8-statistics-probability-review"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U16_07_T1: {p}",
+      "G8_U16_07_T2: {p}"
+    ],
+    "templateSubtopic": "U16.7",
+    "curriculum": "ექსპერიმენტული ალბათობა",
+    "grade": 8,
+    "subtopicId": "u16-07",
+    "topicId": "g8-statistics-probability-review"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U16_08_T1: {p}",
+      "G8_U16_08_T2: {p}"
+    ],
+    "templateSubtopic": "U16.8",
+    "curriculum": "შედგენილი ალბათობა და ხის დიაგრამები",
+    "grade": 8,
+    "subtopicId": "u16-08",
+    "topicId": "g8-statistics-probability-review"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U16_09_T1: {p}",
+      "G8_U16_09_T2: {p}"
+    ],
+    "templateSubtopic": "U16.9",
+    "curriculum": "მონაცემთა შედარება და საშუალოს არჩევა",
+    "grade": 8,
+    "subtopicId": "u16-09",
+    "topicId": "g8-statistics-probability-review"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "G8_U16_10_T1: {p}",
+      "G8_U16_10_T2: {p}"
+    ],
+    "templateSubtopic": "U16.10",
+    "curriculum": "შერეული გამეორება: სტატისტიკა, ალბათობა და გაზომვა",
+    "grade": 8,
+    "subtopicId": "u16-10",
+    "topicId": "g8-statistics-probability-review"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u01-08-q1: რომელი წილადი უდრის 0.625-ს შეკვეცილი სახით?",
+      "g9-u01-08-q2: გადააქციე 0.45 წილადად შეკვეცილი სახით."
+    ],
+    "templateSubtopic": "წილადებისა და ათწილადების გარდაქმნა",
+    "curriculum": "წილადების ათწილადებად და ათწილადების წილადებად გარდაქმნა",
+    "grade": 9,
+    "subtopicId": "u01-08",
+    "topicId": "g9-real-numbers-and-number-systems"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u03-06-q1: გაშალე 3x(2x+5).",
+      "g9-u03-06-q2: გაშალე 4a(a+3). მიუთითე a-ს კოეფიციენტი."
+    ],
+    "templateSubtopic": "ერთწევრის გამრავლება მრავალწევრზე",
+    "curriculum": "მრავალწევრის გამრავლება ერთწევრზე",
+    "grade": 9,
+    "subtopicId": "u03-06",
+    "topicId": "g9-algebraic-expressions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u04-01-q1: დაშალე მამრავლებად 6x+18.",
+      "g9-u04-01-q2: დაშალე 8x+24 უდიდესი საერთო მამრავლის გატანით. რა არის ფრჩხილის გარეთ არსებული კ"
+    ],
+    "templateSubtopic": "საერთო მამრავლი",
+    "curriculum": "ჯამის კვადრატი",
+    "grade": 9,
+    "subtopicId": "u04-01",
+    "topicId": "g9-algebraic-identities-and-factorisation"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u04-02-q1: დაშალე მამრავლებად x^2-25.",
+      "g9-u04-02-q2: იპოვე დადებითი რიცხვი a ტოლობაში x^2-a^2=(x-9)(x+9)."
+    ],
+    "templateSubtopic": "კვადრატთა სხვაობა",
+    "curriculum": "სხვაობის კვადრატი",
+    "grade": 9,
+    "subtopicId": "u04-02",
+    "topicId": "g9-algebraic-identities-and-factorisation"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u04-03-q1: დაშალე მამრავლებად x^2+10x+25.",
+      "g9-u04-03-q2: იპოვე a, თუ x^2+14x+a=(x+7)^2."
+    ],
+    "templateSubtopic": "სრული კვადრატის ტრინომები",
+    "curriculum": "კვადრატთა სხვაობა",
+    "grade": 9,
+    "subtopicId": "u04-03",
+    "topicId": "g9-algebraic-identities-and-factorisation"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u04-04-q1: გაშალე (x+3)(x+5).",
+      "g9-u04-04-q2: რა არის x-ის კოეფიციენტი (x+7)(x+2)-ში?"
+    ],
+    "templateSubtopic": "ორწევრების გაშლა",
+    "curriculum": "ალგებრული იგივეობების ამოცნობა",
+    "grade": 9,
+    "subtopicId": "u04-04",
+    "topicId": "g9-algebraic-identities-and-factorisation"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u04-05-q1: დაშალე მამრავლებად x^2+7x+12.",
+      "g9-u04-05-q2: x^2+9x+20=(x+a)(x+b) ტოლობაში a და b დადებითი მთელი რიცხვებია. რა არის a+b?"
+    ],
+    "templateSubtopic": "კვადრატული ტრინომების მამრავლებად დაშლა",
+    "curriculum": "ნამრავლების გაშლა იგივეობებით",
+    "grade": 9,
+    "subtopicId": "u04-05",
+    "topicId": "g9-algebraic-identities-and-factorisation"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u04-06-q1: დაშალე მამრავლებად ax+ay+bx+by.",
+      "g9-u04-06-q2: დაშალე მამრავლებად 3x+3y+5x+5y. რა არის x+y-ის კოეფიციენტი საბოლოო გამოსახულებაშ"
+    ],
+    "templateSubtopic": "მამრავლებად დაშლა დაჯგუფებით",
+    "curriculum": "მამრავლებად დაშლა საერთო მამრავლის გატანით",
+    "grade": 9,
+    "subtopicId": "u04-06",
+    "topicId": "g9-algebraic-identities-and-factorisation"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u04-07-q1: გაამარტივე x^2-9/x-3, სადაც x≠3.",
+      "g9-u04-07-q2: გაამარტივე x^2-16/x-4. რა არის გამარტივებული გამოსახულების მნიშვნელობა, როცა x=6"
+    ],
+    "templateSubtopic": "რაციონალური გამოსახულებების გამარტივება",
+    "curriculum": "მამრავლებად დაშლა დაჯგუფებით",
+    "grade": 9,
+    "subtopicId": "u04-07",
+    "topicId": "g9-algebraic-identities-and-factorisation"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u04-08-q1: გაამარტივე 2x/6x, სადაც x≠0.",
+      "g9-u04-08-q2: გაამარტივე 12x^2/4x, სადაც x≠0. იპოვე მისი მნიშვნელობა, როცა x=3."
+    ],
+    "templateSubtopic": "ალგებრული წილადები",
+    "curriculum": "კვადრატული გამოსახულებების დაშლა იგივეობებით",
+    "grade": 9,
+    "subtopicId": "u04-08",
+    "topicId": "g9-algebraic-identities-and-factorisation"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u04-09-q1: რომელი მნიშვნელობისასაა x+2/x-5 განუსაზღვრელი?",
+      "g9-u04-09-q2: იპოვე x-ის ამოღებული მნიშვნელობა გამოსახულებაში 3/x+7."
+    ],
+    "templateSubtopic": "ალგებრული წილადები შეზღუდვებით",
+    "curriculum": "ალგებრული წილადების გამარტივება დაშლით",
+    "grade": 9,
+    "subtopicId": "u04-09",
+    "topicId": "g9-algebraic-identities-and-factorisation"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u04-10-q1: დაშალე მამრავლებად 2x^2+8x.",
+      "g9-u04-10-q2: დაშალე სრულად 3x^2-27. რა არის მამრავლთა ნამრავლის წინა რიცხვითი კოეფიციენტი?"
+    ],
+    "templateSubtopic": "შერეული ამოცანები მამრავლებად დაშლაზე",
+    "curriculum": "შერეული ამოცანები იგივეობებსა და დაშლაზე",
+    "grade": 9,
+    "subtopicId": "u04-10",
+    "topicId": "g9-algebraic-identities-and-factorisation"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u05-01-q1: ამოხსენი x+8=17.",
+      "g9-u05-01-q2: ამოხსენი x-12=7."
+    ],
+    "templateSubtopic": "ერთსაფეხურიანი განტოლებები",
+    "curriculum": "ერთსაფეხურიანი და ორსაფეხურიანი განტოლებები",
+    "grade": 9,
+    "subtopicId": "u05-01",
+    "topicId": "g9-linear-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u05-02-q1: ამოხსენი 2x+5=19.",
+      "g9-u05-02-q2: ამოხსენი 3x-7=20."
+    ],
+    "templateSubtopic": "ორსაფეხურიანი განტოლებები",
+    "curriculum": "მრავალსაფეხურიანი წრფივი განტოლებები",
+    "grade": 9,
+    "subtopicId": "u05-02",
+    "topicId": "g9-linear-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u05-04-q1: ამოხსენი 5x+3=2x+18.",
+      "g9-u05-04-q2: ამოხსენი 7x-4=3x+20."
+    ],
+    "templateSubtopic": "ცვლადები ორივე მხარეს",
+    "curriculum": "განტოლებები ცვლადებით ორივე მხარეს",
+    "grade": 9,
+    "subtopicId": "u05-04",
+    "topicId": "g9-linear-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u05-05-q1: ამოხსენი x/4+3=8.",
+      "g9-u05-05-q2: ამოხსენი x/3-2=4."
+    ],
+    "templateSubtopic": "განტოლებები წილადებით",
+    "curriculum": "განტოლებები წილადი კოეფიციენტებით",
+    "grade": 9,
+    "subtopicId": "u05-05",
+    "topicId": "g9-linear-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u05-06-q1: ამოხსენი 0.5x=6.",
+      "g9-u05-06-q2: ამოხსენი 1.2x=9.6."
+    ],
+    "templateSubtopic": "განტოლებები ათწილადებით",
+    "curriculum": "განტოლებები ათწილადი კოეფიციენტებით",
+    "grade": 9,
+    "subtopicId": "u05-06",
+    "topicId": "g9-linear-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u05-07-q1: რამდენი ამონახსნი აქვს 2x+5=2x+9-ს?",
+      "g9-u05-07-q2: რამდენი ამონახსნი აქვს 3(x+2)=3x+6-ს? ჩაწერე 0 — არცერთი, 1 — ზუსტად ერთი, 2 — უ"
+    ],
+    "templateSubtopic": "წრფივი განტოლებების განსაკუთრებული შემთხვევები",
+    "curriculum": "განსაკუთრებული შემთხვევები: ამონახსნი არ არის ან უსასრულოდ ბევრია",
+    "grade": 9,
+    "subtopicId": "u05-07",
+    "topicId": "g9-linear-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u05-09-q1: ორი თანმიმდევრული მთელი რიცხვის ჯამია 31. რა არის უფრო პატარა რიცხვი?",
+      "g9-u05-09-q2: იპოვე ორი თანმიმდევრული მთელი რიცხვიდან უფრო დიდი, თუ მათი ჯამია 41."
+    ],
+    "templateSubtopic": "თანმიმდევრული მთელი რიცხვები",
+    "curriculum": "ასაკის, რიცხვისა და თანმიმდევრული მთელი რიცხვების ამოცანები",
+    "grade": 9,
+    "subtopicId": "u05-09",
+    "topicId": "g9-linear-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u05-10-q1: ამოხსენი 4x-7=21.",
+      "g9-u05-10-q2: ამოხსენი 3(2x-1)=27."
+    ],
+    "templateSubtopic": "შერეული ამოცანები წრფივ განტოლებებზე",
+    "curriculum": "რთული მრავალსაფეხურიანი წრფივი განტოლებები",
+    "grade": 9,
+    "subtopicId": "u05-10",
+    "topicId": "g9-linear-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u06-01-q1: ამოხსენი x+4>10.",
+      "g9-u06-01-q2: რამდენი მთელი რიცხვი 1-იდან 6-მდე აკმაყოფილებს x<5-ს?"
+    ],
+    "templateSubtopic": "ერთსაფეხურიანი უტოლობები",
+    "curriculum": "უტოლობის ნიშნების გაგება",
+    "grade": 9,
+    "subtopicId": "u06-01",
+    "topicId": "g9-linear-inequalities"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u06-02-q1: რომელი მთელი რიცხვები აკმაყოფილებს 2<x≤5-ს?",
+      "g9-u06-02-q2: რამდენი მთელი რიცხვი აკმაყოფილებს -2≤ x≤3-ს?"
+    ],
+    "templateSubtopic": "მთელრიცხვოვანი ამონახსნები",
+    "curriculum": "უტოლობების გამოსახვა რიცხვით ღერძზე",
+    "grade": 9,
+    "subtopicId": "u06-02",
+    "topicId": "g9-linear-inequalities"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u06-03-q1: ამოხსენი 3x<18.",
+      "g9-u06-03-q2: ამოხსენი 5x≥35. ჩაწერე სასაზღვრო მნიშვნელობა."
+    ],
+    "templateSubtopic": "უტოლობები დადებითი კოეფიციენტებით",
+    "curriculum": "ერთსაფეხურიანი უტოლობების ამოხსნა",
+    "grade": 9,
+    "subtopicId": "u06-03",
+    "topicId": "g9-linear-inequalities"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u06-04-q1: ამოხსენი 2x+3<15.",
+      "g9-u06-04-q2: ამოხსენი 4x-5≥19. ჩაწერე სასაზღვრო მნიშვნელობა."
+    ],
+    "templateSubtopic": "მრავალსაფეხურიანი უტოლობები",
+    "curriculum": "მრავალსაფეხურიანი წრფივი უტოლობების ამოხსნა",
+    "grade": 9,
+    "subtopicId": "u06-04",
+    "topicId": "g9-linear-inequalities"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u06-05-q1: ამოხსენი -2x<10.",
+      "g9-u06-05-q2: ამოხსენი -3x≥12. ჩაწერე სასაზღვრო მნიშვნელობა."
+    ],
+    "templateSubtopic": "უტოლობები უარყოფითი კოეფიციენტებით",
+    "curriculum": "უტოლობის ნიშნის შებრუნება უარყოფით რიცხვზე გამრავლებისას ან გაყოფისას",
+    "grade": 9,
+    "subtopicId": "u06-05",
+    "topicId": "g9-linear-inequalities"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u06-08-q1: ამოხსენი x/2<7.",
+      "g9-u06-08-q2: ამოხსენი x/3≥5. ჩაწერე სასაზღვრო მნიშვნელობა."
+    ],
+    "templateSubtopic": "უტოლობები წილადებით",
+    "curriculum": "უტოლობები წილადი კოეფიციენტებით",
+    "grade": 9,
+    "subtopicId": "u06-08",
+    "topicId": "g9-linear-inequalities"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u06-09-q1: ბილეთი 7 ლარი ღირს. 35 ლარით მაქსიმუმ რამდენი ბილეთი n შეიძლება იყიდოს?",
+      "g9-u06-09-q2: მოსწავლეს აქვს 50 ლარი და ყოველ წიგნზე 8 ლარს ხარჯავს. მაქსიმუმ რამდენი წიგნი შე"
+    ],
+    "templateSubtopic": "უტოლობები ცხოვრებიდან",
+    "curriculum": "ტექსტური ამოცანები უტოლობებით",
+    "grade": 9,
+    "subtopicId": "u06-09",
+    "topicId": "g9-linear-inequalities"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u06-10-q1: ამოხსენი 5x-10≤15.",
+      "g9-u06-10-q2: ამოხსენი -2(x-3)>10. ჩაწერე სასაზღვრო მნიშვნელობა."
+    ],
+    "templateSubtopic": "შერეული ამოცანები უტოლობებზე",
+    "curriculum": "შერეული ამოცანები უტოლობებსა და ამონახსნთა სიმრავლეზე",
+    "grade": 9,
+    "subtopicId": "u06-10",
+    "topicId": "g9-linear-inequalities"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u07-01-q1: რა არის ორი წრფივი განტოლების სისტემის ამონახსნი?",
+      "g9-u07-01-q2: აკმაყოფილებს (2,3) x+y=5-ს? დიახ-ისთვის ჩაწერე 1, არა-სთვის — 0."
+    ],
+    "templateSubtopic": "სისტემის ცნება",
+    "curriculum": "ორი წრფივი განტოლების სისტემის ცნება",
+    "grade": 9,
+    "subtopicId": "u07-01",
+    "topicId": "g9-systems-of-linear-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u07-02-q1: მოცემულია y=x+2 და x+y=8. იპოვე x.",
+      "g9-u07-02-q2: ამოხსენი y=2x და x+y=12. იპოვე x."
+    ],
+    "templateSubtopic": "ამოხსნა ჩასმის მეთოდით",
+    "curriculum": "სისტემის გრაფიკული ამოხსნა",
+    "grade": 9,
+    "subtopicId": "u07-02",
+    "topicId": "g9-systems-of-linear-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u07-03-q1: ამოხსენი x+y=10 და x-y=2. იპოვე x.",
+      "g9-u07-03-q2: ამოხსენი x+y=12 და x-y=4. იპოვე y."
+    ],
+    "templateSubtopic": "ამოხსნა შეკრების მეთოდით",
+    "curriculum": "სისტემის ამოხსნა ჩასმის მეთოდით",
+    "grade": 9,
+    "subtopicId": "u07-03",
+    "topicId": "g9-systems-of-linear-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u07-04-q1: ამოხსენი 2x+y=7 და x+y=5. იპოვე x.",
+      "g9-u07-04-q2: ამოხსენი 3x+y=13 და x+y=7. იპოვე x."
+    ],
+    "templateSubtopic": "სისტემები ჯერადებით",
+    "curriculum": "სისტემის ამოხსნა შეკრების მეთოდით",
+    "grade": 9,
+    "subtopicId": "u07-04",
+    "topicId": "g9-systems-of-linear-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u07-05-q1: რა ხდება, როცა ორი განტოლება სხვადასხვა პარალელურ წრფეს გამოხატავს?",
+      "g9-u07-05-q2: რამდენი ამონახსნი აქვს x+y=5-სა და 2x+2y=10-ს? ჩაწერე 0 — არცერთი, 1 — ერთი, 2 —"
+    ],
+    "templateSubtopic": "სისტემები ამონახსნის გარეშე ან უსასრულო ამონახსნებით",
+    "curriculum": "ამოხსნის ხერხის არჩევა",
+    "grade": 9,
+    "subtopicId": "u07-05",
+    "topicId": "g9-systems-of-linear-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u07-06-q1: ორი რიცხვის ჯამია 20. რომელი განტოლება გამოხატავს ამას?",
+      "g9-u07-06-q2: ორი რიცხვის ჯამია 16 და ერთი მეორეზე 4-ით მეტია. იპოვე უფრო დიდი რიცხვი."
+    ],
+    "templateSubtopic": "ტექსტური ამოცანები სისტემებზე",
+    "curriculum": "სისტემები ერთი ამონახსნით",
+    "grade": 9,
+    "subtopicId": "u07-06",
+    "topicId": "g9-systems-of-linear-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u07-07-q1: ორი წრფის გადაკვეთის წერტილი წარმოადგენს:",
+      "g9-u07-07-q2: იპოვე y, თუ წრფეები y=x+1 და y=5 იკვეთება."
+    ],
+    "templateSubtopic": "სისტემები და გრაფიკები",
+    "curriculum": "სისტემები ამონახსნის გარეშე ან უსასრულო ამონახსნებით",
+    "grade": 9,
+    "subtopicId": "u07-07",
+    "topicId": "g9-systems-of-linear-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u07-08-q1: თუ x/2+y=7 და x=4, იპოვე y.",
+      "g9-u07-08-q2: ამოხსენი x/2+y=8 და x=6. იპოვე y."
+    ],
+    "templateSubtopic": "სისტემები წილადებით",
+    "curriculum": "რიცხვისა და ციფრის ამოცანები სისტემებით",
+    "grade": 9,
+    "subtopicId": "u07-08",
+    "topicId": "g9-systems-of-linear-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u07-09-q1: ამოხსენი x+y=9 და x=4. იპოვე y.",
+      "g9-u07-09-q2: ამოხსენი 2x+y=11 და x+y=7. იპოვე x."
+    ],
+    "templateSubtopic": "შერეული ამოცანები სისტემებზე",
+    "curriculum": "ფასის, რაოდენობისა და ნარევის ამოცანები",
+    "grade": 9,
+    "subtopicId": "u07-09",
+    "topicId": "g9-systems-of-linear-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u07-10-q1: ამოხსენი x+y=11 და x-y=3. იპოვე x.",
+      "g9-u07-10-q2: ამოხსენი x+y=14 და y=2x. იპოვე x."
+    ],
+    "templateSubtopic": "სისტემების გამეორება",
+    "curriculum": "წრფივი სისტემების მრავალსაფეხურიანი გამოყენება",
+    "grade": 9,
+    "subtopicId": "u07-10",
+    "topicId": "g9-systems-of-linear-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u08-01-q1: ფუნქცია ყოველ შესატან მნიშვნელობას ანიჭებს:",
+      "g9-u08-01-q2: f(x)=2x+3-ისთვის იპოვე f(4)."
+    ],
+    "templateSubtopic": "ფუნქციის ცნება",
+    "curriculum": "კავშირები, შესატანი და გამოსატანი მნიშვნელობები",
+    "grade": 9,
+    "subtopicId": "u08-01",
+    "topicId": "g9-functions-and-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u08-02-q1: თუ y=2x+1, რა არის y, როცა x=3?",
+      "g9-u08-02-q2: y=3x-2-ისთვის იპოვე y, როცა x=5."
+    ],
+    "templateSubtopic": "ფუნქციის ცხრილები",
+    "curriculum": "ფუნქციის ცნება",
+    "grade": 9,
+    "subtopicId": "u08-02",
+    "topicId": "g9-functions-and-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u08-03-q1: რომელი კოორდინატი გამოხატავს წერტილს, რომელიც სათავიდან 3 ერთეულით მარჯვნივ და 2",
+      "g9-u08-03-q2: რა არის (5,-4)-ის y-კოორდინატი?"
+    ],
+    "templateSubtopic": "კოორდინატთა სიბრტყე",
+    "curriculum": "ფუნქციის ჩაწერა და მნიშვნელობის გამოთვლა",
+    "grade": 9,
+    "subtopicId": "u08-03",
+    "topicId": "g9-functions-and-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u08-04-q1: რა არის y=3x+2-ის დახრილობა?",
+      "g9-u08-04-q2: იპოვე y=5x-7-ის y-ღერძთან გადაკვეთა."
+    ],
+    "templateSubtopic": "წრფივი ფუნქცია",
+    "curriculum": "დამოუკიდებელი და დამოკიდებული ცვლადი",
+    "grade": 9,
+    "subtopicId": "u08-04",
+    "topicId": "g9-functions-and-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u08-05-q1: რომელი წერტილი მდებარეობს y=2x+1-ზე?",
+      "g9-u08-05-q2: y=x+3-ისთვის იპოვე y, როცა x=4."
+    ],
+    "templateSubtopic": "წრფივი ფუნქციის გრაფიკის აგება",
+    "curriculum": "დეკარტის კოორდინატთა სიბრტყე",
+    "grade": 9,
+    "subtopicId": "u08-05",
+    "topicId": "g9-functions-and-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u08-06-q1: იპოვე დახრილობა (0,0)-სა და (2,6)-ს შორის.",
+      "g9-u08-06-q2: იპოვე დახრილობა (1,2)-სა და (3,8)-ს შორის."
+    ],
+    "templateSubtopic": "დახრილობა ორი წერტილით",
+    "curriculum": "წერტილების აღნიშვნა და კოორდინატების კითხვა",
+    "grade": 9,
+    "subtopicId": "u08-06",
+    "topicId": "g9-functions-and-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u08-07-q1: რა არის y=4x+2-ის პარალელური წრფის დახრილობა?",
+      "g9-u08-07-q2: იპოვე წრფის დახრილობა, რომელიც 2 დახრილობის წრფეზე მართობულია."
+    ],
+    "templateSubtopic": "პარალელური და მართობული წრფეები",
+    "curriculum": "ცხრილი, წესი და ფუნქციის სხვადასხვა ჩანაწერი",
+    "grade": 9,
+    "subtopicId": "u08-07",
+    "topicId": "g9-functions-and-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u08-08-q1: რა არის y=2x+7-ის y-ღერძთან გადაკვეთა?",
+      "g9-u08-08-q2: იპოვე y=x-4-ის x-ღერძთან გადაკვეთა."
+    ],
+    "templateSubtopic": "ღერძებთან გადაკვეთის წერტილები",
+    "curriculum": "მარტივი ფუნქციის განსაზღვრის არე და მნიშვნელობათა არე",
+    "grade": 9,
+    "subtopicId": "u08-08",
+    "topicId": "g9-functions-and-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u08-09-q1: წრფეს, რომელიც მარცხნიდან მარჯვნივ იზრდება, აქვს:",
+      "g9-u08-09-q2: ავზში 50 ლიტრია და ყოველ წუთში 4 ლიტრი იკლებს. რამდენი ლიტრი დარჩება 5 წუთის შემ"
+    ],
+    "templateSubtopic": "წრფივი გრაფიკების კითხვა",
+    "curriculum": "გრაფიკების კითხვა რეალურ სიტუაციებში",
+    "grade": 9,
+    "subtopicId": "u08-09",
+    "topicId": "g9-functions-and-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u08-10-q1: y=4x-3-ისთვის იპოვე y, როცა x=2.",
+      "g9-u08-10-q2: იპოვე (2,5)-სა და (4,9)-ზე გამავალი წრფის დახრილობა."
+    ],
+    "templateSubtopic": "შერეული ამოცანები ფუნქციებსა და გრაფიკებზე",
+    "curriculum": "შერეული ამოცანები ფუნქციებსა და კოორდინატებზე",
+    "grade": 9,
+    "subtopicId": "u08-10",
+    "topicId": "g9-functions-and-coordinate-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u09-01-q1: გაამარტივე x^3· x^5.",
+      "g9-u09-01-q2: გაამარტივე 2^4·2^3. ჩაწერე რიცხვითი მნიშვნელობა."
+    ],
+    "templateSubtopic": "ხარისხების კანონები",
+    "curriculum": "წრფივი ფუნქციის განტოლება",
+    "grade": 9,
+    "subtopicId": "u09-01",
+    "topicId": "g9-linear-functions-and-graphs"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u09-02-q1: როცა a≠0, რა არის a^0?",
+      "g9-u09-02-q2: გამოთვალე 2^(-3). ჩაწერე ათწილადი მნიშვნელობა."
+    ],
+    "templateSubtopic": "ნულოვანი და უარყოფითი მაჩვენებელი",
+    "curriculum": "დახრილობა როგორც ცვლილების სიჩქარე",
+    "grade": 9,
+    "subtopicId": "u09-02",
+    "topicId": "g9-linear-functions-and-graphs"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u09-03-q1: გაამარტივე (2x)^3.",
+      "g9-u09-03-q2: გამოთვალე 3^2·2^2."
+    ],
+    "templateSubtopic": "ნამრავლისა და წილადის ხარისხი",
+    "curriculum": "დახრილობის გამოთვლა ორი წერტილით",
+    "grade": 9,
+    "subtopicId": "u09-03",
+    "topicId": "g9-linear-functions-and-graphs"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u09-04-q1: გამოთვალე 16^(1/2).",
+      "g9-u09-04-q2: გამოთვალე 27^(1/3)."
+    ],
+    "templateSubtopic": "წილადი მაჩვენებელი",
+    "curriculum": "ღერძებთან გადაკვეთის წერტილები",
+    "grade": 9,
+    "subtopicId": "u09-04",
+    "topicId": "g9-linear-functions-and-graphs"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u09-05-q1: გაამარტივე x^4· x^2÷ x^3, სადაც x≠0.",
+      "g9-u09-05-q2: გამოთვალე 2^5÷2^2."
+    ],
+    "templateSubtopic": "ხარისხოვანი გამოსახულებების გამარტივება",
+    "curriculum": "წრფივი ფუნქციის გრაფიკი ცხრილით",
+    "grade": 9,
+    "subtopicId": "u09-05",
+    "topicId": "g9-linear-functions-and-graphs"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u09-06-q1: ჩაწერე 450000 სამეცნიერო ჩანაწერით.",
+      "g9-u09-06-q2: ჩაწერე 3.2×10^4 ჩვეულებრივი რიცხვის სახით."
+    ],
+    "templateSubtopic": "სტანდარტული სახე",
+    "curriculum": "გრაფიკის აგება დახრილობითა და გადაკვეთით",
+    "grade": 9,
+    "subtopicId": "u09-06",
+    "topicId": "g9-linear-functions-and-graphs"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u09-07-q1: რა არის 10^(-3)?",
+      "g9-u09-07-q2: ჩაწერე 0.0001 10^n-ის სახით. ჩაწერე მაჩვენებელი n."
+    ],
+    "templateSubtopic": "ათის უარყოფითი ხარისხები",
+    "curriculum": "წრფის განტოლება მოცემული წერტილებით",
+    "grade": 9,
+    "subtopicId": "u09-07",
+    "topicId": "g9-linear-functions-and-graphs"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u09-08-q1: გამოთვალე (2×10^3)(3×10^2).",
+      "g9-u09-08-q2: გამოთვალე (8×10^6)÷(2×10^3). ჩაწერე პასუხის კოეფიციენტი სამეცნიერო ჩანაწერით."
+    ],
+    "templateSubtopic": "მოქმედებები სამეცნიერო ჩანაწერით",
+    "curriculum": "პარალელური და მართობული წრფეები",
+    "grade": 9,
+    "subtopicId": "u09-08",
+    "topicId": "g9-linear-functions-and-graphs"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u09-09-q1: ამოხსენი 2^x=16.",
+      "g9-u09-09-q2: ამოხსენი 3^x=81."
+    ],
+    "templateSubtopic": "განტოლებები ხარისხებით",
+    "curriculum": "წრფივი ფუნქციებისა და გრაფიკების შედარება",
+    "grade": 9,
+    "subtopicId": "u09-09",
+    "topicId": "g9-linear-functions-and-graphs"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u09-10-q1: გაამარტივე x^2· x^(-5), სადაც x≠0.",
+      "g9-u09-10-q2: ჩაწერე 0.00072 სამეცნიერო ჩანაწერით. ჩაწერე მაჩვენებელი."
+    ],
+    "templateSubtopic": "შერეული ამოცანები ხარისხებსა და სამეცნიერო ჩანაწერზე",
+    "curriculum": "რეალური ამოცანები წრფივი მოდელებით",
+    "grade": 9,
+    "subtopicId": "u09-10",
+    "topicId": "g9-linear-functions-and-graphs"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u10-01-q1: გამოთვალე sqrt(144).",
+      "g9-u10-01-q2: გამოთვალე sqrt(225)."
+    ],
+    "templateSubtopic": "კვადრატული ფესვი",
+    "curriculum": "ერთწევრი, ორწევრი და მრავალწევრი",
+    "grade": 9,
+    "subtopicId": "u10-01",
+    "topicId": "g9-polynomials-and-algebraic-fractions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u10-02-q1: გამოთვალე sqrt[3](64).",
+      "g9-u10-02-q2: გამოთვალე sqrt[3](125)."
+    ],
+    "templateSubtopic": "კუბური ფესვი",
+    "curriculum": "მრავალწევრის ხარისხი და სახეები",
+    "grade": 9,
+    "subtopicId": "u10-02",
+    "topicId": "g9-polynomials-and-algebraic-fractions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u10-03-q1: გაამარტივე sqrt(50).",
+      "g9-u10-03-q2: გაამარტივე sqrt(72) asqrt2-ის სახით. იპოვე a."
+    ],
+    "templateSubtopic": "რადიკალების გამარტივება",
+    "curriculum": "მრავალწევრების შეკრება და გამოკლება",
+    "grade": 9,
+    "subtopicId": "u10-03",
+    "topicId": "g9-polynomials-and-algebraic-fractions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u10-04-q1: გაამარტივე 3sqrt2+5sqrt2.",
+      "g9-u10-04-q2: გაამარტივე 9sqrt3-4sqrt3. ჩაწერე კოეფიციენტი."
+    ],
+    "templateSubtopic": "რადიკალების შეკრება და გამოკლება",
+    "curriculum": "ერთწევრებისა და მრავალწევრების გამრავლება",
+    "grade": 9,
+    "subtopicId": "u10-04",
+    "topicId": "g9-polynomials-and-algebraic-fractions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u10-05-q1: გაამარტივე sqrt3·sqrt(12).",
+      "g9-u10-05-q2: გამოთვალე sqrt5·sqrt(20)."
+    ],
+    "templateSubtopic": "რადიკალების გამრავლება",
+    "curriculum": "ორი ორწევრის გამრავლება",
+    "grade": 9,
+    "subtopicId": "u10-05",
+    "topicId": "g9-polynomials-and-algebraic-fractions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u10-06-q1: გაამარტივე frac(sqrt(48))(sqrt3).",
+      "g9-u10-06-q2: გამოთვალე frac(sqrt(100))(sqrt4)."
+    ],
+    "templateSubtopic": "რადიკალების გაყოფა",
+    "curriculum": "მრავალწევრის გაყოფა ერთწევრზე",
+    "grade": 9,
+    "subtopicId": "u10-06",
+    "topicId": "g9-polynomials-and-algebraic-fractions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u10-07-q1: რომელი რიცხვია ირაციონალური?",
+      "g9-u10-07-q2: ამ რიცხვებიდან რამდენია ირაციონალური: sqrt2,sqrt4,sqrt7,frac13?"
+    ],
+    "templateSubtopic": "რაციონალური და ირაციონალური რიცხვები",
+    "curriculum": "საერთო მამრავლი და მრავალწევრის გამარტივება",
+    "grade": 9,
+    "subtopicId": "u10-07",
+    "topicId": "g9-polynomials-and-algebraic-fractions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u10-08-q1: რომელია მეტი?",
+      "g9-u10-08-q2: რომელ ორ თანმიმდევრულ მთელ რიცხვს შორისაა sqrt(50)? ჩაწერე ქვედა მთელი რიცხვი."
+    ],
+    "templateSubtopic": "რადიკალების შედარება",
+    "curriculum": "ალგებრული წილადების გამარტივება",
+    "grade": 9,
+    "subtopicId": "u10-08",
+    "topicId": "g9-polynomials-and-algebraic-fractions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u10-09-q1: გაათავისუფლე მნიშვნელი ირაციონალობისგან: 1/sqrt2.",
+      "g9-u10-09-q2: გაათავისუფლე მნიშვნელი ირაციონალობისგან: 3/sqrt3. ჩაწერე sqrt3-ის კოეფიციენტი."
+    ],
+    "templateSubtopic": "მარტივი მნიშვნელის გათავისუფლება ირაციონალობისგან",
+    "curriculum": "ალგებრული წილადების გამრავლება და გაყოფა",
+    "grade": 9,
+    "subtopicId": "u10-09",
+    "topicId": "g9-polynomials-and-algebraic-fractions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u10-10-q1: გაამარტივე sqrt(12)+sqrt(27).",
+      "g9-u10-10-q2: გამოთვალე sqrt(16)+sqrt(81)."
+    ],
+    "templateSubtopic": "შერეული ამოცანები რადიკალებზე",
+    "curriculum": "შერეული ამოცანები მრავალწევრებსა და ალგებრულ წილადებზე",
+    "grade": 9,
+    "subtopicId": "u10-10",
+    "topicId": "g9-polynomials-and-algebraic-fractions"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u11-01-q1: რამდენი წევრია 3x^2+2x-7-ში?",
+      "g9-u11-01-q2: რა არის 5x^4-2x+1-ის ხარისხი?"
+    ],
+    "templateSubtopic": "მრავალწევრის ტერმინები",
+    "curriculum": "კვადრატული გამოსახულების შესავალი",
+    "grade": 9,
+    "subtopicId": "u11-01",
+    "topicId": "g9-quadratic-expressions-and-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u11-02-q1: გაამარტივე (3x+4)+(2x+7).",
+      "g9-u11-02-q2: გაამარტივე (4x^2+3x)+(2x^2-5x). ჩაწერე x^2-ის კოეფიციენტი."
+    ],
+    "templateSubtopic": "მრავალწევრების შეკრება",
+    "curriculum": "კვადრატული განტოლების ამოცნობა",
+    "grade": 9,
+    "subtopicId": "u11-02",
+    "topicId": "g9-quadratic-expressions-and-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u11-03-q1: გაამარტივე (5x+8)-(2x+3).",
+      "g9-u11-03-q2: გაამარტივე (6x^2+4x)-(2x^2+x). ჩაწერე x^2-ის კოეფიციენტი."
+    ],
+    "templateSubtopic": "მრავალწევრების გამოკლება",
+    "curriculum": "კვადრატული განტოლების ამოხსნა მამრავლებად დაშლით",
+    "grade": 9,
+    "subtopicId": "u11-03",
+    "topicId": "g9-quadratic-expressions-and-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u11-04-q1: გახსენი ფრჩხილები: 3x(x+4).",
+      "g9-u11-04-q2: გახსენი ფრჩხილები: 2x(3x+5). ჩაწერე x-ის კოეფიციენტი."
+    ],
+    "templateSubtopic": "ერთწევრის გამრავლება მრავალწევრზე",
+    "curriculum": "კვადრატული განტოლების ამოხსნა კვადრატული ფესვით",
+    "grade": 9,
+    "subtopicId": "u11-04",
+    "topicId": "g9-quadratic-expressions-and-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u11-05-q1: გახსენი ფრჩხილები: (x+2)(x+3).",
+      "g9-u11-05-q2: გახსენი ფრჩხილები: (x+4)(x+5). ჩაწერე თავისუფალი წევრი."
+    ],
+    "templateSubtopic": "ორწევრების გამრავლება",
+    "curriculum": "სრულ კვადრატამდე დაყვანა: საწყისი ამოცანები",
+    "grade": 9,
+    "subtopicId": "u11-05",
+    "topicId": "g9-quadratic-expressions-and-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u11-06-q1: რომელი გამოსახულებაა კვადრატული?",
+      "g9-u11-06-q2: იპოვე x^2+3x+2-ის მნიშვნელობა, როცა x=2."
+    ],
+    "templateSubtopic": "კვადრატული გამოსახულებები",
+    "curriculum": "კვადრატული ფორმულა",
+    "grade": 9,
+    "subtopicId": "u11-06",
+    "topicId": "g9-quadratic-expressions-and-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u11-07-q1: დაშალე მამრავლებად: x^2+5x+6.",
+      "g9-u11-07-q2: დაშალე მამრავლებად: x^2+8x+15. ჩაწერე უფრო დიდი თავისუფალი წევრი ორ მამრავლში."
+    ],
+    "templateSubtopic": "კვადრატული გამოსახულებების მამრავლებად დაშლა",
+    "curriculum": "დისკრიმინანტი და ნამდვილ ფესვთა რაოდენობა",
+    "grade": 9,
+    "subtopicId": "u11-07",
+    "topicId": "g9-quadratic-expressions-and-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u11-08-q1: დაშალე მამრავლებად: x^2-81.",
+      "g9-u11-08-q2: იპოვე დადებითი რიცხვი a, თუ x^2-a^2=(x-12)(x+12)."
+    ],
+    "templateSubtopic": "კვადრატთა სხვაობა",
+    "curriculum": "კვადრატული განტოლებები წილადი კოეფიციენტებით",
+    "grade": 9,
+    "subtopicId": "u11-08",
+    "topicId": "g9-quadratic-expressions-and-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u11-09-q1: შეავსე x^2+8x+___, რომ სრული კვადრატი მიიღო.",
+      "g9-u11-09-q2: იპოვე c, რომ x^2+10x+c სრული კვადრატი იყოს."
+    ],
+    "templateSubtopic": "სრულ კვადრატამდე დაყვანა",
+    "curriculum": "კვადრატული განტოლების შედგენა ტექსტური ამოცანიდან",
+    "grade": 9,
+    "subtopicId": "u11-09",
+    "topicId": "g9-quadratic-expressions-and-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u11-10-q1: გაამარტივე (x+2)^2.",
+      "g9-u11-10-q2: გამოთვალე 2x^2-3x+1, როცა x=3."
+    ],
+    "templateSubtopic": "შერეული ამოცანები მრავალწევრებზე",
+    "curriculum": "რთული ამოცანები კვადრატულ განტოლებებზე",
+    "grade": 9,
+    "subtopicId": "u11-10",
+    "topicId": "g9-quadratic-expressions-and-equations"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u12-01-q1: ამოხსენი x^2-9=0.",
+      "g9-u12-01-q2: იპოვე x^2-25=0-ის დადებითი ამონახსნი."
+    ],
+    "templateSubtopic": "ამოხსნა მამრავლებად დაშლით",
+    "curriculum": "რიცხვითი კანონზომიერებების ამოცნობა",
+    "grade": 9,
+    "subtopicId": "u12-01",
+    "topicId": "g9-sequences-and-patterns"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u12-02-q1: ამოხსენი x^2+5x+6=0.",
+      "g9-u12-02-q2: იპოვე x^2-7x+12=0-ის უფრო დიდი ამონახსნი."
+    ],
+    "templateSubtopic": "კვადრატული განტოლებები \\(x^2+bx+c=0\\) ფორმით",
+    "curriculum": "არითმეტიკული მიმდევრობა",
+    "grade": 9,
+    "subtopicId": "u12-02",
+    "topicId": "g9-sequences-and-patterns"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u12-03-q1: ამოხსენი x^2+4x=0.",
+      "g9-u12-03-q2: იპოვე 2x^2-10x=0-ის დადებითი ამონახსნი."
+    ],
+    "templateSubtopic": "კვადრატული განტოლებები საერთო მამრავლით",
+    "curriculum": "სხვაობის პოვნა",
+    "grade": 9,
+    "subtopicId": "u12-03",
+    "topicId": "g9-sequences-and-patterns"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u12-04-q1: ამოხსენი x(x+5)=24.",
+      "g9-u12-04-q2: ამოხსენი x(x-3)=10. ჩაწერე დადებითი ამონახსნი."
+    ],
+    "templateSubtopic": "კვადრატული განტოლებები ფრჩხილებით",
+    "curriculum": "არითმეტიკული მიმდევრობის n-ური წევრი",
+    "grade": 9,
+    "subtopicId": "u12-04",
+    "topicId": "g9-sequences-and-patterns"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u12-05-q1: ამოხსენი x^2+6x+9=16.",
+      "g9-u12-05-q2: ამოხსენი x^2=49. ჩაწერე დადებითი ამონახსნი."
+    ],
+    "templateSubtopic": "სრულ კვადრატამდე დაყვანა ამოხსნისთვის",
+    "curriculum": "გეომეტრიული მიმდევრობა",
+    "grade": 9,
+    "subtopicId": "u12-05",
+    "topicId": "g9-sequences-and-patterns"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u12-06-q1: რომელი ფორმულით იხსნება ax^2+bx+c=0, სადაც a≠0?",
+      "g9-u12-06-q2: x^2-5x+6=0-ისთვის იპოვე ფესვების ჯამი."
+    ],
+    "templateSubtopic": "კვადრატული ფორმულა",
+    "curriculum": "მნიშვნელის პოვნა",
+    "grade": 9,
+    "subtopicId": "u12-06",
+    "topicId": "g9-sequences-and-patterns"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u12-07-q1: თუ დისკრიმინანტი უარყოფითია, კვადრატულ განტოლებას აქვს:",
+      "g9-u12-07-q2: იპოვე x^2-6x+9=0-ის დისკრიმინანტი."
+    ],
+    "templateSubtopic": "დისკრიმინანტი და ფესვთა რაოდენობა",
+    "curriculum": "კანონზომიერებების ამოცნობა ცხრილებსა და გრაფიკებში",
+    "grade": 9,
+    "subtopicId": "u12-07",
+    "topicId": "g9-sequences-and-patterns"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u12-08-q1: ორი თანმიმდევრული დადებითი მთელი რიცხვია x და x+1. რომელი განტოლება გამოხატავს მ",
+      "g9-u12-08-q2: ორი თანმიმდევრული დადებითი მთელი რიცხვის ნამრავლია 90. იპოვე უფრო პატარა რიცხვი."
+    ],
+    "templateSubtopic": "კვადრატული განტოლების შედგენა",
+    "curriculum": "რიცხვითი მიმდევრობის წესის ჩაწერა",
+    "grade": 9,
+    "subtopicId": "u12-08",
+    "topicId": "g9-sequences-and-patterns"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u12-09-q1: კვადრატის ფართობია 121 სმ². რა არის მისი გვერდის სიგრძე?",
+      "g9-u12-09-q2: მართკუთხედის სიგანეა x, სიგრძე — x+2. თუ ფართობია 48 სმ², იპოვე დადებითი სიგანე."
+    ],
+    "templateSubtopic": "კვადრატული ტექსტური ამოცანები",
+    "curriculum": "ვიზუალური და გეომეტრიული კანონზომიერებები",
+    "grade": 9,
+    "subtopicId": "u12-09",
+    "topicId": "g9-sequences-and-patterns"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u12-10-q1: ამოხსენი x^2-5x+6=0.",
+      "g9-u12-10-q2: ამოხსენი x^2=121. ჩაწერე დადებითი ამონახსნი."
+    ],
+    "templateSubtopic": "შერეული ამოცანები კვადრატულ განტოლებებზე",
+    "curriculum": "ამოცანები მიმდევრობებზე და მათემატიკური მსჯელობა",
+    "grade": 9,
+    "subtopicId": "u12-10",
+    "topicId": "g9-sequences-and-patterns"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u13-01-q1: რა არის მომდევნო წევრი მიმდევრობაში 3,7,11,15,ldots?",
+      "g9-u13-01-q2: იპოვე 12,17,22,27,ldots-ის საერთო სხვაობა."
+    ],
+    "templateSubtopic": "არითმეტიკული მიმდევრობა",
+    "curriculum": "ფარდობა და ტოლფარდობები",
+    "grade": 9,
+    "subtopicId": "u13-01",
+    "topicId": "g9-ratios-proportions-and-percentages"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u13-02-q1: რა არის 2,5,8,11,ldots-ის n-ური წევრის ფორმულა?",
+      "g9-u13-02-q2: იპოვე 4,7,10,13,ldots-ის მე-10 წევრი."
+    ],
+    "templateSubtopic": "n-ური წევრის პოვნა",
+    "curriculum": "პირდაპირი პროპორციულობა",
+    "grade": 9,
+    "subtopicId": "u13-02",
+    "topicId": "g9-ratios-proportions-and-percentages"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u13-03-q1: რა არის მომდევნო წევრი მიმდევრობაში 2,6,18,54,ldots?",
+      "g9-u13-03-q2: იპოვე 3,12,48,192,ldots-ის საერთო ფარდობა."
+    ],
+    "templateSubtopic": "გეომეტრიული მიმდევრობა",
+    "curriculum": "უკუპროპორციულობა",
+    "grade": 9,
+    "subtopicId": "u13-03",
+    "topicId": "g9-ratios-proportions-and-percentages"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u13-04-q1: მიმდევრობა იწყება 4-ით და ყოველი წევრი 6-ით იზრდება. რა არის მეოთხე წევრი?",
+      "g9-u13-04-q2: მიმდევრობა იწყება 3-ით და ემორჩილება a_(n+1)=2a_n წესს. იპოვე a_4."
+    ],
+    "templateSubtopic": "რეკურენტული მიმდევრობები",
+    "curriculum": "პროპორციების ამოხსნა",
+    "grade": 9,
+    "subtopicId": "u13-04",
+    "topicId": "g9-ratios-proportions-and-percentages"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u13-05-q1: ნიმუში შედგება 4, 7, 10, 13 ელემენტისგან. რამდენი ელემენტია მეხუთე ფიგურაში?",
+      "g9-u13-05-q2: ნიმუში ემორჩილება 3n+2 წესს. იპოვე ელემენტების რაოდენობა მე-8 ფიგურაში."
+    ],
+    "templateSubtopic": "ვიზუალური მიმდევრობები და კანონზომიერებები",
+    "curriculum": "პროცენტის გაზრდა და შემცირება",
+    "grade": 9,
+    "subtopicId": "u13-05",
+    "topicId": "g9-ratios-proportions-and-percentages"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u13-06-q1: რა არის მომდევნო წევრი მიმდევრობაში 20,16,12,8,ldots?",
+      "g9-u13-06-q2: იპოვე 7,2,-3,-8,ldots-ის საერთო სხვაობა."
+    ],
+    "templateSubtopic": "მიმდევრობები უარყოფითი სხვაობით",
+    "curriculum": "ამოცანები ცნობილ პროცენტზე",
+    "grade": 9,
+    "subtopicId": "u13-06",
+    "topicId": "g9-ratios-proportions-and-percentages"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u13-07-q1: იპოვე გამოტოვებული წევრი: 4,8,__,16,20.",
+      "g9-u13-07-q2: იპოვე გამოტოვებული წევრი: 3,9,__,27,33."
+    ],
+    "templateSubtopic": "უცნობი წევრების პოვნა",
+    "curriculum": "ფასდაკლება, ფასნამატი და მოგება",
+    "grade": 9,
+    "subtopicId": "u13-07",
+    "topicId": "g9-ratios-proportions-and-percentages"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u13-08-q1: იპოვე ჯამი 2+4+6+8+10.",
+      "g9-u13-08-q2: იპოვე პირველი 10 დადებითი მთელი რიცხვის ჯამი."
+    ],
+    "templateSubtopic": "არითმეტიკული მიმდევრობის ჯამი",
+    "curriculum": "სიჩქარე, დრო და მანძილი",
+    "grade": 9,
+    "subtopicId": "u13-08",
+    "topicId": "g9-ratios-proportions-and-percentages"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u13-09-q1: დარბაზში პირველ რიგში 10 ადგილია, ყოველ მომდევნო რიგში — 3-ით მეტი. რამდენი ადგი",
+      "g9-u13-09-q2: მორბენალი ყოველ დღეს მანძილს 0.5 კმ-ით ზრდის და 1-ელ დღეს 2 კმ-ს გარბის. რა მანძ"
+    ],
+    "templateSubtopic": "მიმდევრობები კონტექსტში",
+    "curriculum": "მასშტაბი ნახაზებსა და რუკებზე",
+    "grade": 9,
+    "subtopicId": "u13-09",
+    "topicId": "g9-ratios-proportions-and-percentages"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u13-10-q1: რა არის 3,6,9,12,ldots-ის მე-6 წევრი?",
+      "g9-u13-10-q2: იპოვე მიმდევრობის მე-8 წევრი, თუ n-ური წევრის ფორმულაა 4n-1."
+    ],
+    "templateSubtopic": "მიმდევრობების გამეორება",
+    "curriculum": "მრავალსაფეხურიანი ამოცანები პროპორციებსა და პროცენტებზე",
+    "grade": 9,
+    "subtopicId": "u13-10",
+    "topicId": "g9-ratios-proportions-and-percentages"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u14-01-q1: რომელ მეოთხედში მდებარეობს წერტილი (3,5)?",
+      "g9-u14-01-q2: რომელი წერტილი მდებარეობს x-ღერძზე?"
+    ],
+    "templateSubtopic": "დეკარტის კოორდინატთა სიბრტყე",
+    "curriculum": "წერტილი, წრფე, სხივი და მონაკვეთი",
+    "grade": 9,
+    "subtopicId": "u14-01",
+    "topicId": "g9-plane-geometry-and-angles"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u14-02-q1: იპოვე მანძილი (2,3)-სა და (7,3)-ს შორის.",
+      "g9-u14-02-q2: იპოვე მანძილი (-4,1)-სა და (2,1)-ს შორის."
+    ],
+    "templateSubtopic": "მანძილი კოორდინატთა სიბრტყეზე",
+    "curriculum": "მოსაზღვრე, ვერტიკალური და მომცველი კუთხეები",
+    "grade": 9,
+    "subtopicId": "u14-02",
+    "topicId": "g9-plane-geometry-and-angles"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u14-03-q1: იპოვე (2,4)-სა და (6,8)-ს შორის შუაწერტილი.",
+      "g9-u14-03-q2: იპოვე (-2,3)-სა და (4,7)-ს შორის შუაწერტილი."
+    ],
+    "templateSubtopic": "შუაწერტილის ფორმულა",
+    "curriculum": "კუთხეები პარალელური წრფეებისა და მკვეთისას",
+    "grade": 9,
+    "subtopicId": "u14-03",
+    "topicId": "g9-plane-geometry-and-angles"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u14-04-q1: იპოვე (1,2)-სა და (3,6)-ზე გამავალი წრფის დახრილობა.",
+      "g9-u14-04-q2: იპოვე (0,5)-სა და (4,5)-ზე გამავალი წრფის დახრილობა."
+    ],
+    "templateSubtopic": "წრფის დახრილობა",
+    "curriculum": "სამკუთხედის თავისებურებები",
+    "grade": 9,
+    "subtopicId": "u14-04",
+    "topicId": "g9-plane-geometry-and-angles"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u14-05-q1: რომელ განტოლებას აქვს დახრილობა 3 და y-ღერძთან გადაკვეთა 2?",
+      "g9-u14-05-q2: იპოვე y=4x-7-ის y-ღერძთან გადაკვეთა."
+    ],
+    "templateSubtopic": "წრფის განტოლება",
+    "curriculum": "სამკუთხედის გარე კუთხეები",
+    "grade": 9,
+    "subtopicId": "u14-05",
+    "topicId": "g9-plane-geometry-and-angles"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u14-06-q1: რა არის y=4x+2-ის პარალელური წრფის დახრილობა?",
+      "g9-u14-06-q2: რა არის 2 დახრილობის წრფეზე მართობული წრფის დახრილობა?"
+    ],
+    "templateSubtopic": "პარალელური და მართობული წრფეები",
+    "curriculum": "ტოლფერდა და ტოლგვერდა სამკუთხედის თავისებურებები",
+    "grade": 9,
+    "subtopicId": "u14-06",
+    "topicId": "g9-plane-geometry-and-angles"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u14-07-q1: იპოვე y, როცა x=3, განტოლებაში y=2x+1.",
+      "g9-u14-07-q2: რომელი წერტილი მდებარეობს y=x-4-ზე?"
+    ],
+    "templateSubtopic": "წრფივი გრაფიკები",
+    "curriculum": "ოთხკუთხედის თავისებურებები",
+    "grade": 9,
+    "subtopicId": "u14-07",
+    "topicId": "g9-plane-geometry-and-angles"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u14-08-q1: იპოვე (1,2)-სა და (6,2)-ს შემაერთებელი ჰორიზონტალური გვერდის სიგრძე.",
+      "g9-u14-08-q2: იპოვე (0,0)-სა და (8,6)-ს შემაერთებელი მონაკვეთის შუაწერტილი."
+    ],
+    "templateSubtopic": "სამკუთხედები კოორდინატთა სიბრტყეზე",
+    "curriculum": "პარალელოგრამი, მართკუთხედი, რომბი და კვადრატი",
+    "grade": 9,
+    "subtopicId": "u14-08",
+    "topicId": "g9-plane-geometry-and-angles"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u14-09-q1: იპოვე y=x+1-ისა და y=3-ის გადაკვეთა.",
+      "g9-u14-09-q2: ამოხსენი y=2x და y=x+4."
+    ],
+    "templateSubtopic": "წრფეთა გადაკვეთა",
+    "curriculum": "მრავალკუთხედის შიდა და გარე კუთხეები",
+    "grade": 9,
+    "subtopicId": "u14-09",
+    "topicId": "g9-plane-geometry-and-angles"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u14-10-q1: ტაქსის ღირებულებაა y=2x+5, სადაც x კილომეტრებია. რა არის ღირებულება 6 კმ-ისთვის?",
+      "g9-u14-10-q2: ავზში 50 ლიტრია და ყოველ წუთში 3 ლიტრი იკლებს. რომელი მოდელი გამოხატავს V მოცულო"
+    ],
+    "templateSubtopic": "კოორდინატული გეომეტრიის ამოცანები",
+    "curriculum": "მრავალსაფეხურიანი ამოცანები კუთხეებზე",
+    "grade": 9,
+    "subtopicId": "u14-10",
+    "topicId": "g9-plane-geometry-and-angles"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u15-01-q1: სამკუთხედის ორი კუთხეა 50° და 60°. იპოვე მესამე.",
+      "g9-u15-01-q2: სამკუთხედის კუთხეებია x, 2x და 3x. იპოვე x."
+    ],
+    "templateSubtopic": "სამკუთხედის კუთხეთა ჯამი",
+    "curriculum": "ტოლობა სამკუთხედებში",
+    "grade": 9,
+    "subtopicId": "u15-01",
+    "topicId": "g9-triangles-similarity-and-pythagoras"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u15-02-q1: ტოლფერდა სამკუთხედის წვეროს კუთხეა 40°. იპოვე თითოეული ფუძის კუთხე.",
+      "g9-u15-02-q2: ტოლგვერდა სამკუთხედის თითოეული კუთხეა:"
+    ],
+    "templateSubtopic": "ტოლფერდა და ტოლგვერდა სამკუთხედები",
+    "curriculum": "სამკუთხედების ტოლობის ნიშნები",
+    "grade": 9,
+    "subtopicId": "u15-02",
+    "topicId": "g9-triangles-similarity-and-pythagoras"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u15-03-q1: რომელი პირობა იძლევა სამკუთხედების ტოლობის გარანტიას?",
+      "g9-u15-03-q2: ორ სამკუთხედს ორი ტოლი გვერდი და მათ შორის კუთხე აქვს. რომელი ნიშანი გამოიყენება"
+    ],
+    "templateSubtopic": "სამკუთხედების ტოლობა",
+    "curriculum": "მსგავსი ფიგურები და შესაბამისი გვერდები",
+    "grade": 9,
+    "subtopicId": "u15-03",
+    "topicId": "g9-triangles-similarity-and-pythagoras"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u15-04-q1: ორ მსგავს სამკუთხედს შესაბამისი გვერდები 3 და 6 აქვს. რა არის მსგავსების კოეფიცი",
+      "g9-u15-04-q2: სამკუთხედის გვერდებია 4, 5, 6. მსგავსი სამკუთხედის კოეფიციენტია 3. იპოვე მისი ყვ"
+    ],
+    "templateSubtopic": "სამკუთხედების მსგავსება",
+    "curriculum": "სამკუთხედების მსგავსების ნიშნები",
+    "grade": 9,
+    "subtopicId": "u15-04",
+    "topicId": "g9-triangles-similarity-and-pythagoras"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u15-05-q1: მართკუთხა სამკუთხედის კათეტებია 3 და 4. იპოვე ჰიპოტენუზა.",
+      "g9-u15-05-q2: ჰიპოტენუზაა 13, ერთი კათეტი — 5. იპოვე მეორე კათეტი."
+    ],
+    "templateSubtopic": "პითაგორას თეორემა",
+    "curriculum": "მასშტაბის კოეფიციენტი და მსგავსების ფარდობა",
+    "grade": 9,
+    "subtopicId": "u15-05",
+    "topicId": "g9-triangles-similarity-and-pythagoras"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u15-06-q1: იპოვე სამკუთხედის ფართობი, თუ ფუძე 10 სმ-ია, სიმაღლე — 6 სმ.",
+      "g9-u15-06-q2: სამკუთხედის ფართობია 24 სმ², ფუძე — 8 სმ. იპოვე მისი სიმაღლე."
+    ],
+    "templateSubtopic": "სამკუთხედის ფართობი",
+    "curriculum": "უცნობი სიგრძის პოვნა მსგავსი სამკუთხედებით",
+    "grade": 9,
+    "subtopicId": "u15-06",
+    "topicId": "g9-triangles-similarity-and-pythagoras"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u15-07-q1: პარალელოგრამის ფუძეა 9 სმ, სიმაღლე — 4 სმ. იპოვე მისი ფართობი.",
+      "g9-u15-07-q2: პარალელოგრამის ერთი კუთხეა 70°. იპოვე მისი მოსაზღვრე კუთხე."
+    ],
+    "templateSubtopic": "პარალელოგრამი",
+    "curriculum": "პითაგორას თეორემა",
+    "grade": 9,
+    "subtopicId": "u15-07",
+    "topicId": "g9-triangles-similarity-and-pythagoras"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u15-08-q1: იპოვე 12 სმ × 5 სმ ზომის მართკუთხედის ფართობი.",
+      "g9-u15-08-q2: კვადრატის გვერდია 7 სმ. იპოვე მისი პერიმეტრი."
+    ],
+    "templateSubtopic": "მართკუთხედი და კვადრატი",
+    "curriculum": "უცნობი გვერდის პოვნა მართკუთხა სამკუთხედში",
+    "grade": 9,
+    "subtopicId": "u15-08",
+    "topicId": "g9-triangles-similarity-and-pythagoras"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u15-09-q1: ტრაპეციის პარალელური გვერდებია 8 სმ და 12 სმ, სიმაღლე — 5 სმ. იპოვე მისი ფართობი",
+      "g9-u15-09-q2: რომბის დიაგონალებია 6 სმ და 8 სმ. იპოვე მისი ფართობი."
+    ],
+    "templateSubtopic": "ტრაპეცია და რომბი",
+    "curriculum": "პითაგორას თეორემის შებრუნებული თეორემა",
+    "grade": 9,
+    "subtopicId": "u15-09",
+    "topicId": "g9-triangles-similarity-and-pythagoras"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u15-10-q1: იპოვე ხუთკუთხედის შიდა კუთხეების ჯამი.",
+      "g9-u15-10-q2: იპოვე ექვსკუთხედის შიდა კუთხეების ჯამი."
+    ],
+    "templateSubtopic": "მრავალკუთხედის კუთხეთა ჯამი",
+    "curriculum": "მსგავსებისა და პითაგორას გამოყენება",
+    "grade": 9,
+    "subtopicId": "u15-10",
+    "topicId": "g9-triangles-similarity-and-pythagoras"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u16-01-q1: ცენტრიდან წრეწირამდე გავლებული მონაკვეთია:",
+      "g9-u16-01-q2: ცენტრზე გამავალი ქორდაა:"
+    ],
+    "templateSubtopic": "წრის ნაწილების სახელწოდებები",
+    "curriculum": "წრის ნაწილები: რადიუსი, დიამეტრი, ქორდა და რკალი",
+    "grade": 9,
+    "subtopicId": "u16-01",
+    "topicId": "g9-circles-and-mensuration"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u16-04-q1: წრის რა ნაწილია 90° ცენტრალური კუთხე?",
+      "g9-u16-04-q2: იპოვე 90° რკალის სიგრძე წრეში, რომლის წრეწირის სიგრძეა 20π სმ."
+    ],
+    "templateSubtopic": "რკალები და ცენტრალური კუთხეები",
+    "curriculum": "ნახევარწრე და მეოთხედწრე",
+    "grade": 9,
+    "subtopicId": "u16-04",
+    "topicId": "g9-circles-and-mensuration"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u16-05-q1: იპოვე 90° სექტორის ფართობი 8 სმ რადიუსის მქონე წრეში.",
+      "g9-u16-05-q2: სექტორის ცენტრალური კუთხეა 180°. წრის ფართობის რა ნაწილია ის?"
+    ],
+    "templateSubtopic": "სექტორი",
+    "curriculum": "რკალის სიგრძე: საწყისი ამოცანები",
+    "grade": 9,
+    "subtopicId": "u16-05",
+    "topicId": "g9-circles-and-mensuration"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u16-06-q1: რომელი ქორდაა წრეში ყველაზე გრძელი?",
+      "g9-u16-06-q2: ცენტრიდან ქორდაზე დაშვებული მართობი:"
+    ],
+    "templateSubtopic": "ქორდები",
+    "curriculum": "შედგენილი ბრტყელი ფიგურის პერიმეტრი",
+    "grade": 9,
+    "subtopicId": "u16-06",
+    "topicId": "g9-circles-and-mensuration"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u16-07-q1: მხები წრეს ეხება:",
+      "g9-u16-07-q2: შეხების წერტილამდე გავლებული რადიუსი:"
+    ],
+    "templateSubtopic": "მხები",
+    "curriculum": "შედგენილი ბრტყელი ფიგურის ფართობი",
+    "grade": 9,
+    "subtopicId": "u16-07",
+    "topicId": "g9-circles-and-mensuration"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u16-08-q1: დიამეტრზე დაყრდნობილი ჩახაზული კუთხეა:",
+      "g9-u16-08-q2: ცენტრალური კუთხეა 100°. იმავე რკალზე დაყრდნობილი ჩახაზული კუთხეა:"
+    ],
+    "templateSubtopic": "კუთხეები წრეში",
+    "curriculum": "პრიზმის ზედაპირის ფართობი",
+    "grade": 9,
+    "subtopicId": "u16-08",
+    "topicId": "g9-circles-and-mensuration"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u16-09-q1: რომელი განტოლება გამოხატავს სათავეში ცენტრის მქონე, 5 რადიუსის წრეს?",
+      "g9-u16-09-q2: იპოვე x^2+y^2=49 წრის რადიუსი."
+    ],
+    "templateSubtopic": "წრის განტოლება",
+    "curriculum": "პრიზმისა და ცილინდრის მოცულობა",
+    "grade": 9,
+    "subtopicId": "u16-09",
+    "topicId": "g9-circles-and-mensuration"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u16-10-q1: მრგვალი ბაღის რადიუსია 7 მ. π=22/7-ით იპოვე მისი ფართობი.",
+      "g9-u16-10-q2: ბორბლის დიამეტრია 70 სმ. π=22/7-ით გამოთვალე, რა მანძილს გაივლის ის ერთ სრულ ბრუ"
+    ],
+    "templateSubtopic": "ამოცანები წრეზე",
+    "curriculum": "მრავალსაფეხურიანი ამოცანები ზომებზე",
+    "grade": 9,
+    "subtopicId": "u16-10",
+    "topicId": "g9-circles-and-mensuration"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u17-01-q1: რუკაზე 1 სმ 5 კმ-ს გამოხატავს. რა მანძილს გამოხატავს 4 სმ?",
+      "g9-u17-01-q2: მოდელი აგებულია 1:50 მასშტაბით. მოდელის სიგრძეა 8 სმ. იპოვე რეალური სიგრძე."
+    ],
+    "templateSubtopic": "მასშტაბის კოეფიციენტი",
+    "curriculum": "პარალელური გადატანა კოორდინატთა სიბრტყეზე",
+    "grade": 9,
+    "subtopicId": "u17-01",
+    "topicId": "g9-transformations-and-analytic-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u17-02-q1: ორი მსგავსი ფიგურის წრფივი კოეფიციენტია 2. მათი ფართობების კოეფიციენტია:",
+      "g9-u17-02-q2: მსგავსი სხეულების წრფივი კოეფიციენტია 3. მათი მოცულობების კოეფიციენტია:"
+    ],
+    "templateSubtopic": "მსგავსი ფიგურების ფართობი და მოცულობა",
+    "curriculum": "სიმეტრია კოორდინატთა ღერძების მიმართ",
+    "grade": 9,
+    "subtopicId": "u17-02",
+    "topicId": "g9-transformations-and-analytic-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u17-03-q1: მართკუთხა სამკუთხედში sin θ უდრის:",
+      "g9-u17-03-q2: მართკუთხა სამკუთხედში cos θ უდრის:"
+    ],
+    "templateSubtopic": "სინუსი, კოსინუსი და ტანგენსი",
+    "curriculum": "ბრუნვა სათავის გარშემო",
+    "grade": 9,
+    "subtopicId": "u17-03",
+    "topicId": "g9-transformations-and-analytic-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u17-04-q1: მართკუთხა სამკუთხედის ჰიპოტენუზაა 10, კუთხე — 30°. იპოვე მოპირდაპირე გვერდი. გამ",
+      "g9-u17-04-q2: მართკუთხა სამკუთხედის ჰიპოტენუზაა 12, კუთხე — 60°. იპოვე მოსაზღვრე გვერდი. გამოი"
+    ],
+    "templateSubtopic": "უცნობი გვერდების პოვნა",
+    "curriculum": "გადიდება და შემცირება",
+    "grade": 9,
+    "subtopicId": "u17-04",
+    "topicId": "g9-transformations-and-analytic-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u17-05-q1: თუ sin θ=0.5 და θ მახვილია, იპოვე θ.",
+      "g9-u17-05-q2: თუ tan θ=1 და θ მახვილია, იპოვე θ."
+    ],
+    "templateSubtopic": "კუთხეების პოვნა",
+    "curriculum": "გეომეტრიული გარდაქმნების შეთამამება",
+    "grade": 9,
+    "subtopicId": "u17-05",
+    "topicId": "g9-transformations-and-analytic-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u17-06-q1: აწევის კუთხე იზომება:",
+      "g9-u17-06-q2: ადამიანი შენობიდან 20 მ-ში დგას. აწევის კუთხეა 45°. tan45°=1-ის გამოყენებით იპოვ"
+    ],
+    "templateSubtopic": "აწევისა და დაწევის კუთხეები",
+    "curriculum": "მანძილი წერტილებს შორის კოორდინატთა სიბრტყეზე",
+    "grade": 9,
+    "subtopicId": "u17-06",
+    "topicId": "g9-transformations-and-analytic-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u17-07-q1: კუბის წიბოა 3 სმ. იპოვე მისი სრული ზედაპირის ფართობი.",
+      "g9-u17-07-q2: მართკუთხა პარალელეპიპედის ზომებია 2 სმ, 3 სმ და 4 სმ. იპოვე მისი მოცულობა."
+    ],
+    "templateSubtopic": "პრიზმის ზედაპირის ფართობი",
+    "curriculum": "მონაკვეთის შუაწერტილი",
+    "grade": 9,
+    "subtopicId": "u17-07",
+    "topicId": "g9-transformations-and-analytic-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u17-08-q1: იპოვე ცილინდრის მოცულობა, თუ რადიუსია 3 სმ, სიმაღლე — 5 სმ.",
+      "g9-u17-08-q2: იპოვე ცილინდრის მოცულობა, თუ რადიუსია 2 სმ, სიმაღლე — 10 სმ."
+    ],
+    "templateSubtopic": "ცილინდრი",
+    "curriculum": "დახრილობის პოვნა კოორდინატებით",
+    "grade": 9,
+    "subtopicId": "u17-08",
+    "topicId": "g9-transformations-and-analytic-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u17-09-q1: კვადრატული ფუძის მქონე პირამიდის ფუძის ფართობია 36 სმ², სიმაღლე — 9 სმ. იპოვე მი",
+      "g9-u17-09-q2: იპოვე კონუსის მოცულობა, თუ რადიუსია 3 სმ, სიმაღლე — 4 სმ."
+    ],
+    "templateSubtopic": "პირამიდა და კონუსი",
+    "curriculum": "წრფის განტოლება და გრაფიკი",
+    "grade": 9,
+    "subtopicId": "u17-09",
+    "topicId": "g9-transformations-and-analytic-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u17-10-q1: მართკუთხა ბაღის ზომებია 8 მ × 5 მ. იპოვე მისი ფართობი.",
+      "g9-u17-10-q2: 3 სმ რადიუსის წრე 6 სმ გვერდის კვადრატშია. იპოვე კვადრატის იმ ნაწილის ფართობი, რ"
+    ],
+    "templateSubtopic": "ამოცანები შედგენილ ფიგურებზე",
+    "curriculum": "კოორდინატული გეომეტრიის ამოცანები",
+    "grade": 9,
+    "subtopicId": "u17-10",
+    "topicId": "g9-transformations-and-analytic-geometry"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u18-01-q1: იპოვე 4, 6, 8, 10-ის საშუალო.",
+      "g9-u18-01-q2: იპოვე 3, 7, 8, 12, 15-ის მედიანა."
+    ],
+    "templateSubtopic": "საშუალო, მედიანა და მოდა",
+    "curriculum": "მონაცემების შეგროვება, დალაგება და კლასიფიკაცია",
+    "grade": 9,
+    "subtopicId": "u18-01",
+    "topicId": "g9-statistics-probability-and-data-analysis"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u18-02-q1: იპოვე 5, 9, 12, 17-ის გაბნევა.",
+      "g9-u18-02-q2: რომელ მონაცემთა სიმრავლეს აქვს უდიდესი გაბნევა?"
+    ],
+    "templateSubtopic": "გაბნევა და მონაცემთა გაფანტვა",
+    "curriculum": "სიხშირული ცხრილები",
+    "grade": 9,
+    "subtopicId": "u18-02",
+    "topicId": "g9-statistics-probability-and-data-analysis"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u18-03-q1: მნიშვნელობა მონაცემებში 7-ჯერ გვხვდება. მისი სიხშირეა:",
+      "g9-u18-03-q2: სიხშირულ ცხრილში სიხშირეებია 3, 5, 2 და 6. იპოვე დაკვირვებათა საერთო რაოდენობა."
+    ],
+    "templateSubtopic": "სიხშირული ცხრილები",
+    "curriculum": "სვეტოვანი, წრფივი და წრიული დიაგრამები",
+    "grade": 9,
+    "subtopicId": "u18-03",
+    "topicId": "g9-statistics-probability-and-data-analysis"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u18-04-q1: წრიული დიაგრამის სექტორის კუთხეა 90°. რა ნაწილს გამოხატავს ის?",
+      "g9-u18-04-q2: კატეგორია წრიული დიაგრამის 25%-ია. იპოვე მისი სექტორის კუთხე."
+    ],
+    "templateSubtopic": "სვეტოვანი და წრიული დიაგრამები",
+    "curriculum": "საშუალო, მედიანა და მოდა",
+    "grade": 9,
+    "subtopicId": "u18-04",
+    "topicId": "g9-statistics-probability-and-data-analysis"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u18-05-q1: რა არის სამართლიანი მონეტის გადაგდებისას გერბის მიღების ალბათობა?",
+      "g9-u18-05-q2: რა არის სტანდარტული ექვსწახნაგა კამათლის გაგორებისას 7-ის მიღების ალბათობა?"
+    ],
+    "templateSubtopic": "ალბათობის საფუძვლები",
+    "curriculum": "გაბნევა და მონაცემთა შედარება",
+    "grade": 9,
+    "subtopicId": "u18-05",
+    "topicId": "g9-statistics-probability-and-data-analysis"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u18-06-q1: თუ P(A)=0.3, იპოვე P(არა A).",
+      "g9-u18-06-q2: ხვალ წვიმის ალბათობაა 2/5. იპოვე ალბათობა, რომ არ იწვიმებს."
+    ],
+    "templateSubtopic": "საპირისპირო მოვლენები",
+    "curriculum": "მონაცემების კითხვა და შემცდარი გრაფიკების ამოცნობა",
+    "grade": 9,
+    "subtopicId": "u18-06",
+    "topicId": "g9-statistics-probability-and-data-analysis"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u18-07-q1: ცხრილში 12 ბიჭი და 15 გოგოა. იპოვე ჯამი.",
+      "g9-u18-07-q2: 40 მოსწავლიდან 18 ფრანგულს სწავლობს. რამდენი არ სწავლობს ფრანგულს?"
+    ],
+    "templateSubtopic": "ორმაგი ცხრილები",
+    "curriculum": "ალბათობის საფუძვლები და ელემენტარულ მოვლენათა სივრცე",
+    "grade": 9,
+    "subtopicId": "u18-07",
+    "topicId": "g9-statistics-probability-and-data-analysis"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u18-08-q1: მონეტა 30 გადაგდებაში 18-ჯერ გერბით დაეცა. იპოვე გერბის ემპირიული ალბათობა.",
+      "g9-u18-08-q2: კამათელი 48 გაგორებიდან 8-ში 6-ს აჩვენებს. იპოვე 6-ის ემპირიული ალბათობა."
+    ],
+    "templateSubtopic": "ემპირიული ალბათობა",
+    "curriculum": "თეორიული და ემპირიული ალბათობა",
+    "grade": 9,
+    "subtopicId": "u18-08",
+    "topicId": "g9-statistics-probability-and-data-analysis"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u18-09-q1: სამართლიანი მონეტა ორჯერ გადააგდეს. რა არის ორი გერბის ალბათობა?",
+      "g9-u18-09-q2: სამართლიან კამათელს აგორებენ. რა არის ლუწი რიცხვის მიღების ალბათობა?"
+    ],
+    "templateSubtopic": "შეხვედრითი მოვლენები",
+    "curriculum": "შეხვედრითი მოვლენები და მარტივი ალბათობის ხე",
+    "grade": 9,
+    "subtopicId": "u18-09",
+    "topicId": "g9-statistics-probability-and-data-analysis"
+  },
+  {
+    "count": 5,
+    "examples": [
+      "g9-u18-10-q1: რომელი მაჩვენებელია ყველაზე მგრძნობიარე უკიდურესად განსხვავებული მნიშვნელობის მი",
+      "g9-u18-10-q2: რომელი მაჩვენებელია ჩვეულებრივ ყველაზე გამოსადეგი დახრილი მონაცემების შუა მნიშვნ"
+    ],
+    "templateSubtopic": "სტატისტიკური მსჯელობა და მონაცემთა კითხვა",
+    "curriculum": "შერეული ამოცანები სტატისტიკასა და ალბათობაზე",
+    "grade": 9,
+    "subtopicId": "u18-10",
+    "topicId": "g9-statistics-probability-and-data-analysis"
+  }
+]

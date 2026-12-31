@@ -18,6 +18,7 @@ import { TestMaker } from './TestMaker';
 import { TeacherSignIn, TeacherSignOut } from './TeacherSignIn';
 import { LoadingScreen } from '../components/LoadingScreen';
 import { signupClient } from '../lib/accountSignup';
+import { ChartColumn, ClipboardList, LifeBuoy, Settings, Sparkles, Users } from 'lucide-react';
 import './teacher.css';
 import '../ui/blue-theme.css';
 
@@ -25,8 +26,8 @@ const PREVIEW_CLASSROOM_STUDENTS = [{ id: 'test-student', name: 'სანიმ
 
 type Access = { status: 'loading' | 'unavailable' | 'signed-out' | 'denied' | 'error' } | { status: 'ready'; user: User; name: string };
 const NAV = [
-  ['students', 'ჩემი მოსწავლეები', '♙'], ['assignments', 'დავალებები', '▤'],
-  ['analytics', 'ანალიტიკა', '▥'], ['interventions', 'სასწავლო მხარდაჭერა', '◇'], ['settings', 'პარამეტრები', '⚙'],
+  ['students', 'ჩემი მოსწავლეები', Users], ['assignments', 'დავალებები', ClipboardList],
+  ['analytics', 'ანალიტიკა', ChartColumn], ['interventions', 'სასწავლო მხარდაჭერა', LifeBuoy], ['settings', 'პარამეტრები', Settings],
 ] as const;
 
 function useTeacherAccess(client: SupabaseClient | null): [Access, () => void] {
@@ -104,8 +105,8 @@ function Workspace({ client, user, name, section, studentId, reportStudentId, no
   const title = NAV.find(([key]) => key === section)?.[1] ?? 'გვერდი ვერ მოიძებნა';
   return <div className="teacher-shell">
     <button type="button" className="teacher-skip" onClick={() => document.getElementById('teacher-content')?.focus()}>მთავარ შიგთავსზე გადასვლა</button>
-    <aside className="teacher-sidebar"><Link to="/" className="teacher-brand"><span aria-hidden="true">✦</span> Axiom Academy</Link><p className="teacher-nav-label">მასწავლებლის სივრცე</p>
-      <nav aria-label="მასწავლებლის ნავიგაცია">{NAV.map(([key, label, icon]) => <Link key={key} to={`/teacher/${key}`} className={section === key ? 'active' : ''} aria-current={section === key ? 'page' : undefined}><span aria-hidden="true">{icon}</span>{label}</Link>)}</nav>
+    <aside className="teacher-sidebar"><Link to="/" className="teacher-brand"><span className="teacher-brand-mark" aria-hidden="true"><Sparkles size={18} /></span> Axiom Academy</Link><p className="teacher-nav-label">მასწავლებლის სივრცე</p>
+      <nav aria-label="მასწავლებლის ნავიგაცია">{NAV.map(([key, label, Icon]) => <Link key={key} to={`/teacher/${key}`} className={section === key ? 'active' : ''} aria-current={section === key ? 'page' : undefined}><span className="teacher-nav-icon" aria-hidden="true"><Icon size={18} /></span>{label}</Link>)}</nav>
       <Link to="/student" className="teacher-student-link">მოსწავლის გვერდი ↗</Link>
     </aside>
     <main id="teacher-content" className="teacher-main" tabIndex={-1}>
@@ -176,7 +177,7 @@ function TestTeacherArea({ section, studentId, notesView }: { section: string; s
   if (section === 'students' && !studentId) return <section className="teacher-panel"><h2>სანიმუშო მოსწავლე</h2><p>ეს ერთი საერთო სანიმუშო პროფილია ამ ბრაუზერში და არ არის რეალური ანგარიში.</p><div className="teacher-student-actions"><Link to="/teacher/students/test-student">სანიმუშო პროფილის ნახვა →</Link><Link className="teacher-button" to="/teacher/students/test-student/notes">გაკვეთილის ჩანაწერები</Link></div></section>;
   const list = <><p className="teacher-notice">ადგილობრივი შედეგები მოწმდება ბრაუზერში და სერვერით არ დასტურდება.</p>{rows.length ? <ul className="teacher-list">{rows.map((row) => {
     const progress = progressForAssignment(attempts, row); const status = assignmentStatus(progress);
-    return <li key={row.id}><div><strong>{row.title}</strong><p>{pathName(row.ref.grade, row.ref.topicId, row.ref.subtopicId)}</p><small>ვადა: {date(row.dueAt)} · {row.cancelled ? 'გაუქმებული' : status === 'completed' ? 'ადგილობრივად დასრულებული' : status === 'in-progress' ? 'მიმდინარე' : 'დასაწყები'} · {progress.attempts} სესია · საუკეთესო ქულა {progress.bestScore}/100</small></div>{section === 'assignments' && !row.cancelled && <button className="teacher-cancel" type="button" onClick={() => cancel(row.id)}>გაუქმება</button>}</li>;
+    return <li key={row.id}><div><strong>{row.title}</strong><p>{pathName(row.ref.grade, row.ref.topicId, row.ref.subtopicId)}</p><small>ვადა: {date(row.dueAt)} · {row.cancelled ? 'გაუქმებული' : status === 'completed' ? 'ადგილობრივად დასრულებული' : status === 'in-progress' ? 'მიმდინარე' : 'დასაწყები'} · {progress.attempts} სესია · საუკეთესო ქულა {progress.bestScore}/100</small></div>{section === 'assignments' && !row.cancelled && <button className="teacher-danger" type="button" onClick={() => cancel(row.id)}>გაუქმება</button>}</li>;
   })}</ul> : <p className="teacher-empty">ადგილობრივი დავალება ჯერ არ არის შექმნილი.</p>}</>;
   if (studentId && notesView) return <><Link className="teacher-back" to="/teacher/students/test-student">← სანიმუშო პროფილი</Link><LessonNotes key="test-student" client={null} teacherId={null} studentId="test-student" authorName="მასწავლებელი" test /></>;
   if (studentId) return <section className="teacher-panel"><Link to="/teacher/students">← მოსწავლეების სია</Link><h2>სანიმუშო მოსწავლე</h2><p>ამ ბრაუზერის ადგილობრივი დავალებები და შედეგები.</p><button type="button" className="teacher-button" onClick={() => navigate('/teacher/progress-reports/test-student')}>პროგრესის ანგარიშის შექმნა →</button> <Link className="teacher-button" to="/teacher/students/test-student/notes">გაკვეთილის ჩანაწერები</Link>{error && <p role="alert">{error}</p>}{list}</section>;
@@ -198,7 +199,7 @@ function TestTeacherArea({ section, studentId, notesView }: { section: string; s
         })}
       </fieldset>
       <div className="teacher-selected-subtopics" aria-live="polite"><strong>არჩეული ქვეთემები: {selected.length}</strong><p>შეგიძლიათ სხვა ნაწილიდან, თემიდან ან კლასიდანაც დაამატოთ. თითოეული ქვეთემა ცალკე სავარჯიშოდ გამოჩნდება და ცალკე გაუქმდება.</p>
-        {selected.length > 0 && <ul>{selected.map((ref) => <li key={`${ref.grade}/${ref.topicId}/${ref.subtopicId}`}><span>{ref.grade} კლასი · {pathName(ref.grade, ref.topicId, ref.subtopicId)}</span><button type="button" className="teacher-cancel" aria-label={`${pathName(ref.grade, ref.topicId, ref.subtopicId)} წაშლა`} onClick={() => setSelected((current) => current.filter((item) => !(item.grade === ref.grade && item.topicId === ref.topicId && item.subtopicId === ref.subtopicId)))}>წაშლა</button></li>)}</ul>}
+        {selected.length > 0 && <ul>{selected.map((ref) => <li key={`${ref.grade}/${ref.topicId}/${ref.subtopicId}`}><span>{ref.grade} კლასი · {pathName(ref.grade, ref.topicId, ref.subtopicId)}</span><button type="button" className="teacher-danger" aria-label={`${pathName(ref.grade, ref.topicId, ref.subtopicId)} წაშლა`} onClick={() => setSelected((current) => current.filter((item) => !(item.grade === ref.grade && item.topicId === ref.topicId && item.subtopicId === ref.subtopicId)))}>წაშლა</button></li>)}</ul>}
       </div>
       <label>ვადა<input required type="datetime-local" value={deadline} onChange={(e) => setDeadline(e.target.value)} /></label>
       <button className="teacher-button" type="submit">ადგილობრივი დავალების დამატება</button>
@@ -284,6 +285,6 @@ export function TeacherApp({ previewOnly = false }: { previewOnly?: boolean }) {
   const valid = parts.length <= 1 || !!studentId || !!reportStudentId;
   useEffect(() => { document.title = 'მასწავლებლის სივრცე — Axiom Academy'; }, []);
   if (previewOnly || (TEST_ACCOUNT_MODE && !client && supabaseConfiguration.mode === 'unconfigured')) return <Workspace key="test-preview" client={null} user={null} name="ადგილობრივი სივრცე" section={valid ? section : 'not-found'} studentId={valid ? studentId : null} reportStudentId={valid ? reportStudentId : null} notesView={valid && notesView} />;
-  if (access.status !== 'ready' || !client) return <main className="teacher-gate"><div className="teacher-panel"><Link to="/" className="teacher-brand">✦ Axiom Academy</Link><h1>მასწავლებლის სივრცე</h1>{access.status === 'loading' ? <LoadingScreen compact message="ანგარიში მოწმდება…" /> : access.status === 'unavailable' ? <p>მასწავლებლის ანგარიშით შესვლა ამ ეტაპზე მიუწვდომელია. სატესტო მოსწავლის ანგარიში ამ სივრცეზე წვდომას არ იძლევა.</p> : access.status === 'signed-out' && client ? <TeacherSignIn client={client} onSignedIn={retry} /> : access.status === 'denied' && client ? <><p role="alert">ამ ანგარიშს მასწავლებლის სივრცეზე წვდომა არ აქვს. მასწავლებლის ანგარიშით შესასვლელად გამოიყენეთ ელფოსტა და პაროლი.</p>{signupClient&&<p><Link to="/account/status">ჩემი ანგარიშის ნომერი</Link></p>}<TeacherSignOut client={client} /></> : <div role="alert"><p>ანგარიშის შემოწმება ვერ მოხერხდა.</p><button className="teacher-button" onClick={retry}>ხელახლა ცდა</button></div>}<Link to="/student">მოსწავლის გვერდზე დაბრუნება →</Link></div></main>;
+  if (access.status !== 'ready' || !client) return <main className="teacher-gate"><div className="teacher-panel"><Link to="/" className="teacher-brand"><span className="teacher-brand-mark" aria-hidden="true"><Sparkles size={18} /></span> Axiom Academy</Link><h1>მასწავლებლის სივრცე</h1>{access.status === 'loading' ? <LoadingScreen compact message="ანგარიში მოწმდება…" /> : access.status === 'unavailable' ? <p>მასწავლებლის ანგარიშით შესვლა ამ ეტაპზე მიუწვდომელია. სატესტო მოსწავლის ანგარიში ამ სივრცეზე წვდომას არ იძლევა.</p> : access.status === 'signed-out' && client ? <TeacherSignIn client={client} onSignedIn={retry} /> : access.status === 'denied' && client ? <><p role="alert">ამ ანგარიშს მასწავლებლის სივრცეზე წვდომა არ აქვს. მასწავლებლის ანგარიშით შესასვლელად გამოიყენეთ ელფოსტა და პაროლი.</p>{signupClient&&<p><Link to="/account/status">ჩემი ანგარიშის ნომერი</Link></p>}<TeacherSignOut client={client} /></> : <div role="alert"><p>ანგარიშის შემოწმება ვერ მოხერხდა.</p><button className="teacher-button" onClick={retry}>ხელახლა ცდა</button></div>}<Link to="/student">მოსწავლის გვერდზე დაბრუნება →</Link></div></main>;
   return <Workspace key={access.user.id} client={client} user={access.user} name={access.name} section={valid ? section : 'not-found'} studentId={valid ? studentId : null} reportStudentId={valid ? reportStudentId : null} notesView={valid && notesView} />;
 }

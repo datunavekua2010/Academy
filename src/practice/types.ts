@@ -55,7 +55,17 @@ export interface Question {
    * specification names (single choice, typed number, ordering, multi-select);
    * `time` joined in U13.
    */
-  answerMode?: 'choice' | 'number' | 'symbolic' | 'scientific' | 'polynomial' | 'factored' | 'inequality' | 'ratio' | 'order' | 'time' | 'multi' | 'interactive';
+  answerMode?: 'choice' | 'number' | 'symbolic' | 'scientific' | 'polynomial' | 'factored' | 'inequality' | 'ratio' | 'order' | 'time' | 'multi' | 'interactive' | 'matching' | 'code';
+  /** Matching questions: left column, right column and the answer map (`item:choice` pairs). */
+  matchItems?: string[];
+  matchChoices?: string[];
+  /** Code questions (Python / SQL). */
+  codeLanguage?: 'python' | 'sql';
+  codeStarter?: string;
+  codeSolution?: string;
+  codeTests?: Array<{ input: string; expected: string }>;
+  /** Wrong choice text -> realistic mistake tag. */
+  mistakeTags?: Record<string, string>;
   /**
    * For `answerMode: 'interactive'` — what the student does to the picture.
    * The answer is one canonical string (see `InteractionSpec`), compared exactly.

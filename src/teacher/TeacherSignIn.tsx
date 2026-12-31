@@ -4,6 +4,8 @@ import { RecoveryRequest } from '../account/PasswordRecovery';
 import { recoveryClient } from '../lib/passwordRecovery';
 import { signupClient } from '../lib/accountSignup';
 import { useTurnstileReview } from '../account/TurnstileReview';
+import { googleAuthClient } from '../lib/googleAuth';
+import { GoogleAuthButton } from '../account/GoogleAuthButton';
 import { Link } from '../router';
 
 /** Authentication is only offered for accounts already provisioned by the academy. */
@@ -29,7 +31,7 @@ export function TeacherSignIn({ client, onSignedIn }: { client: SupabaseClient; 
     finally { captcha.reset(); pending.current = false; setBusy(false); setPassword(''); }
   };
   return <>
-    <p>ამ გვერდისთვის საჭიროა მასწავლებლის ავტორიზებული ანგარიში. შედით აკადემიის მიერ მოწოდებული მონაცემებით.</p>
+    <p>ამ გვერდისთვის საჭიროა მასწავლებლის ავტორიზებული ანგარიში. შედით აკადემიის მიერ მოწოდებული მონაცემებით ან გააგრძელეთ Google-ით.</p>
     {error && <p role="alert">{error}</p>}
     <form className="teacher-signin" onSubmit={submit}>
       <label>ელფოსტა<input type="email" required autoComplete="username" value={email} onChange={event => setEmail(event.target.value)} /></label>
@@ -37,6 +39,7 @@ export function TeacherSignIn({ client, onSignedIn }: { client: SupabaseClient; 
       {captcha.widgets}
       <button type="submit" className="teacher-button" disabled={busy || !captcha.ready}>{busy ? 'იტვირთება…' : 'შესვლა'}</button>
     </form>
+    {googleAuthClient === client && <GoogleAuthButton client={googleAuthClient} />}
     {signupClient && <p><Link to="/account/register">ანგარიშის მოთხოვნა</Link></p>}
     {recoveryClient ? <RecoveryRequest client={recoveryClient} /> : <p>პაროლის აღსადგენად დაუკავშირდით აკადემიას.</p>}
   </>;

@@ -102,6 +102,8 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
   const [typed, setTyped] = useState('');
   /** Positions (1-based) the student has tapped so far, in order. */
   const [sequence, setSequence] = useState<number[]>([]);
+  /** Matching: selected choice index per item index. */
+  const [matchPicks, setMatchPicks] = useState<Record<number, string>>({});
   const [feedback, setFeedback] = useState<Submission | null>(null);
   const [confirmStop, setConfirmStop] = useState(false);
   const [hintUsed, setHintUsed] = useState(false);
@@ -114,6 +116,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
     setChoice(null);
     setTyped('');
     setSequence([]);
+    setMatchPicks({});
     setFeedback(null);
     setConfirmStop(false);
     setHintUsed(false);
@@ -176,6 +179,8 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
   const timeMode = question?.answerMode === 'time';
   const orderMode = question?.answerMode === 'order';
   const multiMode = question?.answerMode === 'multi';
+  const matchingMode = question?.answerMode === 'matching';
+  const codeMode = question?.answerMode === 'code';
 
   /**
    * Multi-select: the student toggles options, then checks the set.
@@ -388,6 +393,99 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
               chosen={answered ? choice : null}
               onSubmit={submit}
             />
+          ) : matchingMode ? (
+            <div className="answer-matching">
+              <p className="answer-matching-hint">
+                შეუსაბამე თითოეულ ელემენტს ერთი შესაბამისი ვარიანტი.
+              </p>
+              <div className="answer-matching-list">
+                {(question.matchItems ?? []).map((item, index) => (
+                  <label key={`${item}-${index}`} className="answer-matching-row">
+                    <span className="answer-matching-item">{index + 1}. {item}</span>
+                    <select
+                      className="answer-matching-select"
+                      value={matchPicks[index] ?? ''}
+                      disabled={answered}
+                      onChange={(event) =>
+                        setMatchPicks((current) => ({ ...current, [index]: event.target.value }))
+                      }
+                      aria-label={`${index + 1}-ე ელემენტის შესაბამისი ვარიანტი`}
+                    >
+                      <option value="">აირჩიე...</option>
+                      {(question.matchChoices ?? []).map((choice, choiceIndex) => (
+                        <option key={`${choice}-${choiceIndex}`} value={String(choiceIndex)}>
+                          {choice}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ))}
+              </div>
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={answered || (question.matchItems ?? []).some((_, index) => matchPicks[index] === undefined || matchPicks[index] === '')}
+                onClick={() =>
+                  submit((question.matchItems ?? []).map((_, index) => `${index}:${matchPicks[index]}`).join('|'))
+                }
+              >
+                შემოწმება
+              </button>
+              {answered && (
+                <p className={`answer-entry-result ${feedback?.result.correct ? 'is-correct' : 'is-wrong'}`}>
+                  სწორი შესაბამისობაა:{' '}
+                  <strong>
+                    {question.answer
+                      .split('|')
+                      .filter(Boolean)
+                      .map((pair) => {
+                        const [itemIndex, choiceIndex] = pair.split(':').map(Number);
+                        return `${question.matchItems?.[itemIndex!] ?? ''} → ${question.matchChoices?.[choiceIndex!] ?? ''}`;
+                      })
+                      .join('; ')}
+                  </strong>
+                </p>
+              )}
+            </div>
+          ) : codeMode ? (
+            <form
+              className="answer-code"
+              onSubmit={(event) => {
+                event.preventDefault();
+                submit(typed);
+              }}
+            >
+              <label className="answer-entry-label" htmlFor="answer-code-input">
+                {question.codeLanguage === 'sql' ? 'დაწერე SQL მოთხოვნა' : 'დაწერე Python კოდი'}
+              </label>
+              <div className="answer-code-tests">
+                {(question.codeTests ?? []).map((test, index) => (
+                  <span key={index} className="answer-code-test">
+                    შეყვანა: <code>{test.input}</code> → <code>{test.expected}</code>
+                  </span>
+                ))}
+              </div>
+              <textarea
+                id="answer-code-input"
+                className="answer-code-input"
+                rows={6}
+                spellCheck={false}
+                autoCapitalize="off"
+                autoCorrect="off"
+                placeholder={question.codeStarter ?? ''}
+                value={typed}
+                onChange={(event) => setTyped(event.target.value)}
+                disabled={answered}
+              />
+              <button type="submit" className="btn btn-primary" disabled={answered || typed.trim() === ''}>
+                შემოწმება
+              </button>
+              {answered && (
+                <p className={`answer-entry-result ${feedback?.result.correct ? 'is-correct' : 'is-wrong'}`}>
+                  სწორი ამოხსნა: <strong><code>{question.answer}</code></strong>
+                </p>
+              )}
+            </form>
           ) : orderMode ? (
             <div className="answer-order">
               <p className="answer-order-hint">

@@ -1,0 +1,233 @@
+/* ==========================================================================
+   Grade 9 exercise UI upgrades. Scoped to .lp-root--g9 (Grade 9 lessons in
+   the lesson player) so other grades keep the base edtech redesign look.
+   Imported after edtech-redesign.css.
+   ========================================================================== */
+
+/* ── 1–2. answer cards: bigger, clearer selection, letter keycaps ─────── */
+.lp-root.lp-root--g9 .lp-choice {
+  min-height: 76px; padding: 16px 18px; gap: 14px;
+  border-radius: 20px; box-shadow: 0 4px 0 var(--ed-line);
+  transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease, transform .1s ease;
+}
+.lp-root.lp-root--g9 .lp-choice:hover:not(.is-locked):not(.is-correct):not(.is-wrong) {
+  transform: translateY(-2px);
+  border-color: var(--ed-brand-400);
+  box-shadow: 0 6px 0 var(--ed-brand-100);
+}
+.lp-root.lp-root--g9 .lp-choice:active:not(.is-locked):not(.is-correct):not(.is-wrong) {
+  transform: translateY(1px) scale(.99);
+  box-shadow: 0 2px 0 var(--ed-line);
+}
+.lp-root.lp-root--g9 .lp-choice.is-selected:not(.is-correct):not(.is-wrong) {
+  border-color: var(--ed-brand-500);
+  background: var(--ed-brand-50);
+  box-shadow: 0 4px 0 var(--ed-brand-200);
+}
+.lp-root.lp-root--g9 .lp-choice.is-selected .lp-choice-text { font-weight: 800; color: var(--ed-brand-700); }
+.lp-root.lp-root--g9 .lp-choice-text { font-size: 1.3rem; }
+.lp-root.lp-root--g9 .lp-choice-dot {
+  width: 42px; height: 42px; border-radius: 13px;
+  border: 2px solid var(--ed-line); background: var(--ed-paper);
+  font-size: 1.05rem; font-weight: 800; color: var(--ed-ink-soft);
+}
+.lp-root.lp-root--g9 .lp-choice.is-selected .lp-choice-dot {
+  border-color: var(--ed-brand-500); background: var(--ed-brand-500); color: #fff;
+}
+.lp-root.lp-root--g9 .lp-choice:hover:not(.is-locked):not(.is-selected) .lp-choice-dot {
+  border-color: var(--ed-brand-400); color: var(--ed-brand-700);
+}
+
+/* ── 3. large answer field + on-screen number pad ─────────────────────── */
+.lp-root.lp-root--g9 .lp-field-wrap { display: grid; gap: 12px; }
+.lp-root.lp-root--g9 .lp-field .lp-input {
+  min-height: 68px; padding: 12px 18px;
+  font-family: var(--ed-display); font-size: 1.7rem; font-weight: 700;
+  text-align: center; border-radius: 18px; background: #fff;
+}
+.lp-root.lp-root--g9 .lp-keypad { display: grid; gap: 8px; }
+.lp-root.lp-root--g9 .lp-keypad-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+}
+.lp-root.lp-root--g9 .lp-keypad button {
+  min-height: 52px; border-radius: 14px;
+  border: 1px solid var(--ed-line); background: #fff; color: var(--ed-ink);
+  font-family: var(--ed-display); font-size: 1.35rem; font-weight: 700;
+  box-shadow: 0 3px 0 var(--ed-line);
+  transition: transform .08s ease, box-shadow .08s ease, background-color .15s ease, border-color .15s ease;
+  cursor: pointer;
+}
+.lp-root.lp-root--g9 .lp-keypad button:hover:not(:disabled) {
+  background: var(--ed-brand-50); border-color: var(--ed-brand-400);
+}
+.lp-root.lp-root--g9 .lp-keypad button:active:not(:disabled) {
+  transform: translateY(2px); box-shadow: 0 1px 0 var(--ed-line);
+}
+.lp-root.lp-root--g9 .lp-keypad button:disabled { opacity: .45; cursor: default; }
+.lp-root.lp-root--g9 .lp-keypad-actions {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+.lp-root.lp-root--g9 .lp-keypad-actions button {
+  min-height: 46px; font-family: inherit; font-size: 1rem;
+}
+
+/* ── 13. highlighted incomplete answer ────────────────────────────────── */
+.lp-root.lp-root--g9 .lp-field.is-incomplete .lp-input {
+  border-color: var(--ed-sun-500); background: #fffdf2;
+  box-shadow: 0 0 0 4px rgba(245, 181, 10, .25);
+  animation: g9-nudge .32s ease;
+}
+.lp-root.lp-root--g9 .lp-choices.is-incomplete {
+  padding: 6px; border-radius: 24px;
+  box-shadow: 0 0 0 3px rgba(245, 181, 10, .5);
+  animation: g9-nudge .32s ease;
+}
+
+/* ── 4. thumb-friendly action bar on phones ───────────────────────────── */
+@media (max-width: 640px) {
+  .lp-root.lp-root--g9 .lp-actions {
+    position: sticky; bottom: 0; z-index: 5;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -8px 24px -14px rgba(31, 26, 23, .28);
+  }
+  .lp-root.lp-root--g9 .lp-actions .lp-primary { min-height: 60px; font-size: 1.1rem; }
+}
+
+/* ── 5 + 7. full-width feedback banner with entrance motion ───────────── */
+.lp-root.lp-root--g9 .lp-feedback-sheet {
+  margin-bottom: 14px; padding: 14px 16px;
+  border-radius: 20px; border: 2px solid transparent; background: #fff;
+  align-items: center; gap: 14px;
+  animation: g9-banner-in .3s cubic-bezier(.2, .9, .3, 1) both;
+}
+.lp-root.lp-root--g9 .lp-feedback-sheet.is-ok { background: var(--ed-good-50); border-color: var(--ed-good-100); }
+.lp-root.lp-root--g9 .lp-feedback-sheet.is-no { background: var(--ed-bad-50); border-color: var(--ed-bad-100); }
+.lp-root.lp-root--g9 .lp-feedback-sheet.is-info { background: var(--ed-sun-100); border-color: rgba(245, 181, 10, .45); }
+.lp-root.lp-root--g9 .lp-feedback-sheet-icon { width: 48px; height: 48px; }
+.lp-root.lp-root--g9 .lp-feedback-sheet-icon svg { width: 24px; height: 24px; }
+.lp-root.lp-root--g9 .lp-feedback-sheet-title {
+  margin: 0 0 2px; font-family: var(--ed-display);
+  font-size: 1.25rem; font-weight: 800; color: var(--ed-ink);
+}
+.lp-root.lp-root--g9 .lp-feedback-body { font-size: 1rem; line-height: 1.6; }
+.lp-root.lp-root--g9 .lp-feedback-extra {
+  margin: 8px 0 0; padding-top: 8px;
+  border-top: 1px dashed rgba(31, 26, 23, .18);
+  color: var(--ed-ink-soft);
+}
+
+/* ── 6. hint button ───────────────────────────────────────────────────── */
+.lp-root.lp-root--g9 .lp-hint-row { display: flex; justify-content: flex-end; margin: -6px 0 0; }
+.lp-root.lp-root--g9 .lp-hint-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 8px 16px; border-radius: 999px;
+  border: 1.5px solid var(--ed-sun-500); background: #fffdf2; color: #6b4a00;
+  font-size: .95rem; font-weight: 700;
+  box-shadow: 0 2px 0 rgba(245, 181, 10, .45);
+  transition: transform .1s ease, background-color .15s ease;
+  cursor: pointer;
+}
+.lp-root.lp-root--g9 .lp-hint-btn:hover { background: var(--ed-sun-100); }
+.lp-root.lp-root--g9 .lp-hint-btn:active { transform: translateY(1px); box-shadow: none; }
+.lp-root.lp-root--g9 .lp-hint-btn svg { width: 18px; height: 18px; }
+
+/* ── 8. coach bubble: mascot avatar, pop-in, auto-hide is in the player ─ */
+.lp-root.lp-root--g9 .lp-bubble {
+  align-items: center;
+  animation: g9-bubble-pop .35s cubic-bezier(.3, 1.4, .5, 1) both;
+}
+.lp-root.lp-root--g9 .lp-bubble-avatar {
+  flex: none; width: 42px; height: 42px; border-radius: 50%;
+  object-fit: cover; background: var(--ed-sea-50);
+  border: 2px solid var(--ed-sea-100);
+}
+
+/* ── 9–11. stage motion, progress celebration, finish screen ──────────── */
+.lp-root.lp-root--g9 .lp-stage { gap: 14px; padding: 18px 18px 22px; animation: g9-stage-in .3s ease both; }
+.lp-root.lp-root--g9 .lp-heading { margin: 0; font-size: 1.65rem; }
+.lp-root.lp-root--g9 .lp-question { margin-top: 0; gap: 12px; }
+.lp-root.lp-root--g9 .lp-segments span.is-done {
+  animation: g9-seg-pop .35s cubic-bezier(.3, 1.5, .5, 1) both;
+}
+.lp-root.lp-root--g9 .lp-done { position: relative; overflow: hidden; gap: 14px; }
+.lp-root.lp-root--g9 .lp-stars { gap: 10px; }
+.lp-root.lp-root--g9 .lp-stars svg.is-on {
+  animation: g9-star-pop .55s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+.lp-root.lp-root--g9 .lp-done .lp-heading { font-size: 2rem; }
+.lp-root.lp-root--g9 .lp-score {
+  background: var(--ed-brand-50); border: 1.5px solid var(--ed-brand-100);
+  border-radius: 20px; padding: 14px 16px;
+}
+.lp-root.lp-root--g9 .lp-score strong { font-size: 2.4rem; color: var(--ed-brand-700); }
+.lp-root.lp-root--g9 .lp-confetti {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.lp-root.lp-root--g9 .lp-confetti span {
+  position: absolute; top: -16px; width: 8px; height: 14px; border-radius: 2px;
+  opacity: 0; animation: g9-confetti-fall 2.2s linear both;
+}
+.lp-root.lp-root--g9 .lp-confetti span:nth-child(5n + 1) { background: var(--ed-brand-500); }
+.lp-root.lp-root--g9 .lp-confetti span:nth-child(5n + 2) { background: var(--ed-sun-500); }
+.lp-root.lp-root--g9 .lp-confetti span:nth-child(5n + 3) { background: var(--ed-good-500); }
+.lp-root.lp-root--g9 .lp-confetti span:nth-child(5n + 4) { background: var(--ed-sea-500); }
+.lp-root.lp-root--g9 .lp-confetti span:nth-child(5n + 5) { background: var(--ed-brand-200); }
+.lp-root.lp-root--g9 .lp-done > *:not(.lp-confetti) { position: relative; z-index: 1; }
+
+/* ── 12. visual frames: white card, soft shadow, larger diagrams ──────── */
+.lp-root.lp-root--g9 .lp-equation {
+  border-radius: 20px; padding: 18px;
+  box-shadow: 0 10px 24px -16px rgba(80, 50, 20, .5);
+}
+.lp-root.lp-root--g9 .lp-equation-lines { font-size: 1.5rem; line-height: 1.6; }
+.lp-root.lp-root--g9 .lp-demo,
+.lp-root.lp-root--g9 .lp-visual {
+  border-radius: 20px;
+  box-shadow: 0 10px 24px -16px rgba(80, 50, 20, .35);
+}
+.lp-root.lp-root--g9 .lp-visual { padding: 12px; }
+.lp-root.lp-root--g9 .lp-demo img { width: 100%; height: auto; }
+
+@keyframes g9-stage-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes g9-banner-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes g9-bubble-pop { from { opacity: 0; transform: translateY(6px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes g9-seg-pop { 0% { transform: scaleY(.5); } 60% { transform: scaleY(1.25); } 100% { transform: scaleY(1); } }
+@keyframes g9-star-pop {
+  0% { opacity: 0; transform: scale(.3) rotate(-18deg); }
+  65% { opacity: 1; transform: scale(1.22) rotate(6deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes g9-confetti-fall {
+  0% { opacity: 1; transform: translateY(0) rotate(0); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(340px) rotate(520deg); }
+}
+@keyframes g9-nudge {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-root.lp-root--g9 .lp-stage,
+  .lp-root.lp-root--g9 .lp-bubble,
+  .lp-root.lp-root--g9 .lp-feedback-sheet,
+  .lp-root.lp-root--g9 .lp-segments span.is-done,
+  .lp-root.lp-root--g9 .lp-stars svg.is-on,
+  .lp-root.lp-root--g9 .lp-field.is-incomplete .lp-input,
+  .lp-root.lp-root--g9 .lp-choices.is-incomplete { animation: none; }
+  .lp-root.lp-root--g9 .lp-confetti { display: none; }
+}
+
+/* Phase 2: structured matching and code question types. */
+.answer-matching { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.answer-matching-hint { margin: 0; color: #475569; font-weight: 600; }
+.answer-matching-list { display: flex; flex-direction: column; gap: 8px; }
+.answer-matching-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, 0.8fr); gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; }
+.answer-matching-item { font-weight: 600; overflow-wrap: anywhere; }
+.answer-matching-select { min-height: 44px; border: 1px solid #94a3b8; border-radius: 10px; padding: 6px 10px; background: #fff; color: #0f172a; font: inherit; }
+.answer-code { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.answer-code-tests { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.9rem; }
+.answer-code-test { padding: 4px 8px; border-radius: 8px; background: #eef2ff; color: #1e293b; }
+.answer-code-input { width: 100%; min-height: 150px; padding: 12px; border: 1px solid #94a3b8; border-radius: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95rem; line-height: 1.5; resize: vertical; tab-size: 2; }
+@media (max-width: 640px) { .answer-matching-row { grid-template-columns: 1fr; } }

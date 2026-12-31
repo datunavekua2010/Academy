@@ -7,6 +7,8 @@ import { shownKey } from './identity';
 import { clockMinutes } from './templates/generate';
 import { applyAnswer, MAX_SCORE, type AnswerResult } from './scoring';
 import type { Question, SubtopicRef } from './types';
+import { matchingKeysEqual, normalizeCodeAnswer } from './structured/answer';
+import { recordAnswerEvent } from './structured/log';
 
 /**
  * The single practice engine.
@@ -65,6 +67,19 @@ function answersMatch(question: Question, choice: string): boolean {
     const typed = clockMinutes(choice);
     const expected = clockMinutes(question.answer);
     return typed !== null && expected !== null && typed === expected;
+  }
+
+  // Matching: answer map `itemIndex:choiceIndex` pairs; order of pairs does not matter.
+  if (question.answerMode === 'matching') {
+    const count = question.matchItems?.length ?? 0;
+    if (count < 2) return false;
+    const pairCount = question.answer.split('|').filter(Boolean).length;
+    return pairCount === count && matchingKeysEqual(choice, question.answer);
+  }
+
+  // Code (Python / SQL): compare the normalised solution.
+  if (question.answerMode === 'code') {
+    return normalizeCodeAnswer(choice, question.codeLanguage) === normalizeCodeAnswer(question.answer, question.codeLanguage);
   }
 
   if (question.answerMode === 'interactive' && question.interaction?.kind === 'statistics-data') return validateStatisticsData(choice,question.interaction);
@@ -321,6 +336,16 @@ export function submitAnswer(
 
   const correct = answersMatch(question, choice);
   const result = applyAnswer(state.score, correct);
+  const mistakeTag = correct ? undefined : question.mistakeTags?.[choice] ?? undefined;
+  const startedMs = Date.parse(state.startedAt);
+  recordAnswerEvent({
+    skill: `${state.ref.grade}/${state.ref.topicId}/${state.ref.subtopicId}`,
+    answer: choice,
+    ...(mistakeTag ? { mistakeTag } : {}),
+    attempt: state.answers.length + 1,
+    timeMs: Number.isFinite(startedMs) ? Math.max(0, now.getTime() - startedMs) : 0,
+    at: now.toISOString(),
+  });
 
   return {
     question,

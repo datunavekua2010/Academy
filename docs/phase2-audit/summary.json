@@ -1,0 +1,267 @@
+{
+  "generatedAt": "2026-12-30T17:56:14.853Z",
+  "samplesPerTemplate": 10,
+  "templates": {
+    "total": 8315,
+    "visibleTemplates": 8291,
+    "hiddenTemplates": 24,
+    "visibleSamples": 82938,
+    "visibleFailures": 0,
+    "staticTemplates": 944,
+    "hiddenByReason": {
+      "answer_as_explanation": 40,
+      "answer_key_mismatch": 29,
+      "missing_hint": 70,
+      "answer_in_prompt": 32,
+      "wrong_type": 30,
+      "crammed_prompt": 10
+    },
+    "byGrade": {
+      "1": {
+        "total": 823,
+        "hidden": 7,
+        "visibleSamples": 8163
+      },
+      "2": {
+        "total": 1068,
+        "hidden": 2,
+        "visibleSamples": 10660
+      },
+      "3": {
+        "total": 764,
+        "hidden": 0,
+        "visibleSamples": 7640
+      },
+      "4": {
+        "total": 1241,
+        "hidden": 2,
+        "visibleSamples": 12390
+      },
+      "5": {
+        "total": 800,
+        "hidden": 1,
+        "visibleSamples": 7990
+      },
+      "6": {
+        "total": 1097,
+        "hidden": 4,
+        "visibleSamples": 10931
+      },
+      "7": {
+        "total": 822,
+        "hidden": 4,
+        "visibleSamples": 8204
+      },
+      "8": {
+        "total": 800,
+        "hidden": 4,
+        "visibleSamples": 7960
+      },
+      "9": {
+        "total": 900,
+        "hidden": 0,
+        "visibleSamples": 9000
+      }
+    }
+  },
+  "lessonQuestions": {
+    "total": 6504,
+    "failures": 0,
+    "failureReasons": {}
+  },
+  "hidden": [
+    {
+      "id": "g5-ix-u07-order",
+      "grade": 5,
+      "reasons": [
+        "answer_as_explanation"
+      ],
+      "example": "დაალაგე წილადები ზრდადობით."
+    },
+    {
+      "id": "g6-ix-u01-order",
+      "grade": 6,
+      "reasons": [
+        "answer_as_explanation"
+      ],
+      "example": "დაალაგე რიცხვები ზრდადობით."
+    },
+    {
+      "id": "g6-ix-u06-order",
+      "grade": 6,
+      "reasons": [
+        "answer_as_explanation"
+      ],
+      "example": "დაალაგე რიცხვები ზრდადობით."
+    },
+    {
+      "id": "g6-u13-q10",
+      "grade": 6,
+      "reasons": [
+        "answer_key_mismatch"
+      ],
+      "example": "გამოთვალე √576 ÷ 4."
+    },
+    {
+      "id": "g6-u13-q11",
+      "grade": 6,
+      "reasons": [
+        "answer_key_mismatch"
+      ],
+      "example": "იპოვე √225 ÷ 5."
+    },
+    {
+      "id": "g8-u01-01-q2",
+      "grade": 8,
+      "reasons": [
+        "missing_hint"
+      ],
+      "example": "რომელ სიმრავლეებს ეკუთვნის რიცხვი −7?"
+    },
+    {
+      "id": "g8-u01-05-q3",
+      "grade": 8,
+      "reasons": [
+        "missing_hint"
+      ],
+      "example": "მონიშნე ყველა ირაციონალური რიცხვი."
+    },
+    {
+      "id": "g8-u01-07-q4",
+      "grade": 8,
+      "reasons": [
+        "missing_hint"
+      ],
+      "example": "მონიშნე ყველა სწორი უტოლობა."
+    },
+    {
+      "id": "g8-u01-10-q4",
+      "grade": 8,
+      "reasons": [
+        "missing_hint"
+      ],
+      "example": "რომელი გამოსახულებების მნიშვნელობაა რაციონალური?"
+    },
+    {
+      "id": "g7-u03-q20",
+      "grade": 7,
+      "reasons": [
+        "answer_in_prompt"
+      ],
+      "example": "მოცემულია C = {b, c, h} და D = {b, c, g, h}. იპოვე C ∩ D."
+    },
+    {
+      "id": "g7-u05-q10",
+      "grade": 7,
+      "reasons": [
+        "answer_in_prompt"
+      ],
+      "example": "გაამარტივე: a⁸ ÷ a⁴, სადაც a ≠ 0."
+    },
+    {
+      "id": "g7-u05-q12",
+      "grade": 7,
+      "reasons": [
+        "answer_in_prompt"
+      ],
+      "example": "გაამარტივე: b⁷ · b⁶ ÷ b⁶, სადაც b ≠ 0."
+    },
+    {
+      "id": "g7-u05-q26",
+      "grade": 7,
+      "reasons": [
+        "answer_key_mismatch"
+      ],
+      "example": "გამოთვალე: √(486 ÷ 6)."
+    },
+    {
+      "id": "g4-u03-86",
+      "grade": 4,
+      "reasons": [
+        "wrong_type"
+      ],
+      "example": "წერტილები 6 მწკრივად გადაალაგეს, თითოეულში 2 წერტილით. რამდენი წერტილია ახლა?"
+    },
+    {
+      "id": "g4-u03-88",
+      "grade": 4,
+      "reasons": [
+        "wrong_type"
+      ],
+      "example": "5 მწკრივად გადაალაგე იგივე ვარსკვლავები, თითოეულში 7 ვარსკვლავით. რამდენი ვარსკვლავია სულ?"
+    },
+    {
+      "id": "g2-u06-57",
+      "grade": 2,
+      "reasons": [
+        "crammed_prompt"
+      ],
+      "example": "რომელი ნიშნები უნდა ჩაისვას უტოლობებში თანმიმდევრობით?\n\n1) 33  ❓  42\n2) 48  ❓  41\n3) 43  ❓  43"
+    },
+    {
+      "id": "g2-u07-09",
+      "grade": 2,
+      "reasons": [
+        "wrong_type"
+      ],
+      "example": "დააკავშირე რიცხვები შესაბამის მოდელებთან:\n\n24, 33, 47\n\nრომელ ვარიანტშია სწორი შესაბამისობა?"
+    },
+    {
+      "id": "g1-u11-1-alternate",
+      "grade": 1,
+      "reasons": [
+        "answer_in_prompt"
+      ],
+      "example": "გააგრძელე ნიმუში: 🍎 🌙 🍎 🌙 🍎 __"
+    },
+    {
+      "id": "g1-u11-1-double-then-one",
+      "grade": 1,
+      "reasons": [
+        "answer_in_prompt"
+      ],
+      "example": "გააგრძელე ნიმუში: 🟢 🟢 🔵 🟢 🟢 🔵 🟢 __"
+    },
+    {
+      "id": "g1-u11-1-three-cycle",
+      "grade": 1,
+      "reasons": [
+        "answer_in_prompt"
+      ],
+      "example": "გააგრძელე ნიმუში: ⚪ 🔺 🟡 ⚪ 🔺 🟡 ⚪ __"
+    },
+    {
+      "id": "g1-u14-2-what-can-i-buy",
+      "grade": 1,
+      "reasons": [
+        "missing_hint"
+      ],
+      "example": "გაქვს 15 თეთრი. აირჩიე ყველა ის ნივთი, რომლის ყიდვაც შეგიძლია."
+    },
+    {
+      "id": "g1-u14-2-two-affordable",
+      "grade": 1,
+      "reasons": [
+        "missing_hint"
+      ],
+      "example": "გაქვს 25 თეთრი. აირჩიე ყველა წყვილი, რომლის ყიდვაც ერთად შეგიძლია."
+    },
+    {
+      "id": "g1-u14-3-two-ways",
+      "grade": 1,
+      "reasons": [
+        "missing_hint"
+      ],
+      "example": "20 თეთრი ორი სხვადასხვა გზით შეიძლება გადაიხადო. აირჩიე ორივე სწორი რიგი."
+    },
+    {
+      "id": "g1-u16-2-why-odd-one-out",
+      "grade": 1,
+      "reasons": [
+        "answer_as_explanation"
+      ],
+      "example": "რატომ არის 6 ზედმეტი რიცხვებს შორის: 1, 3, 5, 6?"
+    }
+  ],
+  "lessonFailures": []
+}

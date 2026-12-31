@@ -1,0 +1,64 @@
+{
+  "other_filler": [],
+  "only_one_real_choice": [],
+  "duplicate_options": [],
+  "crammed_prompt": [],
+  "answer_in_prompt": [],
+  "wrong_type": [],
+  "skill_mismatch": [],
+  "skill_suspect": [
+    {
+      "id": "g3-px-u05-model-unknown",
+      "grade": "3",
+      "flags": [
+        "skill_suspect"
+      ],
+      "example": "skill_suspect: prompt hits [fraction], skill hits [divisibility]: უცნობი გასაყოფის და გამყოფის პოვნა უცნობი კომპონენტები გაყოფაში გაყოფა"
+    },
+    {
+      "id": "g5-px-u14-rect-area",
+      "grade": "5",
+      "flags": [
+        "skill_suspect"
+      ],
+      "example": "skill_suspect: prompt hits [area], skill hits [quadrant]: სიბრტყე სახაზავით მანძილის პოვნა კოორდინატებით კოორდინატთა სიბრტყე"
+    },
+    {
+      "id": "g6-px-u12-rectangle-area",
+      "grade": "6",
+      "flags": [
+        "skill_suspect"
+      ],
+      "example": "skill_suspect: prompt hits [area], skill hits [quadrant, symmetry]: წერტილის პოვნა წერტილის პოვნა საკოორდინატო სიბრტყე და სიმეტრია"
+    }
+  ],
+  "answer_key_mismatch": [],
+  "multiple_correct": [],
+  "missing_answer": [],
+  "static": [
+    {
+      "id": "g6-u13-q10",
+      "grade": "6",
+      "flags": [
+        "static"
+      ],
+      "example": "sample: გამოთვალე √1 296 ÷ 6."
+    },
+    {
+      "id": "g8-u01-01-q3",
+      "grade": "8",
+      "flags": [
+        "static"
+      ],
+      "example": "sample: შეავსე: 3/5 = □/20."
+    },
+    {
+      "id": "g8-u01-01-q4",
+      "grade": "8",
+      "flags": [
+        "static"
+      ],
+      "example": "sample: ყოველი მთელი რიცხვი რაციონალური რიცხვია."
+    }
+  ]
+}

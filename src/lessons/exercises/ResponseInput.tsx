@@ -36,6 +36,7 @@ import { SentenceFillAnswer, SentenceCheckAnswer, SymbolSolveAnswer, ChainFillAn
 import { SentenceBoard, ChainBoard } from './PuzzleBoard';
 import { GridAnswer } from './GridAnswers';
 import { GridBoard, SymmetryFillAnswer, SymmetryLineAnswer } from './SymmetryBoard';
+import { Grade9Keypad } from './Grade9Keypad';
 import type { AnswerInput, ChoiceOption, ResponseSpec, Verdict } from '../types';
 
 /**
@@ -57,6 +58,8 @@ interface Props {
   /** How many hints the student has opened (some responses show extra help after a hint). */
   hintsShown?: number;
   readOnly?: boolean;
+  /** Grade 9 presentation: on-screen number pad, incomplete highlight, larger answer cards. */
+  grade9?: boolean;
 }
 
 function CheckIcon() {
@@ -77,7 +80,7 @@ function CrossIcon() {
 function Choices({ options, value, onChange, disabled, verdict }: { options: ChoiceOption[]; value: string; onChange: (v: string) => void; disabled: boolean; verdict?: Verdict }) {
   const group = useId();
   return (
-    <div className={`lp-choices ${options.some((o) => o.visual) ? 'has-pics' : ''}`} role="radiogroup" aria-label="პასუხის ვარიანტები">
+    <div className={`lp-choices ${options.some((o) => o.visual) ? 'has-pics' : ''} ${verdict === 'incomplete' ? 'is-incomplete' : ''}`} role="radiogroup" aria-label="პასუხის ვარიანტები">
       {options.map((option) => {
         const selected = value === option.id;
         const mark = selected && verdict === 'correct' ? 'correct' : selected && verdict === 'incorrect' ? 'wrong' : '';
@@ -108,7 +111,7 @@ function Choices({ options, value, onChange, disabled, verdict }: { options: Cho
   );
 }
 
-export function ResponseInput({ response, value, onChange, onSubmit, disabled, verdict, label, hintsShown = 0, readOnly = false }: Props) {
+export function ResponseInput({ response, value, onChange, onSubmit, disabled, verdict, label, hintsShown = 0, readOnly = false, grade9 = false }: Props) {
   const onEnter = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       e.preventDefault();
@@ -122,19 +125,20 @@ export function ResponseInput({ response, value, onChange, onSubmit, disabled, v
     case 'choice':
       return <Choices options={response.options} value={typeof value === 'string' ? value : ''} onChange={onChange} disabled={disabled} verdict={verdict} />;
     case 'numeric':
-    case 'expression':
-      return (
-        <div className="lp-field">
+    case 'expression': {
+      const text = typeof value === 'string' ? value : '';
+      const field = (
+        <div className={`lp-field${grade9 && verdict === 'incomplete' ? ' is-incomplete' : ''}`}>
           <input
             className="lp-input"
             type="text"
-            inputMode="text"
+            inputMode={grade9 && response.type === 'numeric' ? 'decimal' : 'text'}
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
             aria-label={label}
             placeholder={response.type === 'expression' ? (response.placeholder ?? 'ჩაწერე პასუხი') : 'ჩაწერე რიცხვი'}
-            value={typeof value === 'string' ? value : ''}
+            value={text}
             disabled={disabled}
             readOnly={readOnly}
             onChange={(e) => onChange(e.target.value)}
@@ -143,6 +147,16 @@ export function ResponseInput({ response, value, onChange, onSubmit, disabled, v
           {response.type === 'numeric' && response.unit && <span className="lp-unit">{response.unit}</span>}
         </div>
       );
+      if (!grade9) return field;
+      return (
+        <div className="lp-field-wrap">
+          {field}
+          {response.type === 'numeric' && !readOnly && (
+            <Grade9Keypad value={text} onChange={onChange} disabled={disabled} />
+          )}
+        </div>
+      );
+    }
     case 'line': {
       const picked = parseNumber(typeof value === 'string' ? value : '');
       const shown = picked ?? response.start ?? null;

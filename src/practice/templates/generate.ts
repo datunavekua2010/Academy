@@ -1,4 +1,7 @@
 import type { Question } from '../types';
+import { getSubtopic } from '../curriculum';
+import { defaultHint } from '../structured/validate';
+import { normalizeChoiceWording } from '../structured/wording';
 import { takeDrawnClocks } from './clock';
 import { makeRng, pick, randomInt, shuffleWith } from './rng';
 import type { AnswerFormat, ListVariable, QuestionTemplate, Vars } from './types';
@@ -280,6 +283,77 @@ export function generateFromTemplate(
 
   let lastError: unknown = null;
 
+  // Matching questions: the prompt is cleaned text, the left items and right
+  // choices are rendered separately, and the key is `itemIndex:choiceIndex`
+  // pairs joined by `|`.
+  if (template.matchItems && template.matchChoices) {
+    for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
+      const vars = drawVars(template, rng);
+      if (!constraintsHold(template, vars)) continue;
+      const items = template.matchItems(vars).map(String);
+      const choices = template.matchChoices(vars).map(String);
+      if (items.length < 2 || choices.length < 2) continue;
+      const prompt = renderPrompt(template.prompt, vars);
+      const raw = String(template.answer(vars, {}));
+      const skill = getSubtopic(template.grade, template.topicId, template.subtopicId)?.title ?? '';
+      const signature = `${template.id}|${prompt}|${items.join('|')}|${choices.join('|')}`;
+      return {
+        id: `${template.id}~${seed}`,
+        templateId: template.id,
+        seed,
+        vars,
+        rawAnswer: raw,
+        signature,
+        grade: template.grade,
+        topicId: template.topicId,
+        subtopicId: template.subtopicId,
+        prompt,
+        hint: template.hint ?? defaultHint('matching', skill),
+        answerMode: 'matching',
+        matchItems: items,
+        matchChoices: choices,
+        options: [],
+        answer: raw,
+        explanation: template.explanation({ vars, answer: raw }),
+        difficulty: options.difficulty ?? template.difficulty ?? 1,
+      };
+    }
+    throw new TemplateError(`${template.id}: could not generate a valid matching question`);
+  }
+
+  // Code questions (Python / SQL): static prompt plus starter, tests and a
+  // normalised reference solution. The student types code; grading is by the
+  // normalised solution and the tests are shown as examples.
+  if (template.code) {
+    const vars = drawVars(template, rng);
+    const prompt = renderPrompt(template.prompt, vars);
+    const raw = String(template.answer(vars, {}));
+    const skill = getSubtopic(template.grade, template.topicId, template.subtopicId)?.title ?? '';
+    const signature = `${template.id}|${prompt}|${raw}`;
+    return {
+      id: `${template.id}~${seed}`,
+      templateId: template.id,
+      seed,
+      vars,
+      rawAnswer: raw,
+      signature,
+      grade: template.grade,
+      topicId: template.topicId,
+      subtopicId: template.subtopicId,
+      prompt,
+      hint: template.hint ?? defaultHint('code', skill),
+      answerMode: 'code',
+      options: [],
+      answer: raw,
+      codeSolution: raw,
+      codeLanguage: template.code.language,
+      codeStarter: template.code.starter,
+      codeTests: template.code.tests,
+      explanation: template.explanation({ vars, answer: raw }),
+      difficulty: options.difficulty ?? template.difficulty ?? 1,
+    };
+  }
+
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
     const vars = drawVars(template, rng);
 
@@ -418,7 +492,9 @@ export function generateFromTemplate(
         lastError = new TemplateError(`${template.id}: its own option set needs at least two options`);
         continue;
       }
-      optionsList = shuffleWith(rng, supplied);
+      optionsList = supplied.length > optionCount
+        ? shuffleWith(rng, [normalised.display, ...shuffleWith(rng, supplied.filter((option) => option !== normalised.display)).slice(0, optionCount - 1)])
+        : shuffleWith(rng, supplied);
     } else {
       const candidates = template.distractors
         ? template.distractors({ answer: normalised.value, vars, rng, display: normalised.display })
@@ -445,7 +521,8 @@ export function generateFromTemplate(
 
       optionsList = shuffleWith(rng, [normalised.display, ...wrongDisplays]);
     }
-    const prompt = renderPrompt(template.prompt, vars);
+    let prompt = renderPrompt(template.prompt, vars);
+    if (optionsList.length > 0) prompt = normalizeChoiceWording(prompt);
 
     // Same template + same rendered wording, numbers AND picture = the same
     // question, even if the option order differs (option order is random per
@@ -471,6 +548,28 @@ export function generateFromTemplate(
         : '';
     const signature = `${template.id}|${prompt}|${visual}|${drawn}|${orderItems?.join(',') ?? ''}|${String(normalised.value)}`;
 
+    const answerMode = template.shuffle
+      ? 'order'
+      : template.interaction
+        ? 'interactive'
+        : template.format?.time
+          ? 'time'
+          : template.format?.symbolic
+            ? 'symbolic'
+            : template.format?.inequality
+              ? 'inequality'
+            : template.format?.ratio
+              ? 'ratio'
+            : template.format?.factored
+              ? 'factored'
+            : template.format?.polynomial
+              ? 'polynomial'
+            : template.format?.scientific
+              ? 'scientific'
+          : entry
+            ? 'number'
+            : 'choice';
+    const skill = getSubtopic(template.grade, template.topicId, template.subtopicId)?.title ?? '';
     return {
       id: `${template.id}~${seed}`,
       templateId: template.id,
@@ -485,28 +584,9 @@ export function generateFromTemplate(
       prompt,
       visual: template.visual ? visual : undefined,
       clocks: clocks.length > 0 ? clocks : undefined,
-      hint: template.hint,
-      answerMode: template.shuffle
-        ? 'order'
-        : template.interaction
-          ? 'interactive'
-          : template.format?.time
-            ? 'time'
-            : template.format?.symbolic
-              ? 'symbolic'
-              : template.format?.inequality
-                ? 'inequality'
-              : template.format?.ratio
-                ? 'ratio'
-              : template.format?.factored
-                ? 'factored'
-              : template.format?.polynomial
-                ? 'polynomial'
-              : template.format?.scientific
-                ? 'scientific'
-            : entry
-              ? 'number'
-              : 'choice',
+      hint: template.hint ?? defaultHint(answerMode, skill),
+      mistakeTags: template.mistakeTags,
+      answerMode,
       interaction: template.interaction ? template.interaction(vars) : undefined,
       pictures: template.pictures ? template.pictures(vars) : undefined,
       orderItems,

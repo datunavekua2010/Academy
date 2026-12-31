@@ -38,7 +38,8 @@ import { PreviewAnswerGuard } from '../components/PreviewAnswerGuard';
 import { Link } from '../router';
 import { allUnits, getUnit, getLessonEntry, nextLessonInUnit, topicsForGrade } from './catalog';
 import { lessonHref } from './routes';
-import { clearFeedback, initialAttempt, submitAnswer, type AttemptState } from './attempt';
+import { clearFeedback, initialAttempt, showNextHint, submitAnswer, type AttemptState } from './attempt';
+import raccoonArt from '../assets/raccoon-mascot.png';
 import { discoveryLine, introLine, reactionLine } from './dialogue';
 import { Feedback, FeedbackSheet } from './exercises/Feedback';
 import { ResponseInput } from './exercises/ResponseInput';
@@ -351,6 +352,7 @@ export function AdaptiveGrade6Player(props: Props) {
   return <LessonPlayerCore {...props} lesson={selectedLesson}/>;
 }
 function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = false, term2 }: Props) {
+  const isGrade9 = entry.grade === 9;
   const progress = useLessonProgress();
   // Freeze the selection at the beginning of this run, even as progress changes.
   const [frozenActivities] = useState(() => lesson.id === 'g1-u21-l4' ? geometryReviewActivities(lesson.activities, preview ? {} : progress) : lesson.activities);
@@ -442,6 +444,13 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, runKey]);
 
+  // Grade 9: the coach bubble hides itself after a few seconds so it does not cover the question.
+  useEffect(() => {
+    if (!isGrade9 || !coach) return;
+    const timer = window.setTimeout(() => setCoach(null), 7000);
+    return () => window.clearTimeout(timer);
+  }, [isGrade9, coach, index, runKey]);
+
   useEffect(() => {
     if (reviewPanel) stepRef.current?.focus({ preventScroll: true });
   }, [reviewPanel]);
@@ -473,6 +482,17 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
 
   const tileMoved = (a: TilesActivity): number[] => moved[a.id] ?? a.tiles.map(() => 0);
   const allMoved = (a: TilesActivity): boolean => tileMoved(a).every((m, i) => m >= a.tiles[i].count);
+
+  // Grade 9: a hint button next to the question opens the next hint in the coach bubble.
+  const hint = () => {
+    if (!isGrade9 || preview || !isQuestionLike(activity)) return;
+    const nextState = showNextHint(state, activity);
+    if (nextState.hintsShown === state.hintsShown) return;
+    setAttempts((all) => ({ ...all, [activity.id]: nextState }));
+    const text = activity.hints[nextState.hintsShown - 1];
+    if (text) setCoach({ kind: 'hint', text, label: 'მინიშნება' });
+  };
+  const canHint = isGrade9 && !preview && isQuestionLike(activity) && state.status === 'answering' && state.last?.verdict !== 'incorrect' && state.hintsShown < activity.hints.length;
 
   const patch = (id: string, fn: (s: AttemptState) => AttemptState) => setAttempts((all) => ({ ...all, [id]: fn(all[id] ?? initialAttempt()) }));
 
@@ -586,7 +606,7 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
   const showQuestion = isQuestionLike(activity) && (preview || activity.kind === 'question' || allMoved(activity));
 
   return (
-    <div className={`lp-root${isEdtechRedesign ? ' lp-root--edtech' : ''}${isContentBlack ? ' lp-content-black' : ''}`} data-testid="lesson-player" data-learning-stage={learningStage(entry.grade)} data-edtech-redesign={isEdtechRedesign || undefined} data-grade={entry.grade}>
+    <div className={`lp-root${isEdtechRedesign ? ' lp-root--edtech' : ''}${isContentBlack ? ' lp-content-black' : ''}${isGrade9 ? ' lp-root--g9' : ''}`} data-testid="lesson-player" data-learning-stage={learningStage(entry.grade)} data-edtech-redesign={isEdtechRedesign || undefined} data-grade={entry.grade}>
       <header className="lp-top">
         <div className="lp-top-row">
           <Link to={backTo} className="lp-back" aria-label="უკან, გაკვეთილების სიაში">
@@ -623,7 +643,8 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
             {coach && (
               <div className={`lp-bubble is-${coach.kind}`} role="status" aria-live="polite" key={`${coach.kind}-${coach.text}`}>
                 {coach.label && <span className="lp-bubble-label">{coach.label}</span>}
-                {isEdtechRedesign && (
+                {isGrade9 && <img className="lp-bubble-avatar" src={raccoonArt} alt="" aria-hidden="true" />}
+                {isEdtechRedesign && !isGrade9 && (
                   <span className="lp-bubble-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       {coach.kind === 'discovery' ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" /></>}
@@ -686,6 +707,17 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
             {showQuestion && isQuestionLike(activity) && (
               <div className="lp-question">
                 {activity.kind === 'tiles' && <RichText text={activity.askPrompt} className="lp-ask" />}
+                {canHint && (
+                  <div className="lp-hint-row">
+                    <button type="button" className="lp-hint-btn" onClick={hint}>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M9 18h6M10 21h4" />
+                        <path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" />
+                      </svg>
+                      მინიშნება
+                    </button>
+                  </div>
+                )}
                 <PreviewAnswerGuard preview={preview} key={`response-${activity.id}`}>
                 <ResponseInput
                   response={activity.response}
@@ -701,6 +733,7 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
                   label={plainText(activity.kind === 'tiles' ? activity.askPrompt : activity.prompt)}
                   hintsShown={state.hintsShown}
                   readOnly={preview}
+                  grade9={isGrade9}
                 />
                 </PreviewAnswerGuard>
                 {!isEdtechRedesign && <Feedback question={activity} state={state} deferVerdict={false} quizFeedback={false} />}
@@ -729,6 +762,13 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
         {finished && !preview && (
           <section className="lp-stage lp-done" key="done">
             <p className="lp-stage-label is-done">{passed ? 'დასრულებულია' : 'კიდევ ერთი ცდა'}</p>
+            {isGrade9 && passed && edtechStars === 3 && (
+              <div className="lp-confetti" aria-hidden="true">
+                {Array.from({ length: 18 }, (_, i) => (
+                  <span key={i} style={{ left: `${(i * 5.6 + 6) % 100}%`, animationDelay: `${(i % 6) * 0.12}s`, animationDuration: `${1.8 + (i % 4) * 0.35}s` }} />
+                ))}
+              </div>
+            )}
             {isEdtechRedesign && (
               <div className="lp-stars" aria-hidden="true">
                 {[0, 1, 2].map((i) => (
@@ -789,7 +829,7 @@ function LessonPlayerCore({ entry, lesson, backTo, preview = false, guest = fals
       <footer className="lp-actions">
         <div className="lp-actions-inner">
           {isEdtechRedesign && !finished && reviewPanel === 0 && isQuestionLike(activity) && (
-            <FeedbackSheet question={activity} state={state} deferVerdict={Boolean(['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31'].includes(lesson.id)) && activity.stage === 'check'} />
+            <FeedbackSheet question={activity} state={state} deferVerdict={Boolean(['g6-u20-l10','g6-u20-l17','g6-u20-l22','g6-u20-l31'].includes(lesson.id)) && activity.stage === 'check'} grade9={isGrade9} />
           )}
           {!finished ? (
             <button type="button" className="btn btn-primary lp-primary" onClick={primary.onClick} disabled={primary.disabled}>

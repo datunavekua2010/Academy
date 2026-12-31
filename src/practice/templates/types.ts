@@ -276,6 +276,20 @@ export interface QuestionTemplate {
     separator?: string;
   };
 
+  /** Canonical structured type (new question model): single-choice, multi-select, matching, ordering, number, expression, tap-diagram, code. */
+  structuredType?: 'single-choice' | 'multi-select' | 'matching' | 'ordering' | 'number' | 'expression' | 'tap-diagram' | 'code';
+  /** Matching: left column items and right column choices. The answer is `itemIndex:choiceIndex` joined by `|`. */
+  matchItems?: (vars: Vars) => string[];
+  matchChoices?: (vars: Vars) => string[];
+  /** Wrong choice text -> mistake tag (sign-error, off-by-one, wrong-category, ...). */
+  mistakeTags?: Record<string, string>;
+  /** Code question (Python / SQL), graded by normalised solution plus tests. */
+  code?: {
+    language: 'python' | 'sql';
+    starter?: string;
+    solution: string;
+    tests: Array<{ input: string; expected: string }>;
+  };
   /** Answer format / validation rules. */
   format?: AnswerFormat;
 

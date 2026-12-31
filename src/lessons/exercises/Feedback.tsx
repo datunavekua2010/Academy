@@ -75,11 +75,12 @@ export function Feedback({ question, state, quizFeedback = false, deferVerdict =
 /** Design-sheet variant of Feedback (first-10 Grade 1 lessons): rendered inside the
  *  footer on a tinted surface with the prototype's headings. Text content is the
  *  very same explanation / per-question feedback / revealed answer as Feedback. */
-export function FeedbackSheet({ question, state, deferVerdict = false }: { question: Question; state: AttemptState; deferVerdict?: boolean }) {
+export function FeedbackSheet({ question, state, deferVerdict = false, grade9 = false }: { question: Question; state: AttemptState; deferVerdict?: boolean; grade9?: boolean }) {
   const { status, last } = state;
   let kind: 'ok' | 'no' | 'info' | null = null;
   let heading = '';
   let body: string | undefined;
+  let extra: string | undefined;
   let revealed: string | undefined;
   let revealedMode = false;
 
@@ -104,6 +105,8 @@ export function FeedbackSheet({ question, state, deferVerdict = false }: { quest
     kind = 'no';
     heading = 'თითქმის!';
     body = last.feedback;
+    // Grade 9: after the second miss, show the worked solution with the feedback.
+    if (grade9 && state.attempts >= 2) extra = question.explanation;
   } else if (last?.verdict === 'incomplete') {
     kind = 'info';
     heading = 'შეავსე პასუხი';
@@ -119,6 +122,7 @@ export function FeedbackSheet({ question, state, deferVerdict = false }: { quest
       <div className="lp-feedback-sheet-copy">
         <p className="lp-feedback-sheet-title">{heading}</p>
         {body && <RichText text={body} className="lp-feedback-body" />}
+        {extra && <RichText text={extra} className="lp-feedback-body lp-feedback-extra" />}
         {revealed && (
           <p className="lp-feedback-answer">
             სწორი პასუხი: <strong><RichText text={revealed} /></strong>

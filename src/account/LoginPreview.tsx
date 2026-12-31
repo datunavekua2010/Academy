@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { supabaseConfiguration } from '../lib/supabase';
-import { chooseEmailRole, type SelfServiceRole } from '../lib/chooseEmailRole';
+import { chooseSigninRole, type SelfServiceRole } from '../lib/chooseEmailRole';
+import { googleAuthClient } from '../lib/googleAuth';
+import { GoogleAuthButton } from './GoogleAuthButton';
 import { EmailSignIn } from './EmailSignIn';
 import { ChildSignIn } from '../child-accounts/ChildAccountReview';
 import { createChildSignInService } from '../child-accounts/service';
@@ -28,7 +30,7 @@ export function RoleChoices({ includeTeacher = true, enrollmentClient = null }: 
   const select = async (role: SelfServiceRole) => {
     if (!enrollmentClient || pending.current) return;
     pending.current = true; setBusy(true); setError('');
-    try { await chooseEmailRole(enrollmentClient, role); navigate(`/${role}`); }
+    try { await chooseSigninRole(enrollmentClient, role); navigate(`/${role}`); }
     catch { setError('ანგარიშის შექმნა ან წვდომის დადასტურება ვერ მოხერხდა. სცადეთ ხელახლა ან დაუკავშირდით აკადემიას.'); }
     finally { pending.current = false; setBusy(false); }
   };
@@ -82,7 +84,7 @@ export function LoginForm({ client }: { client: SupabaseClient | null }) {
     {state === 'signed-in' && <RoleChoices enrollmentClient={client} />}
     {state === 'signed-in' && client && currentUser && import.meta.env.VITE_PARENT_CONSENT_REVIEW === 'true' && <MyConsentRecords client={client} parentId={currentUser} />}
     {state === 'signed-in' && client && currentUser && import.meta.env.VITE_CHILD_ACCOUNTS_REVIEW === 'true' && <ChildConsentRecords client={client} parentId={currentUser} />}
-    {state === 'signed-out' && client && <><EmailSignIn client={client} /><ChildSignIn service={childSignInService} /><p className="role-choice-teacher"><a href="#/teacher">მასწავლებლის შესვლა</a></p></>}
+    {state === 'signed-out' && client && <><EmailSignIn client={client} /><GoogleAuthButton client={googleAuthClient} /><ChildSignIn service={childSignInService} /><p className="role-choice-teacher"><a href="#/teacher">მასწავლებლის შესვლა</a></p></>}
     {state === 'signed-in' ? <div className="login-session-actions">
       <p>აირჩიეთ მოსწავლის ან მშობლის სივრცე.</p>
       <a href="#/account/status">ანგარიშის ნომერი</a>

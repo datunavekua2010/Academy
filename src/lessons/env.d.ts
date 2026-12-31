@@ -9,7 +9,6 @@ interface ImportMetaEnv {
   readonly VITE_ADMIN_ENABLED?: string;
   readonly VITE_PASSWORD_RECOVERY_ENABLED?: string;
   readonly VITE_ACCOUNT_SIGNUP_REVIEW?: string;
-  readonly VITE_GOOGLE_AUTH_REVIEW?: string;
   readonly VITE_GOOGLE_PROOF_REVIEW?: string;
   readonly VITE_ROLE_CHOICE_SELF_ENROLL?: string;
   readonly VITE_STUDENT_ONBOARDING_REVIEW?: string;

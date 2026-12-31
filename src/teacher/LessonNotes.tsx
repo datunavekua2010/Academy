@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { connectedLessonNotes, previewLessonNotes, type LessonNote, type NoteVisibility } from './lessonNotes';
+import { connectedLessonNotes, previewLessonNotes, type LessonNote, type NoteVisibility } from './lessonNotesStore';
 
 function displayDate(value: string) {
   const date = new Date(value);
@@ -61,7 +61,7 @@ export function LessonNotes({ client, teacherId, studentId, authorName, test }: 
         <div className="teacher-note-actions">
           <button className="teacher-cancel" type="button" disabled={busy} onClick={() => { setEditing(note); setText(note.note_text); setVisibility(note.visibility); setDeleting(null); setMessage(''); }}>შეცვლა</button>
           {note.visibility === 'parent' && <button className="teacher-cancel" type="button" disabled={busy} onClick={() => void run(async () => { updateRow(await store!.setPublication(note, !note.published_at)); setMessage(note.published_at ? 'გამოქვეყნება გაუქმებულია.' : test ? 'ადგილობრივად გამოქვეყნდა; მშობელს არაფერი ეგზავნება.' : 'ჩანაწერი გამოქვეყნებულია.'); })}>{note.published_at ? 'გამოქვეყნების გაუქმება' : 'გამოქვეყნება'}</button>}
-          {deleting === note.id ? <><span>ნამდვილად წავშალოთ?</span><button className="teacher-cancel" type="button" disabled={busy} onClick={() => void run(async () => { await store!.delete(note); setNotes((rows) => rows.filter((row) => row.id !== note.id)); if (editing?.id === note.id) resetForm(); setDeleting(null); setMessage('ჩანაწერი წაიშალა.'); })}>დიახ, წაშლა</button><button className="teacher-cancel" type="button" disabled={busy} onClick={() => setDeleting(null)}>არა</button></> : <button className="teacher-cancel" type="button" disabled={busy} onClick={() => setDeleting(note.id)}>წაშლა</button>}
+          {deleting === note.id ? <><span>ნამდვილად წავშალოთ?</span><button className="teacher-danger" type="button" disabled={busy} onClick={() => void run(async () => { await store!.delete(note); setNotes((rows) => rows.filter((row) => row.id !== note.id)); if (editing?.id === note.id) resetForm(); setDeleting(null); setMessage('ჩანაწერი წაიშალა.'); })}>დიახ, წაშლა</button><button className="teacher-cancel" type="button" disabled={busy} onClick={() => setDeleting(null)}>არა</button></> : <button className="teacher-danger" type="button" disabled={busy} onClick={() => setDeleting(note.id)}>წაშლა</button>}
         </div>
       </li>)}</ul>}
     </>}

@@ -30,7 +30,7 @@ function SectionEditor({ section, index, onChange, onRemove }: { section: Exerci
     </div>
     {section.subtopicId && !options.length && <p>ამ ქვეთემაში ქაღალდზე გამოსადეგი შაბლონი ვერ მოიძებნა.</p>}
     <p>{selected ? `შაბლონი: ${selected.prompt} · მოთხოვნილია ${section.quantity ?? '—'} დავალება` : 'აირჩიეთ ქვეთემა და შაბლონი.'}</p>
-    <button type="button" className="teacher-cancel" onClick={onRemove}>ტიპის ამოღება</button>
+    <button type="button" className="teacher-danger" onClick={onRemove}>ტიპის ამოღება</button>
   </fieldset>;
 }
 

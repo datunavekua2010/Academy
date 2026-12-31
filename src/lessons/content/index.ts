@@ -75,6 +75,7 @@ import { g1MoneySharing } from './g1-money-sharing';
 import { g2AddSubLessons } from './g2-addition-subtraction';
 import { g2FoundationLessons } from './g2-foundation-lessons';
 import type { Lesson } from '../types';
+import { normalizeChoiceWording } from '../../practice/structured/wording';
 import { g1GeometryTimeLogicLessons } from './g1-geometry-time-logic';
 import { g1MixedModelsPatterns } from './g1-mixed-models-patterns';
 import { g1PositionLessons } from './g1-foundations-position';
@@ -106,8 +107,21 @@ for (const lesson of [...GRADE9_TOPIC1_LESSONS_A, ...GRADE9_TOPIC1_LESSONS_B, ..
 
 // Grades 3-9: attach the fitting ZIP exploration widget beside the
 // explanation page (Grades 1-2 already carry theirs).
+/** Align legacy lesson wording with the real answer type (choice questions that say „ჩაწერე“). */
+function normalizeLessonWording(lesson: Lesson): Lesson {
+  let changed = false;
+  const activities = lesson.activities.map((activity) => {
+    if (activity.kind !== 'question' || activity.response.type !== 'choice') return activity;
+    const prompt = normalizeChoiceWording(activity.prompt);
+    if (prompt === activity.prompt) return activity;
+    changed = true;
+    return { ...activity, prompt };
+  });
+  return changed ? { ...lesson, activities } : lesson;
+}
+
 for (const [id, lesson] of Object.entries(LESSON_CONTENT)) {
-  LESSON_CONTENT[id] = withZipWidgets(lesson);
+  LESSON_CONTENT[id] = normalizeLessonWording(withZipWidgets(lesson));
 }
 
 export const getLessonContent = (lessonId: string): Lesson | undefined => LESSON_CONTENT[lessonId];

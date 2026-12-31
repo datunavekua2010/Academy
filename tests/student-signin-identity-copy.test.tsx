@@ -17,7 +17,7 @@ afterEach(() => { cleanup(); fixture.signedIn = false; fixture.status = 'ready';
 
 it('offers email sign-in when signed out', () => {
   render(<StudentSignIn />);
-  expect(screen.getByText('შედი ელფოსტითა და პაროლით.')).toBeTruthy();
+  expect(screen.getByText('შედი ელფოსტითა და პაროლით ან გააგრძელე Google-ით.')).toBeTruthy();
   expect(screen.queryByLabelText('პაროლი')).toBeNull();
   expect(screen.getByRole('link', { name: 'ანგარიშში შესვლა ან სივრცის არჩევა' }).getAttribute('href')).toBe('#/account/login');
 });

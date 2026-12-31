@@ -4,6 +4,7 @@ import { generateFromTemplate, TemplateError } from './templates/generate';
 import type { GeneratedQuestion } from './templates/generate';
 import { makeRng, nextSeed, type TemplateRegistry } from './templates/registry';
 import { TEMPLATE_REGISTRY } from './templates/catalog';
+import { acceptPracticeQuestion } from './structured/gate';
 
 /**
  * Bridge between the template system and the app.
@@ -148,6 +149,10 @@ export function generateBatch(
       throw error;
     }
 
+    // Question gate: validate before the student sees this question. Invalid
+    // questions are hidden and logged with the reason; try the next draw.
+    if (!acceptPracticeQuestion(question, template)) continue;
+
     // `avoid` accepts three shapes: a question id, the bare prompt, and the
     // shown key. The third exists because a positional question can show the
     // same sentence over a different row, and an ordering question shows the
@@ -221,7 +226,9 @@ export function regenerateFromId(
   const template = registry.byId(templateId);
   if (!template) return null;
 
-  return generateFromTemplate(template, { seed, optionCount: options.optionCount ?? OPTION_COUNT });
+  const question = generateFromTemplate(template, { seed, optionCount: options.optionCount ?? OPTION_COUNT });
+  if (!acceptPracticeQuestion(question, template)) return null;
+  return question;
 }
 
 /**

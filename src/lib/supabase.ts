@@ -7,7 +7,7 @@ export type SupabaseConfiguration =
   | { mode: 'connected'; client: SupabaseClient };
 
 /** Missing, partial or invalid configuration never creates a fake student session. */
-export function createSupabaseConfiguration(url?: string, publishableKey?: string, googleReview = false): SupabaseConfiguration {
+export function createSupabaseConfiguration(url?: string, publishableKey?: string): SupabaseConfiguration {
   const endpoint = url?.trim() ?? '';
   const key = publishableKey?.trim() ?? '';
   if (!endpoint && !key) return { mode: 'unconfigured', client: null };
@@ -18,7 +18,8 @@ export function createSupabaseConfiguration(url?: string, publishableKey?: strin
       return { mode: 'invalid', client: null };
     }
     // Password recovery uses a separate client; do not consume callback URLs here.
-    return { mode: 'connected', client: createClient(endpoint, key, { auth: { detectSessionInUrl: false, ...(googleReview ? { flowType: 'pkce' as const } : {}) } }) };
+    // PKCE is required for Google sign-in and also works for password sign-in.
+    return { mode: 'connected', client: createClient(endpoint, key, { auth: { detectSessionInUrl: false, flowType: 'pkce' as const } }) };
   } catch {
     return { mode: 'invalid', client: null };
   }
@@ -29,4 +30,4 @@ export function createSupabaseConfiguration(url?: string, publishableKey?: strin
 export const supabaseConfiguration: SupabaseConfiguration = TEST_ACCOUNT_MODE
   ? { mode: 'unconfigured', client: null }
   : ACCOUNT_MODE === 'invalid' ? { mode: 'invalid', client: null }
-  : createSupabaseConfiguration(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY, import.meta.env.VITE_GOOGLE_AUTH_REVIEW === 'true');
+  : createSupabaseConfiguration(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);

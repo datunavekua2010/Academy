@@ -117,6 +117,20 @@ describe('every template in the catalog', () => {
           } else {
             expect(String(question.answer)).toMatch(/^\d{2}:\d{2}$/);
           }
+        } else if (question.answerMode === 'matching') {
+          // Matching: separate item and choice columns, no options, and a key
+          // that maps every item to a valid choice.
+          expect(question.options).toEqual([]);
+          expect(question.matchItems?.length ?? 0).toBeGreaterThanOrEqual(2);
+          expect(question.matchChoices?.length ?? 0).toBeGreaterThanOrEqual(2);
+          const pairs = String(question.answer).split('|').filter(Boolean).map((pair) => pair.split(':').map(Number));
+          expect(pairs).toHaveLength(question.matchItems!.length);
+          for (const [itemIndex, choiceIndex] of pairs) {
+            expect(itemIndex).toBeGreaterThanOrEqual(0);
+            expect(itemIndex).toBeLessThan(question.matchItems!.length);
+            expect(choiceIndex).toBeGreaterThanOrEqual(0);
+            expect(choiceIndex).toBeLessThan(question.matchChoices!.length);
+          }
         } else if (question.answerMode === 'multi') {
           // A multi-select's answer is the *set* of right options, joined with
           // ", ", so it is not one of the options and cannot be looked for as

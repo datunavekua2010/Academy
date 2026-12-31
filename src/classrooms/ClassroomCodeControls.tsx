@@ -58,7 +58,7 @@ export function TeacherCodeControls({ classroomId, revision, service, onChanged 
         <label>მოსწავლეების მაქსიმალური რაოდენობა<input type="number" required min="1" max="2147483647" step="1" value={capacity} onChange={e => setCapacity(e.target.value)} /></label>
         <p>ვადა გამოითვლება თბილისის დროით, მითითებული დღის დასრულებამდე. ახალი კოდი ძველს გააუქმებს.</p>
         <button className="teacher-button" type="submit">კოდის შექმნა</button>{' '}
-        <button className="teacher-cancel" type="button" onClick={revoke}>კოდის გაუქმება</button>
+        <button className="teacher-danger" type="button" onClick={revoke}>კოდის გაუქმება</button>
       </fieldset>
     </form>
     {issuedCode && <div><p>კოდი: <strong className="class-code-value">{issuedCode}</strong></p>

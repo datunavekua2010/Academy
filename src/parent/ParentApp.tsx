@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { supabaseConfiguration } from '../lib/supabase';
+import { googleAuthClient } from '../lib/googleAuth';
+import { GoogleAuthButton } from '../account/GoogleAuthButton';
 import { LoadingScreen } from '../components/LoadingScreen';
 import { Link } from '../router';
 import { getGrade } from '../practice/curriculum';
@@ -56,7 +58,8 @@ export function ParentReviewApp({client}: {client:SupabaseClient}) {
   return <main className="parent-review"><a href="#home">Axiom Academy</a><h1>მშობლის სივრცე</h1>
     {access.kind==='loading'&&<LoadingScreen compact message="მონაცემები იტვირთება…"/>}
     {(access.kind==='signed-out'||access.kind==='error')&&<>
-      {access.kind==='error' ? <p role="alert">წვდომა ან მონაცემები მიუწვდომელია. აირჩიეთ მშობლის სივრცე ან დაუკავშირდით აკადემიას.</p> : <p>შედით ელფოსტითა და პაროლით.</p>}
+      {access.kind==='error' ? <p role="alert">წვდომა ან მონაცემები მიუწვდომელია. აირჩიეთ მშობლის სივრცე ან დაუკავშირდით აკადემიას.</p> : <p>შედით ელფოსტითა და პაროლით ან გააგრძელეთ Google-ით.</p>}
+      {access.kind==='signed-out' && googleAuthClient === client && <GoogleAuthButton client={googleAuthClient} />}
       <p><Link to="/account/login">ანგარიშში შესვლა ან სივრცის არჩევა</Link></p>
       {access.kind==='error'&&<><p><Link to="/account/status">ჩემი ანგარიშის ნომერი</Link></p><button disabled={busy} onClick={()=>void signOut()}>ანგარიშიდან გასვლა</button></>}
 
