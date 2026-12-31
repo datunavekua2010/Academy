@@ -296,7 +296,8 @@
 
 /* Exercise catalog */
 .teacher-catalog { display: grid; gap: 18px; }
-.teacher-catalog-session { display: block; border: 1px solid var(--teacher-line); background: var(--teacher-panel); border-radius: 16px; padding: 24px; box-shadow: var(--teacher-shadow); }
+.teacher-catalog-session { display: block; border: 0; background: transparent; border-radius: 0; padding: 0; box-shadow: none; }
+.teacher-catalog-session .practice-stage { max-width: none; }
 .teacher-catalog .grade-tabs { margin-bottom: 0; }
 .teacher-catalog .grade-tab { cursor: pointer; min-height: var(--teacher-control); border-radius: var(--teacher-radius-control); }
 .teacher-catalog-tools { display: grid; gap: 10px; }
@@ -321,6 +322,18 @@
 .teacher-catalog .teacher-exercise-meta { font-weight: 700; }
 .teacher-exercise-foot { display: flex; justify-content: flex-end; margin-top: 2px; }
 .teacher-exercise-foot .btn { min-height: var(--teacher-control); }
+.teacher-exercise-foot .btn.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 18px; border: 1px solid var(--axi-exercise-primary); border-radius: 12px;
+  background: var(--axi-exercise-primary); color: #fff; font: inherit; font-weight: 800; cursor: pointer;
+  box-shadow: var(--axi-exercise-shadow-action);
+  transition: transform var(--axi-duration) var(--axi-ease), box-shadow var(--axi-duration) var(--axi-ease), background-color var(--axi-duration) var(--axi-ease);
+}
+.teacher-exercise-foot .btn.btn-primary:hover {
+  transform: translateY(-1px); background: var(--axi-exercise-primary-hover); border-color: var(--axi-exercise-primary-hover);
+  box-shadow: 0 5px 0 var(--axi-exercise-primary-edge), 0 12px 22px rgba(37, 99, 235, .22);
+}
+.teacher-exercise-foot .btn.btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--axi-exercise-primary-edge); }
 .teacher-exercise-foot .btn:focus-visible { outline: 3px solid var(--teacher-blue); outline-offset: 2px; }
 
 @media (min-width: 1200px) {

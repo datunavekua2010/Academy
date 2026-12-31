@@ -20,6 +20,30 @@
   --axi-radius-pill: 999px;
   --axi-shadow-card: 0 8px 24px rgba(27, 61, 47, .065);
   --axi-shadow-action: 0 3px 0 var(--axi-action-edge), 0 7px 14px rgba(30, 70, 152, .13);
+  /* Exercise runner: one look for students and teachers. */
+  --axi-exercise-surface: #ffffff;
+  --axi-exercise-canvas: #f6f8fc;
+  --axi-exercise-ink: #14213d;
+  --axi-exercise-muted: #52617b;
+  --axi-exercise-line: #dfe6f2;
+  --axi-exercise-line-strong: #c9d4e6;
+  --axi-exercise-primary: #2563eb;
+  --axi-exercise-primary-hover: #1d4ed8;
+  --axi-exercise-primary-edge: #1e40af;
+  --axi-exercise-primary-soft: #eff6ff;
+  --axi-exercise-primary-line: #bfdbfe;
+  --axi-exercise-success: #12663f;
+  --axi-exercise-success-surface: #eaf8f0;
+  --axi-exercise-success-line: #a8dcc2;
+  --axi-exercise-danger: #9b2c24;
+  --axi-exercise-danger-surface: #fdf1ef;
+  --axi-exercise-danger-line: #eab5af;
+  --axi-exercise-radius: 16px;
+  --axi-exercise-radius-control: 14px;
+  --axi-exercise-shadow-card: 0 1px 2px rgba(20, 33, 61, .04), 0 12px 32px rgba(20, 33, 61, .08);
+  --axi-exercise-shadow-raised: 0 2px 0 #d3dcec, 0 6px 14px rgba(20, 33, 61, .06);
+  --axi-exercise-shadow-raised-hover: 0 4px 0 #c6d3ea, 0 10px 20px rgba(37, 99, 235, .14);
+  --axi-exercise-shadow-action: 0 3px 0 var(--axi-exercise-primary-edge), 0 8px 18px rgba(37, 99, 235, .24);
   --axi-ease: cubic-bezier(.2, .7, .25, 1);
   --axi-duration: 160ms;
 }

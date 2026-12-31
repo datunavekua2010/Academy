@@ -318,7 +318,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
       ) : exhausted ? (
         <div className="session-complete" role="status">
           <div className="complete-badge" aria-hidden="true">
-            ✅
+            ✓
           </div>
           <h2>ამ თემის კითხვები ამოიწურა.</h2>
           <p>
@@ -335,13 +335,24 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
       ) : complete ? (
         <div className="session-complete" role="status">
           <div className="complete-badge" aria-hidden="true">
-            🎉
+            ✓
           </div>
           <h2>{MAX_SCORE} ქულა! სესია დასრულებულია.</h2>
           {feedback && <Encouragement correct={feedback.result.correct} />}
-          <p>
-            {session.correct} სწორი და {session.incorrect} არასწორი პასუხი.
-          </p>
+          <div className="complete-stats">
+            <div className="complete-stat">
+              <span>სწორი</span>
+              <strong>{session.correct}</strong>
+            </div>
+            <div className="complete-stat">
+              <span>არასწორი</span>
+              <strong>{session.incorrect}</strong>
+            </div>
+            <div className="complete-stat">
+              <span>ქულა</span>
+              <strong>{session.score}</strong>
+            </div>
+          </div>
           <div className="page-actions">
             <button type="button" className="btn btn-primary" onClick={onExit}>
               გაგრძელება
@@ -350,8 +361,17 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
         </div>
       ) : question ? (
         <div className="question-card">
-          <div className="question-count">
-            კითხვა #{session.correct + session.incorrect + 1}
+          <div className="question-progress-row">
+            <span className="question-count">კითხვა #{session.correct + session.incorrect + 1}</span>
+            <span className="question-progress" aria-hidden="true">
+              <span
+                className="question-progress-fill"
+                style={{ width: `${Math.max(0, Math.min(100, Math.round(session.score)))}%` }}
+              />
+            </span>
+            <span className="question-score-pill">
+              ქულა <strong>{session.score}</strong>
+            </span>
             <span className="question-bank-hint">ავტომატურად გენერირებული</span>
           </div>
           <AxiHelp key={`help:${question.id}`} question={question} sessionId={session.id} originalChoice={session.answers.find(item=>item.questionId===question.id)?.choice} subtopic={subtopic} answered={answered} correct={feedback?.result.correct ?? session.answers.find(item=>item.questionId===question.id)?.correct} repeatedMistakes={session.answers.slice(-3).filter(item=>!item.correct).length >= 2} onHint={()=>setHintUsed(true)} diagnosticStorage={diagnosticStorage} onSaveGrade1={saveGrade1Finding} onSaveDiagnostic={saveDiagnosticFinding} onPractiseDiagnostic={practiseDiagnosticSkill} />
