@@ -10,7 +10,7 @@ export function nextExistingActivity(
   if (session && !session.completed && !session.exhausted && !session.diagnosticDone) return { kind: 'session', session };
   const next = assignments.filter((item) => assignmentStatus(progress(item)) !== 'completed')
     .sort((a, b) => {
-      const left = Date.parse(a.dueAt), right = Date.parse(b.dueAt);
+      const left = a.dueAt ? Date.parse(a.dueAt) : NaN, right = b.dueAt ? Date.parse(b.dueAt) : NaN;
       const timeOrder = (Number.isFinite(left) ? left : Infinity) - (Number.isFinite(right) ? right : Infinity);
       return timeOrder || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
     })[0];

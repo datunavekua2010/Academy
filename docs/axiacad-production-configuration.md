@@ -67,7 +67,7 @@ For the future production build on `https://axiacad.uk`:
 | `VITE_GOOGLE_AUTH_REVIEW` | Leave unset unless Google OAuth and identity-linking are separately configured and tested. |
 | `VITE_PARENT_ENABLED` | `true` only after parent minimization, link authorization and real-session tests pass; otherwise unset. |
 | `VITE_ADMIN_ENABLED` | `true` only after admin authorization, MFA/operator safeguards and provisioning tests pass; otherwise unset. |
-| `VITE_CLASSROOM_CODES_ENABLED`, `VITE_TURNSTILE_REVIEW` | Leave unset for this rollout; connected password forms already require CAPTCHA. |
+| `VITE_TURNSTILE_REVIEW` | Leave unset for this rollout; connected password forms already require CAPTCHA. |
 
 In Cloudflare, open the Axiom Academy Worker/Build configuration and set these in **build-time variables for the production environment** (not merely Worker runtime vars). The dashboard is not connected to this session, so existing values are unknown. Setting variables can affect a future build; coordinate them with the authorized rollout. Never put service keys, OAuth client secrets or Turnstile secrets in any `VITE_` value, source file or chat. A preview needs its own staging project, preview origin, build variables and Turnstile configuration.
 

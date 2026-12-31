@@ -35,7 +35,7 @@ export interface Assignment {
   key: string;
   ref: SubtopicRef;
   assignedAt: string;
-  dueAt: string;
+  dueAt: string | null;
   assignedBy: string;
   /** Legacy demo rows keep their historic subtopic-based status. */
   tracking?: 'assignment';
@@ -131,14 +131,15 @@ export function buildDemoAssignments(
         topicId: item.topicId,
         subtopicId: item.subtopicId,
       };
-      return {
+      const assignment: Assignment = {
         id: `demo-${grade}-${order + 1}-${item.topicId}-${item.subtopicId}`,
         key: subtopicKey(ref),
         ref,
         assignedAt: assignedAt.toISOString(),
         dueAt: due.toISOString(),
         assignedBy: 'ანა კვარაცხელია',
-      } satisfies Assignment;
+      };
+      return assignment;
     })
     .filter((item): item is Assignment => item !== null);
 }
@@ -211,7 +212,7 @@ export function safeStorage(): Storage | undefined {
   }
 }
 
-export function progressFor(attempts: Attempt[], ref: SubtopicRef): SubtopicProgress {
+function summarizeAttempts(attempts: Attempt[], ref: SubtopicRef): SubtopicProgress {
   const key = subtopicKey(ref);
   const mine = attempts.filter((attempt) => attempt.key === key);
   if (mine.length === 0) {
@@ -239,9 +240,14 @@ export function progressFor(attempts: Attempt[], ref: SubtopicRef): SubtopicProg
   };
 }
 
+/** Actual progress: homework attempts are excluded and never count as free practice. */
+export function progressFor(attempts: Attempt[], ref: SubtopicRef): SubtopicProgress {
+  return summarizeAttempts(attempts.filter((attempt) => !attempt.assignmentId), ref);
+}
+
 /** Assignment-linked sessions must not complete another assignment on the same subtopic. */
 export function progressForAssignment(attempts: Attempt[], assignment: Assignment): SubtopicProgress {
-  return progressFor(assignment.tracking === 'assignment' ? attempts.filter((attempt) => attempt.assignmentId === assignment.id) : attempts, assignment.ref);
+  return summarizeAttempts(assignment.tracking === 'assignment' ? attempts.filter((attempt) => attempt.assignmentId === assignment.id) : attempts, assignment.ref);
 }
 
 export function assignmentStatus(progress: SubtopicProgress): AssignmentStatus {

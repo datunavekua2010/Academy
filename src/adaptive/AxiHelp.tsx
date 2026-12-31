@@ -9,10 +9,11 @@ import { validBank } from './grade1-adaptive';
 import { grade1Plan, type Grade1Finding } from './grade1-diagnostic';
 import { supportsDiagnostic, validDiagnostic, type DiagnosticFinding } from './diagnostic';
 import type { SubtopicRef } from '../practice/types';
+import { AiTutor } from './AiTutor';
 
-type Props = {question:Question; subtopic:Subtopic; answered:boolean; correct?:boolean; repeatedMistakes:boolean; onHint:()=>void; onSaveDiagnostic?: (finding:DiagnosticFinding)=>boolean; onPractiseDiagnostic?: (ref:SubtopicRef)=>boolean; diagnosticStorage?: 'memory' | 'device' | 'account'; onSaveGrade1?: (finding:Grade1Finding)=>boolean|Promise<boolean>; sessionId?:string; originalChoice?:string};
+type Props = {question:Question; subtopic:Subtopic; answered:boolean; correct?:boolean; repeatedMistakes:boolean; onHint:()=>void; onSaveDiagnostic?: (finding:DiagnosticFinding)=>boolean; onPractiseDiagnostic?: (ref:SubtopicRef)=>boolean; diagnosticStorage?: 'memory' | 'device' | 'account'; onSaveGrade1?: (finding:Grade1Finding)=>boolean|Promise<boolean>; sessionId?:string; originalChoice?:string; homework?:boolean};
 /** Authored hints and explanations only. No external service or generated math. */
-export function AxiHelp({question,subtopic,answered,correct,repeatedMistakes,onHint,onSaveDiagnostic,onPractiseDiagnostic,diagnosticStorage='device',onSaveGrade1,sessionId,originalChoice}:Props) {
+export function AxiHelp({question,subtopic,answered,correct,repeatedMistakes,onHint,onSaveDiagnostic,onPractiseDiagnostic,diagnosticStorage='device',onSaveGrade1,sessionId,originalChoice,homework}:Props) {
  const root=useRef<HTMLElement>(null);
  useEffect(()=>{const host=root.current?.closest('[data-practice-host]');if(!host)return;const close=()=>setDiagnostic(false);host.addEventListener('axi-practice-detached',close);return()=>host.removeEventListener('axi-practice-detached',close);},[]);
  const [open,setOpen]=useState(false);
@@ -35,7 +36,8 @@ export function AxiHelp({question,subtopic,answered,correct,repeatedMistakes,onH
   {approach==='concept' && <p role="status">{subtopic.summary}. თუ სურათი ან ხელსაწყო ჩანს, სცადე მისი გამოყენებაც.</p>}
   {approach==='alternative' && answered && example && <div role="status"><strong>{example.title}</strong>{example.steps.map(step=><p key={step}>{step}</p>)}</div>}
   {approach==='worked' && answered && <p role="status">{question.explanation || 'ამ კითხვას დამატებითი ახსნა ჯერ არ აქვს.'}</p>}
-  <p>დახმარება არსებულ სასწავლო მასალას ეყრდნობა; შეგიძლია შემდეგ კითხვაზეც სცადო.</p></>}
+  <p>დახმარება არსებულ სასწავლო მასალას ეყრდნობა; შეგიძლია შემდეგ კითხვაზეც სცადო.</p>
+  <AiTutor question={question.prompt} topic={subtopic.title} homework={Boolean(homework)} /></>}
  {diagnostic && g1Plan && onSaveGrade1 && onPractiseDiagnostic && <Grade1DiagnosticDialog target={question} originalQuestionId={question.id} originalSessionId={sessionId} routingClue={additionRoutingClue(question,originalChoice,correct)} originalCorrect={answered ? (correct ?? null) : null} onClose={()=>setDiagnostic(false)} onSave={onSaveGrade1} storage={diagnosticStorage} onPractise={ref=>{const started=onPractiseDiagnostic(ref);if(started)setDiagnostic(false);return started;}} />}
  {diagnostic && !g1Plan && onSaveDiagnostic && onPractiseDiagnostic && <DiagnosticDialog onClose={()=>setDiagnostic(false)} onSave={onSaveDiagnostic} storage={diagnosticStorage==='account'?'memory':diagnosticStorage} onPractise={ref=>{const started=onPractiseDiagnostic(ref);if(started)setDiagnostic(false);return started;}} />}
  </aside>;

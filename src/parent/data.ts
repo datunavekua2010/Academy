@@ -2,6 +2,42 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 /** Enable only after the scoped RPCs and data-minimization policies are installed. */
 export const PARENT_REVIEW_ENABLED = import.meta.env.VITE_PARENT_ENABLED === 'true';
+export type ParentPlan = { active: boolean; plan: 'solo' | 'plus' | 'max' | 'custom' | null; amountTetri: number | null; periodEnd: string | null };
+export type ParentWeeklyTopic = { topicId: string; attempts: number; averageScore: number | null };
+export type ParentWeeklyReport = { from: string; to: string; sessions: number; activeDays: number; averageScore: number | null; homeworkCompleted: number; topics: ParentWeeklyTopic[] };
+const PLAN_NAMES = ['solo', 'plus', 'max', 'custom'];
+const dateString = (value: unknown): value is string => typeof value === 'string' && Number.isFinite(Date.parse(value));
+const countInt = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
+const scoreValue = (value: unknown): value is number | null => value === null || (typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100);
+export async function loadParentPlan(client: SupabaseClient, parentId: string): Promise<ParentPlan> {
+  await verifyParent(client, parentId);
+  const { data, error } = await client.rpc('parent_plan_status');
+  if (error || !Array.isArray(data) || data.length !== 1) throw new Error('Unavailable');
+  const row = data[0] as Record<string, unknown> | null;
+  if (!row || typeof row.active !== 'boolean') throw new Error('Unavailable');
+  const plan = row.plan === null ? null : typeof row.plan === 'string' && PLAN_NAMES.includes(row.plan) ? row.plan as ParentPlan['plan'] : undefined;
+  const amountTetri = row.amount_tetri === null ? null : Number.isSafeInteger(row.amount_tetri) && (row.amount_tetri as number) > 0 ? row.amount_tetri as number : undefined;
+  const periodEnd = row.period_end === null ? null : dateString(row.period_end) ? row.period_end : undefined;
+  if (plan === undefined || amountTetri === undefined || periodEnd === undefined) throw new Error('Unavailable');
+  if (row.active && (plan === null || amountTetri === null || periodEnd === null)) throw new Error('Unavailable');
+  await verifyParent(client, parentId);
+  return { active: row.active, plan, amountTetri, periodEnd };
+}
+export async function loadParentWeeklyReport(client: SupabaseClient, parentId: string, studentId: string): Promise<ParentWeeklyReport> {
+  if (!idValid(studentId) || !(await loadParentChildren(client, parentId)).some(child => child.studentId === studentId)) throw new Error('Unavailable');
+  const { data, error } = await client.rpc('parent_weekly_report', { p_student: studentId });
+  if (error || !data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Unavailable');
+  const raw = data as Record<string, unknown>;
+  if (!dateString(raw.from) || !dateString(raw.to) || !countInt(raw.sessions) || !countInt(raw.active_days) || !countInt(raw.homework_completed) || !scoreValue(raw.average_score) || !Array.isArray(raw.topics) || raw.topics.length > 5) throw new Error('Unavailable');
+  const topics = raw.topics.map((row: unknown) => {
+    if (!row || typeof row !== 'object' || Array.isArray(row)) throw new Error('Unavailable');
+    const item = row as Record<string, unknown>;
+    if (!text(item.topic_id) || !countInt(item.attempts) || !scoreValue(item.average_score)) throw new Error('Unavailable');
+    return { topicId: item.topic_id, attempts: item.attempts, averageScore: item.average_score };
+  });
+  await verifyParent(client, parentId);
+  return { from: raw.from, to: raw.to, sessions: raw.sessions, activeDays: raw.active_days, averageScore: raw.average_score, homeworkCompleted: raw.homework_completed, topics };
+}
 export type ParentChild = { studentId: string; name: string; grade: number | null };
 export type ParentAttempt = { id: string; createdAt: string; grade: number; topicId: string; subtopicId: string; score: number | null };
 export type ParentNote = { text: string; createdAt: string; author: string };

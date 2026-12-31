@@ -19,12 +19,16 @@ head_sampling_rate = 1
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
-run_worker_first = ["/api/auth/signup-verify", "/api/auth/turnstile-verify", "/api/auth/google-proof/start", "/api/auth/google-proof/callback", "/api/child/list", "/api/child/create", "/api/child/reset", "/api/child/login"]
+run_worker_first = ["/api/auth/signup-verify", "/api/auth/turnstile-verify", "/api/auth/google-proof/start", "/api/auth/google-proof/callback", "/api/child/list", "/api/child/create", "/api/child/reset", "/api/child/login", "/api/ai-tutor/ask"]
 
 [vars]
 TURNSTILE_REVIEW_ENABLED = "true"
 TURNSTILE_ALLOWED_ORIGIN = "https://axiacad.uk"
 # TURNSTILE_WORKER_SECRET must be provisioned as a Cloudflare Worker secret,
 # never as a [vars] entry or VITE_ build variable.
+# AI tutor is off until the runtime variables AI_TUTOR_ENABLED=true,
+# AI_TUTOR_ALLOWED_ORIGIN, AI_TUTOR_MODEL and the Worker secrets
+# AI_TUTOR_API_KEY (OpenAI key) and SUPABASE_PUBLISHABLE_KEY are set.
+# Never put AI_TUTOR_API_KEY in [vars] or in a VITE_ variable.
 
 [previews]

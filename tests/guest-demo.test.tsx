@@ -40,6 +40,6 @@ it('shows the classroom join interface without simulating enrollment in the loca
   window.location.hash = '#/student/profile';
   render(<StudentApp />);
   expect(screen.getByRole('heading', { name: 'კლასში გაწევრიანება' })).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'კლასში შესვლა' }).matches(':disabled')).toBe(true);
-  expect(screen.queryByText('კლასს შეუერთდი.')).toBeNull();
+  expect(screen.getByRole('button', { name: 'მოთხოვნის გაგზავნა' }).matches(':disabled')).toBe(true);
+  expect(screen.queryByText(/მოთხოვნა გაიგზავნა/)).toBeNull();
 });

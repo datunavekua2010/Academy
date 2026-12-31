@@ -76,7 +76,14 @@ interface PracticeContextValue {
   templateCountFor: (ref: SubtopicRef) => number;
   /** True when a subtopic can be practised (it has at least one template). */
   isPlayable: (ref: SubtopicRef) => boolean;
+  access: StudentAccess | null;
+  accessError: boolean;
+  canFreePractice: boolean;
+  refreshAccess: () => void;
 }
+
+export interface StudentAccess { inLesson: boolean; paid: boolean; plan: string | null; canFreePractice: boolean }
+const LOCAL_ACCESS: StudentAccess = { inLesson: false, paid: true, plan: null, canFreePractice: true };
 
 const PracticeContext = createContext<PracticeContextValue | null>(null);
 
@@ -168,6 +175,35 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
   const [activeAssignmentId, setActiveAssignmentId] = useState<string | null>(() => session?.assignmentId ?? null);
   const [testAssignments, setTestAssignments] = useState<Assignment[]>([]);
   const [testAssignmentError, setTestAssignmentError] = useState(false);
+  const [access, setAccess] = useState<StudentAccess | null>(live ? null : LOCAL_ACCESS);
+  const [accessError, setAccessError] = useState(false);
+  const [accessRevision, setAccessRevision] = useState(0);
+  const refreshAccess = useCallback(() => setAccessRevision((value) => value + 1), []);
+  useEffect(() => {
+    if (!live || !client) return;
+    if (typeof client.rpc !== 'function') { setAccess(LOCAL_ACCESS); return; }
+    let active = true;
+    const load = async () => {
+      try {
+        const { data, error } = await client.rpc('student_access_state');
+        if (!active) return;
+        const row = !error && Array.isArray(data) && data.length === 1 && data[0] && typeof data[0] === 'object' ? data[0] as Record<string, unknown> : null;
+        if (!row || typeof row.in_lesson !== 'boolean' || typeof row.paid !== 'boolean' || typeof row.can_free_practice !== 'boolean' || !(row.plan === null || typeof row.plan === 'string')) {
+          setAccess({ inLesson: false, paid: false, plan: null, canFreePractice: false });
+          setAccessError(true);
+          return;
+        }
+        setAccess({ inLesson: row.in_lesson, paid: row.paid, plan: row.plan as string | null, canFreePractice: row.can_free_practice });
+        setAccessError(false);
+      } catch {
+        if (active) { setAccess({ inLesson: false, paid: false, plan: null, canFreePractice: false }); setAccessError(true); }
+      }
+    };
+    void load();
+    const timer = window.setInterval(() => void load(), 60000);
+    return () => { active = false; window.clearInterval(timer); };
+  }, [live, client, accessRevision]);
+  const canFreePractice = live ? access?.canFreePractice === true : true;
   useEffect(() => {
     if (!testAccount) return;
     const refresh = () => { try { setTestAssignments(readTestAssignments().filter((a) => !a.cancelled)); setTestAssignmentError(false); } catch { setTestAssignmentError(true); } };
@@ -251,6 +287,8 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
 
     // The former scored diagnostic mode is retired; checks now live outside practice.
     if (options?.diagnostic || suspended.current) return;
+    // Free practice needs an open lesson or a paid plan. Homework is always allowed.
+    if (live && assignment === null && access?.canFreePractice !== true) return;
     // A session starts on level 1 and follows the ladder as the score moves
     // (see levels.ts), so the first questions are the recognising ones.
     //
@@ -267,7 +305,7 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
     setGrade(ref.grade);
     setActiveAssignmentId(assignment?.id ?? null);
     persistDraft(nextSession);
-  }, [persistDraft]);
+  }, [persistDraft, live, access]);
 
   const answer = useCallback(
     (choice: string, hintUsed?: boolean): Submission | null => {
@@ -346,6 +384,7 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
     return true;
   }, [preview, live, client, memory, studentId]);
   const practiseDiagnosticSkill = useCallback((ref: SubtopicRef) => {
+    if (live && access?.canFreePractice !== true) return false;
     if (!session || session.completed || session.exhausted || suspended.current || !getSubtopic(ref.grade, ref.topicId, ref.subtopicId) || !hasTemplates(ref)) return false;
     const questions = generateBatch(ref, OPENING_BATCH, { level: usesLevelBands(ref.grade) ? 1 : undefined });
     if (!questions.length) return false;
@@ -355,7 +394,7 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
     setGrade(ref.grade);
     setActiveAssignmentId(null);
     return true;
-  }, [session]);
+  }, [session, live, access]);
 
   const value = useMemo<PracticeContextValue>(() => {
     // A free-practice session is not homework merely because its subtopic matches.
@@ -389,8 +428,12 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
       progressForAssignment: (assignment: Assignment) => progressForAssignment(attempts, assignment),
       templateCountFor,
       isPlayable,
+      access: live ? access : LOCAL_ACCESS,
+      accessError: live ? accessError : false,
+      canFreePractice,
+      refreshAccess,
     };
-  }, [preview, diagnosticFinding, grade1Finding, saveGrade1Result, saveDiagnosticFinding, practiseDiagnosticSkill, attempts, assignments, grade, session, activeAssignmentId, live, refreshAssignments, startPractice, answer, next, stop, clearSession, templateCountFor, isPlayable]);
+  }, [preview, diagnosticFinding, grade1Finding, saveGrade1Result, saveDiagnosticFinding, practiseDiagnosticSkill, attempts, assignments, grade, session, activeAssignmentId, live, refreshAssignments, startPractice, answer, next, stop, clearSession, templateCountFor, isPlayable, access, accessError, canFreePractice, refreshAccess]);
 
   if (loadState === 'loading') return <div className="student-container" role="status">მონაცემები იტვირთება…</div>;
   if (loadState === 'error') return <div className="student-container" role="alert"><p>მონაცემები ვერ ჩაიტვირთა. სცადე ხელახლა ან დაუკავშირდი აკადემიას.</p><button type="button" className="btn btn-primary" onClick={() => setReload((v) => v + 1)}>ხელახლა ცდა</button></div>;

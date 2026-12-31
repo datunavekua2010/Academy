@@ -40,7 +40,14 @@ export function formatDateTime(iso: string): string {
   return `${date.getDate()} ${MONTHS[date.getMonth()]}, ${hh}:${mm}`;
 }
 
+export function dueSortValue(dueAt: string | null): number {
+  if (!dueAt) return Infinity;
+  const value = new Date(dueAt).getTime();
+  return Number.isFinite(value) ? value : Infinity;
+}
+
 export function dueLabel(assignment: Assignment, now = new Date()): string {
+  if (!assignment.dueAt) return 'ვადა არ არის';
   const due = new Date(assignment.dueAt);
   const dayMs = 24 * 60 * 60 * 1000;
   const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();

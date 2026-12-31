@@ -1,9 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { SubtopicRef } from '../practice/types';
 
-/** Keep disabled until migrations, real-account integration and security review are complete. */
-export const CONNECTED_HOMEWORK_REVIEW = false;
-export type HomeworkRequest = { requestId: string; studentId: string; title: string; instructions: string; dueAt: string; subtopics: SubtopicRef[] };
+export const CONNECTED_HOMEWORK_REVIEW = true;
+export type HomeworkRequest = { requestId: string; studentId: string; title: string; instructions: string; dueAt: string | null; subtopics: SubtopicRef[] };
 
 /** Retain this exact input and requestId for every retry of an uncertain response. */
 export async function createHomework(client: SupabaseClient, input: HomeworkRequest): Promise<string[]> {

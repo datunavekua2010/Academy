@@ -46,11 +46,11 @@ it('includes policy navigation in the public preview choice',async()=>{
 it('shows the confirmed intended plans and makes their unavailable status clear',async()=>{
  const {container}=render(<Entry/>);await screen.findByRole('navigation',{name:'მთავარი ნავიგაცია'},{timeout:15000});
  const prices=container.querySelector('#student-plan .al-price-rows')!;
- for(const [name,price,students] of [['Solo','19.99','1 მოსწავლე'],['Duo','37.99','2 მოსწავლე'],['Trio','53.99','3 მოსწავლე']]){
+ for(const [name,price,students] of [['Solo','19.99','1 მოსწავლე'],['Plus','24.99','1 მოსწავლე'],['Max','29.99','1 მოსწავლე']]){
   const row=within(prices as HTMLElement).getByText(name).closest('div')!;expect(row.textContent).toContain(price);expect(row.textContent).toContain(students);
  }
  expect(prices.textContent).not.toContain('Four');expect(screen.getByText(/ავტომატური განახლება ყოველ 30 დღეში/)).toBeTruthy();
- go('#/policies/payment');expect(await screen.findByText(/Solo: ₾19.99 for 1 student; Duo: ₾37.99 for 2 students; Trio: ₾53.99 for 3 students/)).toBeTruthy();
+ go('#/policies/payment');expect(await screen.findByText(/Solo: ₾19.99 for 1 student; Plus: ₾24.99 for 1 student; Max: ₾29.99 for 1 student/)).toBeTruthy();
  expect(screen.getByText(/renew automatically every 30 days/)).toBeTruthy();
  expect(screen.getByText(/eight lessons per 30-day period/)).toBeTruthy();
  expect(screen.getByText(/Neither a subscription cancellation control nor a verified support email is available/)).toBeTruthy();

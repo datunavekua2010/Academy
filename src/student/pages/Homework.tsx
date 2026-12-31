@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { getGrade, usePractice, PracticeHostSlot } from '../../practice/PracticeProvider';
 import type { GradeId } from '../../practice/types';
 import { topicSubtopics } from '../../practice/types';
-import { dueLabel } from '../../practice/format';
+import { dueLabel, dueSortValue } from '../../practice/format';
 import { assignmentStatus } from '../../practice/store';
 import { PageIntro } from './PageIntro';
 import { Link } from '../../router';
@@ -46,7 +46,7 @@ export function Homework() {
           return { assignment, topic, subtopic, progress, status: assignmentStatus(progress) };
         })
         .filter((item) => item.topic && item.subtopic && item.status !== 'completed')
-        .sort((a, b) => new Date(a.assignment.dueAt).getTime() - new Date(b.assignment.dueAt).getTime());
+        .sort((a, b) => dueSortValue(a.assignment.dueAt) - dueSortValue(b.assignment.dueAt));
       return { grade, curriculum, items };
     });
 
@@ -116,7 +116,7 @@ export function Homework() {
                             : 'დასაწყები'}
                       </span>
                       <span className="meta-chip">
-                        ვადა: {dueLabel(assignment)}
+                        {assignment.dueAt ? `ვადა: ${dueLabel(assignment)}` : dueLabel(assignment)}
                       </span>
                       <span className="meta-chip">მასწავლებელი: {assignment.assignedBy}</span>
                       {progress.bestScore > 0 && (

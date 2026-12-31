@@ -42,6 +42,8 @@ export function Progress({ embedded = false }: { embedded?: boolean } = {}) {
         description="ყველა ციფრი აქ წარმოიქმნება შენი რეალური სესიებიდან — იმავე 100-ქულიანი სისტემიდან, რომლითაც საშინაო დავალება და ვარჯიში მუშაობს."
       />
 
+      <p className="demo-note">ფაქტობრივ პროგრესში ითვლება მხოლოდ თავისუფალი ვარჯიში და გაკვეთილი; საშინაო დავალების სესიები ამ პროგრესში არ შედის.</p>
+
       <div className="practice-summary">
         <div className="summary-stat">
           <strong>{overall.percent}%</strong>

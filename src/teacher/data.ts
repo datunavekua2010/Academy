@@ -2,14 +2,14 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { CONNECTED_HOMEWORK_REVIEW } from './homework';
 
 export interface TeacherStudent { id: string; name: string; grade: number | null }
-export interface TeacherAssignment { id: string; studentId: string; grade: number; topicId: string; subunitId: string; assignedAt: string; dueAt: string; title?: string; instructions?: string; status?: 'published' | 'cancelled'; revision?: number }
+export interface TeacherAssignment { id: string; studentId: string; grade: number; topicId: string; subunitId: string; assignedAt: string; dueAt: string | null; title?: string; instructions?: string; status?: 'published' | 'cancelled'; revision?: number }
 export interface TeacherAttempt { id: string; studentId: string; grade: number; topicId: string; subunitId: string; assignmentId: string | null; recordedAt: string; correct: number; incorrect: number }
 export interface TeacherData { students: TeacherStudent[]; assignments: TeacherAssignment[]; attempts: TeacherAttempt[]; invalidAttempts: number }
 
 type LinkRow = { student_id: string };
 type ProfileRow = { id: string; display_name: string };
 type GradeRow = { student_id: string; grade: number };
-type AssignmentRow = { id: string; student_id: string; grade: number; topic_id: string; subunit_id: string; assigned_at: string; due_at: string; title?: string; instructions?: string; status?: 'published' | 'cancelled'; revision?: number };
+type AssignmentRow = { id: string; student_id: string; grade: number; topic_id: string; subunit_id: string; assigned_at: string; due_at: string | null; title?: string; instructions?: string; status?: 'published' | 'cancelled'; revision?: number };
 type AttemptRow = { attempt_id: string; student_id: string; grade: number; topic_id: string; subunit_id: string; assignment_id: string | null; created_at: string; result: unknown };
 
 /** Fetch all pages; never turn a partial or failed response into a false zero. */

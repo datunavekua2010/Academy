@@ -3,7 +3,7 @@ import { createPortal, flushSync } from 'react-dom';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { TeacherStudent } from './data';
 import { connectedClassrooms, previewClassrooms, type Classroom, type ClassStudent } from './classroomData';
-import { TeacherCodeControls } from '../classrooms/ClassroomCodeControls';
+import { TeacherCodeControls, TeacherLessonControls } from '../classrooms/ClassroomCodeControls';
 import { classroomCodeServices } from '../classrooms/codeService';
 
 function Cards({ students, classroom, test }: { students: ClassStudent[]; classroom: string; test: boolean }) {
@@ -16,7 +16,7 @@ function Cards({ students, classroom, test }: { students: ClassStudent[]; classr
 
 export function Classrooms({ client, assigned, test }: { client: SupabaseClient | null; assigned: TeacherStudent[]; test: boolean }) {
   const store = useMemo(() => test ? previewClassrooms(assigned) : client ? connectedClassrooms(client) : null, [client, test, assigned]);
-  const codeService = useMemo(() => classroomCodeServices(client, !test && import.meta.env.VITE_CLASSROOM_CODES_ENABLED === 'true')?.teacher ?? null, [client, test]);
+  const codeService = useMemo(() => classroomCodeServices(client, !test)?.teacher ?? null, [client, test]);
   const [rooms, setRooms] = useState<Classroom[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [members, setMembers] = useState<ClassStudent[]>([]);
@@ -93,7 +93,7 @@ export function Classrooms({ client, assigned, test }: { client: SupabaseClient 
   const available = assigned.filter((s) => !members.some((m) => m.id === s.id));
   return <div className="classroom-workspace">
     <section className="teacher-panel"><h2>კლასების მართვა</h2>
-      <p className="teacher-notice">{test ? 'კლასები მხოლოდ ამ გვერდზე არსებობს და გასვლისას იშლება. არ შეიყვანოთ რეალური მონაცემები.' : 'კლასში მხოლოდ თქვენთან უკვე დაკავშირებული მოსწავლეების დამატებაა შესაძლებელი.'}</p>
+      <p className="teacher-notice">{test ? 'კლასები მხოლოდ ამ გვერდზე არსებობს და გასვლისას იშლება. არ შეიყვანოთ რეალური მონაცემები.' : 'კლასში მოსწავლის დამატება შესაძლებელია პირდაპირ ან კოდით გაგზავნილი მოთხოვნის დადასტურებით.'}</p>
       {!codeService && <p>მოწვევის კოდი და კოდით გაწევრიანება ჯერ არ არის ხელმისაწვდომი. კოდი არ არის შესვლის პაროლი.</p>}
       {failure && <div role="alert"><p>{failure}</p><button className="teacher-cancel" type="button" disabled={busy} onClick={() => { setFailure(''); setReload((v) => v + 1); }}>სიის განახლება</button></div>}
       {notice && <p role="status">{notice}</p>}
@@ -112,7 +112,8 @@ export function Classrooms({ client, assigned, test }: { client: SupabaseClient 
     </section>
     {selected && <section className="teacher-panel"><div className="teacher-section-head"><h2>{selected.name} · მოსწავლეები</h2><button className="teacher-cancel" type="button" disabled={busy} onClick={() => setSelectedId(null)}>დახურვა</button></div>
       {selected.archived_at && <p className="teacher-notice">დაარქივებული კლასი მხოლოდ სანახავია.</p>}
-      {!selected.archived_at && <TeacherCodeControls key={selected.id} classroomId={selected.id} revision={selected.revision} service={codeService} onChanged={() => { if (store) void store.list().then(setRooms).catch(() => setFailure('კლასების სია ვერ განახლდა.')); }} />}
+      {!selected.archived_at && <TeacherLessonControls key={`lesson-${selected.id}`} classroomId={selected.id} service={codeService} />}
+      {!selected.archived_at && <TeacherCodeControls key={selected.id} classroomId={selected.id} revision={selected.revision} service={codeService} onChanged={() => { if (store) void refresh().catch(() => setFailure('კლასების სია ვერ განახლდა.')); }} />}
       {membersLoading ? <p role="status">მოსწავლეები იტვირთება…</p> : <>
         {!selected.archived_at && <div className="classroom-add"><label>დაკავშირებული მოსწავლის დამატება<select value={adding} disabled={busy} onChange={(e) => setAdding(e.target.value)}><option value="">აირჩიეთ მოსწავლე</option>{available.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label><button className="teacher-button" type="button" disabled={busy || !adding} onClick={() => { const student = available.find((s) => s.id === adding); if (student) void act(async () => { await store!.add(selected, student); await refresh(); setAdding(''); }, test ? 'მოსწავლე დაემატა ამ გვერდზე.' : 'მოსწავლე დაემატა.'); }}>დამატება</button></div>}
         {!members.length ? <p className="teacher-empty">კლასში მოსწავლეები არ არიან.</p> : <><div className="classroom-actions"><button type="button" className="teacher-cancel" onClick={() => { setChecked(members.map((s) => s.id)); setCards(null); }}>ყველას არჩევა</button><button type="button" className="teacher-cancel" onClick={() => { setChecked([]); setCards(null); }}>არჩევის გაუქმება</button><button type="button" className="teacher-button" disabled={busy || !checked.length} onClick={prepareCards}>ბარათების გადახედვა</button></div>

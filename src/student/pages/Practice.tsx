@@ -3,13 +3,14 @@ import { CURRICULUM, getGrade, usePractice, PracticeHostSlot } from '../../pract
 import { ScoringRules } from '../../practice/components/ScoringRules';
 import { SubtopicRow } from '../../practice/components/SubtopicRow';
 import { CurriculumAccordion } from '../../practice/components/CurriculumAccordion';
-import { dueLabel, romanGrade } from '../../practice/format';
+import { dueLabel, dueSortValue, romanGrade } from '../../practice/format';
 import { assignmentStatus } from '../../practice/store';
 import { topicSubtopics, type GradeId } from '../../practice/types';
 import { PageIntro } from './PageIntro';
 import { Link } from '../../router';
 import { useStudentSession } from '../session';
 import { filterCatalog, type CatalogFilter } from '../../practice/catalogView';
+import { LessonAccessPanel } from '../LessonAccessPanel';
 
 /**
  * The unified practice system.
@@ -35,6 +36,8 @@ export function Practice({onGradeChange}: {onGradeChange?: (grade: GradeId) => v
     isPlayable,
     stats,
     overall,
+    canFreePractice,
+    accessError,
   } = usePractice();
 
   // Accordion: which primary topic is expanded (one at a time).
@@ -51,7 +54,7 @@ export function Practice({onGradeChange}: {onGradeChange?: (grade: GradeId) => v
   const open = assignmentsForGrade
     .map((assignment) => ({ assignment, status: assignmentStatus(progressForAssignment(assignment)) }))
     .filter((item) => item.status !== 'completed')
-    .sort((a, b) => new Date(a.assignment.dueAt).getTime() - new Date(b.assignment.dueAt).getTime());
+    .sort((a, b) => dueSortValue(a.assignment.dueAt) - dueSortValue(b.assignment.dueAt));
 
   const curriculum = getGrade(grade);
   const visibleTopics = session ? [] : filterCatalog(curriculum.topics, grade, query, filter, progressFor, isPlayable, assignmentsForGrade);
@@ -135,7 +138,7 @@ export function Practice({onGradeChange}: {onGradeChange?: (grade: GradeId) => v
                       {topic.emoji} {topic.title} <span aria-hidden="true">→</span> {subtopic.title}
                     </span>
                     <span className="assignment-due">
-                      ვადა: {dueLabel(assignment)} ·{' '}
+                      {assignment.dueAt ? `ვადა: ${dueLabel(assignment)}` : dueLabel(assignment)} ·{' '}
                       {status === 'in-progress' ? 'დაწყებულია' : 'ჯერ არ დაწყებულა'}
                       {progress.bestScore > 0 ? ` · საუკეთესო ${progress.bestScore}` : ''}
                     </span>
@@ -154,11 +157,14 @@ export function Practice({onGradeChange}: {onGradeChange?: (grade: GradeId) => v
         )}
       </section>}
 
+      {!preview && <LessonAccessPanel />}
+
       <section className="grade-panel" aria-labelledby="curriculum-heading">
         <div className="section-label">
           <h2 id="curriculum-heading">კლასი, თემა, ქვეთემა</h2>
           <span>აირჩიე კლასი და თემა</span>
         </div>
+        {mode === 'connected' && !canFreePractice && <p className="teacher-notice" role="status">{accessError ? 'გეგმის მდგომარეობა ვერ დადასტურდა. ' : ''}თავისუფალი ვარჯიში მიუწვდომელია. ივარჯიშე გაკვეთილზე ან აირჩიე გეგმა; საშინაო დავალება ყოველთვის ხელმისაწვდომია.</p>}
 
         <div className="grade-tabs" role="tablist" aria-label="კლასების არჩევა">
           {gradeRows.map((item) => (
@@ -221,6 +227,7 @@ export function Practice({onGradeChange}: {onGradeChange?: (grade: GradeId) => v
                 questionPlaceholder={placeholderQuestion}
                 questionCount={templateCountFor(ref)}
                 playable={isPlayable(ref)}
+                locked={mode === 'connected' && !canFreePractice}
                 onStart={() => startPractice(ref, assignment ?? null)}
               />
             );

@@ -121,7 +121,7 @@ export function Profile({ embedded = false }: { embedded?: boolean } = {}) {
         </section>
       </div>
 
-      <StudentCodeControls service={classroomCodeServices(supabaseConfiguration.client, mode === 'connected' && signedIn && import.meta.env.VITE_CLASSROOM_CODES_ENABLED === 'true')?.student ?? null} />
+      <StudentCodeControls service={classroomCodeServices(supabaseConfiguration.client, mode === 'connected' && signedIn)?.student ?? null} />
 
       <p className="demo-note">
         შეტყობინებების პარამეტრები არ ინახება.

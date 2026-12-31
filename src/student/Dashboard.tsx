@@ -112,7 +112,7 @@ export function Dashboard() {
   };
 
   const missedAssignments = useMemo(
-    () => assignments.filter((a) => !progressForAssignment(a).completed && new Date(a.dueAt).getTime() < Date.now()),
+    () => assignments.filter((a) => !progressForAssignment(a).completed && a.dueAt !== null && new Date(a.dueAt).getTime() < Date.now()),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [assignments, attempts],
   );

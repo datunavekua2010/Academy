@@ -6,7 +6,7 @@ import { subtopicKey, type Assignment, type Attempt } from './store';
 
 export interface PendingAttempt { attempt: Attempt; assignmentId: string | null }
 type CurriculumRow = { grade: number; topic_id: string; subunit_id: string };
-type AssignmentRow = CurriculumRow & { id: string; assigned_at: string; due_at: string; title?: string; instructions?: string; status?: string };
+type AssignmentRow = CurriculumRow & { id: string; assigned_at: string; due_at: string | null; title?: string; instructions?: string; status?: string };
 type AttemptRow = CurriculumRow & { attempt_id: string; assignment_id: string | null; result: unknown };
 
 /** Load only the current student's data; never merge browser demo data into a real account. */
@@ -38,7 +38,7 @@ export async function loadStudentPractice(client: SupabaseClient, studentId: str
   if (CONNECTED_HOMEWORK_REVIEW && assignmentRows.some((row) => row.status !== 'published' && row.status !== 'cancelled')) throw new Error('Invalid assignment status');
   const assignments = assignmentRows.filter((row) => !CONNECTED_HOMEWORK_REVIEW || row.status === 'published').map((row) => {
     const ref = refFor(row);
-    return { id: row.id as string, key: subtopicKey(ref), ref, assignedAt: row.assigned_at as string, dueAt: row.due_at as string, assignedBy: 'მასწავლებელი', title: row.title, instructions: row.instructions, tracking: 'assignment' as const };
+    return { id: row.id as string, key: subtopicKey(ref), ref, assignedAt: row.assigned_at as string, dueAt: (row.due_at as string | null) ?? null, assignedBy: 'მასწავლებელი', title: row.title, instructions: row.instructions, tracking: 'assignment' as const };
   });
   const attempts = attemptRows.map((row) => {
     const ref = refFor(row);

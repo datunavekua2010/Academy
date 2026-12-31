@@ -15,6 +15,8 @@ interface SubtopicRowProps {
   questionPlaceholder?: string;
   /** False when no template exists yet — the row explains instead of starting. */
   playable?: boolean;
+  /** True when free practice is not available for this student. */
+  locked?: boolean;
 }
 
 /** One subtopic: status, best score, and the single "start / continue" action. */
@@ -27,7 +29,9 @@ export function SubtopicRow({
   questionCount,
   questionPlaceholder,
   playable = true,
+  locked = false,
 }: SubtopicRowProps) {
+  const canStart = playable && !(locked && !assignment);
   const status = !playable
     ? { label: 'მალე დაემატება', cls: 'is-unavailable' }
     : progress.completed
@@ -75,11 +79,13 @@ export function SubtopicRow({
           type="button"
           className={`btn ${status.cls === 'is-complete' ? 'btn-ghost' : 'btn-primary'} btn-small`}
           onClick={onStart}
-          disabled={!playable}
-          title={playable ? undefined : 'ამ ქვეთემაზე კითხვები ჯერ არ არის დამატებული'}
+          disabled={!canStart}
+          title={!playable ? 'ამ ქვეთემაზე კითხვები ჯერ არ არის დამატებული' : locked && !assignment ? 'თავისუფალი ვარჯიში მიუწვდომელია — საჭიროა გაკვეთილი ან გეგმა' : undefined}
         >
           {!playable
             ? 'მალე დაემატება'
+            : locked && !assignment
+              ? 'გეგმა ან გაკვეთილი'
             : status.cls === 'is-complete'
               ? 'ხელახლა ვარჯიში'
               : status.cls === 'is-progress'
@@ -87,7 +93,7 @@ export function SubtopicRow({
                 : assignment
                   ? 'დავალების დაწყება'
                   : 'ვარჯიშის დაწყება'}
-          {playable && <span aria-hidden="true">→</span>}
+          {canStart && <span aria-hidden="true">→</span>}
         </button>
       </div>
     </article>

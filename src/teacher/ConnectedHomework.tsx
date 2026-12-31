@@ -45,12 +45,12 @@ export function ConnectedHomework({ client, teacherId, data, onRefresh }: { clie
   };
   const submit = (event: FormEvent) => {
     event.preventDefault(); if (blocked || running.current) return;
-    const due = new Date(deadline);
-    if (!data.students.some(s => s.id === student) || !title.trim() || !selected.length || selected.length > 50 || !Number.isFinite(due.getTime()) || due.getTime() <= Date.now()) { setError('აირჩიეთ მოსწავლე და 1–50 ქვეთემა, შეავსეთ სათაური და მომავალი ვადა.'); return; }
+    const due = deadline ? new Date(deadline) : null;
+    if (!data.students.some(s => s.id === student) || !title.trim() || !selected.length || selected.length > 50 || (due !== null && (!Number.isFinite(due.getTime()) || due.getTime() <= Date.now()))) { setError('აირჩიეთ მოსწავლე და 1–50 ქვეთემა, შეავსეთ სათაური. ვადა არასავალდებულოა; მითითებისას ის მომავალი უნდა იყოს.'); return; }
     try {
       const requestId = crypto.randomUUID();
       rememberHomeworkMarker(sessionStorage, teacherId, requestId);
-      void run({ kind: 'create', input: { requestId, studentId: student, title: title.trim(), instructions: instructions.trim(), dueAt: due.toISOString(), subtopics: selected } });
+      void run({ kind: 'create', input: { requestId, studentId: student, title: title.trim(), instructions: instructions.trim(), dueAt: due ? due.toISOString() : null, subtopics: selected } });
     } catch { setStorageError(true); setError('მოთხოვნის უსაფრთხოდ შენახვა ვერ მოხერხდა. ახალი დავალება არ გაგზავნილა; შეამოწმეთ ბრაუზერის საცავი და არსებული დავალებები.'); }
   };
   const reconcile = async () => {
@@ -66,7 +66,7 @@ export function ConnectedHomework({ client, teacherId, data, onRefresh }: { clie
     finally { running.current = false; if (mounted.current) setBusy(false); }
   };
   return <>
-    <section className="teacher-panel"><h2>დავალების შექმნა</h2><p>თითოეული ქვეთემა ცალკე დავალებად გამოჩნდება. ვადა მითითებულია თქვენი მოწყობილობის დროით.</p>
+    <section className="teacher-panel"><h2>დავალების შექმნა</h2><p>თითოეული ქვეთემა ცალკე დავალებად გამოჩნდება. ვადა არასავალდებულოა და მითითებულია თქვენი მოწყობილობის დროით.</p>
       <form className="teacher-assignment-form" onSubmit={submit}><fieldset disabled={blocked}>
         <label>მოსწავლე<select required value={student} onChange={e => setStudent(e.target.value)}><option value="">აირჩიეთ მოსწავლე</option>{data.students.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
         <label>სათაური<input required maxLength={120} value={title} onChange={e => setTitle(e.target.value)} /></label>
@@ -76,7 +76,7 @@ export function ConnectedHomework({ client, teacherId, data, onRefresh }: { clie
         <label>ნაწილი<select value={unitId} onChange={e => setUnitId(e.target.value)}><option value="">აირჩიეთ ნაწილი</option>{topic?.units.map(u => <option key={u.id} value={u.id}>{u.title}</option>)}</select></label>
         <fieldset className="teacher-subtopics"><legend>ქვეთემები</legend>{unit?.subtopics.filter(sub => hasTemplates({ grade, topicId, subtopicId: sub.id })).map(sub => <label key={sub.id}><input type="checkbox" checked={selected.some(r => r.grade === grade && r.topicId === topicId && r.subtopicId === sub.id)} onChange={e => { const checked = e.target.checked; setSelected(old => checked ? [...old, { grade, topicId, subtopicId: sub.id }] : old.filter(r => !(r.grade === grade && r.topicId === topicId && r.subtopicId === sub.id))); }} />{sub.title}</label>)}</fieldset>
         <p>არჩეულია: {selected.length} / 50</p><ul>{selected.map(r => <li key={`${r.grade}/${r.topicId}/${r.subtopicId}`}>{r.grade} · {getGrade(r.grade).topics.find(t => t.id === r.topicId)?.title} / {r.subtopicId} <button type="button" onClick={() => setSelected(old => old.filter(x => x !== r))}>წაშლა</button></li>)}</ul>
-        <label>ვადა<input required type="datetime-local" value={deadline} onChange={e => setDeadline(e.target.value)} /></label><button className="teacher-button" type="submit">დავალების გაგზავნა</button>
+        <label>ვადა<input type="datetime-local" value={deadline} onChange={e => setDeadline(e.target.value)} /></label><button className="teacher-button" type="submit">დავალების გაგზავნა</button>
       </fieldset></form>
       {storageError && !error && <p role="alert">მოთხოვნის ჩანაწერი ვერ იკითხება. ახალი დავალების გაგზავნამდე შეამოწმეთ ბრაუზერის საცავი და დაუკავშირდით მხარდაჭერას.</p>}
       {error && <p role="alert">{error}</p>}
@@ -86,7 +86,7 @@ export function ConnectedHomework({ client, teacherId, data, onRefresh }: { clie
     </section>
     <section className="teacher-panel"><h2>თქვენი დავალებები</h2><p className="teacher-notice">სესიები და პასუხები მოსწავლის მოწყობილობაზე ფასდება; ისინი სერვერის მიერ დადასტურებული არ არის და შესრულების მტკიცებულებას არ წარმოადგენს. გაუქმების შემდეგ ძველი სესიები ინახება.</p>
       <button className="teacher-button" type="button" disabled={blocked} onClick={onRefresh}>სიის განახლება</button>
-      {data.assignments.length ? <ul className="teacher-list">{data.assignments.map(a => <li key={a.id}><div><strong>{a.title}</strong><p>{data.students.find(s => s.id === a.studentId)?.name} · {a.grade} კლასი · {a.subunitId}</p>{a.instructions && <p>{a.instructions}</p>}<small>ვადა: {new Date(a.dueAt).toLocaleString()} · {a.status === 'cancelled' ? 'გაუქმებული' : 'აქტიური'} · {data.attempts.filter(at => at.assignmentId === a.id && at.studentId === a.studentId).length} დაუდასტურებელი სესია</small></div>{a.status === 'published' && Number.isSafeInteger(a.revision) && <button type="button" className="teacher-danger" disabled={blocked} onClick={() => void run({kind:'cancel',id:a.id,revision:a.revision!})}>გაუქმება</button>}</li>)}</ul> : <p>დავალებები ვერ მოიძებნა.</p>}
+      {data.assignments.length ? <ul className="teacher-list">{data.assignments.map(a => <li key={a.id}><div><strong>{a.title}</strong><p>{data.students.find(s => s.id === a.studentId)?.name} · {a.grade} კლასი · {a.subunitId}</p>{a.instructions && <p>{a.instructions}</p>}<small>ვადა: {a.dueAt ? new Date(a.dueAt).toLocaleString() : 'ვადა არ არის'} · {a.status === 'cancelled' ? 'გაუქმებული' : 'აქტიური'} · {data.attempts.filter(at => at.assignmentId === a.id && at.studentId === a.studentId).length} დაუდასტურებელი სესია</small></div>{a.status === 'published' && Number.isSafeInteger(a.revision) && <button type="button" className="teacher-danger" disabled={blocked} onClick={() => void run({kind:'cancel',id:a.id,revision:a.revision!})}>გაუქმება</button>}</li>)}</ul> : <p>დავალებები ვერ მოიძებნა.</p>}
     </section>
   </>;
 }

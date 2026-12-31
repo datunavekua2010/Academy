@@ -6,6 +6,8 @@ import { hasTemplates, templateCount } from '../practice/generator';
 import { topicSubtopics, type GradeId, type SubtopicRef } from '../practice/types';
 import type { SubtopicProgress } from '../practice/store';
 import { PracticeHostSlot, PracticeProvider, usePractice } from '../practice/PracticeProvider';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { useTeacherExercisesGate } from './teacherHours';
 
 /** Teachers browse the catalog without student progress. */
 const NO_PROGRESS: SubtopicProgress = {
@@ -23,7 +25,21 @@ const NO_PROGRESS: SubtopicProgress = {
  * Shows every grade (1–9), topic, unit and subtopic with its question-type count.
  * Playable exercises open the same practice session as for students; answers are not saved.
  */
-export function ExerciseCatalog() {
+export function ExerciseCatalog({ client = null }: { client?: SupabaseClient | null }) {
+  const open = useTeacherExercisesGate(client);
+  if (!open) {
+    return (
+      <section className="teacher-panel" aria-labelledby="teacher-catalog-heading">
+        <div className="teacher-section-head">
+          <div>
+            <h2 id="teacher-catalog-heading">სავარჯიშოები ახლა დაკეტილია</h2>
+            <p>სავარჯიშოები მასწავლებლისთვის ხელმისაწვდომია ყოველდღე 09:00-დან 14:30-მდე თბილისის დროით.</p>
+            <p>სხვა გვერდები — მოსწავლეები, დავალებები, ტესტები, ჩანაწერები და პარამეტრები — მუშაობს როგორც ყოველთვის.</p>
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
     <PracticeProvider studentId="" mode="guest" initialGrade={1}>
       <ExerciseCatalogView />

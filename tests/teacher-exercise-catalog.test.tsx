@@ -4,9 +4,11 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { TeacherApp } from '../src/teacher/TeacherApp';
 import { hasTemplates, templateCount } from '../src/practice/generator';
 import { getGrade } from '../src/practice/curriculum';
+import { teacherExercisesOpen } from '../src/teacher/teacherHours';
 
-beforeEach(() => { window.location.hash = '#/teacher/exercises'; window.scrollTo = vi.fn(); localStorage.clear(); });
-afterEach(() => { cleanup(); window.location.hash = ''; localStorage.clear(); });
+// 10:00 in Tbilisi (UTC+4): inside the teacher exercise window.
+beforeEach(() => { vi.useFakeTimers({ shouldAdvanceTime: true }); vi.setSystemTime(new Date('2026-03-10T06:00:00Z')); window.location.hash = '#/teacher/exercises'; window.scrollTo = vi.fn(); localStorage.clear(); });
+afterEach(() => { cleanup(); window.location.hash = ''; localStorage.clear(); vi.useRealTimers(); });
 
 it('opens the full exercise catalog for grades I–IX without lesson or student links', () => {
   const { container } = render(<TeacherApp />);
@@ -24,6 +26,23 @@ it('opens the full exercise catalog for grades I–IX without lesson or student 
   expect(screen.queryByRole('link', { name: 'გაკვეთილები' })).toBeNull();
   expect(screen.queryByRole('link', { name: /საწყისი შეფასება/ })).toBeNull();
   expect(screen.queryByText(/მასწავლებლის მიერ მინიჭებული/)).toBeNull();
+});
+
+it('closes teacher exercises outside 09:00–14:30 Tbilisi time', () => {
+  // 14:30 in Tbilisi: first closed minute.
+  vi.setSystemTime(new Date('2026-03-10T10:30:00Z'));
+  render(<TeacherApp />);
+  expect(screen.getByRole('heading', { level: 2, name: 'სავარჯიშოები ახლა დაკეტილია' })).toBeTruthy();
+  expect(screen.getByText(/09:00-დან 14:30-მდე თბილისის დროით/)).toBeTruthy();
+  expect(screen.queryByRole('heading', { level: 2, name: 'სავარჯიშოები კლასების მიხედვით' })).toBeNull();
+  expect(screen.queryByRole('tab')).toBeNull();
+});
+
+it('checks the window with Tbilisi time', () => {
+  expect(teacherExercisesOpen(new Date('2026-03-10T04:59:59Z'))).toBe(false); // 08:59:59
+  expect(teacherExercisesOpen(new Date('2026-03-10T05:00:00Z'))).toBe(true);  // 09:00:00
+  expect(teacherExercisesOpen(new Date('2026-03-10T10:29:59Z'))).toBe(true);  // 14:29:59
+  expect(teacherExercisesOpen(new Date('2026-03-10T10:30:00Z'))).toBe(false); // 14:30:00
 });
 
 it('lists subtopics with question-type counts and filters the catalog', () => {
