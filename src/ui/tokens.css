@@ -46,4 +46,9 @@
   --axi-exercise-shadow-action: 0 3px 0 var(--axi-exercise-primary-edge), 0 8px 18px rgba(37, 99, 235, .24);
   --axi-ease: cubic-bezier(.2, .7, .25, 1);
   --axi-duration: 160ms;
+  /* Global text face and raised button controls. */
+  --axi-font-body: "Fraunces Variable", "Noto Serif Georgian Variable", "Noto Serif Georgian", Georgia, "Times New Roman", serif;
+  --axi-btn-shadow: 0 3px 0 rgba(15, 23, 42, .28), 0 7px 14px rgba(15, 23, 42, .16);
+  --axi-btn-shadow-hover: 0 4px 0 rgba(15, 23, 42, .28), 0 10px 20px rgba(15, 23, 42, .2);
+  --axi-btn-shadow-active: 0 1px 0 rgba(15, 23, 42, .28), 0 2px 5px rgba(15, 23, 42, .14);
 }

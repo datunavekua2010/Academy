@@ -1,0 +1,80 @@
+/* Global UI baseline: one serif text face and raised, bold buttons on every page. */
+
+/* ---------- One text face everywhere ---------- */
+html body,
+html body * {
+  font-family: var(--axi-font-body) !important;
+}
+
+/* Keep code, math and character pictures in their own working fonts. */
+html body code,
+html body code *,
+html body pre,
+html body pre *,
+html body kbd,
+html body kbd *,
+html body samp,
+html body samp *,
+html body .font-mono,
+html body .font-mono *,
+html body .dg,
+html body .ck-readout-digital,
+html body .mt-time,
+html body .answer-code-input {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace !important;
+}
+
+html body .lp-math,
+html body .lp-math * {
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif !important;
+}
+
+html body .question-visual,
+html body .question-visual * {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla",
+    "EmojiOne Color", "Android Emoji", sans-serif !important;
+}
+
+html body .question-visual-dial,
+html body .question-visual-coins {
+  font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace !important;
+}
+
+/* ---------- Every button is bold ---------- */
+html body button,
+html body .btn,
+html body .teacher-button,
+html body .teacher-cancel,
+html body .teacher-tab,
+html body .teacher-danger,
+html body .al-button,
+html body .button,
+html body input[type="button"],
+html body input[type="submit"],
+html body input[type="reset"] {
+  font-weight: 800 !important;
+}
+
+/* ---------- Every button is raised ---------- */
+/* The exercise answer rows and the blue practice action already have their
+   own raised edges and colour states, so they keep those shadows. */
+html body :is(button, .btn, .teacher-button, .teacher-cancel, .teacher-tab, .teacher-danger, .al-button, .button, input[type="button"], input[type="submit"], input[type="reset"]):not(.answer-option):not(.answer-order-item):not(.practice-stage .btn.btn-primary) {
+  box-shadow: var(--axi-btn-shadow) !important;
+}
+
+html body :is(button, .btn, .teacher-button, .teacher-cancel, .teacher-tab, .teacher-danger, .al-button, .button, input[type="button"], input[type="submit"], input[type="reset"]):not(.answer-option):not(.answer-order-item):not(.practice-stage .btn.btn-primary):not(:disabled):not([aria-disabled="true"]):hover {
+  box-shadow: var(--axi-btn-shadow-hover) !important;
+  translate: 0 -1px;
+}
+
+html body :is(button, .btn, .teacher-button, .teacher-cancel, .teacher-tab, .teacher-danger, .al-button, .button, input[type="button"], input[type="submit"], input[type="reset"]):not(.answer-option):not(.answer-order-item):not(.practice-stage .btn.btn-primary):not(:disabled):not([aria-disabled="true"]):active {
+  box-shadow: var(--axi-btn-shadow-active) !important;
+  translate: 0 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body :is(button, .btn, .teacher-button, .teacher-cancel, .teacher-tab, .teacher-danger, .al-button, .button, input[type="button"], input[type="submit"], input[type="reset"]):hover,
+  html body :is(button, .btn, .teacher-button, .teacher-cancel, .teacher-tab, .teacher-danger, .al-button, .button, input[type="button"], input[type="submit"], input[type="reset"]):active {
+    translate: none;
+  }
+}
