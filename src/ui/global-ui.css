@@ -55,6 +55,32 @@ html body input[type="reset"] {
   font-weight: 800 !important;
 }
 
+/* ---------- Every button moves smoothly ---------- */
+html body :is(button, .btn, .teacher-button, .teacher-cancel, .teacher-tab, .teacher-danger, .al-button, .button, input[type="button"], input[type="submit"], input[type="reset"]) {
+  transition:
+    translate var(--axi-duration) var(--axi-ease),
+    transform var(--axi-duration) var(--axi-ease),
+    scale var(--axi-duration) var(--axi-ease),
+    box-shadow var(--axi-duration) var(--axi-ease),
+    background-color var(--axi-duration) var(--axi-ease),
+    border-color var(--axi-duration) var(--axi-ease),
+    color var(--axi-duration) var(--axi-ease) !important;
+}
+
+html body :is(button, .btn, .teacher-button, .teacher-cancel, .teacher-tab, .teacher-danger, .al-button, .button, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):not([aria-disabled="true"]):hover {
+  scale: 1.015;
+}
+
+html body :is(button, .btn, .teacher-button, .teacher-cancel, .teacher-tab, .teacher-danger, .al-button, .button, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):not([aria-disabled="true"]):active {
+  scale: 0.98;
+  transition-duration: 70ms !important;
+}
+
+html body :is(button, .btn, .teacher-button, .teacher-cancel, .teacher-tab, .teacher-danger, .al-button, .button, input[type="button"], input[type="submit"], input[type="reset"]):focus-visible {
+  outline: 3px solid rgba(37, 99, 235, .55);
+  outline-offset: 2px;
+}
+
 /* ---------- Every button is raised ---------- */
 /* The exercise answer rows and the blue practice action already have their
    own raised edges and colour states, so they keep those shadows. */
@@ -73,8 +99,13 @@ html body :is(button, .btn, .teacher-button, .teacher-cancel, .teacher-tab, .tea
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html body :is(button, .btn, .teacher-button, .teacher-cancel, .teacher-tab, .teacher-danger, .al-button, .button, input[type="button"], input[type="submit"], input[type="reset"]) {
+    transition: none !important;
+  }
+
   html body :is(button, .btn, .teacher-button, .teacher-cancel, .teacher-tab, .teacher-danger, .al-button, .button, input[type="button"], input[type="submit"], input[type="reset"]):hover,
   html body :is(button, .btn, .teacher-button, .teacher-cancel, .teacher-tab, .teacher-danger, .al-button, .button, input[type="button"], input[type="submit"], input[type="reset"]):active {
     translate: none;
+    scale: none;
   }
 }
