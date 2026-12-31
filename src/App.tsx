@@ -57,6 +57,7 @@ function SiteHeader({ menuOpen, onToggleMenu, onNavigate }: { menuOpen: boolean;
       <nav id="landing-navigation" aria-label="მთავარი ნავიგაცია" className={menuOpen ? 'al-nav-links is-open' : 'al-nav-links'}>{navigation.map(([href, label]) => <a key={href} href={href} onClick={onNavigate}>{label}</a>)}</nav>
       <div className="al-header-actions">
         <a className="al-login" href="#/account/login">შესვლა</a>
+        <a className="al-teacher" href="#/teacher">მასწავლებელი</a>
         <a className="al-get-started" href="#/preview/student">დაიწყე</a>
         <button type="button" className="al-menu" aria-label={menuOpen ? 'მენიუს დახურვა' : 'მენიუს გახსნა'} aria-expanded={menuOpen} aria-controls="landing-navigation" onClick={onToggleMenu}><span /><span /><span /></button>
       </div>
