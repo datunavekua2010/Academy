@@ -296,6 +296,7 @@
 
 /* Exercise catalog */
 .teacher-catalog { display: grid; gap: 18px; }
+.teacher-catalog-session { display: block; border: 1px solid var(--teacher-line); background: var(--teacher-panel); border-radius: 16px; padding: 24px; box-shadow: var(--teacher-shadow); }
 .teacher-catalog .grade-tabs { margin-bottom: 0; }
 .teacher-catalog .grade-tab { cursor: pointer; min-height: var(--teacher-control); border-radius: var(--teacher-radius-control); }
 .teacher-catalog-tools { display: grid; gap: 10px; }
@@ -318,6 +319,9 @@
 .teacher-exercise-pill.is-upcoming { background: var(--teacher-line-soft); border-color: var(--teacher-line); color: var(--teacher-muted); }
 .teacher-exercise-placeholder { font-style: italic; }
 .teacher-catalog .teacher-exercise-meta { font-weight: 700; }
+.teacher-exercise-foot { display: flex; justify-content: flex-end; margin-top: 2px; }
+.teacher-exercise-foot .btn { min-height: var(--teacher-control); }
+.teacher-exercise-foot .btn:focus-visible { outline: 3px solid var(--teacher-blue); outline-offset: 2px; }
 
 @media (min-width: 1200px) {
   .teacher-catalog-tools { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }

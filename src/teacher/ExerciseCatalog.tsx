@@ -5,6 +5,7 @@ import { filterCatalog } from '../practice/catalogView';
 import { hasTemplates, templateCount } from '../practice/generator';
 import { topicSubtopics, type GradeId, type SubtopicRef } from '../practice/types';
 import type { SubtopicProgress } from '../practice/store';
+import { PracticeHostSlot, PracticeProvider, usePractice } from '../practice/PracticeProvider';
 
 /** Teachers browse the catalog without student progress. */
 const NO_PROGRESS: SubtopicProgress = {
@@ -18,10 +19,20 @@ const NO_PROGRESS: SubtopicProgress = {
 };
 
 /**
- * Read-only view of the full student exercise catalog.
+ * Full student exercise catalog for teachers.
  * Shows every grade (1–9), topic, unit and subtopic with its question-type count.
+ * Playable exercises open the same practice session as for students; answers are not saved.
  */
 export function ExerciseCatalog() {
+  return (
+    <PracticeProvider studentId="" mode="guest" initialGrade={1}>
+      <ExerciseCatalogView />
+    </PracticeProvider>
+  );
+}
+
+function ExerciseCatalogView() {
+  const { session, startPractice } = usePractice();
   const [grade, setGrade] = useState<GradeId>(1);
   const [query, setQuery] = useState('');
   const [onlyAvailable, setOnlyAvailable] = useState(false);
@@ -58,12 +69,20 @@ export function ExerciseCatalog() {
     0,
   );
 
+  if (session) {
+    return (
+      <section className="teacher-catalog teacher-catalog-session" aria-label="ვარჯიში">
+        <PracticeHostSlot />
+      </section>
+    );
+  }
+
   return (
     <section className="teacher-panel teacher-catalog" aria-labelledby="teacher-catalog-heading">
       <div className="teacher-section-head">
         <div>
           <h2 id="teacher-catalog-heading">სავარჯიშოები კლასების მიხედვით</h2>
-          <p>სრული სავარჯიშო კატალოგი: ყველა კლასი, თემა, ნაწილი და ქვეთემა. კატალოგი კითხვადია და არ ინახავს პასუხებს.</p>
+          <p>სრული სავარჯიშო კატალოგი: ყველა კლასი, თემა, ნაწილი და ქვეთემა. გახსენით სავარჯიშო ისე, როგორც მოსწავლე — პასუხები არ ინახება.</p>
         </div>
         <span className="teacher-count">{gradeAvailable}/{gradeSubtopics.length}</span>
       </div>
@@ -139,6 +158,17 @@ export function ExerciseCatalog() {
                 <p className="teacher-exercise-meta">
                   {playable ? `${count} ტიპის კითხვა` : 'კითხვები ჯერ არ არის დამატებული'}
                 </p>
+                {playable && (
+                  <div className="teacher-exercise-foot">
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-small"
+                      onClick={() => startPractice(ref)}
+                    >
+                      ვარჯიშის დაწყება <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                )}
               </article>
             );
           }}
