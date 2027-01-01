@@ -7,6 +7,12 @@ import { getGrade } from '../src/practice/curriculum';
 import { hasTemplates } from '../src/practice/generator';
 import type { TeacherData } from '../src/teacher/data';
 
+function pickSubtopic(topic: { title: string }, unit: { title: string }, sub: { id: string }) {
+  fireEvent.click(document.querySelector('.grade-tab[data-grade="1"]')!);
+  fireEvent.click(screen.getByText(topic.title, { selector: '.accordion-topic-text strong' }).closest('button')!);
+  fireEvent.click(screen.getByText(unit.title, { selector: '.accordion-unit-title' }).closest('button')!);
+  fireEvent.click(document.querySelector(`[data-subtopic-id="${sub.id}"]`)!);
+}
 beforeEach(() => sessionStorage.clear());
 afterEach(() => { cleanup(); sessionStorage.clear(); vi.restoreAllMocks(); });
 const data: TeacherData = { students: [{ id: 'student', name: 'Student', grade: 1 }], assignments: [{id:'homework',studentId:'student',grade:1,topicId:'t',subunitId:'s',assignedAt:'2026-01-01',dueAt:'2099-01-01',title:'Task',instructions:'Read',status:'published',revision:1}], attempts: [], invalidAttempts:0 };
@@ -14,11 +20,10 @@ it('retries an ambiguous create using the exact original request and never chang
  const rpc = vi.fn().mockResolvedValueOnce({data:null,error:{message:'network'}}).mockResolvedValueOnce({data:['id'],error:null}); const refresh=vi.fn();
  render(<ConnectedHomework client={{rpc} as unknown as SupabaseClient} teacherId="teacher" data={data} onRefresh={refresh}/>);
  fireEvent.change(screen.getByLabelText('მოსწავლე'),{target:{value:'student'}});fireEvent.change(screen.getByLabelText('სათაური'),{target:{value:'Math'}});
- fireEvent.change(screen.getByLabelText('კლასი'),{target:{value:'1'}});
  const topic=getGrade(1).topics.find(t=>t.units.some(u=>u.subtopics.some(s=>hasTemplates({grade:1,topicId:t.id,subtopicId:s.id}))))!;
  const unit=topic.units.find(u=>u.subtopics.some(s=>hasTemplates({grade:1,topicId:topic.id,subtopicId:s.id})))!;
  const sub=unit.subtopics.find(s=>hasTemplates({grade:1,topicId:topic.id,subtopicId:s.id}))!;
- fireEvent.change(screen.getByLabelText('თემა'),{target:{value:topic.id}});fireEvent.change(screen.getByLabelText('ნაწილი'),{target:{value:unit.id}});fireEvent.click(within(screen.getByRole('group',{name:'ქვეთემები'})).getByRole('checkbox',{name:sub.title}));
+ pickSubtopic(topic, unit, sub);
  fireEvent.change(screen.getByLabelText('ვადა'),{target:{value:'2099-12-31T12:00'}});fireEvent.click(screen.getByRole('button',{name:'დავალების გაგზავნა'}));
  expect(await screen.findByRole('alert')).toBeTruthy();expect(screen.getByLabelText('სათაური').matches(':disabled')).toBe(true);
  fireEvent.click(screen.getByRole('button',{name:'ხელახლა ცდა'}));await vi.waitFor(() => expect(refresh).toHaveBeenCalledTimes(1));
@@ -37,10 +42,10 @@ it('recovers after same-tab navigation and fences an in-flight create without st
  const rpc=vi.fn().mockImplementationOnce(() => new Promise(resolve => { finish=resolve; })).mockResolvedValueOnce({data:'abandoned',error:null});
  const client={rpc} as unknown as SupabaseClient;const refresh=vi.fn();
  const view=render(<ConnectedHomework client={client} teacherId="teacher" data={data} onRefresh={refresh}/>);
- fireEvent.change(screen.getByLabelText('მოსწავლე'),{target:{value:'student'}});fireEvent.change(screen.getByLabelText('სათაური'),{target:{value:'Private title'}});fireEvent.change(screen.getByLabelText('მითითება'),{target:{value:'Private instruction'}});fireEvent.change(screen.getByLabelText('კლასი'),{target:{value:'1'}});
+ fireEvent.change(screen.getByLabelText('მოსწავლე'),{target:{value:'student'}});fireEvent.change(screen.getByLabelText('სათაური'),{target:{value:'Private title'}});fireEvent.change(screen.getByLabelText('მითითება'),{target:{value:'Private instruction'}});
  const topic=getGrade(1).topics.find(t=>t.units.some(u=>u.subtopics.some(s=>hasTemplates({grade:1,topicId:t.id,subtopicId:s.id}))))!;
  const unit=topic.units.find(u=>u.subtopics.some(s=>hasTemplates({grade:1,topicId:topic.id,subtopicId:s.id})))!;const sub=unit.subtopics.find(s=>hasTemplates({grade:1,topicId:topic.id,subtopicId:s.id}))!;
- fireEvent.change(screen.getByLabelText('თემა'),{target:{value:topic.id}});fireEvent.change(screen.getByLabelText('ნაწილი'),{target:{value:unit.id}});fireEvent.click(within(screen.getByRole('group',{name:'ქვეთემები'})).getByRole('checkbox',{name:sub.title}));fireEvent.change(screen.getByLabelText('ვადა'),{target:{value:'2099-12-31T12:00'}});fireEvent.click(screen.getByRole('button',{name:'დავალების გაგზავნა'}));
+ pickSubtopic(topic, unit, sub);fireEvent.change(screen.getByLabelText('ვადა'),{target:{value:'2099-12-31T12:00'}});fireEvent.click(screen.getByRole('button',{name:'დავალების გაგზავნა'}));
  const marker=sessionStorage.getItem('axiom.homework.pending.v1:teacher')!;expect(marker).toMatch(/^[0-9a-f-]{36}$/);expect(JSON.stringify(sessionStorage)).not.toContain('Private');expect(rpc).toHaveBeenCalledTimes(1);
  view.unmount();render(<ConnectedHomework client={client} teacherId="teacher" data={data} onRefresh={refresh}/>);
  expect(screen.getByLabelText('სათაური').matches(':disabled')).toBe(true);
@@ -70,9 +75,9 @@ it('fails closed when the marker is invalid or storage cannot be read', () => {
 it('does not send a create when the browser cannot persist its request marker', async () => {
  const rpc=vi.fn();const client={rpc} as unknown as SupabaseClient;
  render(<ConnectedHomework client={client} teacherId="teacher" data={data} onRefresh={vi.fn()}/>);
- fireEvent.change(screen.getByLabelText('მოსწავლე'),{target:{value:'student'}});fireEvent.change(screen.getByLabelText('სათაური'),{target:{value:'Math'}});fireEvent.change(screen.getByLabelText('კლასი'),{target:{value:'1'}});
+ fireEvent.change(screen.getByLabelText('მოსწავლე'),{target:{value:'student'}});fireEvent.change(screen.getByLabelText('სათაური'),{target:{value:'Math'}});
  const topic=getGrade(1).topics.find(t=>t.units.some(u=>u.subtopics.some(s=>hasTemplates({grade:1,topicId:t.id,subtopicId:s.id}))))!;const unit=topic.units.find(u=>u.subtopics.some(s=>hasTemplates({grade:1,topicId:topic.id,subtopicId:s.id})))!;const sub=unit.subtopics.find(s=>hasTemplates({grade:1,topicId:topic.id,subtopicId:s.id}))!;
- fireEvent.change(screen.getByLabelText('თემა'),{target:{value:topic.id}});fireEvent.change(screen.getByLabelText('ნაწილი'),{target:{value:unit.id}});fireEvent.click(within(screen.getByRole('group',{name:'ქვეთემები'})).getByRole('checkbox',{name:sub.title}));fireEvent.change(screen.getByLabelText('ვადა'),{target:{value:'2099-12-31T12:00'}});
+ pickSubtopic(topic, unit, sub);fireEvent.change(screen.getByLabelText('ვადა'),{target:{value:'2099-12-31T12:00'}});
  vi.spyOn(Storage.prototype,'setItem').mockImplementation(()=>{throw new Error('quota')});fireEvent.click(screen.getByRole('button',{name:'დავალების გაგზავნა'}));
  expect(screen.getByRole('alert')).toBeTruthy();expect(screen.getByLabelText('სათაური').matches(':disabled')).toBe(true);expect(rpc).not.toHaveBeenCalled();
 });

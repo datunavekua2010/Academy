@@ -9,11 +9,15 @@ type Props = {
   grade: GradeId;
   onGradeChange: (grade: GradeId) => void;
   selectedSubtopicId?: string;
-  onSelectSubtopic: (ref: BrowserSubtopic) => void;
+  onSelectSubtopic?: (ref: BrowserSubtopic) => void;
+  /** Multi-select mode: tick several subtopics with the same browser. */
+  selectedSubtopicIds?: string[];
+  onToggleSubtopic?: (ref: BrowserSubtopic) => void;
+  canSelectSubtopic?: (ref: BrowserSubtopic) => boolean;
 };
 
 /** Grade tabs plus the shared curriculum accordion, used to pick a subtopic without chained dropdowns. */
-export function TestMakerBrowser({ grade, onGradeChange, selectedSubtopicId, onSelectSubtopic }: Props) {
+export function TestMakerBrowser({ grade, onGradeChange, selectedSubtopicId, onSelectSubtopic, selectedSubtopicIds, onToggleSubtopic, canSelectSubtopic }: Props) {
   const gradeRows = CURRICULUM.filter((item) => item.grade <= 8);
   const curriculum = getGrade(grade);
   const [openTopicId, setOpenTopicId] = useState<string | null>(() =>
@@ -49,15 +53,20 @@ export function TestMakerBrowser({ grade, onGradeChange, selectedSubtopicId, onS
         openTopicId={openTopicId}
         onToggleTopic={(topicId) => setOpenTopicId((current) => (current === topicId ? null : topicId))}
         renderSubtopic={({ topic, unitId, subtopicId, title, summary }) => {
-          const active = selectedSubtopicId === subtopicId;
+          const multi = Boolean(onToggleSubtopic);
+          const active = multi ? Boolean(selectedSubtopicIds?.includes(subtopicId)) : selectedSubtopicId === subtopicId;
+          const ref: BrowserSubtopic = { grade, topicId: topic.id, unitId, subtopicId };
+          const selectable = canSelectSubtopic ? canSelectSubtopic(ref) : true;
           return (
             <button
               type="button"
-              className={`test-maker-subtopic${active ? ' is-selected' : ''}`}
+              className={`test-maker-subtopic${active ? ' is-selected' : ''}${multi ? ' is-multi' : ''}`}
               data-subtopic-id={subtopicId}
               aria-pressed={active}
-              onClick={() => onSelectSubtopic({ grade, topicId: topic.id, unitId, subtopicId })}
+              disabled={!selectable}
+              onClick={() => { if (multi) onToggleSubtopic?.(ref); else onSelectSubtopic?.(ref); }}
             >
+              {multi && <span className="test-maker-subtopic-check" aria-hidden="true">{active ? '✓' : ''}</span>}
               <strong>{title}</strong>
               <span>{summary}</span>
             </button>

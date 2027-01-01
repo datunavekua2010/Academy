@@ -12,6 +12,21 @@ import { assignmentStatus, progressForAssignment, recordAttempt, saveDraft, type
 beforeEach(() => { localStorage.clear(); window.location.hash = '#/teacher/assignments'; window.scrollTo = vi.fn(); });
 afterEach(() => { cleanup(); localStorage.clear(); window.location.hash = ''; });
 function go(path: string) { window.location.hash = path; fireEvent(window, new HashChangeEvent('hashchange')); }
+function revealSubtopic(ref: { grade: number; topicId: string; unitId: string; subtopicId: string }) {
+  const form = document.querySelector<HTMLElement>('.teacher-assignment-form')!;
+  const gradeTab = form.querySelector(`.grade-tab[data-grade="${ref.grade}"]`);
+  if (gradeTab?.getAttribute('aria-selected') !== 'true') fireEvent.click(gradeTab!);
+  const topic = getGrade(ref.grade as 1).topics.find((item) => item.id === ref.topicId)!;
+  const topicButton = within(form).getByText(topic.title, { selector: '.accordion-topic-text strong' }).closest('button')!;
+  if (topicButton.getAttribute('aria-expanded') !== 'true') fireEvent.click(topicButton);
+  const unit = topic.units.find((item) => item.id === ref.unitId)!;
+  const unitButton = within(form).getByText(unit.title, { selector: '.accordion-unit-title' }).closest('button')!;
+  if (unitButton.getAttribute('aria-expanded') !== 'true') fireEvent.click(unitButton);
+  return form.querySelector(`[data-subtopic-id="${ref.subtopicId}"]`) as HTMLButtonElement;
+}
+function openSubtopic(ref: { grade: number; topicId: string; unitId: string; subtopicId: string }) {
+  fireEvent.click(revealSubtopic(ref));
+}
 // The real generator is randomized and also includes interactive question types;
 // choose a deterministic seed yielding a standard input for these flow tests.
 function startAnswerable(ref: SubtopicRef, button: HTMLElement) {
@@ -31,11 +46,8 @@ it('creates local homework, opens the real practice runner, and shows the linked
   render(<Shell />);
   fireEvent.change(screen.getByLabelText('დავალების სათაური'), { target: { value: 'სატესტო შეკრება' } });
   fireEvent.change(screen.getByLabelText('მითითება (არასავალდებულო)'), { target: { value: 'ივარჯიშე შეკრებაში' } });
-  fireEvent.change(screen.getByLabelText('კლასი'), { target: { value: '1' } });
-  fireEvent.change(screen.getByLabelText('თემა'), { target: { value: topic.id } });
-  fireEvent.change(screen.getByLabelText('ნაწილი'), { target: { value: unit.id } });
   const subtopic = unit.subtopics.find((s) => s.id === 'SuratiT-10')!;
-  fireEvent.click(within(screen.getByRole('group', { name: 'ქვეთემები' })).getByRole('checkbox', { name: subtopic.title }));
+  openSubtopic({ grade: 1, topicId: topic.id, unitId: unit.id, subtopicId: 'SuratiT-10' });
   fireEvent.change(screen.getByLabelText('ვადა'), { target: { value: '2099-12-31T12:00' } });
   fireEvent.click(screen.getByRole('button', { name: 'ადგილობრივი დავალების დამატება' }));
   expect(await screen.findByText(/დავალება დაემატა/)).toBeTruthy();
@@ -129,11 +141,8 @@ it('selects subtopics across units, removes a selection, and creates independent
   expect(second).toBeTruthy();
   render(<Shell />);
   fireEvent.change(screen.getByLabelText('დავალების სათაური'), { target: { value: 'რამდენიმე სავარჯიშო' } });
-  fireEvent.change(screen.getByLabelText('კლასი'), { target: { value: '1' } });
   const choose = (item: typeof first) => {
-    fireEvent.change(screen.getByLabelText('თემა'), { target: { value: item.topic.id } });
-    fireEvent.change(screen.getByLabelText('ნაწილი'), { target: { value: item.unit.id } });
-    fireEvent.click(within(screen.getByRole('group', { name: 'ქვეთემები' })).getByRole('checkbox', { name: item.sub.title }));
+    openSubtopic({ grade: 1, topicId: item.topic.id, unitId: item.unit.id, subtopicId: item.sub.id });
   };
   choose(first);
   choose(second);
@@ -197,15 +206,10 @@ it('allows multiple checkboxes in the same unit and keeps selections when changi
   const group = grade.topics.flatMap((topic) => topic.units.map((unit) => ({ topic, unit, subs: unit.subtopics.filter((sub) => hasTemplates({ grade: 1, topicId: topic.id, subtopicId: sub.id })) }))).find(({ subs }) => subs.length >= 2 && subs[0].title !== subs[1].title)!;
   expect(group).toBeTruthy();
   render(<Shell />);
-  fireEvent.change(screen.getByLabelText('კლასი'), { target: { value: '1' } });
-  fireEvent.change(screen.getByLabelText('თემა'), { target: { value: group.topic.id } });
-  fireEvent.change(screen.getByLabelText('ნაწილი'), { target: { value: group.unit.id } });
-  for (const sub of group.subs.slice(0, 2)) fireEvent.click(within(screen.getByRole('group', { name: 'ქვეთემები' })).getByRole('checkbox', { name: sub.title }));
+  for (const sub of group.subs.slice(0, 2)) openSubtopic({ grade: 1, topicId: group.topic.id, unitId: group.unit.id, subtopicId: sub.id });
   expect(screen.getByText('არჩეული ქვეთემები: 2')).toBeTruthy();
-  fireEvent.change(screen.getByLabelText('კლასი'), { target: { value: '2' } });
+  fireEvent.click(document.querySelector('.grade-tab[data-grade="2"]')!);
   expect(screen.getByText('არჩეული ქვეთემები: 2')).toBeTruthy();
-  fireEvent.change(screen.getByLabelText('კლასი'), { target: { value: '1' } });
-  fireEvent.change(screen.getByLabelText('თემა'), { target: { value: group.topic.id } });
-  fireEvent.change(screen.getByLabelText('ნაწილი'), { target: { value: group.unit.id } });
-  for (const sub of group.subs.slice(0, 2)) expect((within(screen.getByRole('group', { name: 'ქვეთემები' })).getByRole('checkbox', { name: sub.title }) as HTMLInputElement).checked).toBe(true);
+  fireEvent.click(document.querySelector('.grade-tab[data-grade="1"]')!);
+  for (const sub of group.subs.slice(0, 2)) expect(revealSubtopic({ grade: 1, topicId: group.topic.id, unitId: group.unit.id, subtopicId: sub.id }).getAttribute('aria-pressed')).toBe('true');
 });

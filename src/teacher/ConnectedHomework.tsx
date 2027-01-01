@@ -2,8 +2,9 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { getGrade } from '../practice/curriculum';
 import { hasTemplates } from '../practice/generator';
-import type { GradeId, SubtopicRef } from '../practice/types';
+import { topicSubtopics, type GradeId, type SubtopicRef } from '../practice/types';
 import type { TeacherData } from './data';
+import { TestMakerBrowser } from './TestMakerBrowser';
 import { cancelHomework, createHomework, resolveHomeworkRequest, readHomeworkMarker, rememberHomeworkMarker, clearHomeworkMarker, type HomeworkRequest } from './homework';
 
 type Operation = { kind: 'create'; input: HomeworkRequest } | { kind: 'cancel'; id: string; revision: number };
@@ -11,7 +12,7 @@ type Operation = { kind: 'create'; input: HomeworkRequest } | { kind: 'cancel'; 
 export function ConnectedHomework({ client, teacherId, data, onRefresh }: { client: SupabaseClient; teacherId: string; data: TeacherData; onRefresh: () => void }) {
   const [student, setStudent] = useState('');
   const [title, setTitle] = useState(''); const [instructions, setInstructions] = useState(''); const [deadline, setDeadline] = useState('');
-  const [grade, setGrade] = useState<GradeId>(5); const [topicId, setTopicId] = useState(''); const [unitId, setUnitId] = useState('');
+  const [grade, setGrade] = useState<GradeId>(1);
   const [selected, setSelected] = useState<SubtopicRef[]>([]);
   const [pending, setPending] = useState<Operation | null>(null); const [busy, setBusy] = useState(false); const running = useRef(false);
   const [error, setError] = useState('');
@@ -29,7 +30,15 @@ export function ConnectedHomework({ client, teacherId, data, onRefresh }: { clie
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
   }, [pending, recoveredId]);
-  const topic = getGrade(grade).topics.find(t => t.id === topicId); const unit = topic?.units.find(u => u.id === unitId);
+  const subtopicTitle = (ref: SubtopicRef) => {
+    const topic = getGrade(ref.grade).topics.find((item) => item.id === ref.topicId);
+    const subtopic = topic ? topicSubtopics(topic).find((item) => item.id === ref.subtopicId) : undefined;
+    return `${ref.grade} კლასი · ${topic?.title ?? ref.topicId} / ${subtopic?.title ?? ref.subtopicId}`;
+  };
+  const toggleSubtopic = (ref: SubtopicRef) => {
+    const same = (item: SubtopicRef) => item.grade === ref.grade && item.topicId === ref.topicId && item.subtopicId === ref.subtopicId;
+    setSelected((old) => old.some(same) ? old.filter((item) => !same(item)) : [...old, { grade: ref.grade, topicId: ref.topicId, subtopicId: ref.subtopicId }]);
+  };
   const run = async (operation: Operation) => {
     if (running.current) return;
     running.current = true; setPending(operation); setBusy(true); setError('');
@@ -71,11 +80,16 @@ export function ConnectedHomework({ client, teacherId, data, onRefresh }: { clie
         <label>მოსწავლე<select required value={student} onChange={e => setStudent(e.target.value)}><option value="">აირჩიეთ მოსწავლე</option>{data.students.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
         <label>სათაური<input required maxLength={120} value={title} onChange={e => setTitle(e.target.value)} /></label>
         <label>მითითება<textarea maxLength={1000} value={instructions} onChange={e => setInstructions(e.target.value)} /></label>
-        <label>კლასი<select value={grade} onChange={e => { setGrade(Number(e.target.value) as GradeId); setTopicId(''); setUnitId(''); }}>{[1,2,3,4,5,6,7,8].map(n => <option key={n} value={n}>{n} კლასი</option>)}</select></label>
-        <label>თემა<select value={topicId} onChange={e => { setTopicId(e.target.value); setUnitId(''); }}><option value="">აირჩიეთ თემა</option>{getGrade(grade).topics.map(t => <option key={t.id} value={t.id}>{t.title}</option>)}</select></label>
-        <label>ნაწილი<select value={unitId} onChange={e => setUnitId(e.target.value)}><option value="">აირჩიეთ ნაწილი</option>{topic?.units.map(u => <option key={u.id} value={u.id}>{u.title}</option>)}</select></label>
-        <fieldset className="teacher-subtopics"><legend>ქვეთემები</legend>{unit?.subtopics.filter(sub => hasTemplates({ grade, topicId, subtopicId: sub.id })).map(sub => <label key={sub.id}><input type="checkbox" checked={selected.some(r => r.grade === grade && r.topicId === topicId && r.subtopicId === sub.id)} onChange={e => { const checked = e.target.checked; setSelected(old => checked ? [...old, { grade, topicId, subtopicId: sub.id }] : old.filter(r => !(r.grade === grade && r.topicId === topicId && r.subtopicId === sub.id))); }} />{sub.title}</label>)}</fieldset>
-        <p>არჩეულია: {selected.length} / 50</p><ul>{selected.map(r => <li key={`${r.grade}/${r.topicId}/${r.subtopicId}`}>{r.grade} · {getGrade(r.grade).topics.find(t => t.id === r.topicId)?.title} / {r.subtopicId} <button type="button" onClick={() => setSelected(old => old.filter(x => x !== r))}>წაშლა</button></li>)}</ul>
+        <div className="homework-browser">
+          <TestMakerBrowser
+            grade={grade}
+            onGradeChange={setGrade}
+            selectedSubtopicIds={selected.map((item) => item.subtopicId)}
+            onToggleSubtopic={toggleSubtopic}
+            canSelectSubtopic={(ref) => hasTemplates({ grade: ref.grade, topicId: ref.topicId, subtopicId: ref.subtopicId })}
+          />
+        </div>
+        <p>არჩეულია: {selected.length} / 50</p>{selected.length > 0 && <ul>{selected.map(r => <li key={`${r.grade}/${r.topicId}/${r.subtopicId}`}>{subtopicTitle(r)} <button type="button" onClick={() => toggleSubtopic(r)}>წაშლა</button></li>)}</ul>}
         <label>ვადა<input type="datetime-local" value={deadline} onChange={e => setDeadline(e.target.value)} /></label><button className="teacher-button" type="submit">დავალების გაგზავნა</button>
       </fieldset></form>
       {storageError && !error && <p role="alert">მოთხოვნის ჩანაწერი ვერ იკითხება. ახალი დავალების გაგზავნამდე შეამოწმეთ ბრაუზერის საცავი და დაუკავშირდით მხარდაჭერას.</p>}

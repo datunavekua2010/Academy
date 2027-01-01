@@ -17,6 +17,7 @@ import { ProgressReports } from './ProgressReports';
 import { LessonNotes } from './LessonNotes';
 import { Classrooms } from './Classrooms';
 import { TestMaker } from './TestMaker';
+import { TestMakerBrowser } from './TestMakerBrowser';
 import { ExerciseCatalog } from './ExerciseCatalog';
 import { TeacherSignIn, TeacherSignOut } from './TeacherSignIn';
 import { LoadingScreen } from '../components/LoadingScreen';
@@ -173,9 +174,7 @@ function TestTeacherArea({ section, studentId, notesView }: { section: string; s
   const [rows, setRows] = useState<TestAssignment[]>([]);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
-  const [grade, setGrade] = useState<GradeId>(5);
-  const [topicId, setTopicId] = useState('');
-  const [unitId, setUnitId] = useState('');
+  const [grade, setGrade] = useState<GradeId>(1);
   const [selected, setSelected] = useState<SubtopicRef[]>([]);
   const [title, setTitle] = useState('');
   const [instructions, setInstructions] = useState('');
@@ -188,9 +187,10 @@ function TestTeacherArea({ section, studentId, notesView }: { section: string; s
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
   }, []);
-  const topic = getGrade(grade).topics.find((item) => item.id === topicId);
-  const unit = topic?.units.find((item) => item.id === unitId);
-  const playable = unit?.subtopics.filter((sub) => hasTemplates({ grade, topicId, subtopicId: sub.id })) ?? [];
+  const toggleSubtopic = (ref: SubtopicRef) => {
+    const same = (item: SubtopicRef) => item.grade === ref.grade && item.topicId === ref.topicId && item.subtopicId === ref.subtopicId;
+    setSelected((current) => current.some(same) ? current.filter((item) => !same(item)) : [...current, { grade: ref.grade, topicId: ref.topicId, subtopicId: ref.subtopicId }]);
+  };
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try { createTestAssignments({ title, instructions, subtopics: selected, dueAt: deadline }); setTitle(''); setInstructions(''); setDeadline(''); setSelected([]); refresh(); setMessage('ადგილობრივი დავალება დაემატა ამ ბრაუზერის მოსწავლეს. თითოეული ქვეთემა ცალკე სავარჯიშოდ ჩანს.'); }
@@ -208,19 +208,13 @@ function TestTeacherArea({ section, studentId, notesView }: { section: string; s
     <form className="teacher-assignment-form" onSubmit={submit}>
       <label>დავალების სათაური<input required maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} /></label>
       <label>მითითება (არასავალდებულო)<textarea maxLength={1000} rows={2} value={instructions} onChange={(e) => setInstructions(e.target.value)} /></label>
-      <label>კლასი<select value={grade} onChange={(e) => { setGrade(Number(e.target.value) as GradeId); setTopicId(''); setUnitId(''); }}>{[1,2,3,4,5,6,7,8].map((n) => <option key={n} value={n}>{n} კლასი</option>)}</select></label>
-      <label>თემა<select value={topicId} onChange={(e) => { setTopicId(e.target.value); setUnitId(''); }}><option value="">აირჩიეთ თემა</option>{getGrade(grade).topics.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}</select></label>
-      <label>ნაწილი<select value={unitId} disabled={!topic} onChange={(e) => { setUnitId(e.target.value); }}><option value="">აირჩიეთ ნაწილი</option>{topic?.units.map((u) => <option key={u.id} value={u.id}>{u.code} · {u.title}</option>)}</select></label>
-      <fieldset className="teacher-subtopics" disabled={!unit}>
-        <legend>ქვეთემები</legend>
-        {!unit ? <p>ჯერ აირჩიეთ თემა და ნაწილი.</p> : playable.length === 0 ? <p>ამ ნაწილში ხელმისაწვდომი სავარჯიშო არ არის.</p> : playable.map((sub) => {
-          const checked = selected.some((ref) => ref.grade === grade && ref.topicId === topicId && ref.subtopicId === sub.id);
-          return <label key={sub.id} className="teacher-subtopic-option"><input type="checkbox" checked={checked} onChange={(e) => {
-            if (e.target.checked) setSelected((current) => [...current, { grade, topicId, subtopicId: sub.id }]);
-            else setSelected((current) => current.filter((ref) => !(ref.grade === grade && ref.topicId === topicId && ref.subtopicId === sub.id)));
-          }} /><span>{sub.title}</span></label>;
-        })}
-      </fieldset>
+      <TestMakerBrowser
+        grade={grade}
+        onGradeChange={setGrade}
+        selectedSubtopicIds={selected.map((item) => item.subtopicId)}
+        onToggleSubtopic={toggleSubtopic}
+        canSelectSubtopic={(ref) => hasTemplates({ grade: ref.grade, topicId: ref.topicId, subtopicId: ref.subtopicId })}
+      />
       <div className="teacher-selected-subtopics" aria-live="polite"><strong>არჩეული ქვეთემები: {selected.length}</strong><p>შეგიძლიათ სხვა ნაწილიდან, თემიდან ან კლასიდანაც დაამატოთ. თითოეული ქვეთემა ცალკე სავარჯიშოდ გამოჩნდება და ცალკე გაუქმდება.</p>
         {selected.length > 0 && <ul>{selected.map((ref) => <li key={`${ref.grade}/${ref.topicId}/${ref.subtopicId}`}><span>{ref.grade} კლასი · {pathName(ref.grade, ref.topicId, ref.subtopicId)}</span><button type="button" className="teacher-danger" aria-label={`${pathName(ref.grade, ref.topicId, ref.subtopicId)} წაშლა`} onClick={() => setSelected((current) => current.filter((item) => !(item.grade === ref.grade && item.topicId === ref.topicId && item.subtopicId === ref.subtopicId)))}>წაშლა</button></li>)}</ul>}
       </div>
