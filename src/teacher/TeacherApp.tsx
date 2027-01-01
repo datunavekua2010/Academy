@@ -179,6 +179,7 @@ function TestTeacherArea({ section, studentId, notesView }: { section: string; s
   const [title, setTitle] = useState('');
   const [instructions, setInstructions] = useState('');
   const [deadline, setDeadline] = useState('');
+  const [questionCount, setQuestionCount] = useState('10');
   const [attempts, setAttempts] = useState(() => loadAttempts(undefined, 'axiom-academy.test.practice.v1'));
   const refresh = () => { try { setRows(readTestAssignments()); setAttempts(loadAttempts(undefined, 'axiom-academy.test.practice.v1')); setError(''); } catch { setError('ადგილობრივი მონაცემები ვერ ჩაიტვირთა. შეამოწმეთ ბრაუზერის საცავი.'); } };
   useEffect(() => {
@@ -193,14 +194,14 @@ function TestTeacherArea({ section, studentId, notesView }: { section: string; s
   };
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    try { createTestAssignments({ title, instructions, subtopics: selected, dueAt: deadline }); setTitle(''); setInstructions(''); setDeadline(''); setSelected([]); refresh(); setMessage('ადგილობრივი დავალება დაემატა ამ ბრაუზერის მოსწავლეს. თითოეული ქვეთემა ცალკე სავარჯიშოდ ჩანს.'); }
+    try { createTestAssignments({ title, instructions, subtopics: selected, dueAt: deadline, questionCount: Number(questionCount) }); setTitle(''); setInstructions(''); setDeadline(''); setSelected([]); setQuestionCount('10'); refresh(); setMessage('ადგილობრივი დავალება დაემატა ამ ბრაუზერის მოსწავლეს. თითოეული ქვეთემა ცალკე სავარჯიშოდ ჩანს.'); }
     catch { setError('დავალება ვერ შეინახა. შეავსეთ ყველა აუცილებელი ველი, აირჩიეთ სავარჯიშო და მომავალი ვადა; შეამოწმეთ ბრაუზერის საცავი.'); }
   };
   const cancel = (id: string) => { try { cancelTestAssignment(id); refresh(); setMessage('ადგილობრივი დავალება გაუქმებულია. წინა მცდელობები შენარჩუნებულია.'); } catch { setError('დავალება ვერ გაუქმდა.'); } };
   if (section === 'students' && !studentId) return <section className="teacher-panel"><h2>სანიმუშო მოსწავლე</h2><p>ეს ერთი საერთო სანიმუშო პროფილია ამ ბრაუზერში და არ არის რეალური ანგარიში.</p><div className="teacher-student-actions"><Link to="/teacher/students/test-student">სანიმუშო პროფილის ნახვა →</Link><Link className="teacher-cancel" to="/teacher/students/test-student/notes">გაკვეთილის ჩანაწერები</Link></div></section>;
   const list = <><p className="teacher-notice">ადგილობრივი შედეგები მოწმდება ბრაუზერში და სერვერით არ დასტურდება.</p>{rows.length ? <ul className="teacher-list">{rows.map((row) => {
     const progress = progressForAssignment(attempts, row); const status = assignmentStatus(progress);
-    return <li key={row.id}><div><strong>{row.title}</strong><p>{pathName(row.ref.grade, row.ref.topicId, row.ref.subtopicId)}</p><small>ვადა: {date(row.dueAt)} · {row.cancelled ? 'გაუქმებული' : status === 'completed' ? 'ადგილობრივად დასრულებული' : status === 'in-progress' ? 'მიმდინარე' : 'დასაწყები'} · {progress.attempts} სესია · საუკეთესო ქულა {progress.bestScore}/100</small></div>{section === 'assignments' && !row.cancelled && <button className="teacher-danger" type="button" onClick={() => cancel(row.id)}>გაუქმება</button>}</li>;
+    return <li key={row.id}><div><strong>{row.title}</strong><p>{pathName(row.ref.grade, row.ref.topicId, row.ref.subtopicId)}</p><small>ვადა: {date(row.dueAt)} · {row.questionCount ?? 10} კითხვა · {row.cancelled ? 'გაუქმებული' : status === 'completed' ? 'ადგილობრივად დასრულებული' : status === 'in-progress' ? 'მიმდინარე' : 'დასაწყები'} · {progress.attempts} სესია · საუკეთესო ქულა {progress.bestScore}/100</small></div>{section === 'assignments' && !row.cancelled && <button className="teacher-danger" type="button" onClick={() => cancel(row.id)}>გაუქმება</button>}</li>;
   })}</ul> : <p className="teacher-empty">ადგილობრივი დავალება ჯერ არ არის შექმნილი.</p>}</>;
   if (studentId && notesView) return <><Link className="teacher-back" to="/teacher/students/test-student">← სანიმუშო პროფილი</Link><LessonNotes key="test-student" client={null} teacherId={null} studentId="test-student" authorName="მასწავლებელი" test /></>;
   if (studentId) return <section className="teacher-panel"><Link to="/teacher/students">← მოსწავლეების სია</Link><h2>სანიმუშო მოსწავლე</h2><p>ამ ბრაუზერის ადგილობრივი დავალებები და შედეგები.</p><button type="button" className="teacher-button" onClick={() => navigate('/teacher/progress-reports/test-student')}>პროგრესის ანგარიშის შექმნა →</button> <Link className="teacher-cancel" to="/teacher/students/test-student/notes">გაკვეთილის ჩანაწერები</Link>{error && <p role="alert">{error}</p>}{list}</section>;
@@ -218,6 +219,7 @@ function TestTeacherArea({ section, studentId, notesView }: { section: string; s
       <div className="teacher-selected-subtopics" aria-live="polite"><strong>არჩეული ქვეთემები: {selected.length}</strong><p>შეგიძლიათ სხვა ნაწილიდან, თემიდან ან კლასიდანაც დაამატოთ. თითოეული ქვეთემა ცალკე სავარჯიშოდ გამოჩნდება და ცალკე გაუქმდება.</p>
         {selected.length > 0 && <ul>{selected.map((ref) => <li key={`${ref.grade}/${ref.topicId}/${ref.subtopicId}`}><span>{ref.grade} კლასი · {pathName(ref.grade, ref.topicId, ref.subtopicId)}</span><button type="button" className="teacher-danger" aria-label={`${pathName(ref.grade, ref.topicId, ref.subtopicId)} წაშლა`} onClick={() => setSelected((current) => current.filter((item) => !(item.grade === ref.grade && item.topicId === ref.topicId && item.subtopicId === ref.subtopicId)))}>წაშლა</button></li>)}</ul>}
       </div>
+      <label>კითხვების რაოდენობა<input required type="number" min={1} max={100} step={1} value={questionCount} onChange={(e) => setQuestionCount(e.target.value)} /></label>
       <label>ვადა<input required type="datetime-local" value={deadline} onChange={(e) => setDeadline(e.target.value)} /></label>
       <button className="teacher-button" type="submit">ადგილობრივი დავალების დამატება</button>
     </form>{error && <p role="alert">{error}</p>}{message && <p role="status">{message}</p>}

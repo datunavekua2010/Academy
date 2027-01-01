@@ -115,6 +115,9 @@ export function Homework() {
                             ? 'მიმდინარე'
                             : 'დასაწყები'}
                       </span>
+                      {assignment.questionCount && (
+                        <span className="meta-chip">{assignment.questionCount} კითხვა</span>
+                      )}
                       <span className="meta-chip">
                         {assignment.dueAt ? `ვადა: ${dueLabel(assignment)}` : dueLabel(assignment)}
                       </span>

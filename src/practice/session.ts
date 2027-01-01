@@ -215,8 +215,10 @@ export interface SessionState {
   incorrect: number;
   startedAt: string;
   finishedAt: string | null;
-  /** True after the score reaches 100. */
+  /** True after the score reaches 100 or the question limit is answered. */
   completed: boolean;
+  /** Optional homework question limit; the session ends after this many answers. */
+  questionLimit?: number;
   /**
    * True when the subtopic's material has run out before 100.
    *
@@ -265,6 +267,7 @@ export function startSession(
   ref: SubtopicRef,
   questions: Question[],
   now = new Date(),
+  questionLimit?: number,
 ): SessionState {
   if (questions.length === 0) {
     throw new Error('Cannot start a practice session without questions');
@@ -295,6 +298,7 @@ export function startSession(
     startedAt: now.toISOString(),
     finishedAt: null,
     completed: false,
+    ...(questionLimit && questionLimit > 0 ? { questionLimit } : {}),
     awaitingNext: false,
     answers: [],
   };
@@ -336,6 +340,8 @@ export function submitAnswer(
 
   const correct = answersMatch(question, choice);
   const result = applyAnswer(state.score, correct);
+  const reachedLimit = Boolean(state.questionLimit && state.answers.length + 1 >= state.questionLimit);
+  const finished = result.score >= MAX_SCORE || reachedLimit;
   const mistakeTag = correct ? undefined : question.mistakeTags?.[choice] ?? undefined;
   const startedMs = Date.parse(state.startedAt);
   recordAnswerEvent({
@@ -355,8 +361,8 @@ export function submitAnswer(
       score: result.score,
       correct: state.correct + (correct ? 1 : 0),
       incorrect: state.incorrect + (correct ? 0 : 1),
-      completed: result.score >= MAX_SCORE,
-      finishedAt: result.score >= MAX_SCORE ? now.toISOString() : state.finishedAt,
+      completed: finished,
+      finishedAt: finished ? now.toISOString() : state.finishedAt,
       awaitingNext: true,
       answers: [
         ...state.answers,

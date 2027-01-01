@@ -6,7 +6,7 @@ import { subtopicKey, type Assignment, type Attempt } from './store';
 
 export interface PendingAttempt { attempt: Attempt; assignmentId: string | null }
 type CurriculumRow = { grade: number; topic_id: string; subunit_id: string };
-type AssignmentRow = CurriculumRow & { id: string; assigned_at: string; due_at: string | null; title?: string; instructions?: string; status?: string };
+type AssignmentRow = CurriculumRow & { id: string; assigned_at: string; due_at: string | null; title?: string; instructions?: string; status?: string; question_count?: number | null };
 type AttemptRow = CurriculumRow & { attempt_id: string; assignment_id: string | null; result: unknown };
 
 /** Load only the current student's data; never merge browser demo data into a real account. */
@@ -25,7 +25,7 @@ export async function loadStudentPractice(client: SupabaseClient, studentId: str
     }
   };
   const [assignmentRows, attemptRows] = await Promise.all([
-    readPages<AssignmentRow>('homework_assignments', CONNECTED_HOMEWORK_REVIEW ? 'id,grade,topic_id,subunit_id,assigned_at,due_at,title,instructions,status' : 'id,grade,topic_id,subunit_id,assigned_at,due_at', 'assigned_at', 'id'),
+    readPages<AssignmentRow>('homework_assignments', CONNECTED_HOMEWORK_REVIEW ? 'id,grade,topic_id,subunit_id,assigned_at,due_at,title,instructions,status,question_count' : 'id,grade,topic_id,subunit_id,assigned_at,due_at', 'assigned_at', 'id'),
     readPages<AttemptRow>('exercise_attempts', 'attempt_id,assignment_id,grade,topic_id,subunit_id,result', 'created_at', 'attempt_id'),
   ]);
   const refFor = (row: CurriculumRow) => {
@@ -36,9 +36,10 @@ export async function loadStudentPractice(client: SupabaseClient, studentId: str
     return ref;
   };
   if (CONNECTED_HOMEWORK_REVIEW && assignmentRows.some((row) => row.status !== 'published' && row.status !== 'cancelled')) throw new Error('Invalid assignment status');
+  if (CONNECTED_HOMEWORK_REVIEW && assignmentRows.some((row) => row.question_count != null && (!Number.isInteger(row.question_count) || row.question_count < 1 || row.question_count > 100))) throw new Error('Invalid assignment question count');
   const assignments = assignmentRows.filter((row) => !CONNECTED_HOMEWORK_REVIEW || row.status === 'published').map((row) => {
     const ref = refFor(row);
-    return { id: row.id as string, key: subtopicKey(ref), ref, assignedAt: row.assigned_at as string, dueAt: (row.due_at as string | null) ?? null, assignedBy: 'მასწავლებელი', title: row.title, instructions: row.instructions, tracking: 'assignment' as const };
+    return { id: row.id as string, key: subtopicKey(ref), ref, assignedAt: row.assigned_at as string, dueAt: (row.due_at as string | null) ?? null, assignedBy: 'მასწავლებელი', title: row.title, instructions: row.instructions, ...(typeof row.question_count === 'number' ? { questionCount: row.question_count } : {}), tracking: 'assignment' as const };
   });
   const attempts = attemptRows.map((row) => {
     const ref = refFor(row);

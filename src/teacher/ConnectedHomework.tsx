@@ -12,6 +12,7 @@ type Operation = { kind: 'create'; input: HomeworkRequest } | { kind: 'cancel'; 
 export function ConnectedHomework({ client, teacherId, data, onRefresh }: { client: SupabaseClient; teacherId: string; data: TeacherData; onRefresh: () => void }) {
   const [student, setStudent] = useState('');
   const [title, setTitle] = useState(''); const [instructions, setInstructions] = useState(''); const [deadline, setDeadline] = useState('');
+  const [questionCount, setQuestionCount] = useState('10');
   const [grade, setGrade] = useState<GradeId>(1);
   const [selected, setSelected] = useState<SubtopicRef[]>([]);
   const [pending, setPending] = useState<Operation | null>(null); const [busy, setBusy] = useState(false); const running = useRef(false);
@@ -55,11 +56,12 @@ export function ConnectedHomework({ client, teacherId, data, onRefresh }: { clie
   const submit = (event: FormEvent) => {
     event.preventDefault(); if (blocked || running.current) return;
     const due = deadline ? new Date(deadline) : null;
-    if (!data.students.some(s => s.id === student) || !title.trim() || !selected.length || selected.length > 50 || (due !== null && (!Number.isFinite(due.getTime()) || due.getTime() <= Date.now()))) { setError('აირჩიეთ მოსწავლე და 1–50 ქვეთემა, შეავსეთ სათაური. ვადა არასავალდებულოა; მითითებისას ის მომავალი უნდა იყოს.'); return; }
+    const count = Number(questionCount);
+    if (!data.students.some(s => s.id === student) || !title.trim() || !selected.length || selected.length > 50 || !Number.isInteger(count) || count < 1 || count > 100 || (due !== null && (!Number.isFinite(due.getTime()) || due.getTime() <= Date.now()))) { setError('აირჩიეთ მოსწავლე და 1–50 ქვეთემა, შეავსეთ სათაური და კითხვების რაოდენობა 1–100-დან. ვადა არასავალდებულოა; მითითებისას ის მომავალი უნდა იყოს.'); return; }
     try {
       const requestId = crypto.randomUUID();
       rememberHomeworkMarker(sessionStorage, teacherId, requestId);
-      void run({ kind: 'create', input: { requestId, studentId: student, title: title.trim(), instructions: instructions.trim(), dueAt: due ? due.toISOString() : null, subtopics: selected } });
+      void run({ kind: 'create', input: { requestId, studentId: student, title: title.trim(), instructions: instructions.trim(), dueAt: due ? due.toISOString() : null, subtopics: selected, questionCount: count } });
     } catch { setStorageError(true); setError('მოთხოვნის უსაფრთხოდ შენახვა ვერ მოხერხდა. ახალი დავალება არ გაგზავნილა; შეამოწმეთ ბრაუზერის საცავი და არსებული დავალებები.'); }
   };
   const reconcile = async () => {
@@ -90,6 +92,7 @@ export function ConnectedHomework({ client, teacherId, data, onRefresh }: { clie
           />
         </div>
         <p>არჩეულია: {selected.length} / 50</p>{selected.length > 0 && <ul>{selected.map(r => <li key={`${r.grade}/${r.topicId}/${r.subtopicId}`}>{subtopicTitle(r)} <button type="button" onClick={() => toggleSubtopic(r)}>წაშლა</button></li>)}</ul>}
+        <label>კითხვების რაოდენობა<input type="number" required min={1} max={100} step={1} value={questionCount} onChange={e => setQuestionCount(e.target.value)} /></label>
         <label>ვადა<input type="datetime-local" value={deadline} onChange={e => setDeadline(e.target.value)} /></label><button className="teacher-button" type="submit">დავალების გაგზავნა</button>
       </fieldset></form>
       {storageError && !error && <p role="alert">მოთხოვნის ჩანაწერი ვერ იკითხება. ახალი დავალების გაგზავნამდე შეამოწმეთ ბრაუზერის საცავი და დაუკავშირდით მხარდაჭერას.</p>}
@@ -100,7 +103,7 @@ export function ConnectedHomework({ client, teacherId, data, onRefresh }: { clie
     </section>
     <section className="teacher-panel"><h2>თქვენი დავალებები</h2><p className="teacher-notice">სესიები და პასუხები მოსწავლის მოწყობილობაზე ფასდება; ისინი სერვერის მიერ დადასტურებული არ არის და შესრულების მტკიცებულებას არ წარმოადგენს. გაუქმების შემდეგ ძველი სესიები ინახება.</p>
       <button className="teacher-button" type="button" disabled={blocked} onClick={onRefresh}>სიის განახლება</button>
-      {data.assignments.length ? <ul className="teacher-list">{data.assignments.map(a => <li key={a.id}><div><strong>{a.title}</strong><p>{data.students.find(s => s.id === a.studentId)?.name} · {a.grade} კლასი · {a.subunitId}</p>{a.instructions && <p>{a.instructions}</p>}<small>ვადა: {a.dueAt ? new Date(a.dueAt).toLocaleString() : 'ვადა არ არის'} · {a.status === 'cancelled' ? 'გაუქმებული' : 'აქტიური'} · {data.attempts.filter(at => at.assignmentId === a.id && at.studentId === a.studentId).length} დაუდასტურებელი სესია</small></div>{a.status === 'published' && Number.isSafeInteger(a.revision) && <button type="button" className="teacher-danger" disabled={blocked} onClick={() => void run({kind:'cancel',id:a.id,revision:a.revision!})}>გაუქმება</button>}</li>)}</ul> : <p>დავალებები ვერ მოიძებნა.</p>}
+      {data.assignments.length ? <ul className="teacher-list">{data.assignments.map(a => <li key={a.id}><div><strong>{a.title}</strong><p>{data.students.find(s => s.id === a.studentId)?.name} · {a.grade} კლასი · {a.subunitId}{a.questionCount ? ` · ${a.questionCount} კითხვა` : ''}</p>{a.instructions && <p>{a.instructions}</p>}<small>ვადა: {a.dueAt ? new Date(a.dueAt).toLocaleString() : 'ვადა არ არის'} · {a.status === 'cancelled' ? 'გაუქმებული' : 'აქტიური'} · {data.attempts.filter(at => at.assignmentId === a.id && at.studentId === a.studentId).length} დაუდასტურებელი სესია</small></div>{a.status === 'published' && Number.isSafeInteger(a.revision) && <button type="button" className="teacher-danger" disabled={blocked} onClick={() => void run({kind:'cancel',id:a.id,revision:a.revision!})}>გაუქმება</button>}</li>)}</ul> : <p>დავალებები ვერ მოიძებნა.</p>}
     </section>
   </>;
 }

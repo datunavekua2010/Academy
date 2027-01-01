@@ -41,6 +41,8 @@ export interface Assignment {
   tracking?: 'assignment';
   title?: string;
   instructions?: string;
+  /** Questions in one work session for this homework; absent means until 100 points. */
+  questionCount?: number;
 }
 
 export interface SubtopicProgress {
@@ -97,7 +99,7 @@ export function newAttempt(state: SessionState, startedAt: string): Attempt {
     startedAt,
     finishedAt,
     seconds,
-    completed: state.score >= 100,
+    completed: state.completed || state.score >= 100,
     answers: state.answers,
   };
 }
@@ -233,7 +235,7 @@ function summarizeAttempts(attempts: Attempt[], ref: SubtopicRef): SubtopicProgr
     bestScore,
     lastScore: last.score,
     attempts: mine.length,
-    completed: bestScore >= 100,
+    completed: bestScore >= 100 || mine.some((attempt) => attempt.completed),
     correct: mine.reduce((sum, attempt) => sum + attempt.correct, 0),
     incorrect: mine.reduce((sum, attempt) => sum + attempt.incorrect, 0),
     lastAttemptAt: last.finishedAt,

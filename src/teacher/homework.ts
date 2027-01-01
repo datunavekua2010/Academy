@@ -2,11 +2,11 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { SubtopicRef } from '../practice/types';
 
 export const CONNECTED_HOMEWORK_REVIEW = true;
-export type HomeworkRequest = { requestId: string; studentId: string; title: string; instructions: string; dueAt: string | null; subtopics: SubtopicRef[] };
+export type HomeworkRequest = { requestId: string; studentId: string; title: string; instructions: string; dueAt: string | null; subtopics: SubtopicRef[]; questionCount: number };
 
 /** Retain this exact input and requestId for every retry of an uncertain response. */
 export async function createHomework(client: SupabaseClient, input: HomeworkRequest): Promise<string[]> {
-  const { data, error } = await client.rpc('teacher_homework_create', { p_request: input.requestId, p_student: input.studentId, p_title: input.title, p_instructions: input.instructions, p_due: input.dueAt, p_subtopics: input.subtopics });
+  const { data, error } = await client.rpc('teacher_homework_create', { p_request: input.requestId, p_student: input.studentId, p_title: input.title, p_instructions: input.instructions, p_due: input.dueAt, p_subtopics: input.subtopics, p_question_count: input.questionCount });
   if (error || !Array.isArray(data) || data.length !== input.subtopics.length || !data.every((id: unknown) => typeof id === 'string')) throw new Error('Homework result unknown');
   return data as string[];
 }

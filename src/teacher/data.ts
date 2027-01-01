@@ -2,14 +2,14 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { CONNECTED_HOMEWORK_REVIEW } from './homework';
 
 export interface TeacherStudent { id: string; name: string; grade: number | null }
-export interface TeacherAssignment { id: string; studentId: string; grade: number; topicId: string; subunitId: string; assignedAt: string; dueAt: string | null; title?: string; instructions?: string; status?: 'published' | 'cancelled'; revision?: number }
+export interface TeacherAssignment { id: string; studentId: string; grade: number; topicId: string; subunitId: string; assignedAt: string; dueAt: string | null; title?: string; instructions?: string; status?: 'published' | 'cancelled'; revision?: number; questionCount?: number | null }
 export interface TeacherAttempt { id: string; studentId: string; grade: number; topicId: string; subunitId: string; assignmentId: string | null; recordedAt: string; correct: number; incorrect: number }
 export interface TeacherData { students: TeacherStudent[]; assignments: TeacherAssignment[]; attempts: TeacherAttempt[]; invalidAttempts: number }
 
 type LinkRow = { student_id: string };
 type ProfileRow = { id: string; display_name: string };
 type GradeRow = { student_id: string; grade: number };
-type AssignmentRow = { id: string; student_id: string; grade: number; topic_id: string; subunit_id: string; assigned_at: string; due_at: string | null; title?: string; instructions?: string; status?: 'published' | 'cancelled'; revision?: number };
+type AssignmentRow = { id: string; student_id: string; grade: number; topic_id: string; subunit_id: string; assigned_at: string; due_at: string | null; title?: string; instructions?: string; status?: 'published' | 'cancelled'; revision?: number; question_count?: number | null };
 type AttemptRow = { attempt_id: string; student_id: string; grade: number; topic_id: string; subunit_id: string; assignment_id: string | null; created_at: string; result: unknown };
 
 /** Fetch all pages; never turn a partial or failed response into a false zero. */
@@ -36,7 +36,7 @@ export async function loadTeacherData(client: SupabaseClient, teacherId: string)
     const [p, g, h, a] = await Promise.all([
       pages<ProfileRow>((start, end) => client.from('profiles').select('id,display_name').in('id', batch).order('id').range(start, end)),
       pages<GradeRow>((start, end) => client.from('student_grades').select('student_id,grade').in('student_id', batch).order('student_id').range(start, end)),
-      pages<AssignmentRow>((start, end) => client.from('homework_assignments').select(CONNECTED_HOMEWORK_REVIEW ? 'id,student_id,grade,topic_id,subunit_id,assigned_at,due_at,title,instructions,status,revision' : 'id,student_id,grade,topic_id,subunit_id,assigned_at,due_at').eq('assigned_by', teacherId).in('student_id', batch).order('id').range(start, end)),
+      pages<AssignmentRow>((start, end) => client.from('homework_assignments').select(CONNECTED_HOMEWORK_REVIEW ? 'id,student_id,grade,topic_id,subunit_id,assigned_at,due_at,title,instructions,status,revision,question_count' : 'id,student_id,grade,topic_id,subunit_id,assigned_at,due_at').eq('assigned_by', teacherId).in('student_id', batch).order('id').range(start, end)),
       pages<AttemptRow>((start, end) => client.from('exercise_attempts').select('attempt_id,student_id,grade,topic_id,subunit_id,assignment_id,created_at,result').in('student_id', batch).order('student_id').order('attempt_id').range(start, end)),
     ]);
     profiles.push(...p); grades.push(...g); assignments.push(...h); rawAttempts.push(...a);
@@ -56,5 +56,5 @@ export async function loadTeacherData(client: SupabaseClient, teacherId: string)
     const correct = result.answers.filter((answer: { correct: boolean }) => answer.correct).length;
     attempts.push({ id: row.attempt_id, studentId: row.student_id, grade: row.grade, topicId: row.topic_id, subunitId: row.subunit_id, assignmentId: row.assignment_id, recordedAt: row.created_at, correct, incorrect: result.answers.length - correct });
   }
-  return { students, assignments: assignments.map((row) => ({ id: row.id, studentId: row.student_id, grade: row.grade, topicId: row.topic_id, subunitId: row.subunit_id, assignedAt: row.assigned_at, dueAt: row.due_at, title: row.title, instructions: row.instructions, status: row.status, revision: row.revision })), attempts, invalidAttempts };
+  return { students, assignments: assignments.map((row) => ({ id: row.id, studentId: row.student_id, grade: row.grade, topicId: row.topic_id, subunitId: row.subunit_id, assignedAt: row.assigned_at, dueAt: row.due_at, title: row.title, instructions: row.instructions, status: row.status, revision: row.revision, questionCount: row.question_count ?? null })), attempts, invalidAttempts };
 }

@@ -300,7 +300,7 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
       level: usesLevelBands(ref.grade) ? 1 : undefined,
     });
     if (questions.length === 0) return;
-    const nextSession = { ...startSession(ref, questions), assignmentId: assignment?.id ?? null };
+    const nextSession = { ...startSession(ref, questions, new Date(), assignment?.questionCount), assignmentId: assignment?.id ?? null };
     setSession(nextSession);
     setGrade(ref.grade);
     setActiveAssignmentId(assignment?.id ?? null);

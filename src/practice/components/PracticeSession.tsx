@@ -132,6 +132,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
 
   // Decided before the guard, because an ended session legitimately has no
   // current question left to render.
+  const limitReached = session.completed && session.score < MAX_SCORE && Boolean(session.questionLimit) && session.answers.length >= (session.questionLimit ?? 0);
   const finished = session.completed || session.score >= MAX_SCORE;
   // The material running out is an ending, not a failed load — the branch below
   // renders it. Only a genuinely missing topic/subtopic/question is an error.
@@ -150,7 +151,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
   const answered = session.awaitingNext;
   const complete = finished;
   // The subtopic ran out of questions before the score was complete.
-  const exhausted = !complete && Boolean(session.exhausted);
+  const exhausted = !complete && Boolean(session.exhausted) && !limitReached;
   const diagnosticDone = Boolean(session.diagnosticDone);
   // The level the *current* score has earned. It moves down as well as up, so a
   // student who slips back gets the easier questions again rather than being
@@ -299,6 +300,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
             {activeAssignment ? 'საშინაო დავალება' : subtopic.title}
           </h1>
           <p className="session-meta">
+            {session.questionLimit && <>მიზანი: <strong>{session.questionLimit}</strong> კითხვა · </>}
             {session.correct + session.incorrect}{' '}
             {session.correct + session.incorrect === 1 ? 'პასუხი' : 'პასუხი'} · სწორი{' '}
             <strong>{session.correct}</strong> · არასწორი <strong>{session.incorrect}</strong>
@@ -325,6 +327,22 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
             ქულა: <strong>{session.score}</strong> / {MAX_SCORE} · {session.correct} სწორი და{' '}
             {session.incorrect} არასწორი პასუხი. ეს თემა ჯერ ამ რაოდენობის კითხვას გვაძლევს,
             ამიტომ სესია აქ სრულდება.
+          </p>
+          <div className="page-actions">
+            <button type="button" className="btn btn-primary" onClick={onExit}>
+              გაგრძელება
+            </button>
+          </div>
+        </div>
+      ) : limitReached ? (
+        <div className="session-complete" role="status">
+          <div className="complete-badge" aria-hidden="true">
+            ✓
+          </div>
+          <h2>დავალება დასრულდა — {session.questionLimit} კითხვა.</h2>
+          <p>
+            ქულა: <strong>{session.score}</strong> / {MAX_SCORE} · {session.correct} სწორი და{' '}
+            {session.incorrect} არასწორი პასუხი.
           </p>
           <div className="page-actions">
             <button type="button" className="btn btn-primary" onClick={onExit}>
@@ -362,7 +380,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
       ) : question ? (
         <div className="question-card">
           <div className="question-progress-row">
-            <span className="question-count">კითხვა #{session.correct + session.incorrect + 1}</span>
+            <span className="question-count">კითხვა #{session.correct + session.incorrect + 1}{session.questionLimit ? ` / ${session.questionLimit}` : ''}</span>
             <span className="question-progress" aria-hidden="true">
               <span
                 className="question-progress-fill"
