@@ -2,12 +2,13 @@
    blue-theme.css is imported before this file, so these values take precedence. */
 .teacher-shell, .teacher-gate {
   --teacher-ink: #17233d;
-  --teacher-blue: #2563eb; --teacher-blue-dark: #1d4ed8; --teacher-green: #2563eb;
+  --teacher-blue: #2563eb; --teacher-blue-dark: #1d4ed8; --teacher-green: #15803d;
   --teacher-blue-soft: #eff6ff; --teacher-blue-line: #dbe7ff; --teacher-muted: #52617b;
   --teacher-ok: #166534; --teacher-ok-soft: #e6f5ec; --teacher-ok-line: #bfe3cc;
   --teacher-line: #dfe4ef; --teacher-line-strong: #c7d2e4; --teacher-line-soft: #edf1f7;
   --teacher-surface: #f6f7fb; --teacher-panel: #ffffff;
   --teacher-danger: #b42318; --teacher-danger-soft: #fef3f2; --teacher-danger-line: #f4c7c3;
+  --teacher-warn: #9a6700; --teacher-warn-soft: #fff8e6; --teacher-warn-line: #f3dd9a;
   --teacher-text-xs: .75rem; --teacher-text-sm: .875rem; --teacher-text-md: 1rem;
   --teacher-text-lg: 1.3rem; --teacher-text-xl: 1.75rem;
   --teacher-radius: 12px; --teacher-radius-control: 10px; --teacher-control: 44px;
@@ -29,10 +30,11 @@
 .teacher-sidebar-user small { color: var(--teacher-muted); font-size: var(--teacher-text-xs); line-height: 1.4; }
 .teacher-nav-label { color: var(--teacher-muted); font-size: var(--teacher-text-xs); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; margin: 6px 10px 0; }
 .teacher-sidebar nav { display: grid; gap: 4px; }
-.teacher-sidebar nav a { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 10px 12px; color: var(--teacher-muted); border-radius: var(--teacher-radius); font-size: var(--teacher-text-sm); font-weight: 700; transition: background-color .15s ease, color .15s ease; }
+.teacher-sidebar nav a { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 10px 12px; color: var(--teacher-muted); border-radius: var(--teacher-radius); font-size: var(--teacher-text-sm); font-weight: 700; transition: background-color .15s ease, color .15s ease, box-shadow .15s ease; }
 .teacher-sidebar nav a svg { flex: 0 0 auto; }
 .teacher-sidebar nav a:hover { background: var(--teacher-line-soft); color: var(--teacher-blue-dark); }
 .teacher-sidebar nav a.active { background: var(--teacher-blue-soft); color: var(--teacher-blue-dark); font-weight: 800; }
+.teacher-shell .teacher-sidebar nav a.active { background: var(--teacher-blue-soft); color: var(--teacher-blue-dark); box-shadow: inset 3px 0 0 var(--teacher-blue); }
 .teacher-student-link { margin: auto 8px 0; padding: 10px 10px; border-top: 1px solid var(--teacher-line-soft); color: var(--teacher-blue-dark); font-size: var(--teacher-text-sm); font-weight: 700; }
 .teacher-student-link:hover { color: var(--teacher-blue); }
 
@@ -41,9 +43,9 @@
 .teacher-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 .teacher-top > div:first-child { min-width: 0; }
 .teacher-top p, .teacher-eyebrow { color: var(--teacher-blue-dark); font-size: var(--teacher-text-xs); font-weight: 800; letter-spacing: .03em; margin: 0 0 5px; }
+.teacher-eyebrow span { margin: 0 4px; color: var(--teacher-muted); }
 .teacher-top h1 { margin: 0; font-size: clamp(1.5rem, 2.4vw, var(--teacher-text-xl)); font-weight: 800; line-height: 1.3; color: var(--teacher-ink); letter-spacing: -.01em; }
 .teacher-top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
-.teacher-user { background: #fff; border: 1px solid var(--teacher-line); border-radius: 999px; padding: 8px 14px; color: var(--teacher-ink); font-weight: 700; font-size: var(--teacher-text-sm); overflow-wrap: anywhere; }
 
 /* Panels and grids: one shared gap and card style */
 .teacher-panel, .teacher-welcome { display: block; border: 1px solid var(--teacher-line); background: var(--teacher-panel); border-radius: 16px; padding: 24px; box-shadow: var(--teacher-shadow); }
@@ -74,14 +76,17 @@
 
 /* Overview metrics */
 .teacher-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
-.teacher-metrics .teacher-panel { display: grid; gap: 6px; color: var(--teacher-muted); transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
-.teacher-metrics a.teacher-panel:hover { border-color: var(--teacher-blue-line); box-shadow: var(--teacher-shadow); transform: translateY(-2px); }
-.teacher-metrics strong { font-size: var(--teacher-text-xl); font-weight: 800; color: var(--teacher-blue-dark); line-height: 1.15; letter-spacing: -.02em; }
-.teacher-metrics span { font-size: var(--teacher-text-md); font-weight: 700; color: var(--teacher-ink); }
-.teacher-metrics small { color: var(--teacher-muted); font-size: var(--teacher-text-sm); }
+.teacher-metrics .teacher-panel { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "icon label" "value value" "hint hint"; align-items: center; row-gap: 4px; column-gap: 12px; color: var(--teacher-muted); border-top: 3px solid var(--teacher-blue); background: linear-gradient(180deg, #f5f9ff 0%, #fff 55%); transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+.teacher-metrics .teacher-panel:nth-child(2) { border-top-color: #3b82f6; }
+.teacher-metrics .teacher-panel:nth-child(3) { border-top-color: #60a5fa; }
+.teacher-metrics a.teacher-panel:hover { border-color: var(--teacher-blue-line); border-top-color: var(--teacher-blue); box-shadow: var(--teacher-shadow); transform: translateY(-2px); }
+.teacher-metric-icon { grid-area: icon; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--teacher-radius-control); background: var(--teacher-blue-soft); color: var(--teacher-blue-dark); }
+.teacher-metrics .teacher-metric-label { grid-area: label; font-size: var(--teacher-text-md); font-weight: 700; color: var(--teacher-ink); }
+.teacher-metrics strong { grid-area: value; font-size: var(--teacher-text-xl); font-weight: 800; color: var(--teacher-blue-dark); line-height: 1.15; letter-spacing: -.02em; }
+.teacher-metrics small { grid-area: hint; color: var(--teacher-muted); font-size: var(--teacher-text-sm); }
 
 /* Notices */
-.teacher-notice { border: 1px solid var(--teacher-blue-line); border-left: 4px solid var(--teacher-blue); border-radius: var(--teacher-radius-control); background: var(--teacher-blue-soft); color: #1e3a8a !important; padding: 12px 14px; font-size: var(--teacher-text-sm) !important; line-height: 1.6; margin: 0 0 18px; }
+.teacher-notice, .teacher-shell .teacher-notice, .teacher-gate .teacher-notice { border: 1px solid var(--teacher-line); border-left: 3px solid var(--teacher-line-strong); border-radius: var(--teacher-radius-control); background: #f8fafc; color: var(--teacher-muted) !important; padding: 10px 14px; font-size: var(--teacher-text-sm) !important; line-height: 1.6; margin: 0 0 18px; }
 .teacher-notice .teacher-cancel { font-size: var(--teacher-text-sm); }
 
 /* Content blocks */
@@ -90,6 +95,8 @@
 .teacher-section-head p { margin: 5px 0 0; }
 .teacher-info-panel { margin-top: 18px; }
 .teacher-info-panel p { margin-bottom: 0; }
+.teacher-footnote { margin: 18px 4px 0; color: var(--teacher-muted); font-size: var(--teacher-text-sm); line-height: 1.6; }
+.teacher-footnote strong { color: var(--teacher-ink); font-weight: 700; }
 .teacher-list { padding: 0; margin: 14px 0 0; list-style: none; }
 .teacher-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 8px; margin: 0 -8px; border-top: 1px solid var(--teacher-line-soft); border-radius: var(--teacher-radius-control); }
 .teacher-list li:hover { background: #f8f9fd; }
@@ -101,6 +108,8 @@
 .teacher-person { display: flex; align-items: center; gap: 12px; }
 .teacher-avatar { display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; background: var(--teacher-blue-soft); color: var(--teacher-blue-dark); font-size: var(--teacher-text-sm); font-weight: 800; }
 .teacher-empty { display: grid; justify-items: center; gap: 10px; margin: 20px 0 0; padding: 18px; border-radius: var(--teacher-radius); background: var(--teacher-line-soft); border: 1px dashed var(--teacher-line-strong); color: var(--teacher-muted); text-align: center; }
+.teacher-empty::before { content: ""; width: 28px; height: 28px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 8h.01M11 12h1v4h1'/%3E%3C/svg%3E") center / contain no-repeat; }
+.teacher-empty .teacher-cancel { margin-top: 2px; }
 .teacher-empty p { margin: 0; font-size: var(--teacher-text-sm); }
 .teacher-count { border-radius: 999px; background: var(--teacher-blue-soft); color: var(--teacher-blue-dark); padding: 5px 12px; font-weight: 800; font-size: var(--teacher-text-sm); }
 .teacher-filters { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
@@ -321,20 +330,7 @@
 .teacher-exercise-placeholder { font-style: italic; }
 .teacher-catalog .teacher-exercise-meta { font-weight: 700; }
 .teacher-exercise-foot { display: flex; justify-content: flex-end; margin-top: 2px; }
-.teacher-exercise-foot .btn { min-height: var(--teacher-control); }
-.teacher-exercise-foot .btn.btn-primary {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 10px 18px; border: 1px solid var(--axi-exercise-primary); border-radius: 12px;
-  background: var(--axi-exercise-primary); color: #fff; font: inherit; font-weight: 800; cursor: pointer;
-  box-shadow: var(--axi-exercise-shadow-action);
-  transition: transform var(--axi-duration) var(--axi-ease), box-shadow var(--axi-duration) var(--axi-ease), background-color var(--axi-duration) var(--axi-ease);
-}
-.teacher-exercise-foot .btn.btn-primary:hover {
-  transform: translateY(-1px); background: var(--axi-exercise-primary-hover); border-color: var(--axi-exercise-primary-hover);
-  box-shadow: 0 5px 0 var(--axi-exercise-primary-edge), 0 12px 22px rgba(37, 99, 235, .22);
-}
-.teacher-exercise-foot .btn.btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--axi-exercise-primary-edge); }
-.teacher-exercise-foot .btn:focus-visible { outline: 3px solid var(--teacher-blue); outline-offset: 2px; }
+.teacher-exercise-foot .teacher-button { min-height: var(--teacher-control); }
 
 @media (min-width: 1200px) {
   .teacher-catalog-tools { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
@@ -356,10 +352,8 @@
 }
 @media (max-width: 620px) {
   .teacher-top { align-items: flex-start; }
-  .teacher-user { max-width: 38%; }
   .teacher-metrics { grid-template-columns: 1fr; gap: 12px; }
-  .teacher-metrics .teacher-panel { grid-template-columns: 1fr auto; align-items: center; }
-  .teacher-metrics small { grid-column: 1 / -1; }
+  .teacher-metrics .teacher-panel { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "icon label" "icon value" "icon hint"; align-items: center; }
   .teacher-overview-grid { grid-template-columns: 1fr; }
   .teacher-welcome { align-items: flex-start; flex-direction: column; }
   .teacher-sidebar nav a { font-size: var(--teacher-text-sm); }

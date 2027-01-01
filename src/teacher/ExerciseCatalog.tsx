@@ -178,7 +178,7 @@ function ExerciseCatalogView() {
                   <div className="teacher-exercise-foot">
                     <button
                       type="button"
-                      className="btn btn-primary btn-small"
+                      className="teacher-button"
                       onClick={() => startPractice(ref)}
                     >
                       ვარჯიშის დაწყება <span aria-hidden="true">→</span>
