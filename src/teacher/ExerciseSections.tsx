@@ -1,35 +1,44 @@
 import { useMemo } from 'react';
-import { CURRICULUM, getTopic } from '../practice/curriculum';
 import type { GradeId } from '../practice/types';
 import { TEMPLATE_REGISTRY } from '../practice/templates/catalog';
 import { drawTemplate, MAX_SECTIONS, validateSections, type ExerciseSection } from './testMakerData';
+import { TestMakerBrowser } from './TestMakerBrowser';
 
 function SectionEditor({ section, index, onChange, onRemove }: { section: ExerciseSection; index: number; onChange: (section: ExerciseSection) => void; onRemove: () => void }) {
-  const grade = CURRICULUM.find((item) => item.grade === section.grade);
-  const topic = grade && getTopic(grade.grade, section.topicId);
-  const unit = topic?.units.find((item) => item.id === section.unitId);
   const options = useMemo(() => {
     if (!section.topicId || !section.subtopicId) return [];
     return TEMPLATE_REGISTRY.forSubtopic({ grade:section.grade as GradeId, topicId:section.topicId, subtopicId:section.subtopicId }).flatMap((template) => {
       // A particular seed may be unsuitable even when other real variants print correctly.
       for (const seed of [1, 2, 3, 4, 5]) {
-        try { const question = drawTemplate(template.id,seed); return [{ id:template.id, prompt:question.prompt }]; } catch { /* Try another example. */ }
+        try { const question = drawTemplate(template.id,seed); return [{ id:template.id, question }]; } catch { /* Try another example. */ }
       }
       return [];
     });
   }, [section.grade,section.topicId,section.subtopicId]);
   const selected = options.find((option) => option.id === section.templateId);
   return <fieldset className="test-maker-section"><legend>სავარჯიშოს ტიპი {index+1}</legend>
-    <div className="test-maker-grid">
-      <label>კლასი<select value={section.grade} onChange={(e) => onChange({...section,grade:Number(e.target.value),topicId:'',unitId:'',subtopicId:'',templateId:''})}>{CURRICULUM.filter((item)=>item.grade<=8).map((item)=><option key={item.grade} value={item.grade}>{item.label}</option>)}</select></label>
-      <label>თემა<select value={section.topicId} onChange={(e) => onChange({...section,topicId:e.target.value,unitId:'',subtopicId:'',templateId:''})}><option value="">აირჩიეთ თემა</option>{grade?.topics.map((item)=><option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
-      <label>თავი<select value={section.unitId} onChange={(e) => onChange({...section,unitId:e.target.value,subtopicId:'',templateId:''})}><option value="">აირჩიეთ თავი</option>{topic?.units.map((item)=><option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
-      <label>ქვეთემა<select value={section.subtopicId} onChange={(e) => onChange({...section,subtopicId:e.target.value,templateId:''})}><option value="">აირჩიეთ ქვეთემა</option>{unit?.subtopics.map((item)=><option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
-      <label>სავარჯიშოს შაბლონი<select value={section.templateId} onChange={(e) => onChange({...section,templateId:e.target.value})}><option value="">აირჩიეთ შაბლონი</option>{section.templateId && !selected && <option value={section.templateId}>შენახული შაბლონი: {section.templateId}</option>}{options.map((item)=><option key={item.id} value={item.id}>{item.prompt} · {item.id}</option>)}</select></label>
-      <label>რაოდენობა<input type="number" step="1" min="1" max="100" value={section.quantity ?? ''} onChange={(e) => onChange({...section,quantity:e.target.value === '' ? null : Number(e.target.value)})} /></label>
-    </div>
+    <TestMakerBrowser
+      grade={section.grade as GradeId}
+      onGradeChange={(next) => onChange({...section,grade:next,topicId:'',unitId:'',subtopicId:'',templateId:''})}
+      selectedSubtopicId={section.subtopicId || undefined}
+      onSelectSubtopic={(ref) => onChange({...section,grade:ref.grade,topicId:ref.topicId,unitId:ref.unitId,subtopicId:ref.subtopicId,templateId:''})}
+    />
     {section.subtopicId && !options.length && <p>ამ ქვეთემაში ქაღალდზე გამოსადეგი შაბლონი ვერ მოიძებნა.</p>}
-    <p>{selected ? `შაბლონი: ${selected.prompt} · მოთხოვნილია ${section.quantity ?? '—'} დავალება` : 'აირჩიეთ ქვეთემა და შაბლონი.'}</p>
+    {options.length > 0 && <div className="test-maker-templates" role="group" aria-label="სავარჯიშოს შაბლონი">
+      <p className="test-maker-templates-label">აირჩიეთ სავარჯიშოს შაბლონი</p>
+      <div className="test-maker-template-list">
+        {options.map((item) => {
+          const active = item.id === section.templateId;
+          return <button type="button" key={item.id} data-template-id={item.id} className={`test-maker-template-card${active ? ' is-selected' : ''}`} aria-pressed={active} onClick={() => onChange({...section,templateId:item.id})}>
+            <span className="test-maker-template-prompt">{item.question.prompt}</span>
+            {item.question.options.length > 0 && <ol type="A" className="test-maker-template-options">{item.question.options.map((option, index) => <li key={index}>{option}</li>)}</ol>}
+          </button>;
+        })}
+      </div>
+    </div>}
+    {section.templateId && !selected && <p>შენახული შაბლონი: {section.templateId}</p>}
+    <label className="test-maker-section-points">რაოდენობა<input type="number" step="1" min="1" max="100" value={section.quantity ?? ''} onChange={(e) => onChange({...section,quantity:e.target.value === '' ? null : Number(e.target.value)})} /></label>
+    <p>{selected ? `არჩეულია: ${selected.question.prompt} · მოთხოვნილია ${section.quantity ?? '—'} დავალება` : 'აირჩიეთ ქვეთემა და შაბლონი.'}</p>
     <button type="button" className="teacher-danger" onClick={onRemove}>ტიპის ამოღება</button>
   </fieldset>;
 }

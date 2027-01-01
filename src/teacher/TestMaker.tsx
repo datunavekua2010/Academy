@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { CURRICULUM } from '../practice/curriculum';
+import type { GradeId } from '../practice/types';
 import type { GeneratedQuestion } from '../practice/generator';
 import { TEMPLATE_REGISTRY } from '../practice/templates/catalog';
 import { createTestPdf } from './testMakerPdf';
 import { ExerciseSections } from './ExerciseSections';
+import { TestMakerBrowser } from './TestMakerBrowser';
 import { drawTemplate, generateSections, regenerateQuestion, SectionGenerationError, isDuplicate, newTest, testStore, totalPoints, validateContent, type SavedTest, type TestContent } from './testMakerData';
 
 const seed = () => crypto.getRandomValues(new Uint32Array(1))[0] & 0x7fffffff;
@@ -16,9 +18,10 @@ export function TestMaker({ client, teacherId }: { client: SupabaseClient | null
   const [current, setCurrent] = useState<SavedTest | null>(null);
   const [doc, setDoc] = useState<TestContent>(newTest);
   const [tab, setTab] = useState<'sections'|'bank'|'settings'|'drafts'>('sections');
-  const [grade, setGrade] = useState('1'); const [topic, setTopic] = useState(''); const [unit, setUnit] = useState(''); const [sub, setSub] = useState('');
+  const [grade, setGrade] = useState('1'); const [topic, setTopic] = useState(''); const [, setUnit] = useState(''); const [sub, setSub] = useState('');
   const [difficulty, setDifficulty] = useState(''); const [kind, setKind] = useState(''); const [search, setSearch] = useState('');
   const [seeds, setSeeds] = useState<Record<string, number>>({}); const [quantity, setQuantity] = useState<Record<string, number>>({});
+  const [picked, setPicked] = useState<string[]>([]); const [bulkQuantity, setBulkQuantity] = useState(1);
   const defaultPoints = doc.defaultPoints ?? 1; const [allowDuplicates, setAllowDuplicates] = useState(false);
   const [dirty, setDirty] = useState(false); const [confirm, setConfirm] = useState<string | null>(null);
   const [loading, setLoading] = useState(true); const [busy, setBusy] = useState(false); const busyRef = useRef(false);
@@ -32,23 +35,31 @@ export function TestMaker({ client, teacherId }: { client: SupabaseClient | null
   const change = (next: TestContent) => { setDoc(next); setDirty(true); setConfirm(null); setMessage(''); setError(''); clearPreview(); };
   const selectedGrade = CURRICULUM.find((item) => item.grade === Number(grade));
   const selectedTopic = selectedGrade?.topics.find((item) => item.id === topic);
-  const selectedUnit = selectedTopic?.units.find((item) => item.id === unit);
   const templates = useMemo(() => sub && selectedGrade && selectedTopic ? TEMPLATE_REGISTRY.forSubtopic({ grade:selectedGrade.grade, topicId:selectedTopic.id, subtopicId:sub }) : [], [sub,selectedGrade,selectedTopic]);
   // Stable generated instances: a new seed is chosen only by the tutor.
   const examples = useMemo(() => templates.map((template) => ({ template, question: questionPreview(template.id,seeds[template.id] ?? 1) })), [templates,seeds]);
   const visible = examples.filter(({ template, question }) => question && (!difficulty || (template.difficulty ?? 1) === Number(difficulty)) && (!kind || (question.answerMode ?? 'choice') === kind) && (!search.trim() || question.prompt.toLocaleLowerCase('ka').includes(search.trim().toLocaleLowerCase('ka'))));
-  const add = (question: GeneratedQuestion, count: number) => {
-    if (!Number.isInteger(count) || count < 1 || count > 20 || !Number.isInteger(defaultPoints) || defaultPoints < 1 || defaultPoints > 100) { setError('რაოდენობა უნდა იყოს 1–20, ქულა კი 1–100.'); return; }
-    const next = [...doc.questions]; let skipped = 0;
-    for (let i=0;i<count;i++) {
-      let q: GeneratedQuestion | null = i === 0 ? question : null;
-      for (let attempt=0; !q && attempt<30; attempt++) { const candidate = questionPreview(question.templateId,seed()); if (candidate && (allowDuplicates || !isDuplicate({...doc,questions:next},candidate))) q=candidate; }
-      if (!q || (!allowDuplicates && isDuplicate({...doc,questions:next},q))) { skipped++; continue; }
-      if (next.length >= 100) { skipped += count-i; break; }
-      next.push({ question:q, points:defaultPoints });
+  const pickedExamples = visible.filter(({ template }) => picked.includes(template.id));
+  const addItems = (items: { question: GeneratedQuestion; count: number }[]) => {
+    if (items.some(({ count }) => !Number.isInteger(count) || count < 1 || count > 20) || !Number.isInteger(defaultPoints) || defaultPoints < 1 || defaultPoints > 100) { setError('რაოდენობა უნდა იყოს 1–20, ქულა კი 1–100.'); return; }
+    const next = [...doc.questions]; let added = 0, skipped = 0;
+    for (const { question, count } of items) {
+      for (let i=0;i<count;i++) {
+        let q: GeneratedQuestion | null = i === 0 ? question : null;
+        for (let attempt=0; !q && attempt<30; attempt++) { const candidate = questionPreview(question.templateId,seed()); if (candidate && (allowDuplicates || !isDuplicate({...doc,questions:next},candidate))) q=candidate; }
+        if (!q || (!allowDuplicates && isDuplicate({...doc,questions:next},q))) { skipped++; continue; }
+        if (next.length >= 100) { skipped += count-i; break; }
+        next.push({ question:q, points:defaultPoints }); added++;
+      }
     }
     if (next.length !== doc.questions.length) change({ ...doc, questions:next });
-    setMessage(skipped ? `${count-skipped} დაემატა; ${skipped} გამოტოვებულია დუბლირების ან ლიმიტის გამო.` : `${count} დავალება დაემატა.`);
+    setMessage(added === 0 ? (skipped ? `${skipped} გამოტოვებულია დუბლირების ან ლიმიტის გამო.` : 'დავალება არ დამატებულა.') : skipped ? `${added} დაემატა; ${skipped} გამოტოვებულია დუბლირების ან ლიმიტის გამო.` : `${added} დავალება დაემატა.`);
+  };
+  const add = (question: GeneratedQuestion, count: number) => addItems([{ question, count }]);
+  const addPicked = () => {
+    if (!pickedExamples.length) return;
+    addItems(pickedExamples.map(({ question }) => ({ question: question!, count: bulkQuantity })));
+    setPicked([]);
   };
   const save = () => { if (!store) return; void run(async () => { validateContent(doc); const result = await store.save(doc,current); setCurrent(result); setDoc(result.content); setDirty(false); setSaved(await store.list()); setMessage('ტესტი შენახულია.'); }); };
   const open = (row: SavedTest | null) => { setCurrent(row); setDoc(row ? structuredClone(row.content) : newTest()); setDirty(false); setConfirm(null); setTab('sections'); clearPreview(); };
@@ -81,15 +92,24 @@ export function TestMaker({ client, teacherId }: { client: SupabaseClient | null
       {confirm === 'generate' && <div className="teacher-notice">ახალი ტესტი ჩაანაცვლებს არსებულ დავალებებს და მათ ცვლილებებს. გავაგრძელოთ? <button type="button" className="teacher-cancel" onClick={createCombined}>დიახ, შექმნა</button> <button type="button" className="teacher-cancel" onClick={() => setConfirm(null)}>არა</button></div>}
     </div>}
     {tab === 'bank' && <div><p className="teacher-notice">ქაღალდზე მხარდაჭერილია ტექსტური, ასარჩევი და შესაყვანი დავალებები. სურათებზე და ინტერაქტიულ ელემენტებზე დამოკიდებული დავალებები ამ სიაში არ შედის.</p>
-      <div className="test-maker-grid"><label>კლასი<select value={grade} onChange={(e) => { setGrade(e.target.value); setTopic(''); setUnit(''); setSub(''); }}>{CURRICULUM.filter((g) => g.grade <= 8).map((g) => <option key={g.grade} value={g.grade}>{g.label}</option>)}</select></label>
-      <label>თემა<select value={topic} onChange={(e) => { setTopic(e.target.value); setUnit(''); setSub(''); }}><option value="">აირჩიეთ თემა</option>{selectedGrade?.topics.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}</select></label>
-      <label>თავი<select value={unit} onChange={(e) => { setUnit(e.target.value); setSub(''); }}><option value="">აირჩიეთ თავი</option>{selectedTopic?.units.map((u) => <option key={u.id} value={u.id}>{u.title}</option>)}</select></label>
-      <label>ქვეთემა<select value={sub} onChange={(e) => setSub(e.target.value)}><option value="">აირჩიეთ ქვეთემა</option>{selectedUnit?.subtopics.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}</select></label>
-      <label>სირთულე<select value={difficulty} onChange={(e) => setDifficulty(e.target.value)}><option value="">ყველა</option>{[1,2,3].map((n)=><option value={n} key={n}>{n}</option>)}</select></label>
+      <TestMakerBrowser
+        grade={Number(grade) as GradeId}
+        onGradeChange={(next) => { setGrade(String(next)); setTopic(''); setUnit(''); setSub(''); }}
+        selectedSubtopicId={sub || undefined}
+        onSelectSubtopic={(ref) => { setGrade(String(ref.grade)); setTopic(ref.topicId); setUnit(ref.unitId); setSub(ref.subtopicId); setPicked([]); }}
+      />
+      <div className="test-maker-grid"><label>სირთულე<select value={difficulty} onChange={(e) => setDifficulty(e.target.value)}><option value="">ყველა</option>{[1,2,3].map((n)=><option value={n} key={n}>{n}</option>)}</select></label>
       <label>პასუხის ტიპი<select value={kind} onChange={(e) => setKind(e.target.value)}><option value="">ყველა</option><option value="choice">არჩევა</option><option value="number">ჩასაწერი</option><option value="multi">რამდენიმე პასუხი</option><option value="time">დრო</option></select></label>
       <label>ძიება<input value={search} onChange={(e)=>setSearch(e.target.value)} /></label><label>ნაგულისხმევი ქულა<input type="number" min={1} max={100} value={defaultPoints} onChange={(e)=>change({...doc,defaultPoints:Number(e.target.value)})}/></label></div>
       <label className="test-maker-check"><input type="checkbox" checked={allowDuplicates} onChange={(e)=>setAllowDuplicates(e.target.checked)} />დუბლირების დაშვება</label>
-      {!sub ? <p>აირჩიეთ კლასი, თემა, თავი და ქვეთემა.</p> : !visible.length ? <p>ამ ფილტრებით ქაღალდისთვის გამოსადეგი დავალება ვერ მოიძებნა.</p> : <ul className="test-maker-bank">{visible.map(({template,question}) => question && <li key={template.id}><p>{question.prompt}</p>{question.options.length>0 && <ol type="A">{question.options.map((o,i)=><li key={i}>{o}</li>)}</ol>}<div className="test-maker-actions"><button type="button" className="teacher-cancel" onClick={() => setSeeds((v)=>({...v,[template.id]:seed()}))}>ახალი ვარიანტი</button><label>რაოდენობა<input type="number" min={1} max={20} value={quantity[template.id] ?? 1} onChange={(e)=>setQuantity((v)=>({...v,[template.id]:Number(e.target.value)}))} /></label><button type="button" className="teacher-button" onClick={()=>add(question,quantity[template.id] ?? 1)}>დამატება</button>{isDuplicate(doc,question) && <span>უკვე დამატებულია</span>}</div></li>)}</ul>}
+      {!sub ? <p>აირჩიეთ კლასი, თემა, თავი და ქვეთემა.</p> : !visible.length ? <p>ამ ფილტრებით ქაღალდისთვის გამოსადეგი დავალება ვერ მოიძებნა.</p> : <>
+        <div className="test-maker-bulk">
+          <label>რაოდენობა თითოეულზე<input type="number" min={1} max={20} value={bulkQuantity} onChange={(e)=>setBulkQuantity(Number(e.target.value))} /></label>
+          <button type="button" className="teacher-button" disabled={!pickedExamples.length} onClick={addPicked}>მონიშნულის დამატება{pickedExamples.length ? ` (${pickedExamples.length})` : ''}</button>
+          <span>{pickedExamples.length ? `მონიშნულია ${pickedExamples.length} დავალება.` : 'მონიშნეთ რამდენიმე დავალება ერთად დასამატებლად.'}</span>
+        </div>
+        <ul className="test-maker-bank">{visible.map(({template,question}) => question && <li key={template.id} className={picked.includes(template.id) ? 'is-picked' : ''}><label className="test-maker-pick"><input type="checkbox" checked={picked.includes(template.id)} onChange={(e)=>setPicked((v)=>e.target.checked ? [...v,template.id] : v.filter((id)=>id!==template.id))} />მონიშვნა</label><p>{question.prompt}</p>{question.options.length>0 && <ol type="A">{question.options.map((o,i)=><li key={i}>{o}</li>)}</ol>}<div className="test-maker-actions"><button type="button" className="teacher-cancel" onClick={() => setSeeds((v)=>({...v,[template.id]:seed()}))}>ახალი ვარიანტი</button><label>რაოდენობა<input type="number" min={1} max={20} value={quantity[template.id] ?? 1} onChange={(e)=>setQuantity((v)=>({...v,[template.id]:Number(e.target.value)}))} /></label><button type="button" className="teacher-button" onClick={()=>add(question,quantity[template.id] ?? 1)}>დამატება</button>{isDuplicate(doc,question) && <span>უკვე დამატებულია</span>}</div></li>)}</ul>
+      </>}
       {sub && examples.some((v)=>!v.question) && <p>ზოგი დავალება ქაღალდის ფორმატში არ არის ხელმისაწვდომი ან ვარიანტის შექმნა ვერ მოხერხდა.</p>}
     </div>}
     {tab === 'settings' && <div><h3>ტესტის პარამეტრები</h3><div className="test-maker-grid">

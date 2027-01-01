@@ -22,10 +22,10 @@ it('shows the real exercise editor in the support tab without exposing fake save
   expect(within(editor).queryByRole('button',{name:'შენახული ტესტები'})).toBeNull();
   expect(screen.getByRole('heading',{name:'კლასების მართვა'})).toBeTruthy();
   fireEvent.click(within(editor).getByRole('button',{name:'დავალებების ბანკი'}));
-  fireEvent.change(within(editor).getByLabelText('კლასი'),{target:{value:String(question.grade)}});
-  fireEvent.change(within(editor).getByLabelText('თემა'),{target:{value:question.topicId}});
-  fireEvent.change(within(editor).getByLabelText('თავი'),{target:{value:unit.id}});
-  fireEvent.change(within(editor).getByLabelText('ქვეთემა'),{target:{value:question.subtopicId}});
+  fireEvent.click(editor.querySelector(`.grade-tab[data-grade="${question.grade}"]`)!);
+  fireEvent.click(within(editor).getByText(topic.title, { selector: '.accordion-topic-text strong' }).closest('button')!);
+  fireEvent.click(within(editor).getByText(unit.title, { selector: '.accordion-unit-title' }).closest('button')!);
+  fireEvent.click(editor.querySelector(`[data-subtopic-id="${question.subtopicId}"]`)!);
   const item=within(editor).getByText(question.prompt).closest('li')!;
   fireEvent.click(within(item).getByRole('button',{name:'დამატება'}));
   expect(within(editor).getByText(/1 დავალება · 1 ქულა/)).toBeTruthy();

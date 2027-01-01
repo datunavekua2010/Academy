@@ -3,6 +3,8 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { shownKey } from '../src/practice/identity';
+import { getTopic } from '../src/practice/curriculum';
+import type { GradeId } from '../src/practice/types';
 import { TestMaker } from '../src/teacher/TestMaker';
 import { generateSections, regenerateQuestion, SectionGenerationError, validateSections, type ExerciseSection } from '../src/teacher/testMakerData';
 
@@ -34,13 +36,23 @@ it('accepts the same template in multiple sections and refuses invalid or insuff
   expect(error).toBeInstanceOf(SectionGenerationError); expect(error.requested).toBe(2); expect(error.produced).toBe(1);
   expect(validateSections([{...mult,templateId:''}],false)).toBe(2);
 });
+function chooseSubtopic(root: HTMLElement, data: { grade: number; topicId: string; unitId: string; subtopicId: string }) {
+  fireEvent.click(root.querySelector(`.grade-tab[data-grade="${data.grade}"]`)!);
+  const topic = getTopic(data.grade as GradeId, data.topicId)!;
+  fireEvent.click(within(root).getByText(topic.title, { selector: '.accordion-topic-text strong' }).closest('button')!);
+  const unit = topic.units.find((item) => item.id === data.unitId)!;
+  fireEvent.click(within(root).getByText(unit.title, { selector: '.accordion-unit-title' }).closest('button')!);
+  fireEvent.click(root.querySelector(`[data-subtopic-id="${data.subtopicId}"]`)!);
+}
 function fillSection(fieldset: HTMLElement, data: ExerciseSection) {
-  fireEvent.change(within(fieldset).getByLabelText('კლასი'),{target:{value:String(data.grade)}});
-  fireEvent.change(within(fieldset).getByLabelText('თემა'),{target:{value:data.topicId}});
-  fireEvent.change(within(fieldset).getByLabelText('თავი'),{target:{value:data.unitId}});
-  fireEvent.change(within(fieldset).getByLabelText('ქვეთემა'),{target:{value:data.subtopicId}});
-  fireEvent.change(within(fieldset).getByLabelText('სავარჯიშოს შაბლონი'),{target:{value:data.templateId}});
+  chooseSubtopic(fieldset, data);
+  const card = fieldset.querySelector(`[data-template-id="${data.templateId}"]`);
+  if (!card) throw new Error(`Template card not found: ${data.templateId}`);
+  fireEvent.click(card);
   fireEvent.change(within(fieldset).getByLabelText('რაოდენობა'),{target:{value:String(data.quantity)}});
+}
+function activeTemplate(fieldset: HTMLElement) {
+  return within(fieldset).getAllByRole('button').filter((button) => button.getAttribute('aria-pressed') === 'true' && button.hasAttribute('data-template-id')).map((button) => button.getAttribute('data-template-id'));
 }
 it('edits independent sections, generates and saves one test, then restores frozen questions and section settings', async () => {
   let rows: any[]=[];
@@ -56,8 +68,10 @@ it('edits independent sections, generates and saves one test, then restores froz
   fireEvent.click(add); fireEvent.click(add);
   let one=screen.getByRole('group',{name:'სავარჯიშოს ტიპი 1'}), two=screen.getByRole('group',{name:'სავარჯიშოს ტიპი 2'});
   fillSection(one,mult); fillSection(two,divide);
-  expect((within(one).getByLabelText('სავარჯიშოს შაბლონი') as HTMLSelectElement).value).toBe(mult.templateId);
-  expect((within(two).getByLabelText('სავარჯიშოს შაბლონი') as HTMLSelectElement).value).toBe(divide.templateId);
+  expect(activeTemplate(one)).toEqual([mult.templateId]);
+  expect(activeTemplate(two)).toEqual([divide.templateId]);
+  const sampleCard = one.querySelector(`[data-template-id="${mult.templateId}"]`)!;
+  expect(sampleCard.textContent).toContain('5 × 2 = ?');
   expect(screen.getByText('4 დავალება · 2 სავარჯიშოს ტიპი')).toBeTruthy();
   fireEvent.change(screen.getByLabelText('ნაგულისხმევი ქულა თითო დავალებაზე'),{target:{value:'3'}});
   fireEvent.click(screen.getByRole('button',{name:'ტესტის შექმნა'}));
@@ -79,7 +93,7 @@ it('edits independent sections, generates and saves one test, then restores froz
   fireEvent.click(screen.getByRole('button',{name:'შენახული ტესტები'})); fireEvent.click(screen.getByRole('button',{name:'გახსნა'}));
   one=screen.getByRole('group',{name:'სავარჯიშოს ტიპი 1'}); two=screen.getByRole('group',{name:'სავარჯიშოს ტიპი 2'});
   expect((within(one).getByLabelText('რაოდენობა') as HTMLInputElement).value).toBe('2');
-  expect((within(two).getByLabelText('სავარჯიშოს შაბლონი') as HTMLSelectElement).value).toBe('g3-divide-exact');
+  expect(activeTemplate(two)).toEqual(['g3-divide-exact']);
   expect((screen.getByLabelText('ნაგულისხმევი ქულა თითო დავალებაზე') as HTMLInputElement).value).toBe('3');
   fireEvent.click(screen.getByRole('button',{name:'პარამეტრები და დალაგება'}));
   expect(screen.getAllByLabelText('ქულა').map((el)=>(el as HTMLInputElement).value)).toEqual(snapshot.map((v:any)=>String(v.points)));

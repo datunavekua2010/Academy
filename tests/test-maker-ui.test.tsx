@@ -24,10 +24,10 @@ it('filters the real curriculum, adds a question, saves and reopens frozen data'
   const rendered=render(<TestMaker client={client} teacherId="teacher" />);
   await waitFor(()=>expect(screen.queryByText('ტესტები იტვირთება…')).toBeNull());
   fireEvent.click(screen.getByRole('button',{name:'დავალებების ბანკი'}));
-  fireEvent.change(screen.getByLabelText('კლასი'),{target:{value:String(q.grade)}});
-  fireEvent.change(screen.getByLabelText('თემა'),{target:{value:q.topicId}});
-  fireEvent.change(screen.getByLabelText('თავი'),{target:{value:unit.id}});
-  fireEvent.change(screen.getByLabelText('ქვეთემა'),{target:{value:q.subtopicId}});
+  fireEvent.click(document.querySelector(`.grade-tab[data-grade="${q.grade}"]`)!);
+  fireEvent.click(screen.getByText(topic.title, { selector: '.accordion-topic-text strong' }).closest('button')!);
+  fireEvent.click(screen.getByText(unit.title, { selector: '.accordion-unit-title' }).closest('button')!);
+  fireEvent.click(document.querySelector(`[data-subtopic-id="${q.subtopicId}"]`)!);
   const preview=screen.getByText(q.prompt).closest('li')!;
   expect(within(preview).getByRole('button',{name:'ახალი ვარიანტი'})).toBeTruthy();
   fireEvent.click(within(preview).getByRole('button',{name:'დამატება'}));
