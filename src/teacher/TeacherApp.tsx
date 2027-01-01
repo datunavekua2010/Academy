@@ -11,6 +11,8 @@ import { topicSubtopics, type GradeId, type SubtopicRef } from '../practice/type
 import { CONNECTED_HOMEWORK_REVIEW } from './homework';
 import { ConnectedHomework } from './ConnectedHomework';
 import { loadTeacherData, type TeacherData, type TeacherAttempt } from './data';
+import { connectedClassrooms } from './classroomData';
+import { TeacherDashboardSummary } from './TeacherDashboardSummary';
 import { ProgressReports } from './ProgressReports';
 import { LessonNotes } from './LessonNotes';
 import { Classrooms } from './Classrooms';
@@ -99,7 +101,7 @@ function date(value: string | null) {
 
 function Workspace({ client, user, name, section, studentId, reportStudentId, notesView }: { client: SupabaseClient | null; user: User | null; name: string; section: string; studentId: string | null; reportStudentId: string | null; notesView: boolean }) {
   const preview = !client && !user;
-  const [state, setState] = useState<{ status: 'loading' | 'error' } | { status: 'ready'; data: TeacherData }>({ status: 'loading' });
+  const [state, setState] = useState<{ status: 'loading' | 'error' } | { status: 'ready'; data: TeacherData; classroomCount: number | null }>({ status: 'loading' });
   const [reload, setReload] = useState(0);
   const [search, setSearch] = useState('');
   const [grade, setGrade] = useState('all');
@@ -111,7 +113,10 @@ function Workspace({ client, user, name, section, studentId, reportStudentId, no
     if (!client || !user) return;
     let active = true;
     setState({ status: 'loading' });
-    loadTeacherData(client, user.id).then((data) => { if (active) setState({ status: 'ready', data }); }).catch(() => { if (active) setState({ status: 'error' }); });
+    Promise.all([
+      loadTeacherData(client, user.id),
+      connectedClassrooms(client).list().then((rooms) => rooms.filter((room) => !room.archived_at).length).catch(() => null),
+    ]).then(([data, classroomCount]) => { if (active) setState({ status: 'ready', data, classroomCount }); }).catch(() => { if (active) setState({ status: 'error' }); });
     return () => { active = false; };
   }, [client, user?.id, reload]);
   const title = NAV.find(([key]) => key === section)?.[1] ?? 'გვერდი ვერ მოიძებნა';
@@ -132,7 +137,7 @@ function Workspace({ client, user, name, section, studentId, reportStudentId, no
       {preview && <PreviewContent section={section} studentId={studentId} reportStudentId={reportStudentId} notesView={notesView} reportOpen={reportOpen} showWelcome={showWelcome} />}
       {!preview && state.status === 'loading' && <div className="teacher-panel teacher-skeleton" role="status"><span className="teacher-sr-only">მონაცემები იტვირთება…</span><div className="teacher-skeleton-lines" aria-hidden="true"><span /><span /><span /></div></div>}
       {!preview && state.status === 'error' && <div className="teacher-panel" role="alert"><p>მონაცემები ვერ ჩაიტვირთა. სცადეთ ხელახლა.</p><button className="teacher-button" onClick={() => setReload((x) => x + 1)}>ხელახლა ცდა</button></div>}
-      {!preview && state.status === 'ready' && <Content client={client!} teacherId={user!.id} notesView={notesView} reportStudentId={reportStudentId} data={state.data} onRefresh={() => setReload(x => x + 1)} section={section} studentId={studentId} search={search} setSearch={setSearch} grade={grade} setGrade={setGrade} name={name} reportOpen={reportOpen} showWelcome={showWelcome} />}
+      {!preview && state.status === 'ready' && <Content client={client!} teacherId={user!.id} notesView={notesView} reportStudentId={reportStudentId} data={state.data} classroomCount={state.classroomCount} onRefresh={() => setReload(x => x + 1)} section={section} studentId={studentId} search={search} setSearch={setSearch} grade={grade} setGrade={setGrade} name={name} reportOpen={reportOpen} showWelcome={showWelcome} />}
     </main>
   </div>;
 }
@@ -232,7 +237,7 @@ function AnalyticsReportCard({ students, client, teacherId, test, open }: { stud
   </section>;
 }
 
-function Content({ client, teacherId, notesView, reportStudentId, data, onRefresh, section, studentId, search, setSearch, grade, setGrade, name, reportOpen, showWelcome }: { client: SupabaseClient; teacherId: string; notesView: boolean; reportStudentId: string | null; data: TeacherData; onRefresh: () => void; section: string; studentId: string | null; search: string; setSearch: (s: string) => void; grade: string; setGrade: (s: string) => void; name: string; reportOpen: boolean; showWelcome: boolean }) {
+function Content({ client, teacherId, notesView, reportStudentId, data, classroomCount, onRefresh, section, studentId, search, setSearch, grade, setGrade, name, reportOpen, showWelcome }: { client: SupabaseClient; teacherId: string; notesView: boolean; reportStudentId: string | null; data: TeacherData; classroomCount: number | null; onRefresh: () => void; section: string; studentId: string | null; search: string; setSearch: (s: string) => void; grade: string; setGrade: (s: string) => void; name: string; reportOpen: boolean; showWelcome: boolean }) {
   const studentMap = new Map(data.students.map((s) => [s.id, s]));
   const student = studentId ? studentMap.get(studentId) : null;
   const students = data.students.filter((s) => s.name.toLocaleLowerCase('ka').includes(search.trim().toLocaleLowerCase('ka')) && (grade === 'all' || String(s.grade) === grade));
@@ -248,12 +253,12 @@ function Content({ client, teacherId, notesView, reportStudentId, data, onRefres
   }
   if (section === 'overview') return <>
     {showWelcome && <div className="teacher-welcome"><div><p className="teacher-eyebrow">ყოველდღიური მიმოხილვა</p><h2>გამარჯობა, {name}!</h2><p>მოსწავლეები და სასწავლო აქტივობა ერთ სივრცეში.</p></div></div>}
-    <div className="teacher-metrics"><Link className="teacher-panel" to="/teacher/students"><span className="teacher-metric-icon" aria-hidden="true"><Users size={20} /></span><span className="teacher-metric-label">ჩემი მოსწავლეები</span><strong>{data.students.length}</strong><small>დაკავშირებული მოსწავლე</small></Link><Link className="teacher-panel" to="/teacher/assignments"><span className="teacher-metric-icon" aria-hidden="true"><ClipboardList size={20} /></span><span className="teacher-metric-label">ჩემი დავალებები</span><strong>{data.assignments.length}</strong><small>შენახული დავალება</small></Link><Link className="teacher-panel" to="/teacher/analytics"><span className="teacher-metric-icon" aria-hidden="true"><ChartColumn size={20} /></span><span className="teacher-metric-label">ვარჯიშის სესიები</span><strong>{data.attempts.length + data.invalidAttempts}</strong><small>დაუდასტურებელი ჩანაწერი</small></Link></div>
-    {unverified}{data.invalidAttempts > 0 && <p className="teacher-notice">{data.invalidAttempts} ჩანაწერს პასუხების მონაცემები აკლია და აქტივობის სიაში არ ჩანს.</p>}<div className="teacher-overview-grid"><section className="teacher-panel"><div className="teacher-section-head"><h2>ჩემი მოსწავლეები</h2><Link to="/teacher/students">ყველას ნახვა →</Link></div><StudentList students={data.students.slice(0, 5)} /></section><section className="teacher-panel"><div className="teacher-section-head"><h2>სასწავლო აქტივობა</h2><Link to="/teacher/analytics">ყველას ნახვა →</Link></div><AttemptList attempts={data.attempts} names={studentMap} limit={5} embedded /></section></div>
+    {unverified}{data.invalidAttempts > 0 && <p className="teacher-notice">{data.invalidAttempts} ჩანაწერს პასუხების მონაცემები აკლია და აქტივობის სიაში არ ჩანს.</p>}
+    <TeacherDashboardSummary students={data.students} attempts={data.attempts} classroomCount={classroomCount} /><div className="teacher-overview-grid"><section className="teacher-panel"><div className="teacher-section-head"><h2>ჩემი მოსწავლეები</h2><Link to="/teacher/students">ყველას ნახვა →</Link></div><StudentList students={data.students.slice(0, 5)} /></section><section className="teacher-panel"><div className="teacher-section-head"><h2>სასწავლო აქტივობა</h2><Link to="/teacher/analytics">ყველას ნახვა →</Link></div><AttemptList attempts={data.attempts} names={studentMap} limit={5} embedded /></section></div>
     <p className="teacher-footnote"><strong>რა არის ჯერ მიუწვდომელი?</strong> დადასტურებული დასრულება, ათვისება, ჩარევების ისტორია და მშობლისთვის ანგარიშის გაგზავნა ჯერ არ არის მხარდაჭერილი.</p>
   </>;
   if (section === 'exercises') return <ExerciseCatalog client={client} />;
-  if (section === 'students') return <section className="teacher-panel"><div className="teacher-section-head"><div><h2>მოსწავლეები</h2><p>მხოლოდ თქვენთან დაკავშირებული ანგარიშები.</p></div><span className="teacher-count">{students.length}</span></div><div className="teacher-filters"><label>ძიება სახელით<input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="მოსწავლის სახელი" /></label><label>კლასი<select value={grade} onChange={(e) => setGrade(e.target.value)}><option value="all">ყველა კლასი</option>{[1,2,3,4,5,6,7,8].map((n) => <option key={n} value={n}>{n} კლასი</option>)}</select></label></div><StudentList students={students} onClear={search.trim() || grade !== 'all' ? () => { setSearch(''); setGrade('all'); } : undefined} /></section>;
+  if (section === 'students') return <><TeacherDashboardSummary students={data.students} attempts={data.attempts} classroomCount={classroomCount} /><section className="teacher-panel"><div className="teacher-section-head"><div><h2>მოსწავლეები</h2><p>მხოლოდ თქვენთან დაკავშირებული ანგარიშები.</p></div><span className="teacher-count">{students.length}</span></div><div className="teacher-filters"><label>ძიება სახელით<input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="მოსწავლის სახელი" /></label><label>კლასი<select value={grade} onChange={(e) => setGrade(e.target.value)}><option value="all">ყველა კლასი</option>{[1,2,3,4,5,6,7,8].map((n) => <option key={n} value={n}>{n} კლასი</option>)}</select></label></div><StudentList students={students} onClear={search.trim() || grade !== 'all' ? () => { setSearch(''); setGrade('all'); } : undefined} /></section></>;
   if (section === 'assignments' && CONNECTED_HOMEWORK_REVIEW) return <ConnectedHomework client={client} teacherId={teacherId} data={data} onRefresh={onRefresh} />;
   if (section === 'assignments') return <section className="teacher-panel"><div className="teacher-section-head"><div><h2>თქვენი დავალებები</h2><p>აქ ჩანს თქვენს მიერ შექმნილი დავალებები დაკავშირებული მოსწავლეებისთვის.</p></div><span className="teacher-count">{data.assignments.length}</span></div><p className="teacher-notice">ახალი დავალების შექმნა და ცვლილება ჯერ მიუწვდომელია; დასრულების სტატუსი ვერ დასტურდება.</p>{data.assignments.length ? <ul className="teacher-list">{data.assignments.map((a) => <li key={a.id}><div><strong>{studentMap.get(a.studentId)?.name ?? 'მოსწავლე'}</strong><p>{pathName(a.grade, a.topicId, a.subunitId)}</p><small>ვადა: {date(a.dueAt)} · სტატუსი უცნობია</small></div><Link to={`/teacher/students/${a.studentId}`}>პროფილი →</Link></li>)}</ul> : <p className="teacher-empty">თქვენი დავალებები ვერ მოიძებნა.</p>}</section>;
   if (section === 'analytics') return <><AnalyticsReportCard students={data.students} client={client} teacherId={teacherId} test={false} open={reportOpen} />{unverified}<div className="teacher-metrics"><div className="teacher-panel"><span className="teacher-metric-icon" aria-hidden="true"><ClipboardList size={20} /></span><span className="teacher-metric-label">სწორი პასუხები</span><strong>{stats.total ? `${stats.correct} / ${stats.total}` : '—'}</strong><small>პასუხების რაოდენობა</small></div><div className="teacher-panel"><span className="teacher-metric-icon" aria-hidden="true"><ChartColumn size={20} /></span><span className="teacher-metric-label">სიზუსტე</span><strong>{stats.percent === null ? '—' : `${stats.percent}%`}</strong><small>სწორი / ყველა პასუხი · მინიმუმ 10</small></div><div className="teacher-panel"><span className="teacher-metric-icon" aria-hidden="true"><LibraryBig size={20} /></span><span className="teacher-metric-label">შენახული სესიები</span><strong>{data.attempts.length}</strong><small>სრული მონაცემებით</small></div></div>{data.invalidAttempts > 0 && <p className="teacher-notice">{data.invalidAttempts} ჩანაწერს პასუხების მონაცემები აკლია და არ შედის ანალიზში.</p>}<AttemptList attempts={data.attempts} names={studentMap} /></>;

@@ -76,6 +76,17 @@
 
 /* Overview metrics */
 .teacher-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+.teacher-metrics.teacher-metrics-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.teacher-chart-panel { margin-bottom: 18px; }
+.teacher-chart { display: grid; gap: 10px; max-height: 360px; margin: 16px 0 0; padding: 0; list-style: none; overflow: auto; }
+.teacher-chart li { display: grid; grid-template-columns: minmax(0, 180px) minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.teacher-chart-name { font-size: var(--teacher-text-sm); font-weight: 700; color: var(--teacher-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.teacher-chart-track { height: 12px; border-radius: 999px; background: var(--teacher-line-soft); overflow: hidden; }
+.teacher-chart-bar { display: block; height: 100%; min-width: 4px; border-radius: 999px; background: var(--teacher-blue); }
+.teacher-chart-bar.is-ok { background: var(--teacher-ok); }
+.teacher-chart-bar.is-low { background: var(--teacher-danger); }
+.teacher-chart-value { font-size: var(--teacher-text-xs); font-weight: 800; color: var(--teacher-muted); white-space: nowrap; }
+.teacher-chart-note { margin: 12px 0 0; color: var(--teacher-muted); font-size: var(--teacher-text-xs); line-height: 1.6; }
 .teacher-metrics .teacher-panel { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "icon label" "value value" "hint hint"; align-items: center; row-gap: 4px; column-gap: 12px; color: var(--teacher-muted); border-top: 3px solid var(--teacher-blue); background: linear-gradient(180deg, #f5f9ff 0%, #fff 55%); transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
 .teacher-metrics .teacher-panel:nth-child(2) { border-top-color: #3b82f6; }
 .teacher-metrics .teacher-panel:nth-child(3) { border-top-color: #60a5fa; }
@@ -384,7 +395,8 @@
 }
 @media (max-width: 620px) {
   .teacher-top { align-items: flex-start; }
-  .teacher-metrics { grid-template-columns: 1fr; gap: 12px; }
+  .teacher-metrics, .teacher-metrics.teacher-metrics-two { grid-template-columns: 1fr; gap: 12px; }
+  .teacher-chart li { grid-template-columns: minmax(0, 110px) minmax(0, 1fr) auto; gap: 8px; }
   .teacher-metrics .teacher-panel { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "icon label" "icon value" "icon hint"; align-items: center; }
   .teacher-overview-grid { grid-template-columns: 1fr; }
   .teacher-welcome { align-items: flex-start; flex-direction: column; }
