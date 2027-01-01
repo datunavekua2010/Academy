@@ -97,7 +97,7 @@ const visualClass = (visual: string): string => {
  * practice both land here — there is no second activity component.
  */
 export function PracticeSession({ onExit }: { onExit: () => void }) {
-  const { session, answer, next, stop, activeAssignment, saveDiagnosticFinding, practiseDiagnosticSkill, diagnosticStorage, saveGrade1Finding } = usePractice();
+  const { session, answer, next, skip, stop, activeAssignment, saveDiagnosticFinding, practiseDiagnosticSkill, diagnosticStorage, saveGrade1Finding } = usePractice();
   const [choice, setChoice] = useState<string | null>(null);
   const [typed, setTyped] = useState('');
   /** Positions (1-based) the student has tapped so far, in order. */
@@ -304,6 +304,9 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
             {session.correct + session.incorrect}{' '}
             {session.correct + session.incorrect === 1 ? 'პასუხი' : 'პასუხი'} · სწორი{' '}
             <strong>{session.correct}</strong> · არასწორი <strong>{session.incorrect}</strong>
+            {session.skippedIds && session.skippedIds.length > 0 && (
+              <> · გამოტოვებული <strong>{session.skippedIds.length}</strong></>
+            )}
             {usesLevelBands(session.ref.grade) && (
               <>
                 {' '}
@@ -738,6 +741,11 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
               <span className="score-hint">
                 შესაძლო ქულა: <strong>{potential(session.score)}</strong>
               </span>
+            )}
+            {!answered && (
+              <button type="button" className="text-button" onClick={skip}>
+                გამოტოვება <span aria-hidden="true">→</span>
+              </button>
             )}
             {!confirmStop ? (
               <button type="button" className="text-button" onClick={() => setConfirmStop(true)}>

@@ -14,7 +14,7 @@ import { PracticeSessionHost } from './components/PracticeSessionHost';
 import { CURRICULUM, getGrade, getSubtopic, getTopic } from './curriculum';
 import { generateBatch, hasTemplates, regenerateFromId, templateCount } from './generator';
 import { refillAvoid } from './refill';
-import { advance, endSession, hydrateDraft, startSession, submitAnswer } from './session';
+import { advance, endSession, hydrateDraft, skipQuestion, startSession, submitAnswer } from './session';
 import type { SessionState, Submission } from './session';
 import {
   buildDemoAssignments,
@@ -63,6 +63,8 @@ interface PracticeContextValue {
   startPractice: (ref: SubtopicRef, assignment?: Assignment | null, options?: {diagnostic?: boolean}) => void;
   answer: (choice: string, hintUsed?: boolean) => Submission | null;
   next: () => void;
+  /** Skips the current question without scoring it or asking it again. */
+  skip: () => void;
   /** Ends the current session early and records the score reached. */
   stop: () => void;
   /** Leaves the session screen (used after a completed session is closed). */
@@ -342,6 +344,23 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
     persistDraft(updated);
   }, [session, persistDraft]);
 
+  const skip = useCallback(() => {
+    if (!session) return;
+    const refill =
+      session.queue.length <= 3
+        ? generateBatch(session.ref, REFILL_BATCH, {
+            avoid: refillAvoid(session),
+            level: usesLevelBands(session.ref.grade)
+              ? levelForScore(session.score)
+              : undefined,
+          })
+        : [];
+    const updated = skipQuestion(session, refill);
+    if (updated === session) return;
+    setSession(updated);
+    persistDraft(updated);
+  }, [session, persistDraft]);
+
   const stop = useCallback(() => {
     if (!session) return;
     const ended = endSession(session);
@@ -420,6 +439,7 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
       startPractice,
       answer,
       next,
+      skip,
       stop,
       clearSession,
       stats: gradeStats(attempts, grade, assignments),
@@ -433,7 +453,7 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
       canFreePractice,
       refreshAccess,
     };
-  }, [preview, diagnosticFinding, grade1Finding, saveGrade1Result, saveDiagnosticFinding, practiseDiagnosticSkill, attempts, assignments, grade, session, activeAssignmentId, live, refreshAssignments, startPractice, answer, next, stop, clearSession, templateCountFor, isPlayable, access, accessError, canFreePractice, refreshAccess]);
+  }, [preview, diagnosticFinding, grade1Finding, saveGrade1Result, saveDiagnosticFinding, practiseDiagnosticSkill, attempts, assignments, grade, session, activeAssignmentId, live, refreshAssignments, startPractice, answer, next, skip, stop, clearSession, templateCountFor, isPlayable, access, accessError, canFreePractice, refreshAccess]);
 
   if (loadState === 'loading') return <div className="student-container" role="status">მონაცემები იტვირთება…</div>;
   if (loadState === 'error') return <div className="student-container" role="alert"><p>მონაცემები ვერ ჩაიტვირთა. სცადე ხელახლა ან დაუკავშირდი აკადემიას.</p><button type="button" className="btn btn-primary" onClick={() => setReload((v) => v + 1)}>ხელახლა ცდა</button></div>;

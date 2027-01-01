@@ -231,6 +231,10 @@ export interface SessionState {
   /** True when the last answer has been submitted but not advanced past. */
   awaitingNext: boolean;
   answers: SessionAnswer[];
+  /** Ids of questions the student skipped; they are never asked again this session. */
+  skippedIds?: string[];
+  /** Shown identities of skipped questions, so a new draw of the same wording is dropped. */
+  skippedShown?: string[];
 }
 
 export function shuffle<T>(items: readonly T[]): T[] {
@@ -405,7 +409,10 @@ export function advance(
   // An id encodes the drawn question, so answering it means it must never be
   // asked again. Remembering the ids we have stepped past lets the check below
   // catch a repeat whatever route it took into the queue.
-  const answeredIds = new Set(state.answers.map((answer) => answer.questionId));
+  const answeredIds = new Set([
+    ...state.answers.map((answer) => answer.questionId),
+    ...(state.skippedIds ?? []),
+  ]);
   const keyOf = (id: string): string => {
     const question = questions[id];
     return question ? shownKey(question) : id;
@@ -421,6 +428,7 @@ export function advance(
       );
     }
   }
+  for (const shown of state.skippedShown ?? []) shownAlready.add(shown);
   const keep = new Set<string>();
   queue = queue.filter((id) => {
     if (answeredIds.has(id)) return false;
@@ -452,6 +460,7 @@ export function advance(
         shown.add(answer.shown ?? shownKey({ prompt: answer.prompt, visual: answer.visual, orderItems: answer.orderItems }));
       }
     }
+    for (const skipped of state.skippedShown ?? []) shown.add(skipped);
     // A prompt already waiting in the queue counts as shown, even when it
     // arrived under a different id. `startSession` and a refill can both hand
     // over the same wording, and the queue would then ask it twice.
@@ -494,6 +503,30 @@ export function advance(
   const exhausted = !state.completed && queue.length === 0 && state.score < MAX_SCORE;
 
   return { ...state, queue, questions, awaitingNext: false, exhausted };
+}
+
+/**
+ * Skips the current question without scoring it.
+ *
+ * The skipped question is remembered by id and by shown wording, so neither a
+ * refill nor a later draw can bring it back. A skip does not count as an answer
+ * and does not use up a homework question limit; the score is unchanged.
+ */
+export function skipQuestion(
+  state: SessionState,
+  refill: Question[] = [],
+): SessionState {
+  if (state.completed || state.exhausted || state.diagnosticDone || state.awaitingNext) return state;
+  const question = currentQuestion(state);
+  if (!question) return state;
+  return advance(
+    {
+      ...state,
+      skippedIds: [...(state.skippedIds ?? []), question.id],
+      skippedShown: [...(state.skippedShown ?? []), shownKey(question)],
+    },
+    refill,
+  );
 }
 
 /** Ends a session before 100 points (the score is kept as the final result). */
