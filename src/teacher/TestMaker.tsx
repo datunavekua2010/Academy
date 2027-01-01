@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { CURRICULUM } from '../practice/curriculum';
-import type { GradeId } from '../practice/types';
+import { GRADE_IDS, type GradeId } from '../practice/types';
 import type { GeneratedQuestion } from '../practice/generator';
 import { TEMPLATE_REGISTRY } from '../practice/templates/catalog';
 import { createTestPdf } from './testMakerPdf';
@@ -95,6 +95,7 @@ export function TestMaker({ client, teacherId }: { client: SupabaseClient | null
       <TestMakerBrowser
         grade={Number(grade) as GradeId}
         onGradeChange={(next) => { setGrade(String(next)); setTopic(''); setUnit(''); setSub(''); }}
+        canSelectSubtopic={(ref) => TEMPLATE_REGISTRY.hasTemplates(ref)}
         selectedSubtopicId={sub || undefined}
         onSelectSubtopic={(ref) => { setGrade(String(ref.grade)); setTopic(ref.topicId); setUnit(ref.unitId); setSub(ref.subtopicId); setPicked([]); }}
       />
@@ -102,7 +103,7 @@ export function TestMaker({ client, teacherId }: { client: SupabaseClient | null
       <label>პასუხის ტიპი<select value={kind} onChange={(e) => setKind(e.target.value)}><option value="">ყველა</option><option value="choice">არჩევა</option><option value="number">ჩასაწერი</option><option value="multi">რამდენიმე პასუხი</option><option value="time">დრო</option></select></label>
       <label>ძიება<input value={search} onChange={(e)=>setSearch(e.target.value)} /></label><label>ნაგულისხმევი ქულა<input type="number" min={1} max={100} value={defaultPoints} onChange={(e)=>change({...doc,defaultPoints:Number(e.target.value)})}/></label></div>
       <label className="test-maker-check"><input type="checkbox" checked={allowDuplicates} onChange={(e)=>setAllowDuplicates(e.target.checked)} />დუბლირების დაშვება</label>
-      {!sub ? <p>აირჩიეთ კლასი, თემა, თავი და ქვეთემა.</p> : !visible.length ? <p>ამ ფილტრებით ქაღალდისთვის გამოსადეგი დავალება ვერ მოიძებნა.</p> : <>
+      {!sub ? <p>აირჩიეთ კლასი, თემა, თავი და ქვეთემა.</p> : !templates.length ? <p>ამ ქვეთემას ჯერ არ აქვს სავარჯიშო შაბლონები.</p> : !visible.length ? <p>ამ ფილტრებით ქაღალდისთვის გამოსადეგი დავალება ვერ მოიძებნა.</p> : <>
         <div className="test-maker-bulk">
           <label>რაოდენობა თითოეულზე<input type="number" min={1} max={20} value={bulkQuantity} onChange={(e)=>setBulkQuantity(Number(e.target.value))} /></label>
           <button type="button" className="teacher-button" disabled={!pickedExamples.length} onClick={addPicked}>მონიშნულის დამატება{pickedExamples.length ? ` (${pickedExamples.length})` : ''}</button>
@@ -113,7 +114,7 @@ export function TestMaker({ client, teacherId }: { client: SupabaseClient | null
       {sub && examples.some((v)=>!v.question) && <p>ზოგი დავალება ქაღალდის ფორმატში არ არის ხელმისაწვდომი ან ვარიანტის შექმნა ვერ მოხერხდა.</p>}
     </div>}
     {tab === 'settings' && <div><h3>ტესტის პარამეტრები</h3><div className="test-maker-grid">
-      <label>სათაური<input value={doc.title} maxLength={150} onChange={(e)=>change({...doc,title:e.target.value})}/></label><label>საფეხური<select value={doc.grade ?? ''} onChange={(e)=>change({...doc,grade:e.target.value ? Number(e.target.value) : null})}><option value="">არ არის მითითებული</option>{[1,2,3,4,5,6,7,8].map((g)=><option value={g} key={g}>{g}</option>)}</select></label>
+      <label>სათაური<input value={doc.title} maxLength={150} onChange={(e)=>change({...doc,title:e.target.value})}/></label><label>საფეხური<select value={doc.grade ?? ''} onChange={(e)=>change({...doc,grade:e.target.value ? Number(e.target.value) : null})}><option value="">არ არის მითითებული</option>{GRADE_IDS.map((g)=><option value={g} key={g}>{g}</option>)}</select></label>
       <label>დრო წუთებში (არასავალდებულო)<input type="number" min={1} max={600} value={doc.minutes ?? ''} onChange={(e)=>change({...doc,minutes:e.target.value ? Number(e.target.value) : null})}/></label><label>ინსტრუქცია<textarea maxLength={2000} value={doc.instructions} onChange={(e)=>change({...doc,instructions:e.target.value})}/></label></div>
       {([['nameField','სახელის ველი'],['dateField','თარიღის ველი'],['branding','Axiom Academy']] as const).map(([field,label])=><label key={field} className="test-maker-check"><input type="checkbox" checked={doc[field]} onChange={(e)=>change({...doc,[field]:e.target.checked})}/>{label}</label>)}
       <h3>დავალებების რიგი</h3>{!doc.questions.length && <p>დავალებები ჯერ არ არის.</p>}<ol className="test-maker-bank">{doc.questions.map((item,index)=><li key={`${item.question.id}-${index}`}><p>{index + 1}. {item.question.prompt}</p>{item.question.options.length > 0 && <ol type="A">{item.question.options.map((option, i) => <li key={i}>{option}</li>)}</ol>}<div className="test-maker-actions"><button type="button" className="teacher-cancel" onClick={() => reroll(index)}>ახალი ვარიანტი</button><label>ქულა<input type="number" min={1} max={100} value={item.points} onChange={(e)=>change({...doc,questions:doc.questions.map((v,i)=>i===index?{...v,points:Number(e.target.value)}:v)})}/></label><button type="button" className="teacher-cancel" disabled={index===0} onClick={()=>{const list=[...doc.questions]; [list[index-1],list[index]]=[list[index],list[index-1]]; change({...doc,questions:list});}}>ზემოთ</button><button type="button" className="teacher-cancel" disabled={index===doc.questions.length-1} onClick={()=>{const list=[...doc.questions]; [list[index+1],list[index]]=[list[index],list[index+1]]; change({...doc,questions:list});}}>ქვემოთ</button><button type="button" className="teacher-danger" onClick={()=>change({...doc,questions:doc.questions.filter((_,i)=>i!==index)})}>ამოღება</button></div></li>)}</ol>

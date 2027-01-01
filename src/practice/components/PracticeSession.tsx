@@ -97,7 +97,7 @@ const visualClass = (visual: string): string => {
  * practice both land here — there is no second activity component.
  */
 export function PracticeSession({ onExit }: { onExit: () => void }) {
-  const { session, answer, next, skip, stop, activeAssignment, saveDiagnosticFinding, practiseDiagnosticSkill, diagnosticStorage, saveGrade1Finding } = usePractice();
+  const { session, answer, next, skip, stop, recordHint, activeAssignment, saveDiagnosticFinding, practiseDiagnosticSkill, diagnosticStorage, saveGrade1Finding } = usePractice();
   const [choice, setChoice] = useState<string | null>(null);
   const [typed, setTyped] = useState('');
   /** Positions (1-based) the student has tapped so far, in order. */
@@ -395,7 +395,7 @@ export function PracticeSession({ onExit }: { onExit: () => void }) {
             </span>
             <span className="question-bank-hint">ავტომატურად გენერირებული</span>
           </div>
-          <AxiHelp key={`help:${question.id}`} question={question} sessionId={session.id} originalChoice={session.answers.find(item=>item.questionId===question.id)?.choice} subtopic={subtopic} answered={answered} correct={feedback?.result.correct ?? session.answers.find(item=>item.questionId===question.id)?.correct} repeatedMistakes={session.answers.slice(-3).filter(item=>!item.correct).length >= 2} onHint={()=>setHintUsed(true)} diagnosticStorage={diagnosticStorage} onSaveGrade1={saveGrade1Finding} onSaveDiagnostic={saveDiagnosticFinding} onPractiseDiagnostic={practiseDiagnosticSkill} homework={Boolean(activeAssignment)} />
+          <AxiHelp key={`help:${question.id}`} question={question} sessionId={session.id} originalChoice={session.answers.find(item=>item.questionId===question.id)?.choice} subtopic={subtopic} answered={answered} correct={feedback?.result.correct ?? session.answers.find(item=>item.questionId===question.id)?.correct} repeatedMistakes={session.answers.slice(-3).filter(item=>!item.correct).length >= 2} onHint={()=>{recordHint();setHintUsed(true);}} diagnosticStorage={diagnosticStorage} onSaveGrade1={saveGrade1Finding} onSaveDiagnostic={saveDiagnosticFinding} onPractiseDiagnostic={practiseDiagnosticSkill} homework={Boolean(activeAssignment)} />
           {(question.pictures ?? []).map((picture, index) => (
             <PictureView key={`t${index}`} picture={picture} />
           ))}

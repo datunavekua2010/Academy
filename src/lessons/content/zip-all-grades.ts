@@ -54,7 +54,7 @@ export function pickZipWidget(e: ZipEntryInfo): ZipWidgetId | null {
     return 'zip-pattern';
   }
   if (
-    e.grade <= 8 &&
+    e.grade <= 9 &&
     (/უარყოფით|negative|integer/.test(all) ||
       /კოორდინატ|coordinate|ღერძ|number.?line/.test(ul) ||
       /რიცხვ.*წრფ|წრფ.*რიცხვ/.test(ul) ||

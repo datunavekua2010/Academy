@@ -147,8 +147,8 @@ describe('ZIP widgets in Grade 2', () => {
 });
 
 describe('ZIP widgets in Grades 3-9', () => {
-  it('places a fitting ZIP widget in every grade from 3 to 8', () => {
-    for (const g of [3, 4, 5, 6, 7, 8]) {
+  it('places a fitting ZIP widget in every grade from 3 to 9', () => {
+    for (const g of [3, 4, 5, 6, 7, 8, 9]) {
       const withZip = gradeIds(g as never).filter((id) => toolsOf(id).some((t) => t.startsWith('zip-')));
       expect(withZip.length, `grade ${g}`).toBeGreaterThan(0);
     }
@@ -162,5 +162,6 @@ describe('ZIP widgets in Grades 3-9', () => {
     expect(toolsOf('g5-u20-l3')).toContain('zip-number-line');
     expect(toolsOf('g6-u20-l8')).toContain('zip-number-line');
     expect(toolsOf('g8-u01-l3')).toContain('zip-number-line');
+    expect(toolsOf('g9-u01-l3')).toContain('zip-number-line');
   });
 });

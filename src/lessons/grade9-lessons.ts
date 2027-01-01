@@ -128,3 +128,42 @@ export function buildGrade9Lesson(id: string, plan: G9Plan, seed: number): Lesso
     },
   };
 }
+
+/** Merge two authored 10-screen lessons into one lesson with two subtopics. */
+export function combineGrade9Lessons(id: string, first: Lesson, second: Lesson): Lesson {
+  const explains = (lesson: Lesson): ExplainActivity[] =>
+    lesson.activities.filter((activity): activity is ExplainActivity => activity.kind === 'explain');
+  const practices = (lesson: Lesson): QuestionActivity[] =>
+    lesson.activities.filter((activity): activity is QuestionActivity => activity.kind === 'question' && activity.stage === 'practice');
+  const checks = (lesson: Lesson): QuestionActivity[] =>
+    lesson.activities.filter((activity): activity is QuestionActivity => activity.kind === 'question' && activity.stage === 'check');
+  const activities: Array<ExplainActivity | QuestionActivity> = [];
+
+  const addPair = (source: Lesson, sourceScreen: number, targetScreen: number) => {
+    const explain = explains(source).find((activity) => (activity.screen ?? 0) === sourceScreen) ?? explains(source)[sourceScreen - 1];
+    const practice = practices(source).find((activity) => (activity.screen ?? 0) === sourceScreen) ?? practices(source)[sourceScreen - 1];
+    if (explain) activities.push({ ...explain, id: `explain-${targetScreen}`, screen: targetScreen });
+    if (practice) activities.push({ ...practice, id: `practice-${targetScreen}`, screen: targetScreen });
+  };
+
+  for (let screen = 1; screen <= 4; screen += 1) addPair(first, screen, screen);
+  for (let screen = 1; screen <= 4; screen += 1) addPair(second, screen, screen + 4);
+  addPair(first, 5, 9);
+
+  const sourceChecks = [...checks(first).slice(0, 2), ...checks(second).slice(0, 2)];
+  for (let index = 0; index < 3; index += 1) {
+    const check = sourceChecks[index] ?? checks(first)[index] ?? checks(second)[index];
+    if (check) activities.push({ ...check, id: `check-${index + 1}`, screen: 10, title: `ცოდნის შემოწმება ${index + 1}` });
+  }
+
+  return {
+    ...first,
+    id,
+    status: 'published',
+    objective: `${first.objective} ${second.objective}`,
+    prerequisites: [...new Set([...(first.prerequisites ?? []), ...(second.prerequisites ?? [])])],
+    concepts: [...new Set([...(first.concepts ?? []), ...(second.concepts ?? [])])],
+    screenCount: G9_SCREENS,
+    activities,
+  };
+}

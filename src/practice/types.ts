@@ -9,6 +9,14 @@ import type { Picture } from './pictures/types';
 
 export type GradeId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 
+/** Single application-wide grade range. Keep validation and selectors on this source. */
+export const MIN_GRADE = 1;
+export const MAX_GRADE = 9;
+export const GRADE_IDS: readonly GradeId[] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+export function isGradeId(value: unknown): value is GradeId {
+  return typeof value === 'number' && Number.isInteger(value) && value >= MIN_GRADE && value <= MAX_GRADE;
+}
+
 export type Answer = string;
 
 export interface Question {

@@ -16,14 +16,16 @@ function SectionEditor({ section, index, onChange, onRemove }: { section: Exerci
     });
   }, [section.grade,section.topicId,section.subtopicId]);
   const selected = options.find((option) => option.id === section.templateId);
+  const noTemplates = Boolean(section.topicId && section.subtopicId) && !TEMPLATE_REGISTRY.hasTemplates({ grade: section.grade as GradeId, topicId: section.topicId, subtopicId: section.subtopicId });
   return <fieldset className="test-maker-section"><legend>სავარჯიშოს ტიპი {index+1}</legend>
     <TestMakerBrowser
       grade={section.grade as GradeId}
       onGradeChange={(next) => onChange({...section,grade:next,topicId:'',unitId:'',subtopicId:'',templateId:''})}
       selectedSubtopicId={section.subtopicId || undefined}
+      canSelectSubtopic={(ref) => TEMPLATE_REGISTRY.hasTemplates(ref)}
       onSelectSubtopic={(ref) => onChange({...section,grade:ref.grade,topicId:ref.topicId,unitId:ref.unitId,subtopicId:ref.subtopicId,templateId:''})}
     />
-    {section.subtopicId && !options.length && <p>ამ ქვეთემაში ქაღალდზე გამოსადეგი შაბლონი ვერ მოიძებნა.</p>}
+    {section.subtopicId && !options.length && <p>{noTemplates ? 'ამ ქვეთემას ჯერ არ აქვს სავარჯიშო შაბლონები.' : 'ამ ქვეთემაში ქაღალდზე გამოსადეგი შაბლონი ვერ მოიძებნა.'}</p>}
     {options.length > 0 && <div className="test-maker-templates" role="group" aria-label="სავარჯიშოს შაბლონი">
       <p className="test-maker-templates-label">აირჩიეთ სავარჯიშოს შაბლონი</p>
       <div className="test-maker-template-list">

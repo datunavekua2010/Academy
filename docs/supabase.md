@@ -34,6 +34,8 @@ This file is ignored by Git. Restart `npm run dev` after editing. Never commit i
 
 To regenerate the seed after a curriculum change, run `npx esbuild scripts/generate-supabase-curriculum.ts --bundle --platform=node --format=esm --outfile=.scratch/export-curriculum.mjs`, then `node .scratch/export-curriculum.mjs > supabase/curriculum-seed.sql`. The generator never contacts the database. **Do not apply a regenerated full seed to an existing populated database**; create an additive migration after reviewing the diff.
 
+Grade registration is a separate additive migration: `supabase/migrations/202703120002_curriculum_registration.sql`. Regenerate it with `npm run curriculum:registration`. The generator validates duplicate IDs, missing parents, orphaned templates and unit mismatches before writing SQL. The migration is idempotent for identical rows and fails explicitly when an existing row has different metadata; it never uses `ON CONFLICT DO NOTHING`.
+
 ## 4. Provision test accounts and links
 
 Using **Authentication → Users**, create at least two test students, one teacher and one parent. Copy each user UUID from that screen. In **Table Editor**, using your administrator session:

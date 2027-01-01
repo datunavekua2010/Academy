@@ -18,6 +18,7 @@ it('offers grade selection, links account diagnostics for Grades I–VIII, and m
  expect(screen.getAllByRole('link',{name:'შესვლა'}).some(link => link.getAttribute('href') === '#/account/login')).toBe(true);
  fireEvent.click(within(group).getByRole('radio',{name:'IX კლასი'}));
  expect(screen.getByText('IX კლასის საწყისი ტესტი ანგარიშით ჯერ არ არის ხელმისაწვდომი — მაგრამ მასწავლებლის ტესტის შექმნას ეს არ ეხება.')).toBeTruthy();
+ expect(within(document.getElementById('landing-diagnostic')!).queryByRole('link',{name:'შესვლა'})).toBeNull();
  expect(screen.queryByRole('link',{name:/მშობლის რეგისტრაცია/})).toBeNull();
  fireEvent.click(within(group).getByRole('radio',{name:'I კლასი'}));
  expect(screen.getAllByRole('link',{name:'შესვლა'}).some(link => link.getAttribute('href') === '#/account/login')).toBe(true);

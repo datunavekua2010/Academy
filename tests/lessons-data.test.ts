@@ -10,8 +10,8 @@ import type { Question, ResponseSpec } from '../src/lessons/types';
 describe('lesson catalog (available hierarchy)', () => {
   it('keeps seven grades and exposes only implemented lessons', () => {
     expect(LESSON_CATALOG.map(g => g.grade)).toEqual([1, 2, 3, 4, 5, 6, 7]);
-    expect(allLessonEntries()).toHaveLength(820);
-    expect(allLessonEntries().filter(entry => entry.grade === 9)).toHaveLength(180);
+    expect(allLessonEntries()).toHaveLength(730);
+    expect(allLessonEntries().filter(entry => entry.grade === 9)).toHaveLength(90);
     expect(allUnits().every(unit => unit.lessons.length > 0)).toBe(true);
     for (const entry of allLessonEntries()) expect(LESSON_CONTENT[entry.id]?.status).not.toBe('placeholder');
   });

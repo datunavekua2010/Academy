@@ -1,7 +1,7 @@
 import { getGrade } from '../practice/curriculum';
 import { hasTemplates } from '../practice/generator';
 import { subtopicKey, type Assignment } from '../practice/store';
-import { type SubtopicRef } from '../practice/types';
+import { isGradeId, type SubtopicRef } from '../practice/types';
 
 /** Local test data only; never read by an authenticated account or Supabase. */
 export const TEST_ASSIGNMENTS_KEY = 'axiom-academy.test.teacher-assignments.v1';
@@ -15,7 +15,7 @@ export function readTestAssignments(): TestAssignment[] {
   return data.map((item: unknown) => {
     if (!item || typeof item !== 'object') throw new Error('Invalid test assignment');
     const value = item as TestAssignment;
-    if (typeof value.id !== 'string' || typeof value.title !== 'string' || typeof value.instructions !== 'string' || typeof value.cancelled !== 'boolean' || value.tracking !== 'assignment' || !value.ref || !Number.isInteger(value.ref.grade) || value.ref.grade < 1 || value.ref.grade > 8 || typeof value.ref.topicId !== 'string' || typeof value.ref.subtopicId !== 'string' || typeof value.assignedAt !== 'string' || typeof value.dueAt !== 'string' || !Number.isFinite(Date.parse(value.dueAt)) || (value.questionCount !== undefined && (!Number.isInteger(value.questionCount) || value.questionCount < 1 || value.questionCount > 100))) throw new Error('Invalid test assignment');
+    if (typeof value.id !== 'string' || typeof value.title !== 'string' || typeof value.instructions !== 'string' || typeof value.cancelled !== 'boolean' || value.tracking !== 'assignment' || !value.ref || !isGradeId(value.ref.grade) || typeof value.ref.topicId !== 'string' || typeof value.ref.subtopicId !== 'string' || typeof value.assignedAt !== 'string' || typeof value.dueAt !== 'string' || !Number.isFinite(Date.parse(value.dueAt)) || (value.questionCount !== undefined && (!Number.isInteger(value.questionCount) || value.questionCount < 1 || value.questionCount > 100))) throw new Error('Invalid test assignment');
     return { ...value, key: subtopicKey(value.ref), assignedBy: 'მასწავლებელი' };
   });
 }
@@ -31,7 +31,7 @@ export function createTestAssignments(input: AssignmentDetails & { subtopics: Su
   if (!title || title.length > 120 || instructions.length > 1000 || !Number.isInteger(questionCount) || questionCount < 1 || questionCount > 100 || !Number.isFinite(due.getTime()) || due.getTime() <= Date.now() || !Array.isArray(input.subtopics) || input.subtopics.length === 0) throw new Error('Invalid assignment');
   const keys = new Set<string>();
   for (const ref of input.subtopics) {
-    if (!ref || !Number.isInteger(ref.grade) || ref.grade < 1 || ref.grade > 8 || typeof ref.topicId !== 'string' || typeof ref.subtopicId !== 'string') throw new Error('Invalid curriculum');
+    if (!ref || !isGradeId(ref.grade) || typeof ref.topicId !== 'string' || typeof ref.subtopicId !== 'string') throw new Error('Invalid curriculum');
     const topic = getGrade(ref.grade).topics.find((t) => t.id === ref.topicId);
     const key = subtopicKey(ref);
     if (keys.has(key) || !topic?.units.some((unit) => unit.subtopics.some((sub) => sub.id === ref.subtopicId)) || !hasTemplates(ref)) throw new Error('Invalid curriculum');

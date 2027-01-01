@@ -18,7 +18,7 @@ type Props = {
 
 /** Grade tabs plus the shared curriculum accordion, used to pick a subtopic without chained dropdowns. */
 export function TestMakerBrowser({ grade, onGradeChange, selectedSubtopicId, onSelectSubtopic, selectedSubtopicIds, onToggleSubtopic, canSelectSubtopic }: Props) {
-  const gradeRows = CURRICULUM.filter((item) => item.grade <= 8);
+  const gradeRows = CURRICULUM;
   const curriculum = getGrade(grade);
   const [openTopicId, setOpenTopicId] = useState<string | null>(() =>
     selectedSubtopicId ? findTopicOf(curriculum.topics, selectedSubtopicId) : null,
@@ -69,6 +69,7 @@ export function TestMakerBrowser({ grade, onGradeChange, selectedSubtopicId, onS
               {multi && <span className="test-maker-subtopic-check" aria-hidden="true">{active ? '✓' : ''}</span>}
               <strong>{title}</strong>
               <span>{summary}</span>
+              {!selectable && <span className="test-maker-subtopic-unavailable">მიუწვდომელია</span>}
             </button>
           );
         }}

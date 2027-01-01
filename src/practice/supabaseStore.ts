@@ -1,7 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { CONNECTED_HOMEWORK_REVIEW } from '../teacher/homework';
+import { parseLearningEvent, type LearningEvent } from './learningEvents';
 import { getGrade } from './curriculum';
-import { topicSubtopics, type GradeId } from './types';
+import { isGradeId, topicSubtopics } from './types';
 import { subtopicKey, type Assignment, type Attempt } from './store';
 
 export interface PendingAttempt { attempt: Attempt; assignmentId: string | null }
@@ -29,8 +30,8 @@ export async function loadStudentPractice(client: SupabaseClient, studentId: str
     readPages<AttemptRow>('exercise_attempts', 'attempt_id,assignment_id,grade,topic_id,subunit_id,result', 'created_at', 'attempt_id'),
   ]);
   const refFor = (row: CurriculumRow) => {
-    if (!Number.isInteger(row.grade) || row.grade < 1 || row.grade > 8) throw new Error('Invalid curriculum grade');
-    const ref = { grade: row.grade as GradeId, topicId: row.topic_id, subtopicId: row.subunit_id };
+    if (!isGradeId(row.grade)) throw new Error('Invalid curriculum grade');
+    const ref = { grade: row.grade, topicId: row.topic_id, subtopicId: row.subunit_id };
     const topic = getGrade(ref.grade).topics.find((item) => item.id === ref.topicId);
     if (!topic || !topicSubtopics(topic).some((item) => item.id === ref.subtopicId)) throw new Error('Incompatible curriculum');
     return ref;
@@ -51,7 +52,7 @@ export async function loadStudentPractice(client: SupabaseClient, studentId: str
 }
 
 /** Compare JSON values independent of Postgres jsonb object-key ordering. */
-function sameJson(a: unknown, b: unknown): boolean {
+export function sameJson(a: unknown, b: unknown): boolean {
   if (a === b) return true;
   if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object') return false;
   if (Array.isArray(a) || Array.isArray(b)) return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((item, index) => sameJson(item, b[index]));
@@ -77,4 +78,50 @@ export async function saveStudentAttempt(client: SupabaseClient, studentId: stri
     } catch { /* Invalid or non-comparable records must not silently clear a pending attempt. */ }
   }
   throw new Error('Attempt could not be saved');
+}
+
+/**
+ * Saves one learning event. A duplicate is acknowledged only when the stored
+ * row carries the exact same event payload; a conflicting id is rejected.
+ */
+export async function saveStudentEvent(client: SupabaseClient, studentId: string, event: LearningEvent): Promise<void> {
+  const validated = parseLearningEvent(event);
+  if (!validated || !studentId || validated.studentId !== studentId) throw new Error('Invalid learning event');
+  const row = {
+    student_id: studentId,
+    event_id: validated.eventId.toLowerCase(),
+    session_id: validated.sessionId,
+    event_type: validated.eventType,
+    occurred_at: validated.occurredAt,
+    grade: validated.grade,
+    topic_id: validated.topicId,
+    subunit_id: validated.subunitId,
+    template_id: validated.templateId,
+    question_id: validated.questionId,
+    payload: validated.payload,
+  };
+  const { error } = await client.from('learning_events').insert(row);
+  if (!error) return;
+  if (error.code === '23505') {
+    const existing = await client.from('learning_events')
+      .select('student_id,event_id,session_id,event_type,occurred_at,grade,topic_id,subunit_id,template_id,question_id,payload')
+      .eq('student_id', studentId).eq('event_id', row.event_id).maybeSingle();
+    const saved = existing.data as Record<string, unknown> | null;
+    if (!existing.error && saved) {
+      const wire = JSON.parse(JSON.stringify(validated)) as LearningEvent;
+      const matches = saved.student_id === row.student_id
+        && saved.event_id === row.event_id
+        && saved.session_id === row.session_id
+        && saved.event_type === row.event_type
+        && typeof saved.occurred_at === 'string' && Date.parse(saved.occurred_at) === Date.parse(row.occurred_at)
+        && saved.grade === row.grade
+        && saved.topic_id === row.topic_id
+        && saved.subunit_id === row.subunit_id
+        && saved.template_id === row.template_id
+        && saved.question_id === row.question_id
+        && sameJson(saved.payload, wire.payload);
+      if (matches) return;
+    }
+  }
+  throw new Error('Learning event could not be saved');
 }

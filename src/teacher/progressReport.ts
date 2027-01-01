@@ -2,7 +2,7 @@ import { buildSkillEvidence, type SkillEvidence } from '../adaptive/evidence';
 import { recommendNext } from '../adaptive/recommend';
 import type { Attempt } from '../practice/store';
 import { getGrade } from '../practice/curriculum';
-import { topicSubtopics, type GradeId } from '../practice/types';
+import { isGradeId, topicSubtopics } from '../practice/types';
 
 /** Report dates and answer timestamps are interpreted in academy local time. */
 export const REPORT_TIME_ZONE = 'Asia/Tbilisi';
@@ -31,10 +31,11 @@ export function accuracy(correct: number, incorrect: number): string {
   return correct + incorrect ? `${(100 * correct / (correct + incorrect)).toFixed(1)}%` : 'მონაცემები არასაკმარისია';
 }
 function topicName(row: ReportRow): { name: string; missing: boolean } {
-  if (!Number.isInteger(row.grade) || row.grade < 1 || row.grade > 8) return { name: 'თემა მიუწვდომელია', missing: true };
-  const topic = getGrade(row.grade as GradeId).topics.find((t) => t.id === row.topic_id);
+  const grade = row.grade;
+  if (!isGradeId(grade)) return { name: 'თემა მიუწვდომელია', missing: true };
+  const topic = getGrade(grade).topics.find((t) => t.id === row.topic_id);
   if (!topic || !topicSubtopics(topic).some((sub) => sub.id === row.subunit_id)) return { name: 'თემა მიუწვდომელია', missing: true };
-  return { name: `${row.grade} კლასი · ${topic.title}`, missing: false };
+  return { name: `${grade} კლასი · ${topic.title}`, missing: false };
 }
 
 /** Counts saved answer outcomes, not scores. No result here is server-verified. */
@@ -70,7 +71,7 @@ export function buildProgressReport(rows: ReportRow[], studentId: string, name: 
       topics.set(key, topic);
     }
   }
-  const compatible = rows.filter(row=>row.student_id===studentId && Number.isInteger(row.grade) && row.grade>=1 && row.grade<=8).map(row=>{
+  const compatible = rows.filter(row=>row.student_id===studentId && isGradeId(row.grade)).map(row=>{
     const value = row.result as {answers?: unknown} | null;
     const answers = Array.isArray(value?.answers) ? value.answers.filter((answer: {at?: unknown}) => typeof answer?.at === 'string' && Date.parse(answer.at)>=startMs && Date.parse(answer.at)<endMs) : [];
     return {id:row.attempt_id,ref:{grade:row.grade,topicId:row.topic_id,subtopicId:row.subunit_id},answers} as unknown as Attempt;

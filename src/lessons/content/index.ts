@@ -95,14 +95,29 @@ import { GRADE9_TOPIC1_LESSONS_A } from './g9-u01-a';
 import { GRADE9_TOPIC1_LESSONS_B } from './g9-u01-b';
 import { GRADE9_TOPIC2_LESSONS_A } from './g9-u02-a';
 import { GRADE9_TOPIC2_LESSONS_B } from './g9-u02-b';
+import { combineGrade9Lessons } from '../grade9-lessons';
+import { GRADE9_GENERATED_LESSONS } from '../grade9-generated';
 
 /** Content is attached to the catalog; unlisted lessons remain unavailable. */
 export const LESSON_CONTENT: Record<string, Lesson> = Object.fromEntries(
   [...G8_FIRST_LESSONS.map(withGrade8Design), ...GRADE8_ALGEBRA_LESSONS.map(withGrade8Design), ...GRADE8_FUNCTIONS_LESSONS.map(withGrade8Design), ...GRADE8_GEOMETRY_LESSONS.map(withGrade8Design), ...GRADE8_YEAR_END_LESSONS.map(withGrade8Design), ...additionalLessons, ...g7Term2Lessons, ...g7Lessons43to57, ...g7Lessons27to42, ...g7CatchupLessons, ...g7Lessons16to24, ...g7Lessons1to15, ...g6Lessons67to68, ...g6Lessons63to72, ...g6Lessons47to62, ...g6Lessons33to46, ...g6FirstLessons, ...g6NextInstructionalLessons, ...g6CatchupLessons, ...g5YearEndLessons, ...g5FinalLessons, ...g5MeasurementMore, ...g5DecimalsPercents, ...g5TermReview, ...g5FractionOperations, ...g5FractionFoundations, ...g5SpeedLessons, ...g5Reviews, ...g5OperationsLessons, ...g5FirstLessons, ...g5DivisibilityLessons, ...g4Instructional60to72, ...g4LogicContinuation, ...g4LogicPatternLessons, g4DecimalLesson, g4FractionDecimalReview, ...g4FractionLessons, g4TimeMotionReview, ...g4MotionProbability, ...g4GeometryContinuation, ...g4FirstLessons, ...g4Lessons13to27, ...g4Lessons28to41, ...g3ExtraLogicLessons, ...g3ExtraStrategyLessons, ...g3LogicFractionLessons, ...g3WorldLessons, ...g3OperationsDataLessons, ...g2ConsolidatedLessons, ...g1ConsolidatedLessons, ...g3DivisionQuantityLessons, ...g3MultiplicationLessons, ...g1NumberBonds, ...g1SortingCharts, ...g3WordEquationLessons, ...g3FoundationScheduleLessons, ...g2TimeLogicFractionLessons, ...g2DataMeasureMoneyLessons, ...g2ComparisonModelLessons, ...g2AddSubLessons, ...g2FoundationLessons, ...g1MoneySharing, ...g1GeometryTimeLogicLessons, ...g1MixedModelsPatterns, ...g1PositionLessons, ...g1NumberLessons, g1ReviewLesson, ...g1CountingLessons, ...g1Number100Lessons, g1Review100, ...g1ComparisonLessons, ...g1OrderingLessons, ...g1AdditionLessons, g1AdditionReview, ...g1SubtractionLessons, ...g1TensOperationsLessons].map((item) => [item.id, withGrade7Design(redesignGrade7First(withGrade6Design(redesignGrade6Supplement(redesignGrade6More(redesignGrade6Lesson(withGrade5Design(redesignGrade5Lesson(withGrade4Design(withGrade3Design(redesignGrade4Lesson(redesignGrade3Lesson(redesignGrade2Lesson(redesignGrade1NumberLesson(item))))))))))))))]),
 );
 
-// Grades 9 authored lessons (Topic 1 and Topic 2).
-for (const lesson of [...GRADE9_TOPIC1_LESSONS_A, ...GRADE9_TOPIC1_LESSONS_B, ...GRADE9_TOPIC2_LESSONS_A, ...GRADE9_TOPIC2_LESSONS_B]) {
+// Grade 9: Topics 1-2 merge their authored single-subtopic lessons into
+// 5 two-subtopic lessons per topic; Topics 3-18 use the generated 10-screen
+// Grade 9 builder so every one of the 90 planned lessons has content.
+const grade9Source = new Map(
+  [...GRADE9_TOPIC1_LESSONS_A, ...GRADE9_TOPIC1_LESSONS_B, ...GRADE9_TOPIC2_LESSONS_A, ...GRADE9_TOPIC2_LESSONS_B]
+    .map((lesson) => [lesson.id, lesson]),
+);
+function combinedGrade9Topic(prefix: 'g9-u01' | 'g9-u02'): Lesson[] {
+  return [1, 2, 3, 4, 5].map((lessonNumber) => {
+    const first = grade9Source.get(`${prefix}-l${lessonNumber * 2 - 1}`)!;
+    const second = grade9Source.get(`${prefix}-l${lessonNumber * 2}`)!;
+    return combineGrade9Lessons(`${prefix}-l${lessonNumber}`, first, second);
+  });
+}
+for (const lesson of [...combinedGrade9Topic('g9-u01'), ...combinedGrade9Topic('g9-u02'), ...GRADE9_GENERATED_LESSONS]) {
   LESSON_CONTENT[lesson.id] = lesson;
 }
 

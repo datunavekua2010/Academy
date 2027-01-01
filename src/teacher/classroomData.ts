@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { TeacherStudent } from './data';
+import { isGradeId } from '../practice/types';
 
 export interface Classroom { id: string; name: string; grade: number | null; description: string; archived_at: string | null; created_at: string; revision: number; student_count: number }
 export interface ClassroomDetails { name: string; grade: number | null; description: string }
@@ -35,7 +36,7 @@ export function connectedClassrooms(client: SupabaseClient): ClassroomStore {
   return {
     list: async () => (await page('teacher_classrooms_list', {}, [['created_at', false], ['id', true]])).map((value) => {
       const c = value as Classroom;
-      if (!c || typeof c.id !== 'string' || typeof c.name !== 'string' || !(c.grade === null || (Number.isInteger(c.grade) && c.grade >= 1 && c.grade <= 8)) || typeof c.description !== 'string' || !(c.archived_at === null || typeof c.archived_at === 'string') || typeof c.created_at !== 'string' || !Number.isSafeInteger(c.revision) || c.revision < 1 || !Number.isSafeInteger(c.student_count) || c.student_count < 0) throw new Error('Invalid classroom');
+      if (!c || typeof c.id !== 'string' || typeof c.name !== 'string' || !(c.grade === null || isGradeId(c.grade)) || typeof c.description !== 'string' || !(c.archived_at === null || typeof c.archived_at === 'string') || typeof c.created_at !== 'string' || !Number.isSafeInteger(c.revision) || c.revision < 1 || !Number.isSafeInteger(c.student_count) || c.student_count < 0) throw new Error('Invalid classroom');
       return c;
     }),
     students: async (id) => (await page('teacher_classroom_students', { p_id: id }, [['display_name', true], ['student_id', true]])).map((value) => {
@@ -59,7 +60,7 @@ export function previewClassrooms(assigned: TeacherStudent[]): ClassroomStore {
   return {
     list: async () => rooms.map((c) => ({ ...c, student_count: [...(memberships.get(c.id) ?? [])].filter((id) => assigned.some((s) => s.id === id)).length })),
     students: async (id) => { if (!rooms.some((r) => r.id === id)) throw new Error('Classroom unavailable'); return [...(memberships.get(id) ?? [])].map(student).map(({ id, name }) => ({ id, name })); },
-    save: async (details, current) => { if (!details.name.trim() || details.name.length > 100 || details.description.length > 500 || (details.grade !== null && (!Number.isInteger(details.grade) || details.grade < 1 || details.grade > 8))) throw new Error('Invalid classroom'); if (current) { get(current); rooms = rooms.map((r) => r.id === current.id ? { ...r, ...details, revision: r.revision + 1 } : r); } else { rooms = [{ ...details, id: crypto.randomUUID(), created_at: new Date().toISOString(), archived_at: null, student_count: 0, revision: 1 }, ...rooms]; } },
+    save: async (details, current) => { if (!details.name.trim() || details.name.length > 100 || details.description.length > 500 || (details.grade !== null && !isGradeId(details.grade))) throw new Error('Invalid classroom'); if (current) { get(current); rooms = rooms.map((r) => r.id === current.id ? { ...r, ...details, revision: r.revision + 1 } : r); } else { rooms = [{ ...details, id: crypto.randomUUID(), created_at: new Date().toISOString(), archived_at: null, student_count: 0, revision: 1 }, ...rooms]; } },
     archive: async (room) => { get(room); rooms = rooms.map((r) => r.id === room.id ? { ...r, archived_at: new Date().toISOString(), revision: r.revision + 1 } : r); },
     add: async (room, selected) => { get(room); student(selected.id); const members = memberships.get(room.id) ?? new Set<string>(); members.add(selected.id); memberships.set(room.id, members); },
     remove: async (room, selected) => { get(room); student(selected.id); if (!memberships.get(room.id)?.delete(selected.id)) throw new Error('Membership unavailable'); },

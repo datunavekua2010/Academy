@@ -22,20 +22,21 @@ describe('catalog without placeholder lessons', () => {
     expect([1,2,3,4,5,6,7,8].map(grade => entries.filter(e => e.grade === grade).length)).toEqual([80,80,80,80,80,80,80,80]);
     const grade9 = allLessonEntries().filter(entry => entry.grade === 9);
     expect(grade9).toHaveLength(topicsForGrade(9).flatMap(topic => topic.units).reduce((count, unit) => count + unit.lessons.length, 0));
-    expect(grade9).toHaveLength(180);
-    const grade9Authored = grade9.filter(entry => !entry.planned);
-    expect(grade9Authored.map(entry => entry.id)).toEqual([
-      ...Array.from({ length: 10 }, (_, i) => `g9-u01-l${i + 1}`),
-      ...Array.from({ length: 10 }, (_, i) => `g9-u02-l${i + 1}`),
-    ]);
-    for (const entry of grade9Authored) {
-      expect(LESSON_CONTENT[entry.id]?.status).toBe('published');
-      expect(LESSON_CONTENT[entry.id]?.screenCount).toBe(10);
-      expect(entry.homeworkRefs?.length).toBe(1);
+    expect(grade9).toHaveLength(90);
+    for (const topic of topicsForGrade(9)) {
+      const lessons = topic.units.flatMap(unit => unit.lessons);
+      expect(lessons).toHaveLength(5);
+      for (const entry of lessons) {
+        expect(entry.planned).toBe(false);
+        expect(entry.homeworkRefs).toHaveLength(2);
+        expect(LESSON_CONTENT[entry.id]?.status).toBe('published');
+        expect(LESSON_CONTENT[entry.id]?.screenCount).toBe(10);
+        expect(LESSON_CONTENT[entry.id]?.activities.filter(a => a.kind === 'explain')).toHaveLength(9);
+        expect(LESSON_CONTENT[entry.id]?.activities.filter(a => a.kind === 'question' && a.stage === 'check')).toHaveLength(3);
+      }
     }
     const grade9Planned = grade9.filter(entry => entry.planned);
-    expect(grade9Planned).toHaveLength(160);
-    expect(grade9Planned.every(entry => entry.homeworkRefs?.length === 1)).toBe(true);
+    expect(grade9Planned).toHaveLength(0);
     expect(topicsForGrade(9)).toHaveLength(18);
   });
 

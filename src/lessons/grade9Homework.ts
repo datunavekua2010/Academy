@@ -3,7 +3,7 @@
  * teaching content stays in `content/g9-u01-*.ts` and `content/g9-u02-*.ts`;
  * the practice assignments below are for after the lesson, not for the player.
  */
-export const GRADE9_HOMEWORK: Record<string, string[]> = {
+const AUTHORED_GRADE9_HOMEWORK: Record<string, string[]> = {
   // ── Topic 1: ნამდვილი რიცხვები და რიცხვთა სისტემები ──
   'g9-u01-l1': [
     'დაწერე თითო მაგალითი ნატურალური, მთელი, რაციონალური და ირაციონალური რიცხვისა და დაასაბუთე, რომელი სიმრავლეს ეკუთვნის.',
@@ -127,3 +127,14 @@ export const GRADE9_HOMEWORK: Record<string, string[]> = {
     'ამოხსენი x² = 196 და x³ = −216. ახსენი, რატომ აქვთ ამოხსნებს განსხვავებული რაოდენობა.',
   ],
 };
+
+/** Pair the authored homework tasks to the new 5-lesson Topics 1-2 layout. */
+export const GRADE9_HOMEWORK: Record<string, string[]> = {};
+for (const prefix of ['g9-u01', 'g9-u02']) {
+  for (let lesson = 1; lesson <= 5; lesson += 1) {
+    GRADE9_HOMEWORK[`${prefix}-l${lesson}`] = [
+      ...(AUTHORED_GRADE9_HOMEWORK[`${prefix}-l${lesson * 2 - 1}`] ?? []),
+      ...(AUTHORED_GRADE9_HOMEWORK[`${prefix}-l${lesson * 2}`] ?? []),
+    ];
+  }
+}

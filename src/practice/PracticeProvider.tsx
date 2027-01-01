@@ -14,7 +14,7 @@ import { PracticeSessionHost } from './components/PracticeSessionHost';
 import { CURRICULUM, getGrade, getSubtopic, getTopic } from './curriculum';
 import { generateBatch, hasTemplates, regenerateFromId, templateCount } from './generator';
 import { refillAvoid } from './refill';
-import { advance, endSession, hydrateDraft, skipQuestion, startSession, submitAnswer } from './session';
+import { advance, currentQuestion, endSession, hydrateDraft, skipQuestion, startSession, submitAnswer } from './session';
 import type { SessionState, Submission } from './session';
 import {
   buildDemoAssignments,
@@ -35,7 +35,8 @@ import { levelForScore, usesLevelBands } from './levels';
 import { topicSubtopics } from './types';
 import { supabaseConfiguration } from '../lib/supabase';
 import { TEST_ACCOUNT_ID } from '../student/accountMode';
-import { loadStudentPractice, saveStudentAttempt } from './supabaseStore';
+import { loadStudentPractice, saveStudentAttempt, saveStudentEvent } from './supabaseStore';
+import { emitLearningEvent, questionMetadata, setLearningEventSink } from './learningEvents';
 import { ConnectedPracticeMemory } from './connectedMemory';
 import { readFinding, saveFinding, parseFinding, type DiagnosticFinding } from '../adaptive/diagnostic';
 import { readGrade1Finding, saveGrade1Finding, parseGrade1Finding, type Grade1Finding } from '../adaptive/grade1-diagnostic';
@@ -61,6 +62,8 @@ interface PracticeContextValue {
   activeAssignment: Assignment | null;
   refreshAssignments: (() => Promise<void>) | null;
   startPractice: (ref: SubtopicRef, assignment?: Assignment | null, options?: {diagnostic?: boolean}) => void;
+  /** Records an explicit practice-hint opening for the current question. */
+  recordHint: () => void;
   answer: (choice: string, hintUsed?: boolean) => Submission | null;
   next: () => void;
   /** Skips the current question without scoring it or asking it again. */
@@ -237,21 +240,35 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
   }, [client, live, studentId]);
 
   const syncPending = useCallback(async () => {
-    if (!client) return;
-    const ok = await memory.drain((item) => saveStudentAttempt(client, studentId, item), () => mounted.current);
-    if (mounted.current) setSyncError(!ok);
-  }, [client, studentId, memory]);
+    if (!live || !client) return;
+    const okAttempts = await memory.drain((item) => saveStudentAttempt(client, studentId, item), () => mounted.current);
+    const okEvents = await memory.drainEvents((event) => saveStudentEvent(client, studentId, event), () => mounted.current);
+    if (mounted.current) setSyncError(!okAttempts || !okEvents);
+  }, [live, client, studentId, memory]);
   useEffect(() => {
     mounted.current = true;
     // A token refresh can unmount this provider while a request is uncertain.
     // The per-user memory remains above it and resumes only after re-verification.
-    if (live && memory.size) void syncPending();
+    if (live && (memory.size || memory.eventSize)) void syncPending();
     return () => { mounted.current = false; };
   }, [live, memory, syncPending, practiceRevision]);
+  // Connected events flow through the same per-user memory and retry worker.
+  useEffect(() => {
+    if (!live || !client) { setLearningEventSink(null); return; }
+    setLearningEventSink({
+      studentId,
+      deliver: (event) => {
+        if (event.studentId !== studentId) return;
+        memory.enqueueEvent(event);
+        void syncPending();
+      },
+    });
+    return () => { setLearningEventSink(null); };
+  }, [live, client, studentId, memory, syncPending]);
   useEffect(() => {
     if (!live) return;
     const warn = (event: BeforeUnloadEvent) => {
-      if (memory.size) { event.preventDefault(); event.returnValue = ''; }
+      if (memory.size || memory.eventSize) { event.preventDefault(); event.returnValue = ''; }
     };
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
@@ -307,7 +324,42 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
     setGrade(ref.grade);
     setActiveAssignmentId(assignment?.id ?? null);
     persistDraft(nextSession);
-  }, [persistDraft, live, access]);
+    if (live) {
+      emitLearningEvent({
+        eventType: 'session_started',
+        studentId,
+        sessionId: nextSession.id,
+        grade: nextSession.ref.grade,
+        topicId: nextSession.ref.topicId,
+        subunitId: nextSession.ref.subtopicId,
+        templateId: null,
+        questionId: null,
+        payload: {
+          purpose: assignment ? 'homework' : 'practice',
+          assignmentId: assignment?.id ?? null,
+          questionLimit: assignment?.questionCount ?? null,
+        },
+      });
+    }
+  }, [persistDraft, live, access, studentId]);
+
+  const recordHint = useCallback(() => {
+    if (!live || !session) return;
+    const question = currentQuestion(session);
+    if (!question || session.awaitingNext) return;
+    const meta = questionMetadata(question.id);
+    emitLearningEvent({
+      eventType: 'hint_opened',
+      studentId,
+      sessionId: session.id,
+      grade: session.ref.grade,
+      topicId: session.ref.topicId,
+      subunitId: session.ref.subtopicId,
+      templateId: meta.templateId,
+      questionId: question.id,
+      payload: { hintId: 'practice-hint', level: 1 },
+    });
+  }, [live, session, studentId]);
 
   const answer = useCallback(
     (choice: string, hintUsed?: boolean): Submission | null => {
@@ -319,9 +371,44 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
       setSession(submission.state);
       persistDraft(submission.state);
       if (submission.state.completed) persistAttempt(submission.state, session.startedAt);
+      if (live) {
+        const question = submission.question;
+        const meta = questionMetadata(question.id);
+        const priorAttempts = session.answers.filter((item) => item.questionId === question.id).length;
+        const base = {
+          studentId,
+          sessionId: submission.state.id,
+          grade: submission.state.ref.grade,
+          topicId: submission.state.ref.topicId,
+          subunitId: submission.state.ref.subtopicId,
+        };
+        emitLearningEvent({
+          ...base,
+          eventType: 'answer_submitted',
+          templateId: meta.templateId,
+          questionId: question.id,
+          payload: {
+            answer: choice,
+            correct: submission.result.correct,
+            attempt: priorAttempts + 1,
+            hintUsed: hintUsed === true,
+            difficulty: question.difficulty,
+            generationSeed: meta.generationSeed,
+          },
+        });
+        if (submission.state.completed) {
+          emitLearningEvent({
+            ...base,
+            eventType: 'session_ended',
+            templateId: null,
+            questionId: null,
+            payload: { completed: true, reason: 'completed' },
+          });
+        }
+      }
       return submission;
     },
-    [session, preview, persistAttempt, persistDraft],
+    [session, preview, persistAttempt, persistDraft, live, studentId],
   );
 
   const next = useCallback(() => {
@@ -342,7 +429,20 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
     const updated = advance(session, refill);
     setSession(updated);
     persistDraft(updated);
-  }, [session, persistDraft]);
+    if (live && updated.exhausted && !session.exhausted) {
+      emitLearningEvent({
+        eventType: 'session_ended',
+        studentId,
+        sessionId: updated.id,
+        grade: updated.ref.grade,
+        topicId: updated.ref.topicId,
+        subunitId: updated.ref.subtopicId,
+        templateId: null,
+        questionId: null,
+        payload: { completed: false, reason: 'exhausted' },
+      });
+    }
+  }, [session, persistDraft, live, studentId]);
 
   const skip = useCallback(() => {
     if (!session) return;
@@ -355,23 +455,51 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
               : undefined,
           })
         : [];
+    const skipped = session.queue[0] ? session.questions[session.queue[0]] : null;
     const updated = skipQuestion(session, refill);
     if (updated === session) return;
     setSession(updated);
     persistDraft(updated);
-  }, [session, persistDraft]);
+    if (live && skipped) {
+      const meta = questionMetadata(skipped.id);
+      emitLearningEvent({
+        eventType: 'question_skipped',
+        studentId,
+        sessionId: session.id,
+        grade: session.ref.grade,
+        topicId: session.ref.topicId,
+        subunitId: session.ref.subtopicId,
+        templateId: meta.templateId,
+        questionId: skipped.id,
+        payload: { attemptedBefore: false },
+      });
+    }
+  }, [session, persistDraft, live, studentId]);
 
   const stop = useCallback(() => {
     if (!session) return;
     const ended = endSession(session);
     persistAttempt(ended, session.startedAt);
+    if (live && !session.completed && !session.exhausted) {
+      emitLearningEvent({
+        eventType: 'session_ended',
+        studentId,
+        sessionId: ended.id,
+        grade: ended.ref.grade,
+        topicId: ended.ref.topicId,
+        subunitId: ended.ref.subtopicId,
+        templateId: null,
+        questionId: null,
+        payload: { completed: false, reason: 'stopped' },
+      });
+    }
     const original = suspended.current;
     suspended.current = null;
     persistDraft(original);
     setSession(original);
     setGrade(original?.ref.grade ?? grade);
     setActiveAssignmentId(original?.assignmentId ?? null);
-  }, [session, grade, persistAttempt, persistDraft]);
+  }, [session, grade, persistAttempt, persistDraft, live, studentId]);
 
   const clearSession = useCallback(() => {
     const original = suspended.current;
@@ -409,11 +537,25 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
     if (!questions.length) return false;
     // Preserve the original draft, including homework, until returning from practice.
     suspended.current = session;
-    setSession({ ...startSession(ref, questions), assignmentId: null });
+    const targeted = { ...startSession(ref, questions), assignmentId: null };
+    setSession(targeted);
     setGrade(ref.grade);
     setActiveAssignmentId(null);
+    if (live) {
+      emitLearningEvent({
+        eventType: 'session_started',
+        studentId,
+        sessionId: targeted.id,
+        grade: targeted.ref.grade,
+        topicId: targeted.ref.topicId,
+        subunitId: targeted.ref.subtopicId,
+        templateId: null,
+        questionId: null,
+        payload: { purpose: 'practice', assignmentId: null, questionLimit: null },
+      });
+    }
     return true;
-  }, [session, live, access]);
+  }, [session, live, access, studentId]);
 
   const value = useMemo<PracticeContextValue>(() => {
     // A free-practice session is not homework merely because its subtopic matches.
@@ -437,6 +579,7 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
       activeAssignment,
       refreshAssignments: live && CONNECTED_HOMEWORK_REVIEW ? refreshAssignments : null,
       startPractice,
+      recordHint,
       answer,
       next,
       skip,
@@ -453,7 +596,7 @@ export function PracticeProvider({ children, studentId, mode, initialGrade, prac
       canFreePractice,
       refreshAccess,
     };
-  }, [preview, diagnosticFinding, grade1Finding, saveGrade1Result, saveDiagnosticFinding, practiseDiagnosticSkill, attempts, assignments, grade, session, activeAssignmentId, live, refreshAssignments, startPractice, answer, next, skip, stop, clearSession, templateCountFor, isPlayable, access, accessError, canFreePractice, refreshAccess]);
+  }, [preview, diagnosticFinding, grade1Finding, saveGrade1Result, saveDiagnosticFinding, practiseDiagnosticSkill, attempts, assignments, grade, session, activeAssignmentId, live, refreshAssignments, startPractice, recordHint, answer, next, skip, stop, clearSession, templateCountFor, isPlayable, access, accessError, canFreePractice, refreshAccess]);
 
   if (loadState === 'loading') return <div className="student-container" role="status">მონაცემები იტვირთება…</div>;
   if (loadState === 'error') return <div className="student-container" role="alert"><p>მონაცემები ვერ ჩაიტვირთა. სცადე ხელახლა ან დაუკავშირდი აკადემიას.</p><button type="button" className="btn btn-primary" onClick={() => setReload((v) => v + 1)}>ხელახლა ცდა</button></div>;

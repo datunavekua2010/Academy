@@ -5,6 +5,8 @@ import { GRADE4_HOMEWORK, GRADE4_REVIEW_SETS, GRADE4_PRACTICE, grade4FollowupId 
 import { GRADE3_HOMEWORK, GRADE3_PRACTICE, grade3FollowupId } from './grade3Foundations';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { getSubtopic } from '../practice/curriculum';
+import { GRADE9_LESSON_TOPICS } from './grade9Schedule';
+import { GRADE9_TOPICS } from '../practice/grade9-curriculum';
 import { hasTemplates } from '../practice/generator';
 import { GRADE2_HOMEWORK, GRADE2_PRACTICE, GRADE2_REVIEW_SETS, grade2FollowupId } from './grade2Foundations';
 import type { GradeId, SubtopicRef } from '../practice/types';
@@ -38,28 +40,19 @@ for (const [lessonId, skills] of Object.entries({...GRADE4_HOMEWORK,...GRADE4_RE
 for (const [lessonId, skills] of Object.entries(GRADE3_HOMEWORK)) {
   for (const skill of skills) PREVIEW_MAPPINGS[grade3FollowupId(lessonId, skill)] = GRADE3_PRACTICE[skill];
 }
-const GRADE9_MAPPINGS: Record<string, SubtopicRef> = {
-  'g9-u01-l1': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-01' },
-  'g9-u01-l2': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-02' },
-  'g9-u01-l3': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-03' },
-  'g9-u01-l4': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-04' },
-  'g9-u01-l5': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-05' },
-  'g9-u01-l6': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-06' },
-  'g9-u01-l7': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-07' },
-  'g9-u01-l8': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-08' },
-  'g9-u01-l9': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-09' },
-  'g9-u01-l10': { grade: 9, topicId: 'g9-real-numbers-and-number-systems', subtopicId: 'u01-10' },
-  'g9-u02-l1': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-01' },
-  'g9-u02-l2': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-02' },
-  'g9-u02-l3': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-03' },
-  'g9-u02-l4': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-04' },
-  'g9-u02-l5': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-05' },
-  'g9-u02-l6': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-06' },
-  'g9-u02-l7': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-07' },
-  'g9-u02-l8': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-08' },
-  'g9-u02-l9': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-09' },
-  'g9-u02-l10': { grade: 9, topicId: 'g9-powers-roots-and-scientific-notation', subtopicId: 'u02-10' },
-};
+const GRADE9_MAPPINGS: Record<string, SubtopicRef> = {};
+GRADE9_LESSON_TOPICS.forEach((topic, topicIndex) => {
+  const sourceTopic = GRADE9_TOPICS[topicIndex]!;
+  const topicRefs = sourceTopic.units.flatMap((unit) =>
+    unit.subtopics.map((subtopic) => ({ grade: 9 as const, topicId: sourceTopic.id, subtopicId: subtopic.id })),
+  );
+  const fallback = topicRefs.find((ref) => hasTemplates(ref));
+  for (const unit of topic.units) for (const lesson of unit.lessons) {
+    const refs = (lesson.homeworkRefs ?? []).map((ref) => ({ grade: 9 as const, topicId: ref.topicId, subtopicId: ref.subtopicId }));
+    const mapped = refs.find((ref) => hasTemplates(ref)) ?? fallback;
+    if (mapped) GRADE9_MAPPINGS[lesson.id] = mapped;
+  }
+});
 for (const [lessonId, ref] of Object.entries(GRADE9_MAPPINGS)) PREVIEW_MAPPINGS[lessonId] = ref;
 for (const [lessonId, skills] of Object.entries(GRADE2_HOMEWORK)) {
   for (const skill of skills) PREVIEW_MAPPINGS[grade2FollowupId(lessonId, skill)] = GRADE2_PRACTICE[skill];

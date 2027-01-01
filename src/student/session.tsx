@@ -4,6 +4,7 @@ import { supabaseConfiguration } from '../lib/supabase';
 import { setLessonProgressOwner } from '../lessons/progress';
 import { TEST_ACCOUNT_ID, TEST_ACCOUNT_MODE } from './accountMode';
 import { ConnectedPracticeMemory } from '../practice/connectedMemory';
+import { isGradeId } from '../practice/types';
 
 export interface Student {
   id: string;
@@ -132,7 +133,7 @@ export function AcademyStudentSessionProvider({ children }: { children: ReactNod
         const firstName = profile.data.first_name as string;
         const gradeNumber = grade.data?.grade;
         setStudent({ id: user!.id, name, firstName, initials: name.split(/\s+/).filter(Boolean).slice(0, 2).map((part: string) => part[0]).join(''),
-          grade: Number.isInteger(gradeNumber) && gradeNumber >= 1 && gradeNumber <= 8 ? `${gradeNumber} კლასი` : '',
+          grade: isGradeId(gradeNumber) ? `${gradeNumber} კლასი` : '',
           guardian: '—', email: user!.email ?? '—' });
         setStatus('ready');
       } catch {

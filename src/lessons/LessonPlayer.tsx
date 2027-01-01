@@ -24,6 +24,8 @@ import {Grade6CatchupProgress} from './exercises/Grade6CatchupProgress';
 import {grade6CatchupActivities} from './grade6Catchup';
 import {GRADE6_TERM1_SKILLS, GRADE6_PRACTICE} from './grade6Foundations';
 import {usePractice} from '../practice/PracticeProvider';
+import {emitLearningEvent} from '../practice/learningEvents';
+import type { GradeId } from '../practice/types';
 import {GRADE6_REVIEW_SETS} from './grade6Foundations';
 import {Grade6Review,Grade6ShortRemediation} from './exercises/Grade6Review';
 import {Grade5YearSummary} from './exercises/Grade5YearSummary';
@@ -506,6 +508,24 @@ function LessonPlayerCore({ entry, lesson: rawLesson, backTo, preview = false, g
     const input = inputs[activity.id] ?? (activity.response.type === 'blanks' ? [] : '');
     const next = submitAnswer(state, activity, activity.stage, input);
     setAttempts((all) => ({ ...all, [activity.id]: next }));
+    if (!preview && activity.kind === 'question' && activity.stage === 'check') {
+      emitLearningEvent({
+        eventType: 'lesson_check_answered',
+        sessionId: null,
+        grade: entry.grade as GradeId,
+        topicId: null,
+        subunitId: null,
+        templateId: null,
+        questionId: null,
+        payload: {
+          lessonId: lesson.id,
+          checkId: activity.id,
+          response: Array.isArray(input) ? [...input] : (typeof input === 'string' ? input : null),
+          correct: next.status === 'correct',
+          attempt: next.attempts,
+        },
+      });
+    }
     if (next.status === 'correct' && activity.kind === 'tiles') {
       const line = discoveryLine(activity);
       setCoach(line ? { kind: 'discovery', text: line } : null);
@@ -532,7 +552,19 @@ function LessonPlayerCore({ entry, lesson: rawLesson, backTo, preview = false, g
         if (Object.keys(skillResults).length) recordLessonReview(lesson.id, skillResults);
         setReviewPanel(1); return;
       }
-      if (!preview && passed) markCompleted(lesson.id, checkCorrect, checkIds.length, isFoundation ? skillResults : undefined);
+      if (!preview && passed) {
+        markCompleted(lesson.id, checkCorrect, checkIds.length, isFoundation ? skillResults : undefined);
+        emitLearningEvent({
+          eventType: 'lesson_completed',
+          sessionId: null,
+          grade: entry.grade as GradeId,
+          topicId: null,
+          subunitId: null,
+          templateId: null,
+          questionId: null,
+          payload: { lessonId: lesson.id, status: 'completed' },
+        });
+      }
       else if (!preview && isFoundation && Object.keys(skillResults).length) recordLessonReview(lesson.id, skillResults);
       setCoach(null);
       setFinished(true);
@@ -578,7 +610,21 @@ function LessonPlayerCore({ entry, lesson: rawLesson, backTo, preview = false, g
     primary = { label: 'შერჩეული სავარჯიშოები', onClick: () => setReviewPanel(2) };
   } else if (reviewPanel === 2) {
     primary = { label: 'გაკვეთილის დასრულება', onClick: () => {
-      if (passed) markCompleted(lesson.id, checkCorrect, checkIds.length, skillResults);
+      if (passed) {
+        markCompleted(lesson.id, checkCorrect, checkIds.length, skillResults);
+        if (!preview) {
+          emitLearningEvent({
+            eventType: 'lesson_completed',
+            sessionId: null,
+            grade: entry.grade as GradeId,
+            topicId: null,
+            subunitId: null,
+            templateId: null,
+            questionId: null,
+            payload: { lessonId: lesson.id, status: 'completed' },
+          });
+        }
+      }
       else if (Object.keys(skillResults).length) recordLessonReview(lesson.id, skillResults);
       setReviewPanel(0); setFinished(true); setCoach(null);
     } };

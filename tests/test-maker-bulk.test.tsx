@@ -20,7 +20,7 @@ function paperReady(grade: GradeId, topicId: string, subtopicId: string) {
 
 it('adds several selected bank questions in one step', () => {
   let found: { grade: GradeId; topicId: string; unitId: string; subtopicId: string } | null = null;
-  for (const gradeItem of CURRICULUM.filter((item) => item.grade <= 8)) {
+  for (const gradeItem of CURRICULUM) {
     const grade = gradeItem.grade as GradeId;
     for (const topic of gradeItem.topics) {
       for (const unit of topic.units) {

@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test:supabase-policy": "node scripts/test-supabase-policy.mjs",
     "test:review-policies": "node scripts/test-review-policy-suite.mjs",
-    "test:review-concurrency": "node scripts/test-review-concurrency-suite.mjs"
+    "test:review-concurrency": "node scripts/test-review-concurrency-suite.mjs",
+    "curriculum:registration": "npx esbuild scripts/generate-supabase-curriculum.ts --bundle --platform=node --format=esm --outfile=.scratch/export-curriculum.mjs && node .scratch/export-curriculum.mjs --registration > supabase/migrations/202703120002_curriculum_registration.sql"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^6.0.0",

@@ -1,4 +1,5 @@
 import type {SupabaseClient} from '@supabase/supabase-js';
+import {isGradeId} from '../practice/types';
 // This UI gate is not authorization: every operation must also pass the admin RPC checks.
 export const ADMIN_REVIEW_ENABLED=import.meta.env.VITE_ADMIN_ENABLED==='true';
 const uuid=(v:unknown):v is string=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
@@ -11,7 +12,7 @@ export async function verifyAdmin(client:SupabaseClient,actor:string):Promise<vo
  if(!uuid(actor))throw new Error('Unavailable');const {data,error}=await client.auth.getUser();if(error||data.user?.id!==actor)throw new Error('Unavailable');
  const role=await client.from('user_roles').select('role').eq('user_id',actor).eq('role','admin').maybeSingle();if(role.error||role.data?.role!=='admin')throw new Error('Unavailable');
 }
-export function validProfileRequest(actor:string,r:ProfileRequest):boolean{return !(!uuid(r.requestId)||!uuid(r.targetId)||r.targetId.toLowerCase()===actor.toLowerCase()||!['parent','student','teacher'].includes(r.role)||!r.displayName.trim()||r.displayName.trim().length>200||!r.firstName.trim()||r.firstName.trim().length>100||!reference(r.reference)||(r.role==='student'?(!Number.isInteger(r.grade)||Number(r.grade)<1||Number(r.grade)>8):r.grade!==null));}
+export function validProfileRequest(actor:string,r:ProfileRequest):boolean{return !(!uuid(r.requestId)||!uuid(r.targetId)||r.targetId.toLowerCase()===actor.toLowerCase()||!['parent','student','teacher'].includes(r.role)||!r.displayName.trim()||r.displayName.trim().length>200||!r.firstName.trim()||r.firstName.trim().length>100||!reference(r.reference)||(r.role==='student'?!isGradeId(r.grade):r.grade!==null));}
 export async function provisionProfile(client:SupabaseClient,actor:string,r:ProfileRequest):Promise<void>{
  if(!validProfileRequest(actor,r))throw new Error('Unavailable');
  await verifyAdmin(client,actor);
